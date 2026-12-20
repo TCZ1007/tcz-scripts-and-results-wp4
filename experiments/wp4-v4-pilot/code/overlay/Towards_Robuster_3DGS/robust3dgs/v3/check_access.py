@@ -63,6 +63,7 @@ UNFINISHED_RE = re.compile(r"^([a-z_0-9]+)\((.*)\s<unfinished \.\.\.>$", re.S)
 RESUMED_RE = re.compile(r"^<\.\.\.\s+([a-z_0-9]+)\s+resumed>(.*)$", re.S)
 EXIT_RE = re.compile(r"^\+\+\+ (?:exited with (\d+)|killed by [A-Z0-9]+(?: \(core dumped\))?) \+\+\+$")
 SIGNAL_RE = re.compile(r"^--- SIG[A-Z0-9]+ .*---$")
+UNDECODABLE_RE = re.compile(r"^\?\?\?\(\s*<unfinished \.\.\.>$")       # round-4 pilot (see parse)
 STR_RE = re.compile(r'(?:(\d+|AT_FDCWD)<([^<>]*)>,\s*)?"((?:[^"\\]|\\.)*)"(\.\.\.)?')
 FD_RE = re.compile(r"(?<![\w])(\d+|AT_FDCWD)<([^<>]*)>")
 
@@ -137,6 +138,7 @@ def _paths(call: str, text: str, cwd: str, cwd_known: bool):
 def parse(log_text: str, cwd0: str):
     """events [(line_no, pid, call, [(path, kind)], ret_text)] and structural problems [(line_no, reason)]."""
     events, problems, pending, exits, pids = [], [], {}, {}, set()
+    undecodable, n_undecodable = set(), 0
     cwd_known = True
     lines = log_text.split("\n")
     if lines and lines[-1] == "":
@@ -161,6 +163,17 @@ def parse(log_text: str, cwd0: str):
         if em:
             exits[pid] = (no, em.group(1))
             pending.pop(pid, None)                                   # an unfinished call ended by the exit
+            if pid in undecodable:                                   # round-4 pilot, see UNDECODABLE_RE
+                undecodable.discard(pid)
+                n_undecodable += 1
+            continue
+        if pid in undecodable:
+            problems.append((no, "event of pid %s after its undecodable unfinished call" % pid))
+            continue
+        if UNDECODABLE_RE.match(body):
+            # round-4 pilot (strace 6.19): a thread caught inside a syscall while the process exits is printed as
+            # "???( <unfinished ...>" (no name, no arguments).  Accepted only if that pid's next line is its exit.
+            undecodable.add(pid)
             continue
         if SIGNAL_RE.match(body):
             continue
@@ -196,10 +209,13 @@ def parse(log_text: str, cwd0: str):
             cwd_known = False                                        # per-pid cwd unknown from here on
     for pid, (no, call, _) in pending.items():
         problems.append((no, "unfinished %s of pid %s never resumed and the pid did not exit" % (call, pid)))
+    for pid in sorted(undecodable):
+        problems.append((None, "undecodable unfinished call of pid %s not followed by its exit" % pid))
     for pid in sorted(pids - set(exits)):
         problems.append((None, "pid %s has no exit line (log incomplete)" % pid))
     return events, problems, {"first_pid": first_pid, "exits": exits, "n_lines": len(lines),
-                              "first_line": lines[0] if lines else "", "last_line": lines[-1] if lines else ""}
+                              "first_line": lines[0] if lines else "", "last_line": lines[-1] if lines else "",
+                              "n_undecodable_at_exit": n_undecodable}
 
 
 def check(log_path: Path, binds_doc: dict, deny_names=(), expected_exit=None) -> dict:
@@ -292,7 +308,8 @@ def check(log_path: Path, binds_doc: dict, deny_names=(), expected_exit=None) ->
                 "n_deny_names": len(deny_names), "allowed_prefixes": sorted(allowed), "input_binds": inputs,
                 "masked": masked, "symlinks_in_inputs": links, "expected_exe_seen": exe_ok,
                 "first_pid_exit": ex[1] if ex else None, "expected_exit": expected_exit,
-                "probe_only_prefixes": list(PROBE_ONLY_PREFIXES), "n_waived": len(waived), "waived": waived[:200]})
+                "probe_only_prefixes": list(PROBE_ONLY_PREFIXES), "n_waived": len(waived), "waived": waived[:200],
+                "n_undecodable_at_exit": meta.get("n_undecodable_at_exit", 0)})
     return res
 
 

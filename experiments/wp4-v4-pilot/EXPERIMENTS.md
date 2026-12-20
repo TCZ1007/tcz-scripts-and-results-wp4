@@ -10,3 +10,12 @@
 | backends-s04 | 2026-12-20 | 同上 | 8 种后端设置 × 8 类输入 × 2 场景 × 3 种子 | `scripts/s04_backends.py` | 按冻结规则第 5 节没有可接受的设置（规则有缺陷）；修订后 B3 唯一可接受；抖动判断 48/48 全对 | `outputs/backends/summary.md`、`cells_*.json` | B3 进入试点；规则改为修订 1 |
 | scale-s05 | 2026-12-20 | 同上 | 诊断图像几何与动捕的尺度差（读参考位姿） | `scripts/s05_scale_check.py` | 边与参考位移的长度比：fr1 0.983–0.986，fr3 0.996–1.004 | `outputs/backends/scale_check.json` | 解释了 κ 自由的 drift 拟合为何在 fr1 失败 |
 | explore-s06 | 2026-12-20 | 同上 | 事后探索：κ 固定为 0 | `scripts/s06_explore_rotonly.py` | Yaw L4：fr1 1.39→0.18、fr3 4.82→0.66；Clean：fr1 0→0.17、fr3 0→0.69；两组变量在 fr3 Mixed+Yaw L4 上 5.60→1.74 | `outputs/backends/explore_rotonly.md` | E1 作为候选进入试点（事后选择，需要验证） |
+
+2026-12-20 22:01 起是 GPU 试点阶段，判定规则见 `FROZEN_RULES_v4_pose.md` 第 9 节（冻结于 e6ebb227）。代码是第三轮 bundle d 加 `code/overlay`，由 `code/build_bundle.sh` 在 WSL 里组装（`~/wp4v4p/code/<bundle>`）；数据和输出在 WSL 的 `~/wp4v4p/`。下面先是不产生画质数据的准备步骤。
+
+| Run | Date | Commit | Change vs previous | Command / config | Result | Checkpoint | Verdict |
+|---|---|---|---|---|---|---|---|
+| port-check | 2026-12-20 | 2e5c9359 | B3 / E1 移进沙箱可用的模块 `robust3dgs.v4p`，对照 CPU 脚本的存档结果 | `code/checks/check_v4p_port.py --scene {fr1,fr3} --k 3` | 两个场景全部通过：间隔边、回环边的集合完全相同（fr1 561 / 2737，fr3 422 / 979）；抖动比值差 ≤ 1.2·10⁻⁶，B1 中心误差差 ≤ 10⁻⁶ cm，ω 差 ≤ 1.2·10⁻⁷ °。精修后的边差约 2·10⁻⁸（scipy 的 xtol，跨环境），容差因此设为 10⁻⁶ | — | 移植无误 |
+| conditions | 2026-12-20 | 78e7fd34 | 生成试点缺的 WP2 条件（第三轮 wp2gen 副本，组 `v4p`），并检查所有要用的条件 | `code/make_conditions.sh` | 新生成 8 个：两场景的 Clean、Exposure L5 k3、Mixed k3，fr3 的 Yaw L4、Blur；沿用 fr1 的 Yaw L4、Blur。10 个条件的 WP2 检查（FILES、ID、P01–P05、PLY、N1）全部通过。WP2 原有的 `conditions/<scene>_clean` 是从主机 forge 拷来的，文件哈希与 WP2 清单一致，但只读属性丢了，点云在本机重建后不逐字节相同，所以改用本地重新生成的 Clean | `~/wp2_local/data/<scene>/v4p/`、`~/wp4v4p/outputs/cond_checks/` | 数据可用 |
+| packages | 2026-12-20 | 78e7fd34 | 第三轮打包器加图像类条件（曝光、模糊有自己的帧池） | `run_pilot.sh <bundle> packages` | 10 个 N 包全部通过包扫描 | `~/wp4v4p/data/pkg/` | — |
+| probes | 2026-12-20 | 78e7fd34 | 沙箱反向对照和 GPU 探针（bundle d） | `run_pilot.sh wp4v4p_bundle_20261220d probes` | 8 个反向对照全部正确（P-solve、P-map 各 4 个禁读文件：打不开，检查器判 FAIL）；GPU 探针：gsplat 从只读缓存加载，数据解析器相机与包差 3.9·10⁻⁸，渲染正常，访问检查 0 违规、7 条豁免（open3d 的库搜索路径 6 条、conda gcc 的编译期路径 1 条，均为本机不存在路径的 ENOENT 探测）。bundle b、c 的失败尝试在 `~/wp4v4p/attempts/` | `~/wp4v4p/probes/` | 沙箱可用 |
