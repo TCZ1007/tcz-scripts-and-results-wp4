@@ -1,0 +1,91 @@
+=== 2026-12-15 01:01:26 CET s03 finalize with wp4v2_bundle_20261214d
+--- P2
+RESULT wp4v2_bundle_20261214d OK (7a0e2c5a3281f5b950288e83a2a5157ab59e7eaa699da850542c1a616abc3729, 124 files)
+RESULT wp4_bundle_r1 OK (6ff6dba6fc7991de9468e22e0e7954f50217504a84cf69a7ada212a00d8eae2d, 95 files)
+wp4v2_bundle_20261214d.tar.gz: OK
+--- P2 log
+--- K2/K3 inputs
+12 files
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/ns/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/robust-spl 479392bd34e7
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/ns/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/robust-spl 62215a998a9b
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/run_meta.json bbc0e2fd306b
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/ns/fr1_pose_rot_7p34deg_k0_H_smoke/robust-splatfacto/run/events b365a8f82d9b
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/ns/fr1_pose_rot_7p34deg_k0_H_smoke/robust-splatfacto/run/nerfst b691c5165b33
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/run_meta.json 718a629c79c7
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/ns/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/robust-splatfact 9dfa31f1d076
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/ns/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/robust-splatfact d9ead7976ebb
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/run_meta.json b72b0f9eaf41
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/ns/fr1_pose_rot_7p34deg_k0_so3hi_exp_linea 1c3c8a322711
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/ns/fr1_pose_rot_7p34deg_k0_so3hi_exp_linea df0bc6d361e0
+  smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/run_meta.json 47dcbd56b113
+--- acceptance file
+wrote /data/vamr/wp4v2/outputs/gate_s03_k23_accepted.json: K2 accepted {'d': 0.0012961984612047672, 'tolerance': 0.0003942756447941065, 'pass': False}, K3 accepted {'d': 0.0024648327962495387, 'tolerance': 0.0070002227439545095, 'pass': True}, 12 input files
+--- lambda freeze
+frozen lambda 0.000141052 -> /data/vamr/wp4v2/outputs/lambda.json
+{
+ "lambda": 0.00014105213898773524,
+ "calib": "/data/vamr/wp4v2/outputs/lambda/lambda_calib.json",
+ "calib_sha256": "f8e06c430de1c8dd8e45562ab3da3c410e147b6423dc75ae363389fb36b854bf",
+ "frozen": "2026-12-15T01:01:27+0100"
+}
+--- dry s03 gate check (what UNTIL=s04 runs before its first row; no row runs)
+FAIL  K2 (/data/vamr/wp4v2/outputs/checks/K2.json)
+PASS  K3 (/data/vamr/wp4v2/outputs/checks/K3.json)
+ACCEPTED  K2/K3 (K2 FAIL, K3 PASS): accepted by gate_s03_k23_accepted.json (decision 2026-12-15; K2/K3 values equal; 12 input files, sha256 equal)
+PASS  R0 (/data/vamr/wp4v2/outputs/checks/R0.json)
+GATE s03 PASSED (no row run)
+gate-check exit 0
+{
+ "k2_pass": false,
+ "k3_pass": true,
+ "accepted": true,
+ "reason": "accepted by gate_s03_k23_accepted.json (decision 2026-12-15; K2/K3 values equal; 12 input files, sha256 equal)",
+ "file": "gate_s03_k23_accepted.json",
+ "time": "2026-12-15 01:01:31 +0100"
+}
+segment s03 :  18 /  18 done
+segment s04 :   0 /   8 done
+segment s05 :   0 /  90 done
+segment s06 :   0 /  76 done
+segment s04  plan {'train': 8}  tracker {'train': 8}  MATCH
+s06 trainings: 72 unconditional + 24 pairing (only if needed) = max 96
+test models (max): 196
+curve runs (snapshots): 12
+COUNTS MATCH THE TRACKER
+=== segment s03: 18 rows
+  T001 prep fr1 fr1 clean-RGB set (clean/rot/trans/scale/yaw k0) k- match cache
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.matches build --cache-dir /data/vamr/wp4v2/outputs/match_cache --cond /data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_clean --cond /data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_pose_rot_7p34deg_k0 --cond /data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_pose_trans_7p46cm_k0 --cond /data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_drift_scale_1p62pct --cond /data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_drift_yaw_0p165degpm
+  T002 smoke fr1 fr1_pose_rot_7p34deg_k0 k0 H_r1ref
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4_bundle_r1/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.wp2.train --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --out /data/vamr/wp4v2/outputs/smoke --scene fr1 --cond fr1_pose_rot_7p34deg --k 0 --method so3hi_exp_linear --max-iters 200 --run-suffix _smoke_r1ref --keep-full
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref
+  T003 smoke fr1 fr1_pose_rot_7p34deg_k0 k0 H
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.train --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --out /data/vamr/wp4v2/outputs/smoke --scene fr1 --cond fr1_pose_rot_7p34deg --k 0 --method H --cache-dir /data/vamr/wp4v2/outputs/match_cache --max-iters 200 --run-suffix _smoke --keep-full --curve
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --exports
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.checks k1 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --json /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/k1.json
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --ckpt /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/v2rec/snapshots/step-000000.ckpt --out-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/eval_v2_snap/step-000000
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --ckpt /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/v2rec/snapshots/step-000020.ckpt --out-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/eval_v2_snap/step-000020
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --ckpt /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/v2rec/snapshots/step-000060.ckpt --out-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/eval_v2_snap/step-000060
+    PYTHONPATH=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v2.score --wp2-root /data/vamr/wp4v2/outputs/vamr/wp2v2 --run-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke --ckpt /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/v2rec/snapshots/step-000120.ckpt --out-dir /data/vamr/wp4v2/outputs/smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/eval_v2_snap/step-000120
+  T004 smoke fr1 fr1_pose_rot_7p34deg_k0 k0 H_rerun
+Traceback (most recent call last):
+  File "wp4v2_queue.py", line 770, in <module>
+    sys.exit(main())
+  File "wp4v2_queue.py", line 748, in main
+    return dry_run(c, a.until, a.verbose)
+  File "wp4v2_queue.py", line 668, in dry_run
+    run(c, until, 0, True, True, rows=rows)
+  File "wp4v2_queue.py", line 644, in run
+    if not run_row(c, r, dry):
+  File "wp4v2_queue.py", line 345, in run_row
+    print("    PYTHONPATH=%s %s" % (x["repo"], " ".join(x["cmd"])))
+BrokenPipeError: [Errno 32] Broken pipe
+--- read-only check since the s02 marker
+/home/ryan/ws/vamr/wp4: 0 changed
+/home/ryan/ws/vamr/wp2v2: 0 changed
+/data/vamr/wp4: 0 changed
+/data/vamr/wp2v2: 0 changed
+/data/vamr-va: 0 changed
+/home/ryan/miniforge3/envs/nerfstudio_wp2: 0 changed
+gate_s03_k23_accepted.json
+lambda.json
+=== 2026-12-15 01:01:32 CET finalize done, gate-check exit 0

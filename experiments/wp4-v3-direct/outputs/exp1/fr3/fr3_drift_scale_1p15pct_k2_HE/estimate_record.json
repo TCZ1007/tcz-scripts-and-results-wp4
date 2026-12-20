@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.12389252514272348,
+   "A_trans_norm_cm": 1.8115035899412835,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.022193013222103423,
+    "det": 0.9999999999999997,
+    "final_residual_median_m": 0.014818340204799075,
+    "final_weight_min": 0.6117973809256825,
+    "n": 186,
+    "n_downweighted": 38,
+    "r0_median_m": 0.014795342148068949,
+    "refits": 10,
+    "sv": [
+     21.3886902690173,
+     19.148988990446103,
+     1.0632260304509653
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 0.18459056091315793,
+   "A_trans_norm_cm": 2.7613440178608477,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 7.339956153984417e-08,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 1.6476835107659071,
+   "info": {
+    "converged": true,
+    "iterations": 9,
+    "last_update_m": 7.522171116253486e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_scale_1p15pct_k2_HE/ns/fr3_drift_scale_1p15pct_k2_HE/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "8ef10d37ca8c22e2b1989deecd111e3e4a3f05945ab13837df1b3ded1c734e7a",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_scale_1p15pct_k2_HE/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "04a7a35ba9cf87d78cfcbcd2f5a13a3c4f1934da8562c7021a197fc697a260f1",
+  "first_frame": "rgb/1341847981.122985.png",
+  "n_train": 186,
+  "names_sha256": "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_scale_1p15pct_k2_HE/slim.ckpt",
+  "slim_ckpt_sha256": "0486e411710e26c405e9019a8ac461b3d2fb228799c3ca77262e65f4cca923f4"
+ },
+ "method": "HE",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.000000171334003,
+   "det_min": 0.9999998036742691,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 3.308569380500403e-07
+  },
+  "X": {
+   "det_max": 1.0000001608631732,
+   "det_min": 0.9999998690652405,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.436101831842854e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 2.754099201733209,
+   "max_dist_X_to_meanP_m": 2.738499702176007
+  }
+ }
+}

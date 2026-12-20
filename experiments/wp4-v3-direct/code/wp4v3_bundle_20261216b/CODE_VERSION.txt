@@ -1,0 +1,15 @@
+bundle: wp4v3_bundle_20261216b (WP4 v3, part A = experiment 1, revision for s03; built in s03 on 2026-12-16, tool wp4v3/code/)
+based on: wp4v3_bundle_20261216a (tool wp4v3/code/wp4v3_bundle_20261216a, MANIFEST.sha256 sha256
+  a255c940682fad931fc3be724828c990a8f35ecc19c3131e3b0f3768c54134bc, 142 files), itself built from wp4v2_bundle_20261214d
+  (MANIFEST.sha256 sha256 7a0e2c5a3281f5b950288e83a2a5157ab59e7eaa699da850542c1a616abc3729; see bundle a's CODE_VERSION.txt)
+changed against bundle a (plan revision V1 of s03, decided by the orchestrator, O5; the bundle a -> b MANIFEST diff holds
+  only these three files):
+  Towards_Robuster_3DGS/robust3dgs/v3/exp1_explicit.py   E4 per-view rule: PSNR >= 60 dB, p99.9 of per-pixel |dRGB| <= 1/255,
+    p99.9 of the depth relative difference on the frozen support <= 1e-4 (maxima still reported, no longer deciding)
+  Towards_Robuster_3DGS/tests/test_v3_map_transform.py   TestCompare rewritten for V1 (incl. exact inclusive boundaries); QUANTILE literal in TestFrozenConstants
+  CODE_VERSION.txt                                      this file
+  Every other file is byte-identical to bundle a (checked against bundle a's MANIFEST at build time).
+  Details: wp4-v3-direct/refine-logs/CODE_CHANGES.md part A, section A.4.
+env: nerfstudio_wp2 on tool (nerfstudio 1.1.5 6b60855, gsplat 1.4.0, torch 2.1.2+cu118, numpy 1.24.4), used read-only
+use: PYTHONPATH=<bundle>/Towards_Robuster_3DGS (never installed); PYTHONDONTWRITEBYTECODE=1
+tests (CPU): cd Towards_Robuster_3DGS && CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_v3_*.py'

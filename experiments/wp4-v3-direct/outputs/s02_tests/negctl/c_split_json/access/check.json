@@ -1,0 +1,85 @@
+{
+ "log": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/c_split_json/access/strace.log",
+ "pass": false,
+ "violations": [
+  {
+   "line": 439,
+   "call": "openat",
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json",
+   "kind": "arg",
+   "reason": "deny pattern 'split.json'"
+  },
+  {
+   "line": 439,
+   "call": "openat",
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json",
+   "kind": "arg",
+   "reason": "deny pattern 'wp2v2'"
+  },
+  {
+   "line": 439,
+   "call": "openat",
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json",
+   "kind": "arg",
+   "reason": "deny pattern 'wp4v2/outputs'"
+  },
+  {
+   "line": 439,
+   "call": "openat",
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json",
+   "kind": "arg",
+   "reason": "outside the bound prefixes"
+  }
+ ],
+ "n_violations": 4,
+ "log_sha256": "bd4da9d96bf04ca3c8e29c80fd342aa644b4fe982bf4db1a9564f34ec7926366",
+ "n_lines": 440,
+ "n_events": 439,
+ "n_paths": 627,
+ "deny_patterns": [
+  "split.json",
+  "norm.json",
+  "pert.npz",
+  "pert_stats.json",
+  "CONDITION_MANIFEST.json",
+  "groundtruth",
+  "/score/",
+  "sealed",
+  "eval_v2",
+  "eval_v3",
+  "wp2v2",
+  "wp4v2/outputs"
+ ],
+ "n_deny_names": 144,
+ "allowed_prefixes": [
+  "/bin",
+  "/dev",
+  "/etc",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/ns/fr1_pose_rot_7p34deg_k1_H/robust-splatfacto/run/config.yml",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/slim.ckpt",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/v2rec/cameras",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/c_split_json",
+  "/lib",
+  "/lib64",
+  "/proc",
+  "/sbin",
+  "/sys",
+  "/tmp",
+  "/usr"
+ ],
+ "input_binds": [
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/v2rec/cameras",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/ns/fr1_pose_rot_7p34deg_k1_H/robust-splatfacto/run/config.yml",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/slim.ckpt"
+ ],
+ "masked": [
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/c_split_json/access"
+ ],
+ "symlinks_in_inputs": [],
+ "expected_exe_seen": true,
+ "first_pid_exit": "0",
+ "expected_exit": 0,
+ "command_exit": 0
+}

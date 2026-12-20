@@ -1,0 +1,251 @@
+{
+ "scene": "fr1",
+ "start": "2026-12-02T16:43:18+0100",
+ "host": "forge",
+ "items": {
+  "D01": true,
+  "D02": true,
+  "D03": true,
+  "D04": true,
+  "D05": true,
+  "D06": true,
+  "D07": true,
+  "D08": true
+ },
+ "details": {
+  "D01": {
+   "tree_digest": "62714a80e7c35671f75e28adf04c4925f55bf018d355a3abcf8d9694a84f3836",
+   "raw_check_ok": true,
+   "tgz_sha256": "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c",
+   "tgz_bytes": 344011403,
+   "tar_list_exit": 0,
+   "tar_list_entries": 1215,
+   "gt_duration_s": 23.399500131607056,
+   "n_files": 1212
+  },
+  "D02": {
+   "rgb": 613,
+   "depth": 595,
+   "groundtruth": 2335,
+   "associated": 573,
+   "dropped_rgb_no_depth": 40,
+   "dropped_no_gt": 0,
+   "associated_over_rgb": 0.9347471451876019,
+   "selected": 287
+  },
+  "D03": {
+   "tum_lib_known_answers": [
+    [
+     "identity quaternion -> identity matrix",
+     true,
+     ""
+    ],
+    [
+     "identity cv pose -> diag(1,-1,-1,1)",
+     true,
+     ""
+    ],
+    [
+     "OpenCV forward +z -> OpenGL viewing direction -z",
+     true,
+     ""
+    ],
+    [
+     "90 deg about z quaternion -> known matrix (err < 1e-9)",
+     true,
+     "2.22e-16"
+    ],
+    [
+     "non-unit quaternion normalised",
+     true,
+     ""
+    ],
+    [
+     "quaternion<->matrix and cv<->gl round trips",
+     true,
+     "max err 8.88e-16"
+    ],
+    [
+     "rotation matrices orthonormal (max |RtR-I| < 1e-6, det = 1)",
+     true,
+     ""
+    ]
+   ],
+   "max_orthogonality_defect": 1.7763568394002505e-15,
+   "max_det_defect": 1.6653345369377348e-15,
+   "map_check": {
+    "n_points": 1000,
+    "max_err_px": 3.151205035354222e-05,
+    "mean_err_px": 1.0055441457653928e-05,
+    "pass": true,
+    "roi": [
+     0,
+     0,
+     639,
+     479
+    ],
+    "map_coefficients_order": "OpenCV (k1,k2,p1,p2,k3)"
+   },
+   "undist_json_consistent": true,
+   "reundistort_3_frames_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "D04": {
+   "record_only": true,
+   "pairs": [
+    {
+     "i": 5,
+     "j": 102,
+     "dist_m": 2.138848414451104,
+     "angle_deg": 57.54976977096363,
+     "overlap": 0.49127937811586075
+    },
+    {
+     "i": 4,
+     "j": 102,
+     "dist_m": 2.138179772610339,
+     "angle_deg": 56.06542805712199,
+     "overlap": 0.49507594725421467
+    },
+    {
+     "i": 5,
+     "j": 101,
+     "dist_m": 2.1379641671459324,
+     "angle_deg": 56.678817756868405,
+     "overlap": 0.5475883805858197
+    }
+   ],
+   "pair_info": {
+    "relaxed": false,
+    "n_candidates_by_geometry": 23332,
+    "n_candidates_with_overlap": 12857,
+    "dist_lo_used_m": 1.0
+   },
+   "positive": [
+    {
+     "n": 142,
+     "median": 0.024123841163725464,
+     "p90": 0.07183925688266686,
+     "empty_overlap": false
+    },
+    {
+     "n": 44,
+     "median": 0.050306614116916656,
+     "p90": 0.07078530384611864,
+     "empty_overlap": false
+    },
+    {
+     "n": 508,
+     "median": 0.024709657678399787,
+     "p90": 0.056976654828305585,
+     "empty_overlap": false
+    }
+   ],
+   "summary": {
+    "record_only": true,
+    "executed_ok": true,
+    "rule_plan_v0": {
+     "rule": "plan v0 (record only)",
+     "positive_ok": false,
+     "n1_detected": false,
+     "n2_detected": true,
+     "n3_detected": true,
+     "pass": false
+    },
+    "rule_occlusion_aware_draft": {
+     "rule": "occlusion-aware draft (record only)",
+     "positive_ok": false,
+     "n1_detected": true,
+     "n2_detected": true,
+     "n3_detected": false,
+     "n1_empty": true,
+     "n2_empty": false,
+     "n3_empty": true,
+     "pass": false
+    },
+    "n3_rejected_by_positive_gate_any_pair": true,
+    "n3_rejected_by_positive_gate_per_pair": [
+     true,
+     false,
+     true
+    ]
+   }
+  },
+  "D05": {
+   "n_frames": 287,
+   "bad": [],
+   "intrinsics": {
+    "fx": 546.7549413076727,
+    "fy": 543.0868636620319,
+    "cx": 320.084442624896,
+    "cy": 251.85480117342556,
+    "w": 639,
+    "h": 479
+   },
+   "depth_unit": "uint16, 5000 = 1 m"
+  },
+  "D06": {
+   "counts": {
+    "train": 215,
+    "val": 36,
+    "test": 36
+   },
+   "frame_files_sha256_ok": true
+  },
+  "D07": {
+   "third_build_identical": true,
+   "n_points": 237559,
+   "n_frames": 215,
+   "n_train": 215,
+   "ply_sha256": "13ff776027b8893447c3f28f1fe0feb87eb60dd0ed1f1edc2b83528f544867f0",
+   "record": {
+    "n_frames": 215,
+    "n_raw_points": 3227997,
+    "n_after_voxel": 237559,
+    "cap_applied": false,
+    "n_final": 237559
+   }
+  },
+  "D08": {
+   "mean_valid_depth_frac": 0.7845929330701296,
+   "min_frame": 0.6354657753993224,
+   "range_m": [
+    0.1,
+    5.0
+   ]
+  }
+ },
+ "errors": [],
+ "negctl": null,
+ "missing_items": [],
+ "ok": true,
+ "wall_s": 40.8,
+ "scripts_sha256": {
+  "run_cpu.sh": "1a96c306471e5e9926d12968d219f93a2a390b42232ed9fa1b1d3d99ee08b37b",
+  "s00_env_facts.sh": "fd89b0d2643f81d71a82c92346d0bfb339f85cf0b0de0377dc2a844032b859bf",
+  "s00_move_attempt1.sh": "1f5d05895d2d45a6f1f51b0c69c6201476316085424a0258ab6da1c5f1fd78ce",
+  "s03_01_tum_calib.py": "c70c00c96f06f60fe68a2cbe0c5d83bea35ad1868fc45f213f0fc03edaba2df5",
+  "s03_02_fr1_archive.py": "5a6f905e9bb87085cb0b9e9d4822f6b29935064730a8428f938f66e4225ea11f",
+  "s03_10_prepare_scene.py": "09e240c8ccd646e43e030f559234f4425020c080182709a8762fcba3c2d14bce",
+  "s03_20_norm.py": "64ba55d641802872224e97873a581103ba5bf1120da4d2a04a757ef3fd536ef4",
+  "s03_30_check_data.py": "257d39fd2aeca91f47f513a1f9f11a1872c927d92249508aa2414b2b0d50167c",
+  "s03_50_levels.py": "52b69e49154dd43b3dfd1f9ebce02cdedc66959572739c3b4e1585f8c2de0d5f",
+  "s03_60_make_condition.py": "04d16fc1ba0a1458e2bf91c4421a706e4e19b61da0c8a69920dc757bbb95b1c3",
+  "s03_70_check_condition.py": "061a5fab8269eb56378ae417747c6c94808413ed25c258dcd6c49be3ebce2578",
+  "s03_80_fixtures.py": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+  "s03_90_negctl.py": "aebba54ef7a84341097fba60785a0781be04dee4baac2e64d20978d62277b06e",
+  "s03_91_selftest_checks.py": "884d40f05ff93bdd97653424bd17f963d45cac8bef9486b9e1664f1e168ba73a",
+  "s03_95_final_pipeline.sh": "34914204cad31384e5482ae0282253fb0020ab9441955b2fc6e73dad8dfa04c4",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+  "tests/test_offline.py": "c33c491a383b079754395d1dbfcbe9935f634bee3b9b45f27085fa6da332759c"
+ }
+}

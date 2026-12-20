@@ -1,0 +1,99 @@
+{
+ "run_id": "fr3_pose_rot_4p44deg_k4_robust",
+ "scene": "fr3",
+ "n_cell": "fr3_pose_rot_4p44deg_k4",
+ "method": "robust",
+ "split": "val",
+ "n_views": 31,
+ "branches": [
+  "T",
+  "R"
+ ],
+ "R_fallback_T": false,
+ "U_s06": {
+  "psnr": 18.556570945247525,
+  "ssim": 0.6618362549812563,
+  "lpips": 0.2379010045720685,
+  "depth_mae_mean_own": 0.19973498497059503,
+  "coverage_mean": 0.9999925531962427
+ },
+ "trajectory": {
+  "U": {
+   "centre_rmse_cm": 1.953268000380759,
+   "rot_err_mean_deg": 0.7969943678995752,
+   "centre_rmse_cm_frames_1_on": 1.9553118960316376
+  },
+  "T": {
+   "centre_rmse_cm": 1.9639231944164468,
+   "rot_err_mean_deg": 0.7969943678995752,
+   "centre_rmse_cm_frames_1_on": 1.9663999969856323
+  },
+  "R": {
+   "centre_rmse_cm": 1.9500718970148472,
+   "rot_err_mean_deg": 0.7833691074426204,
+   "centre_rmse_cm_frames_1_on": 1.952929891306908
+  }
+ },
+ "A": {
+  "T": {
+   "rot_deg": 0.0,
+   "trans_cm": [
+    -0.199242029700684,
+    0.009719346675026438,
+    0.04571922011948268
+   ],
+   "trans_norm_cm": 0.20465116463722188
+  },
+  "R": {
+   "rot_deg": 0.0665796954600239,
+   "trans_cm": [
+    0.02815445853766585,
+    -0.05592777269319282,
+    0.07517568794184193
+   ],
+   "trans_norm_cm": 0.09783646228017338
+  }
+ },
+ "T": {
+  "psnr": 18.537525792275705,
+  "ssim": 0.6616616922040139,
+  "lpips": 0.23836087940200681,
+  "depth_mae_mean_own": 0.20016951460870486,
+  "coverage_mean": 0.9999919326292629,
+  "n_views_no_support": 0,
+  "finite": true,
+  "dpsnr_vs_U_s06": -0.019045152971821445,
+  "dssim_vs_U_s06": -0.00017456277724235288,
+  "dlpips_vs_U_s06": 0.0004598748299383348,
+  "dcoverage_vs_U_s06_pp": -6.205669798031721e-05,
+  "common_support_vs_U_s06": {
+   "mae_a_m": 0.1997348413021106,
+   "mae_b_m": 0.20016951486891707,
+   "mae_b_minus_a_m": 0.0004346735668064594,
+   "n_views_used": 31,
+   "n_views_missing": 0
+  }
+ },
+ "R": {
+  "psnr": 18.59036325639294,
+  "ssim": 0.6633070841912301,
+  "lpips": 0.23675179817984182,
+  "depth_mae_mean_own": 0.19927772607907385,
+  "coverage_mean": 0.9999926773096386,
+  "n_views_no_support": 0,
+  "finite": true,
+  "dpsnr_vs_U_s06": 0.033792311145413305,
+  "dssim_vs_U_s06": 0.0014708292099737351,
+  "dlpips_vs_U_s06": -0.0011492063922266807,
+  "dcoverage_vs_U_s06_pp": 1.2411339589402104e-05,
+  "common_support_vs_U_s06": {
+   "mae_a_m": 0.19973495660838236,
+   "mae_b_m": 0.19927765415248458,
+   "mae_b_minus_a_m": -0.0004573024558977845,
+   "n_views_used": 31,
+   "n_views_missing": 0
+  }
+ },
+ "checks_failed": [],
+ "checks_pass": true
+}

@@ -1,0 +1,37 @@
+# Stage 0: Nerfstudio's built-in options (camera optimizer, bilateral grid), alone and
+# together, on every single disturbance at all four severities.  Stock Splatfacto only.
+# 17 degradations x 4 methods = 68 runs.   [DEFAULT] settings throughout.
+#
+#   python -m robust3dgs.runner validate configs/matrices/stage0_builtin.yaml
+#   python -m robust3dgs.runner run configs/matrices/stage0_builtin.yaml --smoke     # quick check
+#   python -m robust3dgs.runner run configs/matrices/stage0_builtin.yaml             # the real thing
+name: stage0_builtin
+results_dir: results/stage0_builtin
+datasets: [configs/datasets/tum_fr3_office.yaml]
+data_seeds: [0]
+seeds: [0]
+train: {max_iterations: 30000}
+eval: {alignment: sim3, align_test_poses: auto}
+degradations:
+  - {name: clean, ops: []}
+  - {name: jitter_s1, ops: [{type: pose_jitter, severity: 1}]}
+  - {name: jitter_s2, ops: [{type: pose_jitter, severity: 2}]}
+  - {name: jitter_s3, ops: [{type: pose_jitter, severity: 3}]}
+  - {name: jitter_s4, ops: [{type: pose_jitter, severity: 4}]}
+  - {name: drift_s1, ops: [{type: pose_drift, severity: 1}]}
+  - {name: drift_s2, ops: [{type: pose_drift, severity: 2}]}
+  - {name: drift_s3, ops: [{type: pose_drift, severity: 3}]}
+  - {name: drift_s4, ops: [{type: pose_drift, severity: 4}]}
+  - {name: exposure_s1, ops: [{type: exposure, severity: 1}]}
+  - {name: exposure_s2, ops: [{type: exposure, severity: 2}]}
+  - {name: exposure_s3, ops: [{type: exposure, severity: 3}]}
+  - {name: exposure_s4, ops: [{type: exposure, severity: 4}]}
+  - {name: blur_s1, ops: [{type: motion_blur, severity: 1}]}
+  - {name: blur_s2, ops: [{type: motion_blur, severity: 2}]}
+  - {name: blur_s3, ops: [{type: motion_blur, severity: 3}]}
+  - {name: blur_s4, ops: [{type: motion_blur, severity: 4}]}
+methods:
+  - {name: baseline, adapter: splatfacto}
+  - {name: pose_opt, adapter: splatfacto, flags: {pose_opt: SO3xR3}}
+  - {name: bilagrid, adapter: splatfacto, flags: {bilateral_grid: true}}
+  - {name: pose_opt+bilagrid, adapter: splatfacto, flags: {pose_opt: SO3xR3, bilateral_grid: true}}

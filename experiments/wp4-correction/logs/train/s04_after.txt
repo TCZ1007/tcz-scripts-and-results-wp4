@@ -1,0 +1,75 @@
+### formal_log.tsv: rows 240
+### last row per run: status counts (stage, status)
+A ok 4
+B0 ok 72
+B1 ok 48
+C1 ok 34
+C2 ok 26
+D ok 56
+### rows whose status is not ok
+### runs with more than one row
+### grep -c 'out of memory|OOM|Traceback|KeyboardInterrupt' in s04_start.log
+0
+### same pattern, run logs outputs/logs/*.log (240 files): files with a hit
+/home/ryan/ws/vamr/wp4/outputs/logs/C1_fr1_stride_4_k0_so3hi_exp_linear.log
+(end)
+### same pattern in train.log of all runs (case-sensitive 'Traceback|CUDA out of memory')
+(end)
+### FAIL / STOPPED lines in s04_start.log
+(end)
+### last lines of s04_start.log
+stage E :   0 /   0 done   (0 trainings, 0 re-scores)
+
+=== 12-13 16:34 DONE: report v2 (UNTIL=v2)
+### s04 start.sh exit 0 at 2026-12-13 16:34:30 CET
+### report files
+/home/ryan/ws/vamr/wp4/outputs/report_v1:
+total 36
+drwxrwxr-x  2 ryan ryan  4096 Dez 13 04:50 .
+drwxrwxr-x 14 ryan ryan  4096 Dez 13 16:34 ..
+-rw-rw-r--  1 ryan ryan 15776 Dez 13 04:50 cells.csv
+-rw-rw-r--  1 ryan ryan  8121 Dez 13 04:50 report.md
+-rw-rw-r--  1 ryan ryan  2846 Dez 13 04:50 winners.csv
+
+/home/ryan/ws/vamr/wp4/outputs/report_v1_localw:
+total 36
+drwxrwxr-x  2 ryan ryan  4096 Dez 13 04:50 .
+drwxrwxr-x 14 ryan ryan  4096 Dez 13 16:34 ..
+-rw-rw-r--  1 ryan ryan 15776 Dez 13 04:50 cells.csv
+-rw-rw-r--  1 ryan ryan  8145 Dez 13 04:50 report.md
+-rw-rw-r--  1 ryan ryan  2826 Dez 13 04:50 winners.csv
+
+/home/ryan/ws/vamr/wp4/outputs/report_v2:
+total 52
+drwxrwxr-x  2 ryan ryan  4096 Dez 13 16:34 .
+drwxrwxr-x 14 ryan ryan  4096 Dez 13 16:34 ..
+-rw-rw-r--  1 ryan ryan 30307 Dez 13 16:34 cells.csv
+-rw-rw-r--  1 ryan ryan  8046 Dez 13 16:34 report.md
+-rw-rw-r--  1 ryan ryan  2670 Dez 13 16:34 winners.csv
+
+/home/ryan/ws/vamr/wp4/outputs/report_v2_localw:
+total 52
+drwxrwxr-x  2 ryan ryan  4096 Dez 13 16:34 .
+drwxrwxr-x 14 ryan ryan  4096 Dez 13 16:34 ..
+-rw-rw-r--  1 ryan ryan 30307 Dez 13 16:34 cells.csv
+-rw-rw-r--  1 ryan ryan  8136 Dez 13 16:34 report.md
+-rw-rw-r--  1 ryan ryan  2703 Dez 13 16:34 winners.csv
+==> /home/ryan/ws/vamr/wp4/outputs/report_v1/report.md <==
+# WP4 formal results (local PSNR)
+
+116 finished runs, repeats k = 0.
+
+==> /home/ryan/ws/vamr/wp4/outputs/report_v1_localw/report.md <==
+# WP4 formal results (localw PSNR)
+
+116 finished runs, repeats k = 0.
+
+==> /home/ryan/ws/vamr/wp4/outputs/report_v2/report.md <==
+# WP4 formal results (local PSNR)
+
+224 finished runs, repeats k = 0,1.
+
+==> /home/ryan/ws/vamr/wp4/outputs/report_v2_localw/report.md <==
+# WP4 formal results (localw PSNR)
+
+224 finished runs, repeats k = 0,1.

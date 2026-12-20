@@ -1,0 +1,51 @@
+{
+ "generator": "scripts/81_summarize_scan.py",
+ "definitions": {
+  "dPSNR_dB": "PSNR(E0) - PSNR(run), positive = worse",
+  "dSSIM": "SSIM(E0) - SSIM(run)",
+  "dLPIPS": "LPIPS(run) - LPIPS(E0)",
+  "dDepthL1_m": "depth_L1(run) - depth_L1(E0), positive = worse",
+  "PSNR/SSIM/LPIPS_VGG": "unified evaluation (official 3DGS metrics.py), 32 test views",
+  "depth_*": "frame means vs Xtion sensor depth (consistency, not ground-truth geometry)",
+  "measured_rms": "measured RMS of the per-frame perturbation magnitude (deg or cm)",
+  "queue_wall_s": "wall time of the run's latest successful 60_queue.sh entry (make + run)",
+  "groups": "per (family, init, level): mean / min / max over draws, n = number of draws"
+ },
+ "n_runs": 1,
+ "runs": [
+  {
+   "run": "E0",
+   "family": "zero",
+   "init": false,
+   "level": 0.0,
+   "unit": "none",
+   "draw": 0,
+   "measured_rms": null,
+   "measured_rms_over_nominal": null,
+   "d_px_mean": 1.0877576020761096e-13,
+   "d_px_median": 1.0817237999237464e-13,
+   "PSNR": 23.32833480834961,
+   "SSIM": 0.7983595728874207,
+   "LPIPS_VGG": 0.24158506095409393,
+   "dPSNR_dB": 0.0,
+   "dSSIM": 0.0,
+   "dLPIPS": 0.0,
+   "depth_L1_m": 0.12022461366797543,
+   "dDepthL1_m": 0.0,
+   "depth_AbsRel": 0.06401955227711101,
+   "depth_RMSE_m": 0.2641582408961122,
+   "depth_delta125": 0.9271775995101297,
+   "valid_depth_frac_mean": 0.7968853759765625,
+   "valid_depth_frac_min": 0.6355598958333334,
+   "train_wall_s": 517.78,
+   "train_total_time_tb_s": 510.6300964355469,
+   "queue_wall_s": 694.0,
+   "vram_peak_train_MiB": 1595,
+   "torch_max_allocated_train_MiB": 974.1,
+   "gaussians_final": 231583,
+   "all_checks_pass": true,
+   "_summary_path": "logs/train/E0/summary.json"
+  }
+ ],
+ "groups": []
+}

@@ -1,0 +1,92 @@
+{
+  "run": "N0b_truck_rerun",
+  "method": "splatfacto",
+  "all_checks_pass": true,
+  "plan_B0_checks": {
+    "04_data_digest_unchanged": true,
+    "05_git_clean_pre_post": true,
+    "06_config_and_transforms_copied": true,
+    "09_tb_fields_readable": true,
+    "07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "08_vram_sampled_timestamps_ok": true,
+    "10_ns_eval_json_valid": true,
+    "02_cameras_979x546": true,
+    "03_test_names_equal_split_file": true,
+    "11_render_export_ok": true,
+    "12_official_results_json_valid": true,
+    "13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "01_no_downscale_prompt": true,
+    "14_gsplat_jit_cache_hit": true
+  },
+  "failed_checks": [],
+  "collector_errors": [],
+  "iterations": 30000,
+  "extra_train_args": [],
+  "unified_PSNR": 25.39358139038086,
+  "unified_SSIM": 0.8749749064445496,
+  "unified_LPIPS_VGG": 0.1576768159866333,
+  "unified_gt": "E0 GT PNG (libjpeg 9 decode), main table",
+  "sensitivity_gt_turbo": {
+    "PSNR": 25.446374893188477,
+    "SSIM": 0.8796565532684326,
+    "LPIPS": 0.15404574573040009
+  },
+  "gt_swap_delta_turbo_minus_e0gt": {
+    "PSNR": 0.05279350280761719,
+    "SSIM": 0.004681646823883057,
+    "LPIPS": -0.0036310702562332153
+  },
+  "turbo_vs_e0_gt_pixels": {
+    "n_views_differing": 32,
+    "frac_px_diff_mean": 0.6148968750000001,
+    "mean_abs_mean": 0.6648003125,
+    "max_abs_max": 42,
+    "note": "recorded, not a check: libjpeg-turbo (nerfstudio env) vs IJG libjpeg 9 (E0's GT)"
+  },
+  "ns_eval": {
+    "psnr": 25.448328018188477,
+    "ssim": 0.8791796565055847,
+    "lpips": 0.10520820319652557,
+    "fps": 83.32354736328125
+  },
+  "psnr_unified_turbo_minus_ns_eval_dB": -0.001953125,
+  "psnr_unified_main_minus_ns_eval_dB": -0.05474662780761719,
+  "stage_wall_s": {
+    "train": 909.36,
+    "ns_eval": 12.96,
+    "render": 23.48,
+    "metrics": 38.67,
+    "metrics_gt_turbo": 38.7
+  },
+  "iter_time_recovered_sum_s": 741.6578472219408,
+  "train_total_time_tb_s": 899.92724609375,
+  "vram_peak_nvidia_smi_MiB": {
+    "train": 2215,
+    "ns_eval": 815,
+    "render": 783,
+    "metrics": 2941,
+    "metrics_gt_turbo": 2941
+  },
+  "vram_train_peak_near_step": 8800,
+  "vram_idle_baseline_MiB": 91,
+  "torch_max_allocated_MiB": {
+    "train": 2190.2,
+    "ns_eval": 481.1
+  },
+  "torch_max_reserved_MiB": {
+    "train": 2218.0,
+    "ns_eval": 526.0
+  },
+  "render_export_torch": {
+    "max_memory_allocated_MiB": 475.7,
+    "max_memory_reserved_MiB": 506.0,
+    "note": "peaks reset after eval_setup (rendering loop only)"
+  },
+  "final_gaussians_checkpoint": 574103,
+  "tb_last_gaussian_count": [
+    29990,
+    574103
+  ],
+  "n_test_views": 32,
+  "failure": null
+}

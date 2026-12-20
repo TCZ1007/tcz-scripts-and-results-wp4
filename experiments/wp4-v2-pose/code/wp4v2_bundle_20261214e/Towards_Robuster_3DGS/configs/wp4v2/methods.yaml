@@ -1,0 +1,17 @@
+# WP4 v2 methods (plan wp4-v2-pose/refine-logs/EXPERIMENT_PLAN.md §2.2; DECISIONS B1, E2-1 … E2-7, E3-11).
+# Every method: robust-splatfacto, 30000 steps, seeds k, the condition's sparse_pc.ply, stock Gaussian settings.
+# exp_linear everywhere = round 1: exposure linear, lr 5e-3 -> 5e-4 (config default), reg weight 1.0.
+# Pose groups: lr_final = 5e-4 lr0, warm-up 1000 (cosine from 0), decay to step 30000 (config defaults + cli.v2_cli_args).
+# epi_lambda "file": the lambda calibrated in s03 (lambda.json, robust3dgs.v2.train --lambda-file).
+methods:
+  fixed: {flags: {}}
+  H:  {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}}
+  L:  {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-4, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0}}
+  S:  {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0}}
+  D:  {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, pose_damp: true, exposure: linear, exposure_reg: 1.0}}
+  HE: {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: file}}
+  LE: {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-4, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: file}}
+  SE: {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: file}}
+  DE: {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, pose_damp: true, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: file}}
+  DOFrot:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_dof: rot, pose_rot_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}}
+  DOFtrans: {flags: {pose_opt: SO3xR3, pose_split: true, pose_dof: trans, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}}

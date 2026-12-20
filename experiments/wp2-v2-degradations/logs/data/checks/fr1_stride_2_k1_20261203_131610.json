@@ -1,0 +1,247 @@
+{
+ "cond_dir": "data/fr1_desk/conditions/fr1_stride_2_k1",
+ "start": "2026-12-03T13:16:10+0100",
+ "host": "forge",
+ "errors": [],
+ "scene": "fr1",
+ "components": [
+  [
+   "stride",
+   2
+  ]
+ ],
+ "k": 1,
+ "selftest": false,
+ "hooks": null,
+ "n1_config": {
+  "orientation_method": "none",
+  "center_method": "none",
+  "auto_scale_poses": "False",
+  "scale_factor": "0.7716238155816608",
+  "load_3D_points": "True"
+ },
+ "n1_dataparser_log_tail": " 13, 14, 16, 18,   nerfstudio_dataparser.py:203\n           19, 21, 23, 24, 26, 28, 29, 31, 33, 34, 36, 38, 39, 41, 43, 44, 46, 48, 49, 51,                              \n           53, 54, 56, 58, 59, 61, 63, 64, 66, 68, 69, 71, 73, 74, 76, 78, 79, 81, 83, 84,                              \n           86, 88, 89, 91, 93, 94, 96, 98, 99, 101, 103, 104, 106, 108, 109, 111, 113, 114,                             \n           116, 118, 119, 121, 123, 124, 126, 128, 129, 131, 133, 134, 136, 138, 139, 141,                              \n           143, 144, 146, 148, 149, 151, 153, 154, 156, 158, 159, 161, 163, 164, 166, 168,                              \n           169, 171, 173, 174, 176, 178]                                                                                \n[13:16:16]  Dataset is overriding val_indices to [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, nerfstudio_dataparser.py:203\n           55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140,                             \n           145, 150, 155, 160, 165, 170, 175]                                                                           \n            Dataset is overriding test_indices to [2, 7, 12, 17, 22, 27, 32, 37, 42, 47,    nerfstudio_dataparser.py:203\n           52, 57, 62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127, 132, 137,                              \n           142, 147, 152, 157, 162, 167, 172, 177]                                                                      \n",
+ "items": {
+  "FILES": true,
+  "ID": true,
+  "P01": true,
+  "P02": true,
+  "P03": true,
+  "P05": true,
+  "PLY": true,
+  "N1": true
+ },
+ "details": {
+  "FILES": [
+   {
+    "n_listed": 4,
+    "n_found": 4,
+    "mismatched": [],
+    "sub_ok": true
+   },
+   {
+    "all_files_read_only": true,
+    "all_dirs_read_only": true,
+    "n_symlinks": 0,
+    "sub_ok": true
+   }
+  ],
+  "ID": [
+   {
+    "selftest_flag_matches_parent": true,
+    "sub_ok": true
+   },
+   {
+    "dir": "fr1_stride_2_k1",
+    "manifest_name": "fr1_stride_2_k1",
+    "expected": "fr1_stride_2_k1",
+    "sub_ok": true
+   },
+   {
+    "npz_kinds": [
+     "stride"
+    ],
+    "sub_ok": true
+   },
+   {
+    "stats_ok": true,
+    "sub_ok": true
+   },
+   {
+    "camera_and_transform_fields_ok": true,
+    "sub_ok": true
+   }
+  ],
+  "P01": [
+   {
+    "split": "val",
+    "list_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "list_equal": true,
+    "sub_ok": true
+   }
+  ],
+  "P02": [
+   {
+    "train_list_equal": true,
+    "n_kept": 107,
+    "sub_ok": true
+   },
+   {
+    "c2w_clean_npz_equals_split": true,
+    "sub_ok": true
+   },
+   {
+    "invariant": "no geometric kind: input poses = clean",
+    "sub_ok": true
+   },
+   {
+    "own_rgb_dir": false,
+    "sub_ok": true
+   }
+  ],
+  "P03": [
+   {
+    "poses_regenerated_equal": true,
+    "sub_ok": true
+   },
+   {
+    "kept_equal": true,
+    "sub_ok": true
+   },
+   {
+    "ply_rebuilt_twice_from_input_poses_equal": true,
+    "n_points_rebuilt": 174587,
+    "sub_ok": true
+   }
+  ],
+  "P05": [
+   {
+    "kind": "stride",
+    "sub_ok": true
+   }
+  ],
+  "PLY": [
+   {
+    "n_header": 174587,
+    "n_manifest": 174587,
+    "sub_ok": true
+   }
+  ],
+  "N1": [
+   {
+    "parsed_config_ok": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "train_c2w_vs_transforms_times_s": 0.0,
+    "sub_ok": true
+   },
+   {
+    "train_names_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "n_points_dataparser": 174587,
+    "sub_ok": true
+   },
+   {
+    "gsplat_imported": false,
+    "sub_ok": true
+   }
+  ]
+ },
+ "missing_items": [],
+ "ok": true,
+ "wall_s": 6.6,
+ "scripts_sha256": {
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "code": "scripts/s07_trigger.py",
+ "n_runs_if_triggered": 28,
+ "per_scene": {
+  "fr1": {
+   "delta_cm": -0.09143619086609138,
+   "pairs": [
+    {
+     "cf_centre_rmse_cm_frames_1_on": 6.273411206502148,
+     "cf_run": "fr1_pose_rot_7p34deg_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 5.945123678772199,
+     "cl_minus_cf_cm": -0.32828752772994907,
+     "cl_run": "fr1_pose_rot_7p34deg_k3_cl",
+     "cond": "rot"
+    },
+    {
+     "cf_centre_rmse_cm_frames_1_on": 3.1403810362517994,
+     "cf_run": "fr1_pose_trans_7p46cm_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 3.1783793711147124,
+     "cl_minus_cf_cm": 0.03799833486291293,
+     "cl_run": "fr1_pose_trans_7p46cm_k3_cl",
+     "cond": "trans"
+    },
+    {
+     "cf_centre_rmse_cm_frames_1_on": 2.580425496577076,
+     "cf_run": "fr1_pose_rot_2deg__pose_trans_3cm_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 2.596406116845838,
+     "cl_minus_cf_cm": 0.015980620268762014,
+     "cl_run": "fr1_pose_rot_2deg__pose_trans_3cm_k3_cl",
+     "cond": "mixed"
+    }
+   ],
+   "sign": -1
+  },
+  "fr3": {
+   "delta_cm": -0.0023319093992954323,
+   "pairs": [
+    {
+     "cf_centre_rmse_cm_frames_1_on": 5.158427530830442,
+     "cf_run": "fr3_pose_rot_4p44deg_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 5.50307197354686,
+     "cl_minus_cf_cm": 0.3446444427164179,
+     "cl_run": "fr3_pose_rot_4p44deg_k3_cl",
+     "cond": "rot"
+    },
+    {
+     "cf_centre_rmse_cm_frames_1_on": 5.620100021769627,
+     "cf_run": "fr3_pose_trans_12p6cm_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 5.375340258919257,
+     "cl_minus_cf_cm": -0.2447597628503697,
+     "cl_run": "fr3_pose_trans_12p6cm_k3_cl",
+     "cond": "trans"
+    },
+    {
+     "cf_centre_rmse_cm_frames_1_on": 3.3508088796118987,
+     "cf_run": "fr3_pose_rot_2deg__pose_trans_3cm_k3_cf",
+     "cl_centre_rmse_cm_frames_1_on": 3.243928471547964,
+     "cl_minus_cf_cm": -0.1068804080639345,
+     "cl_run": "fr3_pose_rot_2deg__pose_trans_3cm_k3_cl",
+     "cond": "mixed"
+    }
+   ],
+   "sign": -1
+  }
+ },
+ "rule": "DECISIONS N14 / EXPERIMENT_PLAN \u00a75.4: Delta_scene = mean over {rot, trans, mixed} of (CL - CF) unaligned centre RMSE excluding the first frame (cm), k3; trigger = sign(Delta_fr1) = sign(Delta_fr3) != 0",
+ "source": "eval_v3/val_summary.json trajectory.centre_rmse_cm_frames_1_on",
+ "time": "2026-12-17T14:18:49+0100",
+ "trigger": true
+}

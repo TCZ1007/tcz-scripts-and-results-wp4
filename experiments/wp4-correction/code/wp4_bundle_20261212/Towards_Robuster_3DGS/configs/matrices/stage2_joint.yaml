@@ -1,0 +1,47 @@
+# Stage 2: combinations compared under joint disturbances.
+# The "winners" of Stage 1 are not known yet: the combination below uses the plain
+# options as placeholders ([DEFAULT]) and must be edited once Stage 1 has been run.
+# Each custom-method run exists with and without depth (variants).
+name: stage2_joint
+results_dir: results/stage2_joint
+datasets: [configs/datasets/tum_fr3_office.yaml]
+data_seeds: [0]
+seeds: [0]
+train: {max_iterations: 30000}
+eval: {alignment: sim3, align_test_poses: auto}
+variants:
+  - {name: rgb, flags: {}, adapters: [robust_splatfacto]}
+  - {name: depth, flags: {depth_init: true, depth_loss: 0.2, depth_loss_warmup: 1000}, adapters: [robust_splatfacto]}
+degradations:
+  # blur is applied to half of the frames so that down-weighting has something to act on
+  - name: pose+exposure_s2
+    ops: [{type: pose_jitter, severity: 2}, {type: exposure, severity: 2}]
+  - name: pose+blur_s2
+    ops: [{type: pose_jitter, severity: 2}, {type: motion_blur, severity: 2, fraction: 0.5}]
+  - name: all3_s2
+    ops: [{type: pose_jitter, severity: 2}, {type: exposure, severity: 2}, {type: motion_blur, severity: 2, fraction: 0.5}]
+  - name: all3_s3
+    ops: [{type: pose_jitter, severity: 3}, {type: exposure, severity: 3}, {type: motion_blur, severity: 3, fraction: 0.5}]
+  - name: drift+exposure+blur_s2
+    ops: [{type: pose_drift, severity: 2}, {type: exposure, severity: 2}, {type: motion_blur, severity: 2, fraction: 0.5}]
+methods:
+  - {name: baseline, adapter: robust_splatfacto}
+  # single corrections, to see what each contributes under joint disturbances
+  - {name: pose, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3}}
+  - {name: exposure, adapter: robust_splatfacto, flags: {exposure: scalar, exposure_reg: 1.0}}
+  - {name: blur, adapter: robust_splatfacto, flags: {blur_weight: 0.5}}
+  # target combination: pose winner + exposure winner + blur down-weighting
+  - name: pose+exposure+blur
+    adapter: robust_splatfacto
+    flags: {pose_opt: SO3xR3, exposure: scalar, exposure_reg: 1.0, blur_weight: 0.5}
+  - name: pose+exposure
+    adapter: robust_splatfacto
+    flags: {pose_opt: SO3xR3, exposure: scalar, exposure_reg: 1.0}
+  # built-in combination from Stage 0, for reference
+  - {name: builtin_pose+bilagrid, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, exposure: bilateral_grid}}
+  # external methods
+  - {name: bad_gaussians, adapter: bad_gaussians}
+  # alternative from the brief: BAD-Gaussians plus an exposure term
+  - {name: bad_gaussians+exposure, adapter: bad_gaussians, flags: {exposure: scalar, exposure_reg: 1.0}}
+  - {name: splatfacto_w+pose_opt, adapter: splatfacto_w, flags: {pose_opt: SO3xR3}}
+  - {name: dn_splatter+pose_opt, adapter: dn_splatter, flags: {pose_opt: SO3xR3}}

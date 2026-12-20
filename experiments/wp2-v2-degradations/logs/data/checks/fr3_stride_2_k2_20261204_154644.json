@@ -1,0 +1,247 @@
+{
+ "cond_dir": "data/fr3_long_office_household/conditions/fr3_stride_2_k2",
+ "start": "2026-12-04T15:46:48+0800",
+ "host": "is-ddbfr7aczqedftb7-devmachine-0",
+ "errors": [],
+ "scene": "fr3",
+ "components": [
+  [
+   "stride",
+   2
+  ]
+ ],
+ "k": 2,
+ "selftest": false,
+ "hooks": null,
+ "n1_config": {
+  "orientation_method": "none",
+  "center_method": "none",
+  "auto_scale_poses": "False",
+  "scale_factor": "0.37338231640317704",
+  "load_3D_points": "True"
+ },
+ "n1_dataparser_log_tail": "                   nerfstudio_dataparser.py:484\n            Dataset is overriding train_indices to [1, 2, 4, 6, 7, 9, 11, 12, 14, 16, 17,   nerfstudio_dataparser.py:203\n           19, 21, 22, 24, 26, 27, 29, 31, 32, 34, 36, 37, 39, 41, 42, 44, 46, 47, 49, 51,                              \n           52, 54, 56, 57, 59, 61, 62, 64, 66, 67, 69, 71, 72, 74, 76, 77, 79, 81, 82, 84,                              \n           86, 87, 89, 91, 92, 94, 96, 97, 99, 101, 102, 104, 106, 107, 109, 111, 112, 114,                             \n           116, 117, 119, 121, 122, 124, 126, 127, 129, 131, 132, 134, 136, 137, 139, 141,                              \n           142, 144, 146, 147, 149, 151, 152, 154]                                                                      \n[15:48:00]  Dataset is overriding val_indices to [3, 8, 13, 18, 23, 28, 33, 38, 43, 48, 53, nerfstudio_dataparser.py:203\n           58, 63, 68, 73, 78, 83, 88, 93, 98, 103, 108, 113, 118, 123, 128, 133, 138, 143,                             \n           148, 153]                                                                                                    \n            Dataset is overriding test_indices to [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,    nerfstudio_dataparser.py:203\n           50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135,                              \n           140, 145, 150, 155]                                                                                          \n",
+ "items": {
+  "FILES": true,
+  "ID": true,
+  "P01": true,
+  "P02": true,
+  "P03": true,
+  "P05": true,
+  "PLY": true,
+  "N1": true
+ },
+ "details": {
+  "FILES": [
+   {
+    "n_listed": 4,
+    "n_found": 4,
+    "mismatched": [],
+    "sub_ok": true
+   },
+   {
+    "all_files_read_only": true,
+    "all_dirs_read_only": true,
+    "n_symlinks": 0,
+    "sub_ok": true
+   }
+  ],
+  "ID": [
+   {
+    "selftest_flag_matches_parent": true,
+    "sub_ok": true
+   },
+   {
+    "dir": "fr3_stride_2_k2",
+    "manifest_name": "fr3_stride_2_k2",
+    "expected": "fr3_stride_2_k2",
+    "sub_ok": true
+   },
+   {
+    "npz_kinds": [
+     "stride"
+    ],
+    "sub_ok": true
+   },
+   {
+    "stats_ok": true,
+    "sub_ok": true
+   },
+   {
+    "camera_and_transform_fields_ok": true,
+    "sub_ok": true
+   }
+  ],
+  "P01": [
+   {
+    "split": "val",
+    "list_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "list_equal": true,
+    "sub_ok": true
+   }
+  ],
+  "P02": [
+   {
+    "train_list_equal": true,
+    "n_kept": 93,
+    "sub_ok": true
+   },
+   {
+    "c2w_clean_npz_equals_split": true,
+    "sub_ok": true
+   },
+   {
+    "invariant": "no geometric kind: input poses = clean",
+    "sub_ok": true
+   },
+   {
+    "own_rgb_dir": false,
+    "sub_ok": true
+   }
+  ],
+  "P03": [
+   {
+    "poses_regenerated_equal": true,
+    "sub_ok": true
+   },
+   {
+    "kept_equal": true,
+    "sub_ok": true
+   },
+   {
+    "ply_rebuilt_twice_from_input_poses_equal": true,
+    "n_points_rebuilt": 271092,
+    "sub_ok": true
+   }
+  ],
+  "P05": [
+   {
+    "kind": "stride",
+    "sub_ok": true
+   }
+  ],
+  "PLY": [
+   {
+    "n_header": 271092,
+    "n_manifest": 271092,
+    "sub_ok": true
+   }
+  ],
+  "N1": [
+   {
+    "parsed_config_ok": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "scale": 0.37338231640317704,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "scale": 0.37338231640317704,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "scale": 0.37338231640317704,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "train_c2w_vs_transforms_times_s": 0.0,
+    "sub_ok": true
+   },
+   {
+    "train_names_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "intrinsics_ok": true,
+    "fx": 535.4000244140625,
+    "fy": 539.2000122070312,
+    "cx": 320.1000061035156,
+    "cy": 247.60000610351562,
+    "w": 640,
+    "h": 480,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "intrinsics_ok": true,
+    "fx": 535.4000244140625,
+    "fy": 539.2000122070312,
+    "cx": 320.1000061035156,
+    "cy": 247.60000610351562,
+    "w": 640,
+    "h": 480,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "intrinsics_ok": true,
+    "fx": 535.4000244140625,
+    "fy": 539.2000122070312,
+    "cx": 320.1000061035156,
+    "cy": 247.60000610351562,
+    "w": 640,
+    "h": 480,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "n_points_dataparser": 271092,
+    "sub_ok": true
+   },
+   {
+    "gsplat_imported": false,
+    "sub_ok": true
+   }
+  ]
+ },
+ "missing_items": [],
+ "ok": true,
+ "wall_s": 72.9,
+ "scripts_sha256": {
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "run": "rot_0p354deg_d1",
+  "method": "splatfacto",
+  "all_checks_pass": true,
+  "condition": {
+    "family": "rot",
+    "level": 0.354,
+    "unit": "deg",
+    "draw": 1,
+    "seed": 20361202,
+    "sigma_per_axis": 0.20438199529312753,
+    "init_from_perturbed": false
+  },
+  "noise_measured": {
+    "measured_deg": {
+      "rms": 0.34056169094222405,
+      "mean": 0.3113892102646229,
+      "median": 0.2991143819613393,
+      "p95": 0.550846584475354,
+      "max": 0.7238194073008807,
+      "min": 0.05172747726376916
+    },
+    "measured_cm": null,
+    "measured_rms_over_nominal": 0.9620386749780341,
+    "d_px": {
+      "d_px_mean": 2.5595356159782767,
+      "d_px_median": 2.5715869177705004,
+      "n_frames": 217,
+      "n_frames_without_points": 0,
+      "n_points_total": 829752,
+      "n_dropped_total": 0,
+      "stride": 8,
+      "depth_range_m": [
+        0.1,
+        5.0
+      ],
+      "min_projected_depth_m": 0.1
+    }
+  },
+  "plan_checks": {
+    "C04_data_unchanged_pre_post_manifest": true,
+    "C05_git_clean_pre_post_and_versions": true,
+    "P08_wp1_witness_pre_eq_post_eq_s00": true,
+    "C06_config_option_A_diff_vs_B0_dpt_ply": true,
+    "C09_tb_fields_readable": true,
+    "C07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "C08_vram_sampled_timestamps_ok": true,
+    "P10_recorded_argv_equals_planned_and_within_whitelist": true,
+    "C10_ns_eval_json_valid": true,
+    "C02_cameras_640x480_intrinsics_no_distortion": true,
+    "C03_train_test_names_equal_split_file": true,
+    "C11_render_export_ok": true,
+    "C12_official_results_json_valid": true,
+    "C13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "C15_depth_metrics_test_only_valid_frac": true,
+    "C18_ply_sources_equal_train_disjoint_test": true,
+    "P01_P05_P07_P09_P10_preflight": true,
+    "P06_dataparser_preflight": true,
+    "C01_no_forbidden_log_strings": true,
+    "C14_gsplat_jit_cache_hit": true,
+    "C20_no_oom_no_nan_all_stages_exit_zero": true
+  },
+  "plan_checks_not_applicable": {
+    "C17_identity_transform_and_interface_effective": "E0 only (plan \u00a710.1 C17)",
+    "C19": "B1 only (plan \u00a710.1)",
+    "C16_depth_unit_median_ratio_in_[0.5,2]": "record-only on perturbed runs (plan \u00a710.1); value in c15_c16_record"
+  },
+  "failed_checks": [],
+  "collector_errors": [],
+  "iterations": 30000,
+  "extra_train_args": [],
+  "unified_PSNR": 22.308616638183594,
+  "unified_SSIM": 0.7595345973968506,
+  "unified_LPIPS_VGG": 0.2976016104221344,
+  "ns_eval": {
+    "psnr": 22.3096923828125,
+    "ssim": 0.7588247060775757,
+    "lpips": 0.24079756438732147,
+    "fps": 138.2027130126953
+  },
+  "psnr_unified_minus_ns_eval_dB": -0.00107574462890625,
+  "depth": {
+    "frame_mean_L1": 0.1318098683724755,
+    "frame_mean_AbsRel": 0.0708320459112973,
+    "frame_mean_RMSE": 0.27340201068063175,
+    "frame_mean_delta125": 0.9144465359787126,
+    "valid_frac_mean": 0.7968853759765625,
+    "valid_frac_min": 0.6355598958333334,
+    "median_gt_valid_m_over_frames": 1.6795,
+    "median_pred_valid_m_over_frames": 1.6526264548301697,
+    "n_frames_all_invalid": 0,
+    "frac_gt_invalid_mean": 0.16515065511067706,
+    "frac_out_of_range_mean": 0.03796396891276042,
+    "frac_alpha_masked_mean": 0.0,
+    "pooled_L1": 0.13108241901965978,
+    "pooled_AbsRel": 0.07101398118619572,
+    "pooled_RMSE": 0.29171817911851705,
+    "pooled_delta125": 0.9144502816165333
+  },
+  "depth_median_ratio_pooled": 0.9845270610907499,
+  "depth_note": "rendered depth = expected z-depth (sum w z / sum w), metres; consistency with sensor depth, not geometric error",
+  "identity_check": null,
+  "fixed_views": {
+    "date": "2026-12-01T10:02:16+0100",
+    "errors": [],
+    "colour_scale_m": [
+      0.0,
+      0.5
+    ],
+    "invalid_colour": [
+      128,
+      128,
+      128
+    ],
+    "definition": "plan \u00a79: |d_pred - d_gt|, invalid = GT invalid / out of range / alpha < 0.5 / non-finite",
+    "ok": true
+  },
+  "stage_wall_s": {
+    "train": 504.79,
+    "ns_eval": 10.73,
+    "render": 13.33,
+    "metrics": 37.9,
+    "depth_metrics": 0.7,
+    "fixed_views": 0.46
+  },
+  "iter_time_recovered_sum_s": 397.25538831204176,
+  "train_total_time_tb_s": 497.7015686035156,
+  "vram_peak_nvidia_smi_MiB": {
+    "train": 1279,
+    "ns_eval": 559,
+    "render": 527,
+    "metrics": 2355,
+    "depth_metrics": 81,
+    "fixed_views": 81
+  },
+  "vram_train_peak_near_step": 4036,
+  "vram_idle_baseline_MiB": 81,
+  "torch_max_allocated_MiB": {
+    "train": 884.6,
+    "ns_eval": 228.2
+  },
+  "torch_max_reserved_MiB": {
+    "train": 1116.0,
+    "ns_eval": 278.0
+  },
+  "render_export_torch": {
+    "max_memory_allocated_MiB": 224.1,
+    "max_memory_reserved_MiB": 258.0,
+    "note": "peaks reset after eval_setup (rendering loop only)"
+  },
+  "final_gaussians_checkpoint": 216605,
+  "tb_last_gaussian_count": [
+    29990,
+    216605
+  ],
+  "n_test_views": 32,
+  "dataparser_scale": 0.3719864320820986,
+  "failure": null
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robust3dgs"
+version = "0.1.0"
+description = "Degradation-aware 3DGS robustness experiment framework (VAMR project)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml", "opencv-python-headless", "scipy"]
+
+[project.entry-points."nerfstudio.method_configs"]
+robust-splatfacto = "robust3dgs.methods.config:robust_splatfacto"
+
+[tool.setuptools.packages.find]
+include = ["robust3dgs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest_tmp -p no:dash -W ignore::DeprecationWarning -W ignore::FutureWarning"
+markers = ["gpu: needs a CUDA GPU and trains for a few hundred iterations"]

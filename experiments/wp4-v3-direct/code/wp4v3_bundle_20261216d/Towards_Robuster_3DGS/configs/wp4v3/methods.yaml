@@ -1,0 +1,18 @@
+# WP4 v3 methods (wp4-v3-direct/refine-logs/DECISIONS.md N6, K14, N12, N13; EXPERIMENT_PLAN §2.2).
+# Every method: robust-splatfacto, 30000 steps, seeds k (--machine.seed k, train-cameras-sampling-seed k), stock Gaussian
+# settings, the package's sparse_pc.ply, evaluation during training disabled (D10), camera exports 0/1/5/10/30/100 % (N11).
+# flags = robust3dgs.methods.cli flags (validated by cli.resolve_flags):
+#   frozen = round-1 exp_linear (B/configs/wp2/methods.yaml): exposure linear, lr 5e-3 -> 5e-4, reg 1.0; no pose optimisation
+#   nf     = v2 H exactly (B/configs/wp4v2/methods.yaml): split SO3xR3 groups, lr 1e-3 -> 5e-7 (warm-up 1000), exposure as frozen
+# input  = package kinds the method accepts (robust3dgs.v3.package): N (X), C (X^C, N13), Y (solved trajectory)
+# solve  = the P-solve mode a Y package must come from; cloud = poses the package's sparse_pc.ply was built from
+# lock_first_frame = N12 (cl only)
+methods:
+  frozen:        {flags: {exposure: linear, exposure_reg: 1.0}, input: [N], cloud: X}
+  nf:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [N], cloud: X}
+  robust:        {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: Y}
+  robust_origpc: {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: X}
+  robust_nf:     {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: Y}
+  cf:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [C, N], cloud: "X^C"}
+  cl:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [C, N], cloud: "X^C", lock_first_frame: true}
+  robust_ks:     {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust_ks, cloud: Y}

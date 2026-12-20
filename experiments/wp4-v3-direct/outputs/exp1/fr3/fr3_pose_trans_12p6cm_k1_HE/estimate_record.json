@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.16767940040354865,
+   "A_trans_norm_cm": 2.561338449261732,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.1467644311585054,
+    "det": 1.0000000000000002,
+    "final_residual_median_m": 0.0979273594209912,
+    "final_weight_min": 0.6102013891259448,
+    "n": 186,
+    "n_downweighted": 38,
+    "r0_median_m": 0.09784295410567026,
+    "refits": 10,
+    "sv": [
+     21.44191282695083,
+     19.025646923227697,
+     1.0926377132534846
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 0.46469601398251614,
+   "A_trans_norm_cm": 10.739255519214696,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 1.197894308191394e-07,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 2.206679051690413,
+   "info": {
+    "converged": true,
+    "iterations": 7,
+    "last_update_m": 8.675545763563568e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_pose_trans_12p6cm_k1_HE/ns/fr3_pose_trans_12p6cm_k1_HE/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "1152847afdb728a85a82a8e363d2f7a29ba1e56f65e01a5fa7b8412b4ed78ad6",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_pose_trans_12p6cm_k1_HE/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "18198e95bbefe015eaab55d1b2bea8c592a53d016b8e018c14db06218b67361c",
+  "first_frame": "rgb/1341847981.122985.png",
+  "n_train": 186,
+  "names_sha256": "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_pose_trans_12p6cm_k1_HE/slim.ckpt",
+  "slim_ckpt_sha256": "5b9fbca4768e1b4ca37b95df7ba9f83b17b880821006f5df8b35d47388e7a1b6"
+ },
+ "method": "HE",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.000000199471976,
+   "det_min": 0.9999997712943063,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 3.7052641872333077e-07
+  },
+  "X": {
+   "det_max": 1.0000001608631732,
+   "det_min": 0.9999998690652405,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.436101831842854e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 2.7565776603710592,
+   "max_dist_X_to_meanP_m": 2.729184354246868
+  }
+ }
+}

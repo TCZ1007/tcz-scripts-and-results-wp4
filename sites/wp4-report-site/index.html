@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP4 鲁棒性修正报告</title>
+<meta name="claude:search" content="A Chinese-language research report on WP4 of a 3D Gaussian Splatting robustness project on TUM RGB-D, told as one chain of questions: joint photometric pose optimisation, the global map offset it causes, rotation errors compensated by wrong translation, and a geometric pose-graph correction before mapping. It reads like a single-column lab report with a glossary, formulas, bar charts and result tables on a white and steel-grey layout with a red accent.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272b);--ink:light-dark(#0b0d0f,#eef1f3);
+--mute:light-dark(#4a535b,#a5afb7);--line:light-dark(#c3cad0,#343b41);--red:light-dark(#d81f14,#ff4a3d);
+--frozen:light-dark(#9aa4ad,#6d777f);--nf:light-dark(#0b0d0f,#eef1f3);--rob:var(--red);--soft:light-dark(#f2f4f6,#1d2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif;font-weight:700;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:19px;line-height:1.3;margin:34px 0 10px}
+p{margin:0 0 16px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+.panel{background:var(--panel)}
+.soft{background:var(--soft)}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;color:var(--mute)}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--soft);outline:2px solid var(--red);outline-offset:-2px}
+.lede{font-size:18.5px}
+.small{font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);margin:26px 0;border:2px solid var(--line)}
+.figs div{background:var(--panel);padding:14px 16px;line-height:1.5}
+.figs b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif}
+.figs b.r{color:var(--red)}
+.figs span{font-size:14px;color:var(--mute);display:block;margin-top:6px}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--bg);padding:18px 18px 12px;border:1px solid var(--line);margin:16px 0 20px}
+.chart h3{margin:0 0 4px;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:6px 0 10px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.grp{margin:10px 0 14px}
+.grp>div:first-child{font-weight:600;font-size:14px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em;align-items:center;gap:8px;font-size:13px;height:17px;line-height:1}
+.row .t{position:relative;height:11px;background:var(--soft)}
+.row .t i{position:absolute;left:0;top:0;bottom:0}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.axisnote{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.6}
+.math{overflow-x:auto;padding:4px 0;margin:4px 0 16px}
+.box{border-left:4px solid var(--red);background:var(--soft);padding:14px 18px;margin:20px 0}
+.panel .box{background:var(--bg)}
+.box.grey{border-left-color:var(--frozen)}
+.box>:last-child{margin-bottom:0}
+.box h4{margin:0 0 8px;font-size:16px;color:var(--red)}
+.box.grey h4{color:var(--ink)}
+.q{font-size:18px;border-top:2px solid var(--ink);padding-top:14px}
+.q b,.so b{color:var(--red)}
+.so{border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55;font-variant-numeric:tabular-nums;margin:6px 0 8px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);background:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.r{color:var(--red);font-weight:600}
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0}
+.chain{list-style:none;padding:0;margin:0;counter-reset:c}
+.chain li{position:relative;padding:0 0 22px 56px;counter-increment:c;margin:0}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 18px/38px "Inter Tight",sans-serif;text-align:center}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;border-left:2px solid var(--line)}
+.chain b{display:block;font-size:18px;font-family:"Inter Tight","Noto Sans SC",sans-serif;padding-top:4px}
+.chain .but{color:var(--red)}
+.chain .to{color:var(--mute);font-size:15px}
+ul,ol{padding-left:1.3em;margin:0 0 16px}
+li{margin-bottom:8px}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band panel">
+<div class="wrap">
+<p class="small">VAMR 项目 · WP4 鲁棒性修正 · TUM RGB-D 两个场景（fr1/desk、fr3/long_office_household）· 2026-12-18</p>
+<h1>边训练边改位姿，修不好位姿误差；训练前先用深度把轨迹纠正更可靠，但它也有代价</h1>
+<p class="lede" style="margin-top:20px">WP4 要回答的问题是：训练 3DGS 时用的相机位姿有误差，怎样修正，才能让交付的地图<b>在给定的位姿上</b>渲染得准？</p>
+<p>我们先试了最常见的做法：训练时把每帧的位姿也一起优化。结果它在没有任何误差的数据上都变差了。顺着这个现象往下查，发现两个原因：整张地图整体挪了位置；以及旋转上的误差被优化器用错误的平移“抵消”。于是我们换了一条路：训练前先用 RGB-D 的深度和特征匹配把轨迹纠正，再固定相机训练（下文叫 Robust）。只有旋转误差时，它把位置误差降低约 60% 到 65%。但输入本来就准确时，它反而更差；长期漂移它也修不了。</p>
+<div class="figs">
+<div><b>−4.6 / −4.4 dB</b><span>没有误差（Clean）时，边训练边改位姿比不修正还低（fr1 / fr3）</span></div>
+<div><b>1.4 到 3.2 cm</b><span>边训练边改位姿以后，整张地图整体挪开的距离</span></div>
+<div><b class="r">−60% / −65%</b><span>只有旋转误差时，Robust 比边训练边改位姿的位置误差低（fr1 / fr3）</span></div>
+<div><b>−3.1 / −2.6 dB</b><span>没有误差时，Robust 比不修正还低：输入准确时纠偏反而有害</span></div>
+</div>
+<div class="chart">
+<h3>三种方法在给定测试位姿上直接渲染的画质（PSNR，越高越好）</h3>
+<div class="legend"><span><i style="background:var(--frozen)"></i>Frozen：不修正</span><span><i style="background:var(--nf)"></i>NF：边训练边改位姿</span><span><i style="background:var(--rob)"></i>Robust：训练前几何纠偏</span></div>
+<div id="c-main"></div>
+<p class="axisnote">验证集，三个随机种子的中位数，横轴从 10 dB 到 22 dB。每组上面三条是 fr1，下面三条是 fr3。来源：WP4 第三轮结果 §3。</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="章节">
+<a href="#words">几个词</a><a href="#chain">逻辑链</a><a href="#s1">1 边训练边改位姿</a><a href="#s2">2 整体偏移</a><a href="#s3">3 错误的平移</a><a href="#s4">4 几何纠偏</a><a href="#s5">5 图像误差</a><a href="#s6">6 对比</a><a href="#limits">局限</a>
+</nav>
+
+<section class="band soft" id="words">
+<div class="wrap">
+<h2>先认识几个词</h2>
+<dl>
+<dt>位姿</dt>
+<dd>相机在哪里（位置，也叫相机中心）和朝向哪里（旋转）。3DGS 训练需要每一张训练图的位姿。我们在实验里人为给这些位姿加误差，模拟机器人定位不准。</dd>
+<dt>直接渲染（本页的主要评分）</dt>
+<dd>地图训练好以后，拿测试帧本来给定的位姿去渲染，和真实照片比。评分时不允许再移动地图，也不允许为每个测试视角单独调整位置。这就是机器人实际使用地图的方式：它只知道自己的位姿，没有“真实答案”可以对齐。</dd>
+<dt>PSNR</dt>
+<dd>渲染图和照片的相似度，单位 dB，越高越好。差 1 dB 肉眼就能看出来。</dd>
+<dt>位置误差</dt>
+<dd>训练相机的位置和真实位置差多少厘米（所有训练帧的均方根，不做任何对齐）。旋转误差同理，单位是度。</dd>
+<dt>三种主要方法</dt>
+<dd><b>Frozen</b>：直接用带误差的位姿训练，不修正。<b>NF</b>（第一、二轮叫 H）：训练时每帧的位姿和亮度也一起学。<b>Robust</b>：训练前先用深度几何纠正轨迹，之后固定相机训练。</dd>
+</dl>
+<h3>我们加的几种误差</h3>
+<p>误差只加在训练帧上。数字是两个场景各自的强度。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>名称</th><th>是什么</th><th>fr1</th><th>fr3</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td>没有误差，位姿就是真实位姿</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Rotation L5</td><td>每帧随机转一下，位置不变</td><td class="n">7.34°</td><td class="n">4.44°</td></tr>
+<tr><td>Translation L5</td><td>每帧随机挪一下，朝向不变</td><td class="n">7.46 cm</td><td class="n">12.6 cm</td></tr>
+<tr><td>Mixed</td><td>同时转和挪</td><td class="n">2° + 3 cm</td><td class="n">2° + 3 cm</td></tr>
+<tr><td>Scale L4</td><td>尺度慢慢变大（长期漂移）</td><td class="n">1.62 %</td><td class="n">1.15 %</td></tr>
+<tr><td>Yaw L4</td><td>朝向慢慢偏转（长期漂移）</td><td class="n">0.165 °/m</td><td class="n">0.0981 °/m</td></tr>
+<tr><td>Exposure L5</td><td>每帧亮度不同</td><td class="n">1.27 EV</td><td class="n">1.19 EV</td></tr>
+</tbody></table></div>
+<p class="small">数据划分沿用 WP2 v2：fr1 训练 / 验证 / 测试 = 215 / 36 / 36 帧，fr3 = 186 / 31 / 32 帧。</p>
+<h3>怎么判断“有没有用”</h3>
+<p>第三轮每个设置跑 3 个随机种子，两个场景一共得到 6 个“方法 A − 方法 B”的差。我们在跑之前就定好了三个判定词：</p>
+<ul>
+<li><b>成立</b>：6 个差的符号都一样，而且每个场景的中位数至少 0.3 dB（画质）或 0.3 cm（位置）。</li>
+<li><b>在噪声内</b>：符号都一样，但差得不够多。</li>
+<li><b>不稳定</b>：有正有负。</li>
+</ul>
+<p class="small">作为参照：同一个设置重跑一次，结果本身就可能差 0.263 dB 或 0.320 cm，和门槛差不多大。所有选择只看验证集；测试集在最后只评一次，只作报告。</p>
+</div>
+</section>
+
+<section class="band" id="chain">
+<div class="wrap">
+<h2>整个故事的逻辑链</h2>
+<p>WP4 一共做了三轮实验（第一轮 240 次训练，第二轮 172 个模型，第三轮 84 + 48 次训练，外加重新评分）。下面不按轮次，按问题一个接一个地讲，每一步回答上一步留下的问题。</p>
+<ol class="chain">
+<li><b>边训练边改位姿，在没有误差时就变差</b>换成直接渲染以后，NF 在 Clean 上比不修正低 4.4 到 4.6 dB。它把本来正确的相机挪开了约 2 cm。<br><span class="to">→ 为什么正确的位姿会被改坏？</span></li>
+<li><b>原因一：整张地图整体挪了</b>把地图整体挪回去，Clean 上能找回约 2.1 dB，而且不需要真实轨迹。<br><span class="but">但即使用真实轨迹对齐，NF 在 Clean 上仍比不修正低 2.70 dB。</span><br><span class="to">→ 剩下的损失来自哪里？</span></li>
+<li><b>原因二：旋转错了，优化器却去改平移</b>只有旋转误差时，NF 把本来准确的相机位置平均挪了 6 cm。分开学习率、加极线约束、锁住第一帧，三种改法都没有稳定修好。<br><span class="to">→ 只看像素分不清旋转和平移，需要别的信息。</span></li>
+<li><b>换一条路：训练前用深度纠正轨迹</b>Robust 用特征匹配和深度算出帧间相对运动，解一个位姿图，然后固定相机训练。只有旋转误差时，位置误差降低约 60% 到 65%。<br><span class="but">但没有误差时它反而低 2.6 到 3.1 dB；长期漂移它修不了。</span><br><span class="to">→ 以上都是位姿误差，图像本身的误差呢？</span></li>
+<li><b>另一类误差在图像上</b>亮度变化、运动模糊、噪声、丢帧。逐帧亮度补偿在强亮度变化下有用；模糊模型改善了感知指标，但降低了 PSNR。<br><span class="but">这一部分只有第一轮的数据，没有在直接渲染下重新测过。</span></li>
+<li><b>最后：从四个方面比较</b>画质、几何、位姿恢复、计算成本。没有一种方法在所有情况下都更好。</li>
+</ol>
+</div>
+</section>
+
+<section class="band soft" id="s1">
+<div class="wrap">
+<h2>1　边训练边改位姿：换成直接渲染，连没有误差的数据都变差</h2>
+<p class="q"><b>问题：</b>训练时把每帧的位姿也一起优化，能不能修正位姿误差？</p>
+
+<h3>方法</h3>
+<p>所有方法用同一个渲染器：nerfstudio v1.1.5 的 splatfacto（gsplat 1.4.0），训练 30000 步。它的训练目标是让渲染图和照片尽量像。记 <span>\(\mathcal G\)</span> 为所有 Gaussian，<span>\(\mathcal R(\mathcal G,T)\)</span> 为在位姿 <span>\(T\)</span> 渲染出的图，<span>\(I_i\)</span> 为第 <span>\(i\)</span> 张照片。“像不像”用 L1 误差加结构相似度（SSIM）衡量：</p>
+<div class="math">\[\mathcal L_{\rm img}(\hat I,I)=0.8\,\lVert\hat I-I\rVert_1+0.2\,\big(1-\mathrm{SSIM}(\hat I,I)\big)\]</div>
+<p>NF 在此基础上给每一帧加两个可学的量：一个小的位姿修正 <span>\(\delta_i\)</span>（3 个平移 + 3 个旋转），一个亮度系数 <span>\(e^{a_i}\)</span>。<span>\(X_i\)</span> 是带误差的输入位姿。三者一起学：</p>
+<div class="math">\[\min_{\mathcal G,\{\delta_i\},\{a_i\}}\ \sum_i \mathcal L_{\rm img}\Big(e^{a_i}\,\mathcal R\big(\mathcal G,\;X_i\,\mathrm{Exp}(\delta_i)\big),\;I_i\Big)\]</div>
+<p>注意：整个目标里只有“图像像不像”，没有任何一项直接检查位姿对不对。位姿学习率 1e-3（nerfstudio 默认 1e-4）。代价很小：每帧多 7 个参数，训练 10.5 min，不修正是 10.3 min。</p>
+
+<h3>第一轮：看起来很好</h3>
+<p>第一轮的评分（localw）允许“局部摆放”：每个测试视角按它旁边约 5 个训练帧学到的修正量挪一下再渲染。在这个评分下，NF 在全部 17 个设置里都最好。相对不修正：Clean +1.09 dB，Rotation L5 +7.74 dB，Translation L5 +8.19 dB，Exposure L5 +4.24 dB。</p>
+<p>第二轮把这个分数拆开看：从“不挪”到“局部摆放”贡献了 +3.70 到 +5.99 dB，亮度补偿只贡献 +0.45 到 +1.08 dB。也就是说，<b>大部分提升来自评分时的摆放，不是地图本身更好</b>。机器人用地图时没有这种摆放。</p>
+
+<h3>第三轮：直接渲染</h3>
+<p>重新训练（3 个种子），在给定测试位姿上直接渲染：</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>NF − 不修正</th><th>画质 fr1 / fr3 (dB)</th><th>判定</th><th>位置误差变化 fr1 / fr3 (cm)</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td class="n r">−4.626 / −4.447</td><td>成立（NF 更差）</td><td class="n">+2.039 / +2.329</td></tr>
+<tr><td>Rotation L5</td><td class="n">+0.041 / +1.377</td><td>不稳定</td><td class="n r">+6.193 / +5.390</td></tr>
+<tr><td>Translation L5</td><td class="n">+0.062 / +0.868</td><td>不稳定</td><td class="n">−4.361 / −6.773</td></tr>
+<tr><td>Mixed</td><td class="n">−0.911 / −0.623</td><td>不稳定</td><td class="n">−0.519 / +0.595</td></tr>
+</tbody></table></div>
+<ul>
+<li>Clean 的输入完全正确，NF 却把相机挪开了约 2 cm，画质掉了 4.4 到 4.6 dB。</li>
+<li>有误差时，NF 的画质相对不修正都“不稳定”。</li>
+<li>位置上，它能把平移误差修回一部分（Translation L5 −4.4 / −6.8 cm），却把旋转误差下本来准确的位置推开了 5 到 6 cm。</li>
+</ul>
+<p class="so"><b>所以：</b>问题不在“修得不够”，而在“把对的改错了”。下一步先查最简单的可能：是不是整张地图一起挪了？</p>
+</div>
+</section>
+
+<section class="band" id="s2">
+<div class="wrap">
+<h2>2　原因一：整张地图整体挪了，挪回去能找回一部分</h2>
+<p class="q"><b>猜想：</b>训练目标只比较图像。把整张地图和所有相机<b>一起</b>平移或旋转，每一张渲染图都不会变，目标值也不变。所以优化没有理由保持原来的坐标系，地图可能整体漂走。机器人拿着原坐标系里的测试位姿去渲染，每张图都会对不上。</p>
+
+<h3>检验方法</h3>
+<p>如果猜想对，把地图整体“挪回去”就应该恢复画质。我们用几种方式估计这个整体变换。这一步只给第二轮已有的 72 个模型重新评分，不重新训练。</p>
+<p><b>用真实轨迹（P00，作为上限）。</b>找一个刚体变换 <span>\(A^\star\)</span>，让训练相机 <span>\(P_i\)</span> 的中心 <span>\(C(P_i)\)</span> 最接近真实中心 <span>\(C(G_i)\)</span>：</p>
+<div class="math">\[A^\star=\arg\min_{A\in SE(3)}\sum_i\big\lVert A\,C(P_i)-C(G_i)\big\rVert^2\]</div>
+<p><b>不用真实轨迹（T、R）。</b>机器人没有真实轨迹，但它有优化前的输入位姿 <span>\(X_i\)</span>，把地图挪回输入的坐标系即可。T 只估计平移：取每帧位移 <span>\(d_i\)</span> 的“几何中位数”（对少数离群帧不敏感）。R 估计平移加旋转，用 Huber 加权，离群的帧权重小：</p>
+<div class="math">\[\hat t=\arg\min_t\sum_i\big\lVert d_i-t\big\rVert,\qquad d_i=C(X_i)-C(P_i)\]
+\[(\hat R,\hat t_R)=\arg\min_{R,t}\sum_i\rho_\delta\big(\lVert R\,C(P_i)+t-C(X_i)\rVert\big)\]</div>
+<p class="small">R 的 Huber 阈值 <span>\(\delta=\max(1.5\cdot\text{残差中位数},\,1\,\mathrm{cm})\)</span>，迭代 10 次。还有一种 S：只用第一帧对齐。</p>
+
+<div class="chart">
+<h3>NF 模型：不挪（U）→ 不用真实轨迹挪回（R）→ 用真实轨迹挪回（P00）</h3>
+<div class="legend"><span><i style="background:var(--frozen)"></i>U 不挪</span><span><i style="background:var(--red)"></i>R 不用真实轨迹</span><span><i style="background:var(--nf)"></i>P00 用真实轨迹</span></div>
+<div id="c-exp1"></div>
+<p class="axisnote">PSNR，验证集，两个种子的中位数，横轴从 10 dB 到 22 dB。来源：第三轮 §2。</p>
+</div>
+
+<h3>结果</h3>
+<ul>
+<li><b>偏移确实存在，没有误差时也有。</b>估计出的整体平移 1.37 到 3.23 cm，旋转 0.11° 到 0.66°；Clean 上也有 1.37 到 1.71 cm。</li>
+<li><b>不用真实轨迹也能找回画质。</b>R 比 U 高：Clean +2.15 / +2.11 dB，Rotation L5 +0.39 / +1.56 dB，Translation L5 +3.62 / +0.38 dB（fr1 / fr3）。</li>
+<li>当输入位置本身准确（Clean、Rotation L5、Exposure L5）时，R 和用真实轨迹的 P00 几乎一样（相差 −0.04 到 +0.08 dB）。</li>
+</ul>
+<div class="box">
+<h4>和预期相反的数据</h4>
+<ul>
+<li><b>输入本身有偏差时，R 追不上 P00。</b>R − P00：Translation L5 −0.34 / −0.23 dB，Scale L4 −2.09 / −0.70 dB，Yaw L4 −0.98 / −1.91 dB。原因很直接：不用真实轨迹，只能挪回<b>输入</b>的坐标系；如果输入整体就偏了，或者尺度漂了，刚体变换修不了。</li>
+<li><b>只用第一帧对齐（S）更差。</b>S − U 在 fr1 的所有条件上都是负的，最低 −3.15 dB。一帧的位姿不足以确定整张地图该放在哪。</li>
+<li><b>挪回去以后仍然不够。</b>第二轮里，即使用真实轨迹对齐并补偿亮度，NF 在 Clean 上仍比不修正低 2.70 dB，在 Scale L4 低 0.52 dB，Yaw L4 低 1.21 dB；只在 Rotation L5（+1.86 dB）和 Translation L5（+3.44 dB）上更高。</li>
+</ul>
+</div>
+<p class="so"><b>所以：</b>整体偏移是真的，但只解释了一部分损失。剩下的部分来自每一帧的位姿本身被改错了。</p>
+</div>
+</section>
+
+<section class="band soft" id="s3">
+<div class="wrap">
+<h2>3　原因二：旋转错了，优化器却去改平移；三种小改法都没修好</h2>
+<p class="q"><b>问题：</b>只有旋转误差、位置完全准确时，NF 为什么要去挪相机的位置？</p>
+
+<h3>诊断实验（第二轮，fr1 Rotation L5，一个种子）</h3>
+<p>输入的位置完全准确（误差 0.00 cm），只有朝向错了 6.82°。我们比较四种设置：不修正、NF、只允许改平移、只允许改旋转。画质用第二轮的 P11 分数（允许局部摆放，所以数值偏高，只用来互相比较）。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>设置</th><th>画质 P11 (dB)</th><th>位置误差 (cm)</th><th>旋转误差 (°)</th><th>位置被挪动 (cm)</th></tr></thead>
+<tbody>
+<tr><td>不修正</td><td class="n">12.374</td><td class="n">0.00</td><td class="n">6.82</td><td class="n">—</td></tr>
+<tr><td>NF（旋转 + 平移都改）</td><td class="n">19.878</td><td class="n r">5.68</td><td class="n">2.74</td><td class="n r">6.05</td></tr>
+<tr><td>只改平移</td><td class="n">15.757</td><td class="n r">9.88</td><td class="n">6.90</td><td class="n r">9.45</td></tr>
+<tr><td>只改旋转</td><td class="n">19.997</td><td class="n">0.00</td><td class="n">2.32</td><td class="n">0.00</td></tr>
+</tbody></table></div>
+<p>关键是第三行：朝向一点没改、只挪位置，画质也从 12.4 提到 15.8 dB。说明<b>平移确实能部分“冒充”旋转</b>。只改旋转的结果和 NF 差不多好，而且位置不动（这一点是设置本身决定的，不算证据）。</p>
+
+<h3>为什么平移能冒充旋转</h3>
+<p>相机转一个小角度 <span>\(\phi\)</span>，画面中央的点大约移动 <span>\(f\phi\)</span> 个像素（<span>\(f\)</span> 是焦距）；相机平移一小段 <span>\(\rho\)</span>，深度为 <span>\(Z\)</span> 的点移动约 <span>\(f\rho/Z\)</span>。两者相等的条件是</p>
+<div class="math">\[\rho\approx Z\,\phi\]</div>
+<p>桌面场景里 <span>\(Z\)</span> 约 1 m，1° 的旋转就相当于约 1.7 cm 的平移。场景深度变化不大时，只看像素几乎分不清两者。<span class="small">（这是直观解释，不是我们单独测量过的量。）</span></p>
+
+<h3>三种改法</h3>
+<p><b>改法 a：平移学得慢一点（S）。</b>想法是让旋转先修好，平移来不及去冒充。旋转学习率保持 1e-3，平移降到 1e-4：</p>
+<div class="math">\[\phi_i\leftarrow\phi_i-10^{-3}\,\nabla_{\phi_i}\mathcal L,\qquad \rho_i\leftarrow\rho_i-10^{-4}\,\nabla_{\rho_i}\mathcal L\]</div>
+<p>Rotation L5 的位置误差从 5.68 降到 1.39 cm。<span class="r">代价：Translation L5 的位置误差从 1.73 变成 5.62 cm，画质从 23.431 降到 20.762 dB</span>，真正的平移误差修不回来了。两个学习率都降到 1e-4（L）则两种情况都修得太慢。</p>
+
+<p><b>改法 b：加一个极线约束（HE）。</b>两张图里的同一个特征点，必须落在由两帧相对位姿决定的“极线”上。这个约束直接检查几何，不靠像素颜色。每一步取当前帧 <span>\(i\)</span> 和一个 SIFT 匹配帧 <span>\(j\)</span>，算匹配点到极线的距离 <span>\(r\)</span>，加进损失：</p>
+<div class="math">\[F_{ji}=K_j^{-\top}[t_{ji}]_\times R_{ji}K_i^{-1},\qquad r=\tfrac12\big(d(x_j,F_{ji}x_i)+d(x_i,F_{ji}^\top x_j)\big)\]
+\[\mathcal L=\mathcal L_{\rm NF}+\lambda\,w(t)\,\mathrm{mean}\,\mathrm{Huber}(r/2)\]</div>
+<p class="small"><span>\(K\)</span> 是内参，<span>\(R_{ji},t_{ji}\)</span> 是两帧之间的相对旋转和平移。<span>\(\lambda=1.41052\times10^{-4}\)</span>，跑之前按梯度大小定好；<span>\(w(t)\)</span> 在前 10% 训练步为 1，到 30% 线性降到 0。极线约束本身不含尺度信息。</p>
+<p>在 fr1 一个种子的筛选里，HE 让 Rotation L5 的位置误差降了 0.621 cm，是唯一通过筛选的候选。确认阶段要求两个场景、两个种子共 4 组都至少降 0.2 cm：</p>
+<div class="chart"><div id="c-he"></div><p class="axisnote">HE − NF 的位置误差变化（cm），虚线是 −0.2 cm 门槛，红色表示达到。结果：只有 2 / 4 组达到，<b>未通过确认</b>。额外训练时间 +9.0 %（fr1）/ +8.8 %（fr3）。</p></div>
+
+<p><b>改法 c：锁住一个准确的第一帧（CL）。</b>把第一帧恢复成正确位姿并固定不动，给地图一个“锚”。对照组 CF 同样恢复，但允许它被改。</p>
+<ul>
+<li>画质小幅提升：CL − CF 在 Clean（+0.409 / +0.526 dB）和 Rotation L5（+0.409 / +0.335 dB）上成立；测试集上 Rotation L5 变弱为“在噪声内”。</li>
+<li><span class="r">位置没有稳定改善</span>：第 1 帧以后的位置误差在 Clean 上只是“在噪声内”（−0.073 / −0.192 cm），其他条件不稳定。</li>
+<li>66 次 CL、CF、NF 训练里，其余各帧都一起偏了 1.22 到 4.18 cm，锁不锁都一样。它只固定了坐标原点。</li>
+</ul>
+<p class="so"><b>所以：</b>只要训练目标只看像素，旋转和平移就容易混淆，在它上面加小补丁不够稳定。需要一种不靠像素颜色、能直接量出距离的信息。RGB-D 相机正好有：深度。</p>
+</div>
+</section>
+
+<section class="band panel" id="s4">
+<div class="wrap">
+<h2>4　换一条路：训练前用深度纠正轨迹（Robust）</h2>
+<p class="q"><b>想法：</b>不让训练去改位姿。训练之前，先用深度图把帧和帧之间的相对运动按米算出来，纠正整条轨迹；然后把相机固定住，再训练 3DGS。全过程只用训练帧的 RGB-D 图、内参和带误差的输入位姿，不用真实轨迹。</p>
+
+<h3>方法：四步</h3>
+<p><b>第 1 步：找匹配点，变成三维点。</b>在相隔 1、3、10 帧的图像对之间用 SIFT 找对应点（双向最近邻，比值检验 0.8，每对最多 128 个点，只保留深度 0.1 到 5 m 的点）。每个像素 <span>\((u,v)\)</span> 加上深度 <span>\(d\)</span>，就能还原成相机坐标里的三维点：</p>
+<div class="math">\[p=d\,K^{-1}[u,v,1]^\top\]</div>
+<p><b>第 2 步：算两帧之间的相对运动，剔除错误匹配（RANSAC）。</b>每次随机取 3 对点，算一个刚体变换，数一数有多少点对误差在 5 cm 以内（内点）；重复 512 次，取内点最多的那次，再用全部内点重新拟合。内点少于 16 个的图像对直接丢掉：</p>
+<div class="math">\[\hat Z_{j\leftarrow i}=\arg\min_{R\in SO(3),\,t}\sum_{k\in\text{内点}}\big\lVert R\,p_i^k+t-p_j^k\big\rVert^2\]</div>
+<p><b>第 3 步：把所有相对运动拼成一条一致的轨迹（位姿图）。</b>每台相机的新位姿 <span>\(Y_i\)</span> 要同时满足两件事：和第 2 步测出的相对运动一致（第一项），不要离输入位姿太远（第二项，弱约束）：</p>
+<div class="math">\[\min_{\{Y_i\}}\sum_{(i,j)}\rho\Big(\big\lVert W_e\log\big(\hat Z_{j\leftarrow i}^{-1}Y_j^{-1}Y_i\big)^{\vee}\big\rVert\Big)+\sum_i\rho\Big(\big\lVert W_p\log\big(X_i^{-1}Y_i\big)^{\vee}\big\rVert\Big)\]</div>
+<p class="small"><span>\(\log(\cdot)^\vee\)</span> 把两个位姿的差变成 6 维向量；<span>\(\rho\)</span> 是 Huber 损失，让个别错误的边影响变小；<span>\(W_e\)</span> 按 5 cm、3° 归一化相对运动，<span>\(W_p\)</span> 按 20 cm、10° 归一化输入约束（所以输入约束弱得多）。用阻尼高斯-牛顿法求解，最多 30 次迭代。</p>
+<p><b>第 4 步：固定相机训练。</b>用 <span>\(Y_i\)</span> 和深度重建初始点云，相机不再改动，其余设置和 Frozen 完全一样。</p>
+<p class="small">对照组 Uniform：同样的匹配和位姿图，但没有第 2 步的 RANSAC，所有匹配一视同仁。</p>
+
+<h3>结果：只有旋转误差时（Rotation L5）</h3>
+<div class="chart">
+<h3>位置、朝向、相邻帧和深度的误差（越低越好）</h3>
+<div class="legend"><span><i style="background:var(--frozen)"></i>Frozen</span><span><i style="background:var(--nf)"></i>NF</span><span><i style="background:var(--rob)"></i>Robust</span></div>
+<div id="c-rot"></div>
+<p class="axisnote">三个种子的中位数，每组上面三条 fr1，下面三条 fr3。Frozen 保留输入，这个条件下输入位置本来就准确，所以它的位置误差是 0。来源：第三轮 §3。</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Rotation L5：NF → Robust</th><th>fr1</th><th>fr3</th></tr></thead>
+<tbody>
+<tr><td>位置误差 (cm)</td><td class="n">6.19 → 2.48（<span class="r">−60%</span>）</td><td class="n">5.39 → 1.88（<span class="r">−65%</span>）</td></tr>
+<tr><td>旋转误差 (°)</td><td class="n">2.54 → 1.46（−43%）</td><td class="n">1.35 → 0.82（−39%）</td></tr>
+<tr><td>相邻帧平移误差 RPE1 (cm)</td><td class="n">5.46 → 1.93（−65%）</td><td class="n">3.77 → 1.46（−61%）</td></tr>
+<tr><td>深度误差 (m)</td><td class="n">0.275 → 0.088</td><td class="n">0.342 → 0.204</td></tr>
+<tr><td>画质 PSNR (dB)</td><td class="n">12.39 → 15.92</td><td class="n">16.07 → 18.54</td></tr>
+</tbody></table></div>
+<p class="small">百分比是两种方法各自中位数之比，由本页计算。</p>
+
+<h3>四种误差下的判定</h3>
+<p>画质和位置分别判定。“Robust − NF”看它比边训练边改位姿好多少，“Robust − Frozen”看它比不修正好多少。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>比较</th><th>条件</th><th>画质 fr1 / fr3 (dB)</th><th>画质判定</th><th>位置误差 fr1 / fr3 (cm)</th><th>位置判定</th></tr></thead>
+<tbody>
+<tr><td>Robust − NF</td><td>Clean</td><td class="n">+1.476 / +1.926</td><td>成立（Robust 更好）</td><td class="n">+0.398 / −0.514</td><td>不稳定</td></tr>
+<tr><td>Robust − NF</td><td>Rotation L5</td><td class="n">+3.528 / +2.437</td><td>成立</td><td class="n">−3.723 / −3.508</td><td>成立</td></tr>
+<tr><td>Robust − NF</td><td>Translation L5</td><td class="n">+2.255 / +2.100</td><td>成立</td><td class="n">−0.667 / −2.938</td><td>成立</td></tr>
+<tr><td>Robust − NF</td><td>Mixed</td><td class="n">+2.167 / +2.362</td><td>成立</td><td class="n">−0.082 / −1.678</td><td>在噪声内</td></tr>
+<tr><td>Robust − Frozen</td><td>Clean</td><td class="n r">−3.142 / −2.588</td><td class="r">成立（Robust 更差）</td><td class="n r">+2.412 / +1.826</td><td class="r">成立（更差）</td></tr>
+<tr><td>Robust − Frozen</td><td>Rotation L5</td><td class="n">+3.570 / +4.053</td><td>成立</td><td class="n r">+2.476 / +1.882</td><td class="r">成立（更差）</td></tr>
+<tr><td>Robust − Frozen</td><td>Translation L5</td><td class="n">+2.317 / +2.968</td><td>成立</td><td class="n">−4.844 / −9.711</td><td>成立</td></tr>
+<tr><td>Robust − Frozen</td><td>Mixed</td><td class="n">+0.899 / +1.865</td><td>成立</td><td class="n">−0.531 / −1.077</td><td>成立</td></tr>
+</tbody></table></div>
+<p>验证集上成立的 52 个比较，在测试集上全部保持符号；其中 4 个画质判定变弱，没有一个翻转。</p>
+<p><b>剔除错误匹配是关键。</b>没有 RANSAC 的 Uniform，位置误差 10.15 到 18.85 cm；Robust 是 1.83 到 2.59 cm（四个主要条件）。</p>
+
+<div class="box">
+<h4>和预期相反的数据</h4>
+<ul>
+<li><b>输入本来准确时（Clean），Robust 更差。</b>它自己引入了 2.41 / 1.83 cm 的位置误差，画质比不修正低 3.142 / 2.588 dB。原因是第 2 步测出的相对运动本身就有误差：被采用的那些，中位数误差 1.618 cm / 0.852°（fr1）和 1.561 cm / 0.581°（fr3）。这就是它的精度下限；输入比这更准时，纠偏反而是添乱。</li>
+<li><b>Rotation L5 的位置误差也比不修正高。</b>输入位置本来准确，Robust 把它们改到了 2.48 / 1.88 cm。画质仍然更好（+3.570 / +4.053 dB），因为朝向修好了。</li>
+<li><b>长期漂移修不了。</b>只看轨迹：Scale L4 输入误差 2.25 / 3.58 cm，Robust 后 3.08 / 3.69 cm；Yaw L4 输入 1.39 / 4.82 cm，Robust 后 2.67 / 5.24 cm，反而略高。Robust 本质上是逐段拼接相对运动加一个弱约束，没有回环检测，误差会累积。</li>
+<li><b>纠偏以后再边训练边改位姿，会更差。</b>Mixed 上 Robust + NF 比单独 Robust：fr1 −0.072 dB（不稳定），fr3 −2.113 dB（成立，更差）。</li>
+<li><b>如果给 NF 也补上第 2 节的整体挪回（NF∘R），Robust 的优势就小了很多</b>（补充分析，只报告）：</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>NF∘R − Robust</th><th>画质 fr1 / fr3 (dB)</th><th>验证集判定</th><th>测试集</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td class="n">+0.897 / +0.616</td><td>成立（NF∘R 更好）</td><td>在噪声内</td></tr>
+<tr><td>Rotation L5</td><td class="n">−2.413 / −1.507</td><td>成立（Robust 更好）</td><td>成立</td></tr>
+<tr><td>Translation L5</td><td class="n">+0.655 / −0.737</td><td>不稳定</td><td>不稳定</td></tr>
+<tr><td>Mixed</td><td class="n">+0.914 / +0.093</td><td>不稳定</td><td>不稳定</td></tr>
+</tbody></table></div>
+<p>Robust 稳定更好的只剩<b>纯旋转误差</b>，也就是第 3 节里“平移冒充旋转”发生的地方。平移误差和混合误差下，两者分不出高低。</p>
+</div>
+<p class="so"><b>所以：</b>深度提供的几何约束确实能解决“平移冒充旋转”的问题，额外成本约 68 s CPU。但它有自己的精度下限，也不能代替回环。以上都是位姿误差；下一步看另一类误差：图像本身。</p>
+</div>
+</section>
+
+<section class="band" id="s5">
+<div class="wrap">
+<h2>5　图像本身的误差：亮度补偿在强亮度变化下有用，模糊模型得失参半</h2>
+<p class="q"><b>问题：</b>位姿正确，但照片本身有问题（亮度忽明忽暗、运动模糊、噪声、丢帧）时，简单的补偿有没有用？</p>
+
+<h3>方法</h3>
+<p><b>逐帧亮度补偿（exp）。</b>每帧学一个亮度系数，渲染图乘上它再和照片比：<span>\(\hat I_i=e^{a_i}\,\mathcal R(\mathcal G,T_i)\)</span>。测试时用中性亮度 <span>\(a=0\)</span>。这样地图本身不用去“学”每张照片的亮暗。</p>
+<p><b>运动模糊模型（+blur）。</b>一张模糊照片可以看成快门打开期间，相机沿运动方向拍下的许多张清晰图的平均。每帧学一个 6 维运动方向 <span>\(\boldsymbol\omega_i\)</span>，全局学一个曝光时间 <span>\(\tau\)</span>，每步渲染 <span>\(N=4\)</span> 张取平均（下式是示意，具体实现见第一轮代码）：</p>
+<div class="math">\[\hat I_i^{\rm blur}=\frac1N\sum_{k=1}^{N}e^{a_i}\,\mathcal R\Big(\mathcal G,\;T_i\,\mathrm{Exp}\big(s_k\,\tau\,\boldsymbol\omega_i\big)\Big),\qquad s_k\in[-\tfrac12,\tfrac12]\]</div>
+<div class="box grey">
+<h4>先说清楚评分</h4>
+<p>这一部分只有第一轮的数据，没有在直接渲染下重新测过。第一轮有两个分数：localw（允许局部摆放，第 1 节说过它会抬高改位姿的方法）和 aligned（用真实位姿加一次整体对齐，中性亮度）。下表两个都列。只学亮度、不改位姿的 exp，在 aligned 下最能说明亮度补偿本身的作用。</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>条件（fr1 / fr3 强度）</th><th>方法</th><th>localw − 不修正 (dB)</th><th>aligned − 不修正 (dB)</th><th>LPIPS − 不修正</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td>exp</td><td class="n">+0.28</td><td class="n r">−1.62</td><td class="n">−0.007</td></tr>
+<tr><td>Clean</td><td>NF</td><td class="n">+1.09</td><td class="n r">−3.78</td><td class="n">−0.039</td></tr>
+<tr><td>Exposure L4（0.406 / 0.354 EV）</td><td>exp</td><td class="n">+1.04</td><td class="n r">−0.81</td><td class="n">−0.017</td></tr>
+<tr><td>Exposure L4</td><td>NF</td><td class="n">+1.90</td><td class="n r">−2.91</td><td class="n">−0.049</td></tr>
+<tr><td>Exposure L5（1.27 / 1.19 EV）</td><td>exp</td><td class="n">+3.48</td><td class="n">+1.72</td><td class="n">−0.066</td></tr>
+<tr><td>Exposure L5</td><td>NF</td><td class="n">+4.24</td><td class="n r">−0.51</td><td class="n">−0.097</td></tr>
+<tr><td>Blur L5（16.5 / 17.1 ms）</td><td>NF</td><td class="n">+1.04</td><td class="n r">−3.71</td><td class="n">−0.038</td></tr>
+<tr><td>Blur L5</td><td>NF + blur</td><td class="n">+0.77</td><td class="n r">−4.10</td><td class="n">−0.053</td></tr>
+<tr><td>Blur L6（32 / 32.1 ms）</td><td>NF</td><td class="n">+0.94</td><td class="n r">−3.54</td><td class="n">−0.034</td></tr>
+<tr><td>Blur L6</td><td>NF + blur</td><td class="n">+0.91</td><td class="n r">−3.79</td><td class="n">−0.070</td></tr>
+<tr><td>Noise L5（42.1 DN），一个种子</td><td>NF</td><td class="n">+1.41</td><td class="n r">−2.07</td><td class="n">−0.137</td></tr>
+<tr><td>Stride L2（每 4 帧取 1），一个种子</td><td>NF</td><td class="n">+0.67</td><td class="n r">−2.46</td><td class="n">−0.053</td></tr>
+</tbody></table></div>
+<p class="small">两个场景、两个种子的平均。LPIPS 是感知相似度，越低越好，所以负数表示变好。来源：第一轮结果 §3。</p>
+
+<h3>结果</h3>
+<ul>
+<li><b>亮度变化大时，亮度补偿让地图本身变好。</b>Exposure L5 上，exp 的 aligned 分数比不修正高 1.72 dB。</li>
+<li><b>模糊模型改善感知指标。</b>Blur L6 上它让 LPIPS 比 NF 再低 0.037。</li>
+</ul>
+<div class="box">
+<h4>和预期相反的数据</h4>
+<ul>
+<li><b>亮度变化小或没有时，亮度补偿反而更差。</b>exp 的 aligned 分数在 Exposure L4 低 0.81 dB，在 Clean 低 1.62 dB。我们推测：地图整体亮度和逐帧系数之间可以互相“让”，用中性亮度渲染时，地图的亮度未必是对的。这个推测没有单独验证过。</li>
+<li><b>模糊模型降低了 PSNR，还更慢。</b>localw 画质在 Blur L5 上比 NF 低 0.27 dB，在 Clean 上低 0.44 dB；训练时间是 NF 的 1.92 倍。按预先定好的规则，Blur L5 判 NF 更好，Blur L6 打平。</li>
+<li><b>噪声和丢帧上的提升是评分带来的。</b>NF 在 localw 下比不修正高（+1.41 / +0.67 dB），在 aligned 下却低 2.07 / 2.46 dB。这些提升来自改位姿加局部摆放，不能算作对噪声或丢帧的修正。</li>
+</ul>
+</div>
+<p class="so"><b>所以：</b>对图像误差，只有强亮度变化下的亮度补偿有可信的正面结果。模糊、噪声和丢帧需要在直接渲染下重新测，才能下结论。</p>
+</div>
+</section>
+
+<section class="band soft" id="s6">
+<div class="wrap">
+<h2>6　从四个方面比较：没有一种方法处处更好</h2>
+<p>画质指直接渲染的 PSNR（exp 和 +blur 只有第一轮的分数）；几何指深度误差；位姿指不对齐时的位置误差；成本是每次训练在 RTX 4060 Ti 上的时间。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>方法</th><th>画质</th><th>几何（深度）</th><th>位姿恢复</th><th>计算成本</th></tr></thead>
+<tbody>
+<tr><td><b>Frozen</b>（不修正）</td><td>输入准确时最好（Clean 20.70 / 21.65 dB）；有误差时低于 Robust，和 NF 相比不稳定</td><td>Rotation L5 深度误差最大（0.408 / 0.763 m）</td><td>原样保留输入误差</td><td>训练 450.6 s</td></tr>
+<tr><td><b>NF</b>（边训练边改位姿）</td><td class="r">Clean −4.6 / −4.4 dB；有误差时相对 Frozen 不稳定</td><td>有误差时比 Frozen 好</td><td>能修平移误差（Translation L5 7.45 → 3.14 cm，12.54 → 5.52 cm）；<span class="r">遇到旋转误差会改错平移</span>（0 → 6.19 / 5.39 cm）</td><td>469.1 s；每帧 7 个参数</td></tr>
+<tr><td><b>S</b>（平移学得慢）</td><td>Rotation L5 与 NF 接近</td><td>—</td><td>Rotation L5 1.39 cm（NF 5.68）；<span class="r">Translation L5 5.62 cm（NF 1.73）</span>；一个场景一个种子</td><td>与 NF 相同</td></tr>
+<tr><td><b>HE</b>（加极线约束）</td><td>与 NF 接近</td><td>—</td><td>未通过确认（2 / 4 组降够 0.2 cm）</td><td>+9.0 % / +8.8 %</td></tr>
+<tr><td><b>CL</b>（锁第一帧）</td><td>+0.2 到 +0.5 dB</td><td>—</td><td>第 1 帧以后没有稳定改善，只固定了原点</td><td>478.6 s</td></tr>
+<tr><td><b>Robust</b>（训练前几何纠偏）</td><td>四个条件都好于 NF（+1.476 到 +3.528 dB）；<span class="r">Clean 比 Frozen 低 2.6 到 3.1 dB</span></td><td>多数情况最好；fr3 Clean 例外（比 NF 大 16.6 mm，比 Frozen 大 27.8 mm）</td><td>Rotation L5 比 NF 低约 60% 到 65%；<span class="r">Clean 引入 1.8 到 2.4 cm；漂移下不改善</span></td><td>训练 454.9 s + 训练前 CPU 求解 67.7 s</td></tr>
+<tr><td><b>exp</b>（逐帧亮度）</td><td>Exposure L5 aligned +1.72 dB；<span class="r">L4 −0.81 dB</span></td><td>—</td><td>不涉及</td><td>每帧 1 个参数，540 s</td></tr>
+<tr><td><b>+blur</b>（运动模糊模型）</td><td>LPIPS 更好（L6 −0.037）；<span class="r">PSNR 更低</span></td><td>—</td><td>不涉及</td><td class="r">1.92 倍训练时间</td></tr>
+</tbody></table></div>
+
+<h3>对机器人建图意味着什么</h3>
+<ol>
+<li><b>评分方式决定结论。</b>允许给测试视角挪位置时，边训练边改位姿看起来很好；要求在给定位姿直接渲染时，它在干净输入上就明显变差。报告一个修正方法时，必须说清楚用的是哪种评分。</li>
+<li><b>只看像素的训练目标管不住几何。</b>它允许整张地图漂走，也允许用平移冒充旋转。调学习率、加单对极线约束、锁第一帧都只能部分缓解，而且不稳定。</li>
+<li><b>深度是 RGB-D 机器人现成的几何约束。</b>训练前用它纠正轨迹、再固定相机训练，是这几轮里在旋转误差下唯一稳定有效的做法。</li>
+<li><b>但几何纠偏有精度下限。</b>如果输入已经很准（比如有好的 SLAM 前端），它约 1.6 cm 的相对运动误差反而会把轨迹弄差；长期漂移需要回环，它没有。一个可能的用法是：只在输入位姿明显不可靠时才打开它。这条规则我们没有测过。</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="limits">
+<div class="wrap">
+<h2>局限</h2>
+<ul>
+<li>只有两条 TUM 序列。第三轮每个设置 3 个种子，每个判定只基于 6 个差值；同一设置重跑的波动（最大 0.263 dB、0.320 cm）和判定门槛是同一量级。</li>
+<li>所有选择只看验证集，测试集最后只评一次。但第三轮重新评分的那 72 个旧模型，它们的测试结果在第二轮已经看过。</li>
+<li>第 3 节的学习率和自由度诊断只在 fr1、一个种子上做过。</li>
+<li>Robust 没有回环。不用真实轨迹时，地图只能被带回输入的坐标系，修不了输入本身的整体偏差和尺度漂移。</li>
+<li>图像误差（亮度、模糊、噪声、丢帧）只有第一轮在 localw 和 aligned 下的分数，没有直接渲染的数据；噪声和丢帧只有一个种子；第一轮的第三个种子没有跑。</li>
+<li>第一轮的不修正基线来自 WP2 在另一台机器上训练的模型；同一个种子在两台机器上相差约 0.1 到 0.15 dB。</li>
+<li>第三轮计划里的网络阶段（用一个小网络给匹配打分）按预先定好的规则没有触发，所以“网络能不能胜过几何配准”没有答案。</li>
+<li>第三轮的实验审计结论是 WARN（24 PASS / 3 WARN / 0 FAIL），没有数字或判定因此改变。</li>
+</ul>
+</div>
+</section>
+
+<footer class="band panel">
+<div class="wrap">
+<p>所有数字来自真实运行，出处是三轮的英文结果文档：第一轮 <code>wp4-correction/remote-mirror/docs/results.md</code>，第二轮 <code>wp4-v2-pose/remote-mirror/docs/results.md</code>，第三轮 <code>wp4-v3-direct/remote-mirror/docs/results.md</code>。本页只挑了能说明问题的数据，和结论相反的也一并列出；完整表格、图和每个数字的来源在 <a href="https://claude.ai/artifact/NSvryeTGNv5P8DxHQYqVdg">VAMR 技术站</a>（WP4 第一、二、三轮的“结果”页）。</p>
+<p>环境：nerfstudio v1.1.5 splatfacto + gsplat 1.4.0，单张 RTX 4060 Ti 16 GB。GPU 时间：第二轮约 20.4 h，第三轮 20.58 h。</p>
+</div>
+</footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const C={F:'var(--frozen)',N:'var(--nf)',R:'var(--rob)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(v,lo,hi)=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+const row=(lab,v,col,lo,hi,fmt)=>`<div class="row"><span>${esc(lab)}</span><span class="t"><i style="width:${pct(v,lo,hi)}%;background:${col}"></i></span><span class="v">${esc(fmt?fmt(v):v)}</span></div>`;
+
+/* Hero: direct-render PSNR, round 3 §3 method table */
+const conds=['Clean（无误差）','Rotation L5（只有旋转误差）','Translation L5（只有平移误差）','Mixed（两者都有）'];
+const main={fr1:{F:[20.70,12.35,14.83,16.10],N:[16.08,12.39,14.60,15.19],R:[17.55,15.92,16.86,17.15]},
+            fr3:{F:[21.65,14.49,14.79,16.90],N:[17.18,16.07,15.69,16.27],R:[19.10,18.54,17.79,18.71]}};
+document.getElementById('c-main').innerHTML=conds.map((c,i)=>`<div class="grp"><div>${c}</div>`+
+ ['fr1','fr3'].map(s=>['F','N','R'].map(m=>row(m==='F'?s:'',main[s][m][i],C[m],10,22,v=>v.toFixed(2))).join('')).join('<div style="height:5px"></div>')+'</div>').join('');
+
+/* Exp 1: NF, U -> R -> P00, round 3 §2 */
+const e1=[['Clean',[16.30,18.46,18.46],[17.62,19.73,19.72]],['Rotation L5',[12.93,13.31,13.33],[14.79,16.36,16.28]],
+ ['Translation L5',[14.24,17.86,18.20],[16.27,16.65,16.88]],['Scale L4',[15.11,15.22,17.31],[15.91,16.47,17.17]],
+ ['Yaw L4',[15.42,16.67,17.64],[16.41,16.83,18.74]]];
+const cols=[C.F,C.R,C.N];
+document.getElementById('c-exp1').innerHTML=e1.map(([c,a,b])=>`<div class="grp"><div>${c}</div>`+
+ [['fr1',a],['fr3',b]].map(([s,v])=>v.map((x,k)=>row(k===0?s:'',x,cols[k],10,22,y=>y.toFixed(2))).join('')).join('<div style="height:5px"></div>')+'</div>').join('');
+
+/* Rotation L5 trajectory, round 3 §3 */
+const rot=[['位置误差 (cm)',[0.00,6.19,2.48],[0.00,5.39,1.88],7,v=>v.toFixed(2)],
+ ['旋转误差 (°)',[6.77,2.54,1.46],[4.12,1.35,0.82],7,v=>v.toFixed(2)],
+ ['相邻帧平移误差 RPE1 (cm)',[0.53,5.46,1.93],[0.86,3.77,1.46],7,v=>v.toFixed(2)],
+ ['深度误差 (m)',[0.408,0.275,0.088],[0.763,0.342,0.204],0.8,v=>v.toFixed(3)]];
+document.getElementById('c-rot').innerHTML=rot.map(([t,a,b,hi,f])=>`<div class="grp"><div>${t}</div>`+
+ [['fr1',a],['fr3',b]].map(([s,v])=>v.map((x,k)=>row(k===0?s:'',x,[C.F,C.N,C.R][k],0,hi,f)).join('')).join('<div style="height:5px"></div>')+'</div>').join('');
+
+/* HE confirmation, round 2 §5: diverging bars around 0, range -0.6..+0.1 */
+const he=[['fr1 种子1',-0.314],['fr1 种子2',-0.023],['fr3 种子1',0.010],['fr3 种子2',-0.557]];
+const lo=-0.6,hi=0.1,z=pct(0,lo,hi),thr=pct(-0.2,lo,hi);
+document.getElementById('c-he').innerHTML=he.map(([s,v])=>{const a=pct(v,lo,hi),l=Math.min(a,z),w=Math.abs(a-z),ok=v<=-0.2;
+ return `<div class="row" style="grid-template-columns:5.6em minmax(0,1fr) 4em;height:24px"><span>${s}</span><span class="t" style="background:none"><i style="left:${l}%;width:${Math.max(w,0.8)}%;background:${ok?C.R:C.F}"></i><i style="left:${thr}%;width:0;border-left:2px dashed var(--ink)"></i><i style="left:${z}%;width:0;border-left:1px solid var(--mute)"></i></span><span class="v">${(v>0?'+':'')+v.toFixed(3)}</span></div>`}).join('');
+
+addEventListener('load',()=>{try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}});
+}
+</script>
+</body>
+</html>

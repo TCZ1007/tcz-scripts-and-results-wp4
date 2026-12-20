@@ -1,0 +1,128 @@
+{
+  "run": "B0b_A",
+  "method": "splatfacto",
+  "all_checks_pass": true,
+  "plan_checks": {
+    "C04_data_unchanged_pre_post_manifest": true,
+    "C05_git_clean_pre_post_and_versions": true,
+    "C06_config_copied_depth_unit_ply": true,
+    "C09_tb_fields_readable": true,
+    "C07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "C08_vram_sampled_timestamps_ok": true,
+    "C10_ns_eval_json_valid": true,
+    "C02_cameras_640x480_intrinsics_no_distortion": true,
+    "C03_train_test_names_equal_split_file": true,
+    "C11_render_export_ok": true,
+    "C12_official_results_json_valid": true,
+    "C13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "C15_depth_metrics_test_only_valid_frac": true,
+    "C16_depth_unit_median_ratio_in_[0.5,2]": true,
+    "C17_identity_transform_and_interface_effective": true,
+    "C18_ply_sources_equal_train_disjoint_test": true,
+    "C01_no_forbidden_log_strings": true,
+    "C14_gsplat_jit_cache_hit": true,
+    "C20_no_oom_no_nan_all_stages_exit_zero": true
+  },
+  "failed_checks": [],
+  "collector_errors": [],
+  "iterations": 30000,
+  "extra_train_args": [],
+  "unified_PSNR": 23.308671951293945,
+  "unified_SSIM": 0.7984257936477661,
+  "unified_LPIPS_VGG": 0.24112871289253235,
+  "ns_eval": {
+    "psnr": 23.310020446777344,
+    "ssim": 0.7987587451934814,
+    "lpips": 0.1891629993915558,
+    "fps": 134.49697875976562
+  },
+  "psnr_unified_minus_ns_eval_dB": -0.0013484954833984375,
+  "depth": {
+    "frame_mean_L1": 0.1230365699408933,
+    "frame_mean_AbsRel": 0.06534833832644356,
+    "frame_mean_RMSE": 0.2702687394364768,
+    "frame_mean_delta125": 0.9222190681238361,
+    "valid_frac_mean": 0.7968853759765625,
+    "valid_frac_min": 0.6355598958333334,
+    "median_gt_valid_m_over_frames": 1.6795,
+    "median_pred_valid_m_over_frames": 1.6589619517326355,
+    "n_frames_all_invalid": 0
+  },
+  "depth_median_ratio_pooled": 0.9844371428092321,
+  "depth_note": "rendered depth = expected z-depth (sum w z / sum w), metres; consistency with sensor depth, not geometric error",
+  "identity_check": {
+    "renders_identical": true,
+    "depth_m_identical": true,
+    "alpha_identical": true,
+    "results_numbers": {
+      "PSNR": [
+        23.308671951293945,
+        23.308671951293945
+      ],
+      "SSIM": [
+        0.7984257936477661,
+        0.7984257936477661
+      ],
+      "LPIPS": [
+        0.24112871289253235,
+        0.24112871289253235
+      ]
+    },
+    "results_exactly_equal": true,
+    "identity_export_ok": true,
+    "small_export_ok": true,
+    "small_transform_psnr_vs_none": {
+      "n": 32,
+      "mean": 14.750049867255958,
+      "max": 16.842326408348608,
+      "min": 12.235785557122876
+    },
+    "small_transform_changes_render": true
+  },
+  "stage_wall_s": {
+    "train": 528.15,
+    "ns_eval": 10.8,
+    "render": 13.17,
+    "metrics": 37.17,
+    "depth_metrics": 0.69,
+    "render_identity": 13.24,
+    "metrics_identity": 37.78,
+    "render_small": 13.23
+  },
+  "iter_time_recovered_sum_s": 419.62134413421154,
+  "train_total_time_tb_s": 521.0592651367188,
+  "vram_peak_nvidia_smi_MiB": {
+    "train": 1611,
+    "ns_eval": 557,
+    "render": 535,
+    "metrics": 2363,
+    "depth_metrics": 89,
+    "render_identity": 535,
+    "metrics_identity": 2363,
+    "render_small": 535
+  },
+  "vram_train_peak_near_step": 5737,
+  "vram_idle_baseline_MiB": 91,
+  "torch_max_allocated_MiB": {
+    "train": 978.4,
+    "ns_eval": 240.0
+  },
+  "torch_max_reserved_MiB": {
+    "train": 1306.0,
+    "ns_eval": 266.0
+  },
+  "render_export_torch": {
+    "max_memory_allocated_MiB": 235.5,
+    "max_memory_reserved_MiB": 258.0,
+    "note": "peaks reset after eval_setup (rendering loop only)"
+  },
+  "final_gaussians_checkpoint": 233899,
+  "tb_last_gaussian_count": [
+    29990,
+    233899
+  ],
+  "n_test_views": 32,
+  "dataparser_scale": 0.3719864320820986,
+  "b1_checks": null,
+  "failure": null
+}

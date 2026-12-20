@@ -1,0 +1,72 @@
+{
+ "checks": [
+  {
+   "check": "T1 manifest created_ns < test_opened time_ns",
+   "ok": true,
+   "detail": [
+    "2026-12-04T23:34:17+0800",
+    1796398457282981245,
+    "2026-12-04T23:34:27+0800",
+    1796398467170791961
+   ]
+  },
+  {
+   "check": "T2 mtime val_frozen < manifest.lock < test_opened < all test result files",
+   "ok": true,
+   "detail": {
+    "val_frozen": 1796397975492483509,
+    "manifest_lock": 1796398217554932785,
+    "test_opened": 1796398227357118188,
+    "n_test_files": 428,
+    "min_test_file_mtime": 1796398234818647302,
+    "violations": []
+   }
+  },
+  {
+   "check": "T3 test_opened hashes",
+   "ok": true,
+   "detail": [
+    "f9e5da3cc00155240347a26d182847ad82e1d393f98fa7518fd59a785aade620",
+    "8fcd717c29cb05deb76247a8edaf10756e5a380177b547b88f609e46b6012191"
+   ]
+  },
+  {
+   "check": "T4 calibration sha chain",
+   "ok": true,
+   "detail": {
+    "calibration_sha256": "8fcd717c29cb05deb76247a8edaf10756e5a380177b547b88f609e46b6012191",
+    "lock_sha256": "0aa80ebdc6e18479b4fa7cbb6c6abb5b11a07af06e4b557dbc53ea443a712086"
+   }
+  },
+  {
+   "check": "T5 test thresholds = val calibration; val_frozen sha",
+   "ok": true,
+   "detail": {
+    "diff": [],
+    "val_frozen_sha256": "a626979b3b79508e468d1f4076cf356bd6620eed0efad6636c749ee39ec56131",
+    "global_thresholds": [
+     "q_min",
+     "w",
+     "c_poor",
+     "qd_min",
+     "qd_mae_only_min",
+     "m_range"
+    ]
+   }
+  },
+  {
+   "check": "T6 test copies = manifest hashes; test run set = val run set",
+   "ok": true,
+   "detail": {
+    "ok_manifest_runs": 413,
+    "copies_ok": 413,
+    "bad": [],
+    "scored": {
+     "fr1": 208,
+     "fr3": 188
+    }
+   }
+  }
+ ],
+ "all_ok": true
+}

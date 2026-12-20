@@ -1,0 +1,555 @@
+<article data-lang="zh" data-toc-label="目录">
+
+<header class="hero">
+  <span class="eyebrow">VAMR 项目 · 进度报告 · 2026-12-18</span>
+  <h1>机器人的 3D 地图能容忍多大的误差？简单的补救有没有用？</h1>
+  <p class="lede">我们用相机照片建出像照片一样逼真的 3D 地图，再故意把输入弄坏，看地图什么时候会垮掉，最后试一种轻量的补救方法。这份报告逐个介绍每个实验：目标是什么、怎么做的、得到了什么、说明了什么。不需要任何专业背景。</p>
+  <div class="roadmap" role="list">
+    <div role="listitem" class="done"><b>WP1</b>建一张干净的参考地图<em>已完成</em></div>
+    <div role="listitem" class="done"><b>WP2</b>一步步把输入弄坏<em>已完成</em></div>
+    <div role="listitem" class="here"><b>WP3</b>弄懂地图为什么失败<em>刚开始</em></div>
+    <div role="listitem" class="done"><b>WP4</b>试一种简单的补救<em>三轮完成</em></div>
+  </div>
+</header>
+
+<section id="zh-short" data-key="short" data-short="先说结论">
+<h2>先说结论</h2>
+<ol class="findings">
+  <li><b>知道相机在哪里，非常关键。</b>在两段真实录像里，相机朝向偏 0.3 到 0.5 度，或者位置偏 7 毫米左右，地图就明显变差。</li>
+  <li><b>不同的误差，影响来得有早有晚。</b>真实录像里，运动模糊几乎没有影响；而照片少一半，影响就已经看得出来。</li>
+  <li><b>越接近完美的地图，越容易失去完美。</b>在电脑生成的房间里，地图的起点质量高得多，大约小十倍的误差就会损失同样多的质量。</li>
+  <li><b>一个轻量的补救方法有效。</b>让软件在建图时顺便调整每张照片的相机位置和亮度，我们测的 17 个设置里地图全都变好了。相机位置不准时最多挽回 8 dB，训练时间几乎不增加。</li>
+  <li><b>它也有边界。</b>朝向错得太多，地图还是会垮；噪点和照片太少只能部分改善；路线慢慢漂移时，地图变好了，但估出来的相机路线反而稍差一点。</li>
+  <li><b>让相机校正更贴近真实，这次没有成功。</b>在 WP4 第二轮里，一个额外的几何检查在第一次测试（一个场景、一次训练）里看起来更好，但在后续检查中只有 4 组里的 2 组达到要求的提升，所以不采用。第二轮还发现：用相邻照片的校正量来摆放每张留出照片时，补救方法的分数比整条路线共用一个摆放时高得多；如果共用一个摆放，它在干净输入上甚至低于普通地图。</li>
+  <li><b>输入有误时，建图前先纠正相机路线有帮助。</b>在 WP4 第三轮里，每张留出照片都直接从给定的相机位置画出来，不再和真实路线对齐。建图前先根据照片和深度读数纠正相机路线，在测过的四种输入上都胜过补救方法；输入有误时，也胜过普通地图；输入本来正确时，它反而有害。一个事后补充、只作报告的比较发现：这段差距很大一部分是整张地图偏了几厘米，不用真实路线也能挪回来；把补救方法的地图挪回去之后，“先纠偏”只在相机朝向不准时仍然明显更好，而补救方法在干净输入上的小小领先，在封存的照片上小到不算数。</li>
+</ol>
+</section>
+
+<section id="zh-question" data-key="question" data-short="为什么做这件事">
+<h2>为什么做这件事</h2>
+<p>机器人在楼里走动时，希望得到一张和真实环境一样的地图，从任何角度都能看。近几年有一种技术很擅长这件事，叫 <b>3D Gaussian Splatting</b>。它需要普通照片，以及每张照片拍摄时相机的位置，然后用几十万个柔软的彩色小色块来描述场景。把这些色块一起画出来，看上去就是一张照片。</p>
+<p>这种技术通常是用精心准备的数据来测试的。真实的机器人没这么理想：它只大概知道自己在哪里，相机会自动改变亮度，动得快时画面会糊。项目要回答两个问题：<b>它能承受多少这样的误差？简单的补救有没有用？</b>我们分四步来回答：</p>
+<div class="tbl"><table>
+<thead><tr><th>步骤</th><th>要回答的问题</th></tr></thead>
+<tbody>
+<tr><td><b>WP1</b> 参考地图</td><td>什么都没出错时，地图有多好？"好"要怎么衡量？</td></tr>
+<tr><td><b>WP2</b> 弄坏输入</td><td>哪些误差会伤害地图，从多大开始？</td></tr>
+<tr><td><b>WP3</b> 失败分析</td><td>坏掉的地图具体哪里出了问题，为什么？</td></tr>
+<tr><td><b>WP4</b> 补救方法</td><td>一个便宜的改动能不能把损失的质量找回来？代价多大？</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="zh-progress" data-key="progress" data-short="做到哪里了">
+<h2>做到哪里了</h2>
+<div class="tbl"><table>
+<thead><tr><th>步骤</th><th>做了什么</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>WP1</b> 参考地图</td><td>给一间真实的办公室建了干净的地图，并定好怎么衡量质量。<a href="https://claude.ai/artifact/EbDH219Gb6mM6RzCbsFa5t">WP1 详细讲解</a></td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td><b>WP2</b> 真实录像</td><td>两个真实场景，8 种误差，一共训练了 406 张地图</td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td><b>WP2</b> 电脑生成的房间</td><td>两个相机位置完全已知的场景，测其中 4 种误差，一共训练了 226 张地图</td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td><b>WP3</b> 失败分析</td><td>测量数据和示例图都有了，<b>为什么</b>会失败还没分析</td><td><span class="pill mid">刚开始</span></td></tr>
+<tr><td><b>WP4</b> 补救方法，第一轮</td><td>一种补救方法和它的三个变体，在两个真实场景里、在 WP2 地图开始失败的误差大小上测试，共 240 次运行</td><td><span class="pill ok">第一轮完成</span></td></tr>
+<tr><td><b>WP4</b> 第二轮</td><td>在两个真实场景里做了三个实验，想让补救方法的相机校正更贴近真实：116 次训练，56 张地图重新打分。结果：没有可以采用的改进（负结果）</td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td><b>WP4</b> 第三轮</td><td>每张留出照片都直接从给定的相机位置画出来：第二轮的 72 张地图重新打分，然后在两个真实场景里做了 84 + 48 次训练。结果：输入有误时，建图前先纠正相机路线更好，但干净输入时不是</td><td><span class="pill ok">已完成</span></td></tr>
+</tbody></table></div>
+</section>
+
+<div class="part-title"><span>怎么测试</span></div>
+<section id="zh-method" data-key="method" data-short="测试的步骤">
+<h2>测试的步骤</h2>
+<p>这份报告里的每个实验都按同样的四步来做：</p>
+<div class="flow">
+  <div><b>留出一些照片</b>约四分之一的照片不参与建图</div>
+  <div><b>弄坏其余的</b>每次加一种误差，从很小到很大</div>
+  <div><b>建图</b>每次都用同样的软件和设置</div>
+  <div><b>对比</b>地图能不能还原留出的照片？</div>
+</div>
+<p>对比之后会得到一个质量分数，叫 <b>PSNR</b>，单位是分贝（dB），越高说明越接近真实照片。我们用<b>比干净地图低 1 dB</b> 作为警戒线。它表示地图已经明确受损，但不等于地图不能用了。低 3 dB 意味着画面的平均平方误差翻了一倍。</p>
+<p>有三个习惯保证结果可信：</p>
+<ul>
+  <li><b>重复。</b>训练带有随机性，所以每个设置至少训练两次。</li>
+  <li><b>先定规则。</b>结果怎么判（比如一种方法什么时候算比另一种好），在开跑之前就写下来，之后不再改。</li>
+  <li><b>封存的最终检查。</b>留出的照片分成两半。这份报告里的结果都只用前一半。后一半在方法最终定下之前不打开，定下之后只评一次。</li>
+</ul>
+</section>
+
+<section id="zh-data" data-key="data" data-short="数据从哪里来">
+<h2>数据从哪里来</h2>
+<p>数据不是我们自己录的。四个场景来自两个公开的研究数据集，别人也可以重复我们的测试。</p>
+<div class="scenes">
+<div><img src="assets/renders/scene_fr3.jpg" width="640" height="480" alt="办公室场景的照片"><h3>办公室 <small>真实</small></h3><p>一个人手持相机，绕着两张桌子走了 87 秒。我们用其中 249 张照片，186 张拿来建图。</p><p class="q">干净地图：<b><!--C:fr3--> dB</b></p></div>
+<div><img src="assets/renders/scene_fr1.jpg" width="640" height="480" alt="书桌场景的照片"><h3>书桌 <small>真实</small></h3><p>用 23 秒扫过几张杂乱的书桌。相机动得快，有些照片本来就是糊的。共 287 张，215 张拿来建图。</p><p class="q">干净地图：<b><!--C:fr1--> dB</b></p></div>
+<div><img src="assets/renders/scene_room0.jpg" width="640" height="480" alt="客厅场景的图片"><h3>客厅 <small>生成</small></h3><p>有沙发的明亮房间，由电脑渲染。共 200 张，150 张拿来建图。</p><p class="q">干净地图：<b><!--C:room0--> dB</b></p></div>
+<div><img src="assets/renders/scene_office0.jpg" width="640" height="480" alt="休息室场景的图片"><h3>休息室 <small>生成</small></h3><p>有壁画的偏暗房间，由电脑渲染。共 200 张，150 张拿来建图。</p><p class="q">干净地图：<b><!--C:office0--> dB</b></p></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>真实录像</th><th>电脑生成的房间</th></tr></thead>
+<tbody>
+<tr><td><b>来源</b></td><td><a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D</a>，慕尼黑工业大学</td><td><a href="https://github.com/facebookresearch/Replica-Dataset">Replica</a>，对真实房间做的 3D 扫描；我们用的是 <a href="https://github.com/cvg/nice-slam">NICE-SLAM</a> 发布的渲染版本</td></tr>
+<tr><td><b>相机</b></td><td>手持的彩色加深度相机，640×480 像素</td><td>虚拟相机，1200×680 像素</td></tr>
+<tr><td><b>真实的相机位置</b></td><td>由动作捕捉系统测得，很准但不完美</td><td>完全已知</td></tr>
+<tr><td><b>画面自带的缺陷</b></td><td>本来就有一些模糊、噪点和亮度变化</td><td>几乎没有</td></tr>
+<tr><td><b>用在哪里</b></td><td>WP1（办公室）、WP2、WP4</td><td>WP2</td></tr>
+</tbody></table></div>
+<p>为什么两种都要？真实录像接近机器人会遇到的情况，但自带一些去不掉的误差。在生成的房间里，几乎所有误差都是我们自己加的。</p>
+</section>
+
+<div class="part-title"><span>实验一 · 干净的参考地图（WP1）</span></div>
+<section id="zh-wp1" data-key="wp1" data-short="WP1 概要">
+<h2>干净的参考地图</h2>
+<dl class="brief">
+  <dt>目标</dt><dd>先有一个可靠的起点：用没弄坏的数据给一间真实办公室建一张地图，固定一组用来检查的照片，固定打分方法。后面所有结果都是和它比出来的差别。</dd>
+  <dt>做法</dt><dd>办公室的地图建了两次：一次只用彩色照片，一次再加上能直接测距离的深度相机。两张地图都在留出的照片上打分，既看画面质量，也看距离。</dd>
+  <dt>结果</dt><dd>画面一样好，距离误差却差了近三倍。</dd>
+  <dt>含义</dt><dd>地图可能看着对，形状却不对，所以光看画面不能证明地图好。后面的测试都用第一种方法，只用彩色照片建图。</dd>
+</dl>
+<div class="tbl"><table>
+<thead><tr><th>办公室，干净数据</th><th class="n">画面质量</th><th class="n">平均距离误差</th></tr></thead>
+<tbody><tr><td>只用彩色照片</td><td class="n">23.349 dB</td><td class="n">12.6 cm</td></tr><tr><td>彩色照片 + 深度相机</td><td class="n">23.316 dB</td><td class="n">4.4 cm</td></tr></tbody></table></div>
+<p class="cap">距离误差也是跟同一种深度相机比的，对第二张地图略有利。</p>
+<h3>更多细节</h3>
+<figure class="wide"><img src="assets/figures/wp1_views.jpg" width="1800" height="864" alt="办公室的三个视角：真实照片、两张地图、测到的深度和距离误差"><figcaption>办公室的三张留出照片：对只用彩色照片的地图来说最好、典型和最差的各一张。从左到右：真实照片；只用彩色照片的地图；还用了深度相机的地图；深度相机测到的距离；两张地图的距离各差多少（暗 = 接近，亮 = 差得远，灰 = 没有测量值）。两张地图的画面几乎分不出来，但只用彩色照片的地图有很多距离是错的。</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>办公室，干净数据，各训练一次</th><th class="n">只用彩色照片</th><th class="n">彩色照片 + 深度相机</th></tr></thead>
+<tbody>
+<tr><td>画面质量 PSNR（越高越好）</td><td class="n">23.349 dB</td><td class="n">23.316 dB</td></tr>
+<tr><td>画面相似度 SSIM（0 到 1，越高越好）</td><td class="n">0.7980</td><td class="n">0.7999</td></tr>
+<tr><td>感知差异 LPIPS（越低越好）</td><td class="n">0.2415</td><td class="n">0.2404</td></tr>
+<tr><td>平均距离误差</td><td class="n">0.1258 m</td><td class="n">0.0441 m</td></tr>
+<tr><td>距离误差，大偏差加重计算（RMSE）</td><td class="n">0.2865 m</td><td class="n">0.1411 m</td></tr>
+<tr><td>距离和测量值相差不到 25 % 的像素</td><td class="n">92.3 %</td><td class="n">98.6 %</td></tr>
+<tr><td>训练时间</td><td class="n">8.8 分钟</td><td class="n">9.5 分钟</td></tr>
+<tr><td>建好的地图里的色块数</td><td class="n">233,362</td><td class="n">242,019</td></tr>
+<tr><td>显存峰值</td><td class="n">1,649 MiB</td><td class="n">1,579 MiB</td></tr>
+</tbody></table></div>
+<p class="cap">只用彩色照片的地图再训练一次，画面质量变了 0.041 dB，所以在训练本身的随机波动范围内，两张地图的画面一样好。</p>
+</section>
+
+<div class="part-title"><span>实验二 · 故意弄坏输入（WP2）</span></div>
+<section id="zh-wp2" data-key="wp2" data-short="WP2 概要">
+<h2>故意把输入弄坏</h2>
+<dl class="brief">
+  <dt>目标</dt><dd>对机器人会犯的每一种错，找出它能大到什么程度地图才明显受损（我们的 1 dB 警戒线），以及超过之后损失怎么增长。</dd>
+  <dt>做法</dt><dd>八种误差，每种从无害到极端取六个主要强度，在地图开始变化的地方再加密几档。四个场景，每个设置至少训练两次，一共 632 张地图。另外还试了软件自带的相机校正，以及几种误差两两叠加。</dd>
+  <dt>结果</dt><dd>相机位置和朝向不准，伤害来得最早也最大。照片变少也很早就有影响。真实录像里模糊几乎没影响。近乎完美的生成房间，能容忍的误差比真实场景小大约十倍。</dd>
+  <dt>含义</dt><dd>力气首先应该花在弄准相机的位置上。在一类场景里测出的容忍度，不能套到另一类场景。既然相机误差影响最大，能校正它的方法自然就是 WP4 的首选。</dd>
+</dl>
+</section>
+
+<section id="zh-settings" data-key="settings" data-short="八种误差">
+<h2>八种误差</h2>
+<div class="tbl"><table>
+<thead><tr><th>误差</th><th>对输入做了什么</th><th>测试范围</th><th>场景</th></tr></thead>
+<tbody>
+<tr><td><b>朝向不准</b></td><td>把每个相机随机转一点</td><td><!--R:pose_rot--></td><td>全部四个</td></tr>
+<tr><td><b>位置不准</b></td><td>把每个相机随机挪一点</td><td><!--R:pose_trans--></td><td>全部四个</td></tr>
+<tr><td><b>路线拉长</b></td><td>把整条相机路线拉长</td><td><!--R:drift_scale--></td><td>真实</td></tr>
+<tr><td><b>越走越偏</b></td><td>每走一米，朝向误差就多一点</td><td><!--R:drift_yaw--></td><td>真实</td></tr>
+<tr><td><b>运动模糊</b></td><td>沿相机运动方向把照片弄糊</td><td><!--R:blur--></td><td>全部四个</td></tr>
+<tr><td><b>亮度</b></td><td>把每张照片随机调亮或调暗</td><td><!--R:exposure--></td><td>全部四个</td></tr>
+<tr><td><b>噪点</b></td><td>给每个像素加随机噪声</td><td><!--R:noise--></td><td>真实</td></tr>
+<tr><td><b>照片变少</b></td><td>每两张、每四张……只留一张</td><td><!--R:stride--></td><td>真实</td></tr>
+</tbody></table></div>
+<p>前四种是机器人对"相机在哪里"判断错了，后四种是照片本身有缺陷。弄坏之后的照片长这样：</p>
+<div class="gallery">
+<figure><img src="assets/renders/in_clean.jpg" width="640" height="480" alt="原始照片"><figcaption>原始照片</figcaption></figure>
+<figure><img src="assets/renders/in_blur.jpg" width="640" height="480" alt="加了运动模糊的照片"><figcaption>运动模糊，最强一档</figcaption></figure>
+<figure><img src="assets/renders/in_noise.jpg" width="640" height="480" alt="加了噪点的照片"><figcaption>噪点，第二强一档</figcaption></figure>
+<figure><img src="assets/renders/in_exposure.jpg" width="640" height="480" alt="调暗的照片"><figcaption>亮度，第二强一档</figcaption></figure>
+<figure><img src="assets/renders/in_exposure2.jpg" width="640" height="480" alt="调亮的照片"><figcaption>……同一组里的下一张</figcaption></figure>
+</div>
+<p>632 张地图的分布：</p>
+<div class="tbl"><table>
+<thead><tr><th>训练的地图</th><th class="n">真实</th><th class="n">生成</th></tr></thead>
+<tbody>
+<tr><td>干净地图和对照</td><td class="n">30</td><td class="n">22</td></tr>
+<tr><td>每种误差的主要强度</td><td class="n">192</td><td class="n">96</td></tr>
+<tr><td>加密的强度和重复</td><td class="n">64</td><td class="n">60</td></tr>
+<tr><td>打开自动相机校正</td><td class="n">96</td><td class="n">48</td></tr>
+<tr><td>两种误差一起加</td><td class="n">24</td><td class="n">0</td></tr>
+<tr><td><b>合计</b></td><td class="n"><b>406</b></td><td class="n"><b>226</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="zh-see" data-key="see" data-short="看看朝向不准">
+<h2>相机朝向不准是什么样子</h2>
+<p>这里假设机器人弄错了相机的朝向。拖动滑块，误差会变大。两张图都来自办公室的地图，画的是建图时没见过的角度。右边允许软件自己校正相机（后面会细说）。</p>
+<!--SLIDER-->
+<p>大约四分之一度以内，几乎看不出变化。到 1 度左右，桌面开始化掉。到 19 度，怎么都救不回来。</p>
+</section>
+
+<section id="zh-pose" data-key="pose" data-short="朝向和位置">
+<h2>结果：朝向和位置，四个场景</h2>
+<!--CHART-pose-->
+<ul>
+  <li><b>真实场景：</b>朝向偏 0.29 度（办公室）和 0.49 度（书桌），或位置偏 7.5 和 6.4 毫米，质量就越过警戒线。打个比方，相机转动 0.29 度，它看到的 2 米外的墙面大约移动 1 厘米。</li>
+  <li><b>生成的房间：</b>越线早得多，朝向 0.022 和 0.032 度，位置约 1 毫米。误差到 1 度时，这两个房间损失 <!--D:room0:pose_rot:1.04--> 和 <!--D:office0:pose_rot:1.04--> dB，办公室只损失 <!--D:fr3:pose_rot:1.04--> dB。</li>
+</ul>
+<p>这不代表生成的房间看起来更差。它们一开始就接近完美。按这种分数，近乎完美的画面上一点小瑕疵，和本来就偏糊的画面上一个大瑕疵，扣分一样多。</p>
+</section>
+
+<section id="zh-drift" data-key="drift" data-short="越积越大的误差">
+<h2>结果：一路累积的误差</h2>
+<p>机器人常常一步步推算自己的位置，小错会越积越大。我们测了两种：路线被拉长，以及朝向慢慢转偏。</p>
+<!--CHART-drift-->
+<p>路线只拉长 0.3%（办公室）或 0.4%（书桌），就损失 1 dB。每走一米多转 0.04 到 0.05 度也一样，相当于走 10 米偏约半度。办公室的路线拉长 1% 左右，已经损失 <!--D:fr3:drift_scale:1.15--> dB。</p>
+</section>
+
+<section id="zh-image" data-key="image" data-short="照片被弄坏">
+<h2>结果：模糊、亮度、噪点和照片变少</h2>
+<!--CHART-image-->
+<ul>
+  <li><b>运动模糊</b>在真实场景里测不出影响，最强一档也一样。一个可能的原因是，这些录像本来就有点糊。在生成的房间里，最强的模糊损失 <!--D:room0:blur:0.0321--> 和 <!--D:office0:blur:0.0321--> dB。</li>
+  <li><b>亮度</b>变化，真实场景能容忍约 30 到 40%，生成的房间只有约 3%。</li>
+  <li><b>噪点</b>到 16 到 18 级（共 255 级）时损失 1 dB。人眼会更早觉得难看：地图会把噪点当成家具的一部分学进去，见下面的图。</li>
+  <li><b>照片变少。</b>只留一半，办公室损失 <!--D:fr3:stride:2--> dB，书桌损失 <!--D:fr1:stride:2--> dB。每 8 张留一张，损失 <!--D:fr3:stride:8--> 和 <!--D:fr1:stride:8--> dB。</li>
+</ul>
+</section>
+
+<section id="zh-fewer" data-key="fewer" data-short="误差叠加、示例图">
+<h2>结果：两种误差叠加，以及示例图</h2>
+<p>在书桌场景里，我们把朝向和模糊、位置和模糊、亮度和噪点配对，共 12 种组合，都没有发现两种误差互相加重。不过其中的朝向和位置误差都很轻，误差大时不一定如此。</p>
+<h3>弄坏之后的办公室地图</h3>
+<div class="gallery three"><figure><img src="assets/renders/out_pose_trans.jpg" width="640" height="480" alt="位置不准，2.9 厘米"><figcaption>位置不准，2.9 厘米<br><b>PSNR 变化 <!--N:fr3:pose_trans:2.93--> dB</b></figcaption></figure><figure><img src="assets/renders/out_drift_yaw.jpg" width="640" height="480" alt="越走越偏，每米 0.41°"><figcaption>越走越偏，每米 0.41°<br><b>PSNR 变化 <!--N:fr3:drift_yaw:0.406--> dB</b></figcaption></figure><figure><img src="assets/renders/out_exposure.jpg" width="640" height="480" alt="亮度，第二强一档"><figcaption>亮度，第二强一档<br><b>PSNR 变化 <!--N:fr3:exposure:1.19--> dB</b></figcaption></figure><figure><img src="assets/renders/out_noise.jpg" width="640" height="480" alt="噪点，255 级中的 42 级"><figcaption>噪点，255 级中的 42 级<br><b>PSNR 变化 <!--N:fr3:noise:42.1--> dB</b></figcaption></figure><figure><img src="assets/renders/out_stride.jpg" width="640" height="480" alt="每 4 张留一张"><figcaption>每 4 张留一张<br><b>PSNR 变化 <!--N:fr3:stride:4.0--> dB</b></figcaption></figure><figure><img src="assets/renders/out_blur.jpg" width="640" height="480" alt="运动模糊，32 毫秒"><figcaption>运动模糊，32 毫秒<br><b>PSNR 变化 <!--N:fr3:blur:0.0321--> dB</b></figcaption></figure></div>
+<p class="cap">PSNR 变化是所有验证照片的平均，单看一张可能更好或更差。</p>
+</section>
+
+<section id="zh-limits" data-key="limits" data-short="全部界限一览">
+<h2>全部界限一览</h2>
+<p>每种误差要到多大，地图才会损失 1 dB。各行单位不同，请横着比，不要竖着比。</p>
+<div class="tbl"><table><thead><tr><th>损失 1 dB 时的误差</th><th>办公室</th><th>书桌</th><th>客厅</th><th>休息室</th></tr></thead><tbody><tr><td><b>朝向不准</b></td><td><!--L:pose_rot:fr3--></td><td><!--L:pose_rot:fr1--></td><td><!--L:pose_rot:room0--></td><td><!--L:pose_rot:office0--></td></tr><tr><td><b>位置不准</b></td><td><!--L:pose_trans:fr3--></td><td><!--L:pose_trans:fr1--></td><td><!--L:pose_trans:room0--></td><td><!--L:pose_trans:office0--></td></tr><tr><td><b>路线拉长</b></td><td><!--L:drift_scale:fr3--></td><td><!--L:drift_scale:fr1--></td><td><!--L:drift_scale:room0--></td><td><!--L:drift_scale:office0--></td></tr><tr><td><b>越走越偏</b></td><td><!--L:drift_yaw:fr3--></td><td><!--L:drift_yaw:fr1--></td><td><!--L:drift_yaw:room0--></td><td><!--L:drift_yaw:office0--></td></tr><tr><td><b>运动模糊</b></td><td><!--L:blur:fr3--></td><td><!--L:blur:fr1--></td><td><!--L:blur:room0--></td><td><!--L:blur:office0--></td></tr><tr><td><b>亮度</b></td><td><!--L:exposure:fr3--></td><td><!--L:exposure:fr1--></td><td><!--L:exposure:room0--></td><td><!--L:exposure:office0--></td></tr><tr><td><b>噪点</b></td><td><!--L:noise:fr3--></td><td><!--L:noise:fr1--></td><td><!--L:noise:room0--></td><td><!--L:noise:office0--></td></tr><tr><td><b>照片变少</b></td><td><!--L:stride:fr3--></td><td><!--L:stride:fr1--></td><td><!--L:stride:room0--></td><td><!--L:stride:office0--></td></tr></tbody></table></div>
+<!--CHART-TOL-->
+<ul>
+  <li><b>办公室：</b>和书桌比，对位置误差更宽容，对朝向误差更严格。照片变少时受影响也更大。</li>
+  <li><b>书桌：</b>四个场景里最能容忍朝向误差。录像又快又晃，所以干净地图的质量最低。</li>
+  <li><b>客厅和休息室：</b>两个生成的房间表现相似，干净地图质量极好，能容忍的误差很小。</li>
+</ul>
+</section>
+
+<section id="zh-refine" data-key="refine" data-short="软件能自己纠正吗">
+<h2>软件能自己纠正吗？</h2>
+<p>软件里有一个开关，打开后会一边建图一边调整相机位置。在 WP2 里，同样的地图我们开、关各训练了一遍，并按常规方式打分：每张留出的照片都从它真实的相机位置画出来。</p>
+<!--CHART-REFINE-->
+<div class="tbl"><table><thead><tr><th></th><th>办公室</th><th>书桌</th><th>客厅</th><th>休息室</th></tr></thead><tbody><tr><td><b>干净输入</b><br>关 → 开 (dB)</td><td><!--F:fr3:0--></td><td><!--F:fr1:0--></td><td><!--F:room0:0--></td><td><!--F:office0:0--></td></tr><tr><td><b>朝向误差</b><br>关 → 开 (dB)</td><td><!--F:fr3:1.04--></td><td><!--F:fr1:1.8--></td><td><!--F:room0:0.241--></td><td><!--F:office0:0.241--></td></tr></tbody></table></div>
+<ul>
+  <li><b>位置有一定偏差时，帮助很大。</b>办公室里误差为 1 度时，质量从 19.4 升到 21.7 dB；客厅里误差为 0.24 度时，从 27.0 升到 33.3 dB。</li>
+  <li><b>位置错得离谱时，开不开都不行。</b></li>
+  <li><b>相机位置本来就准时，看上去反而有害：</b>四个场景的干净地图分数都低了 1.5 到 6.0 dB。</li>
+</ul>
+<div class="note"><span class="label">WP4 的修正</span>
+<p>最后这一条下降，更多反映的是打分方式，而不是地图本身。软件挪过相机之后，整张地图相对真实位置会略微错开，这时还从真实位置去画，对它不公平。WP4 改为用相邻照片的校正量来摆放每张留出的照片。这样打分，在两个真实场景的干净输入上，同样的校正反而比不校正<i>高</i> 0.87 dB。生成的房间没有重新打分。</p></div>
+</section>
+
+<div class="part-title"><span>实验三 · 一个轻量的补救方法（WP4）</span></div>
+<section id="zh-wp4" data-key="wp4" data-short="WP4 概要">
+<h2>测试一个轻量的补救方法</h2>
+<dl class="brief">
+  <dt>目标</dt><dd>看建图方式上的一个便宜改动，能不能把 WP2 里损失的质量找回来，同时不伤害用好数据建的地图，以及它要多花多少时间和显存。</dd>
+  <dt>做法</dt><dd>建图时，允许软件调整每张照片的相机位置、朝向和亮度。在两个真实场景里、在 WP2 地图开始失败的误差大小上测试：17 个设置，大多各训练两次，和普通地图、WP2 的相机校正以及这个方法的三个变体比较。一共 240 次运行。</dd>
+  <dt>结果</dt><dd>这个方法在全部 17 个设置里分数最高。其中 12 个是明确胜出；另外 5 个里有别的方法离得很近，算作平手。相机位置不准时最多挽回 8 dB，亮度变化时挽回 4 dB，干净输入上没有副作用，训练时间和普通地图差不多。</dd>
+  <dt>含义</dt><dd>机器人实际会犯的那种大小的相机误差和亮度误差，大部分可以由建图软件自己吸收，几乎不花额外代价。朝向错得太多、噪点、照片太少，还需要别的办法。</dd>
+</dl>
+</section>
+
+<section id="zh-fix" data-key="fix" data-short="补救方法是什么">
+<h2>补救方法是什么</h2>
+<p>WP2 指出了两个弱点：相机位置稍有偏差，地图就会垮；照片亮度不一致，地图也会受损。补救方法让建图软件在学习场景的同时，把这两样当作可以调整的未知量：</p>
+<ul>
+  <li><b>微调相机。</b>每张照片的相机可以挪一点、转一点，让各张照片彼此对得上。这就是 WP2 里的那个开关，只是调整速度设成了原来的十倍。</li>
+  <li><b>亮度系数。</b>每张照片配一个数，让它整体亮一点或暗一点，这样地图就不必把光线变化画进场景里。</li>
+</ul>
+<p>每张照片只多 7 个数，而地图本身有几十万个色块。为了看清每一部分各起什么作用，我们比较了几种建图方式：</p>
+<div class="tbl"><table>
+<thead><tr><th>建图方式</th><th>允许调整什么</th><th>角色</th></tr></thead>
+<tbody>
+<tr><td><b>普通</b></td><td>什么都不调</td><td>起点（WP2 的地图）</td></tr>
+<tr><td><b>WP2 的相机校正</b></td><td>相机，原来的速度</td><td>WP2 已有的做法（WP2 的地图）</td></tr>
+<tr><td><b>只调相机</b></td><td>相机，十倍速度</td><td>补救方法的一部分</td></tr>
+<tr><td><b>只调亮度</b></td><td>亮度</td><td>补救方法的一部分</td></tr>
+<tr><td><b>补救方法</b></td><td>相机（十倍速度）和亮度</td><td><b>主方法</b></td></tr>
+<tr><td><b>补救方法 + 模糊模型</b></td><td>另外还估计每张照片是怎么糊的</td><td>更复杂的变体</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="zh-wp4test" data-key="wp4test" data-short="怎么测的">
+<h2>怎么测的</h2>
+<ul>
+  <li><b>只测关键的地方。</b>我们没有把 WP2 全部重做一遍。每种误差只测 WP2 的普通地图越过 1 dB 警戒线前后的一到三个强度，从刚好没越线到明显越线。加上干净输入，一共 17 个设置。</li>
+  <li><b>每个设置比哪些方法。</b>每个设置只比较在那里可能有用的方法，比如位置误差比"只调相机"，亮度变化比"只调亮度"，模糊比"模糊模型"。补救方法在所有设置里都跑，包括它本来不该起作用的地方，用来发现副作用。</li>
+  <li><b>复用。</b>普通地图和 WP2 的相机校正没有重新训练，直接拿 WP2 自己的地图用新方式打分。所以是 120 次新训练，加上 120 张 WP2 地图重新打分。开跑之前，我们先在自己的机器上重训了几张 WP2 的地图，确认结果一致。</li>
+  <li><b>重复。</b>每个设置训练两次，噪点和照片变少各只训练一次。</li>
+  <li><b>公平的打分。</b>挪过相机的地图整体会略微错开。所以每张留出的照片，用离它最近的约 5 张训练照片的校正量来摆放。不这样做，对所有会校正相机的方法都不公平（见 WP2 里的说明）。</li>
+  <li><b>规则事先定好。</b>一种方法要胜过另一种，必须领先至少 0.2 dB，并且在两个场景、每次训练里都领先。如果谁也胜不过谁，就从平手的方法里选最简单的那个。</li>
+</ul>
+<p>所有运行都在一块显卡上一个接一个地跑，用了一天多一点。</p>
+</section>
+
+<section id="zh-wp4res" data-key="wp4res" data-short="补救的效果">
+<h2>结果：补救的效果</h2>
+<!--CHART-WP4-->
+<ul>
+  <li><b>处处最好。</b>补救方法在全部 17 个设置里分数最高，其中 12 个是明确胜出。每个设置里被判为胜者的方法，在两个场景、每次训练里都高于普通地图。</li>
+  <li><b>五个接近平手。</b>最轻的朝向误差、较轻的两档位置误差、较轻的一档越走越偏，以及最强的模糊，有别的方法落在差距之内。这时按规则选平手里最简单的方法，因为它用更少的东西做到了同样的事：只调相机、WP2 的相机校正，或者不带模糊模型的补救方法本身。</li>
+  <li><b>WP2 失败的地方，救回来很多。</b>朝向错得最多时（4.4 到 7.3 度），质量从 <!--W:pose_rot:5:plain--> 升到 <!--W:pose_rot:5:fix--> dB，提升 7.74 dB。位置错得最多时（7.5 到 12.6 cm），提升 8.19 dB。亮度变化最强时（照片最多亮或暗约 2.4 倍），提升 4.24 dB。</li>
+  <li><b>对好数据没有伤害。</b>干净输入上，补救方法比普通地图<i>高</i> 1.09 dB。它没有让任何设置变差，包括它不针对的那些。</li>
+</ul>
+<h3>失败点被推远了吗？</h3>
+<p>这里把比自己的干净版本低 1 dB 以上算作失败。在测过的最强一档上：</p>
+<div class="tbl"><table>
+<thead><tr><th>比自己的干净地图低多少</th><th class="n">普通地图</th><th class="n">加上补救</th><th>失败点</th></tr></thead>
+<tbody>
+<tr><td><b>位置不准</b></td><td class="n">7.68 dB</td><td class="n">0.58 dB</td><td>推到了所有测过的强度之外</td></tr>
+<tr><td><b>亮度</b></td><td class="n">3.36 dB</td><td class="n">0.21 dB</td><td>推到了所有测过的强度之外</td></tr>
+<tr><td><b>朝向不准</b></td><td class="n">9.31 dB</td><td class="n">2.66 dB</td><td>往后推了一档；最强一档仍然失败，但损失小得多</td></tr>
+<tr><td><b>噪点</b></td><td class="n">2.87 dB</td><td class="n">2.54 dB</td><td>仍然失败（只测了一档）</td></tr>
+<tr><td><b>照片变少</b>（每 4 张留一张）</td><td class="n">1.98 dB</td><td class="n">2.39 dB</td><td>仍然失败（只测了一档）</td></tr>
+</tbody></table></div>
+<p>照片变少时，补救方法相对自己的干净地图损失稍多一点，但它起点更高，所以最后仍然高于普通地图。模糊和路线慢慢漂移，在这次测试里普通地图和补救方法都没有越线，也就谈不上推远失败点。</p>
+<h3>全部 17 个设置的数字</h3>
+<p>每个测过的设置的画面质量（PSNR，dB），是办公室和书桌的平均，每个设置训练两次（噪点和照片变少各一次）。WP2 的相机校正只在相机误差上跑过，所以其他行没有它的数值。</p>
+<!--TABLE-WP4-->
+</section>
+
+<section id="zh-wp4cost" data-key="wp4cost" data-short="代价和局限">
+<h2>结果：代价和局限</h2>
+<div class="tbl"><table>
+<thead><tr><th>每张地图，在我们的显卡上</th><th class="n">训练 + 打分</th><th class="n">每张照片多出的数</th></tr></thead>
+<tbody>
+<tr><td>普通地图</td><td class="n">10.3 分钟</td><td class="n">0</td></tr>
+<tr><td><b>补救方法</b></td><td class="n">10.5 分钟</td><td class="n">7</td></tr>
+<tr><td>补救方法 + 模糊模型</td><td class="n">18.9 分钟</td><td class="n">13 + 1 个共用</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>补救方法几乎不花代价。</b>耗时和普通地图差不多，显存占用不到 2 GB。</li>
+  <li><b>模糊模型不便宜。</b>它的训练时间是补救方法的 1.92 倍。按一种更接近人眼判断的指标，它让模糊的地图看起来更好，但 PSNR 会略降，在干净数据上降得最多。所以它没有放进主方法。</li>
+  <li><b>路线漂移：地图更好，路线更差。</b>相机路线慢慢漂移时，补救方法让地图从附近看更好了，但没有把路线拉直。在四个漂移设置里，它最后得到的相机位置平均比漂移后的输入离真实位置更远，例如路线拉长较强的那一档，是 2.79 cm 而不是 1.89 cm。如果机器人需要地图和真实建筑对齐，单靠这个方法不够。</li>
+  <li><b>差距很小的比较。</b>补救方法和它的简化版本之间，有些比较的差距在 0.3 dB 以内，而且只基于两次训练。同一个训练在我们两台机器上的结果就差 0.1 到 0.15 dB，所以这些小差距并不确定。大的提升远远超过这个范围。</li>
+</ul>
+<h3>路线漂移：地图更好，路线却没有更好</h3>
+<div class="tbl"><table>
+<thead><tr><th>训练后的相机误差</th><th class="n">普通地图（= 漂移后的输入）</th><th class="n">WP2 的相机校正</th><th class="n">补救方法</th></tr></thead>
+<tbody>
+<tr><td>路线拉长，较轻</td><td class="n">0.43 cm</td><td class="n">0.86 cm</td><td class="n">1.67 cm</td></tr>
+<tr><td>路线拉长，较强</td><td class="n">1.89 cm</td><td class="n">2.01 cm</td><td class="n">2.79 cm</td></tr>
+<tr><td>越走越偏，较轻</td><td class="n">0.38 cm</td><td class="n">0.82 cm</td><td class="n">1.53 cm</td></tr>
+<tr><td>越走越偏，较强</td><td class="n">1.59 cm</td><td class="n">1.49 cm</td><td class="n">2.07 cm</td></tr>
+</tbody></table></div>
+<p class="cap">相机误差：把两条路线对齐之后，估计的相机位置和真实位置之间的典型距离，取办公室和书桌、两次训练的平均。普通地图不移动相机，所以它的数值就是漂移后输入的误差。</p>
+<figure class="wide"><img src="assets/figures/wp4_drift.jpg" width="1600" height="644" alt="四个漂移设置里，地图的提升和相机误差的变化"><figcaption>把同样四个设置画成图。往上：地图比普通地图高多少分。往右：相机最后比普通地图离真实位置远多少。蓝色方块（so3）：WP2 的相机校正；橙色菱形（so3hi+exp）：补救方法。大标记是平均，小标记是单次训练（圆形书桌，方形办公室）。灰色区域里的点都是“地图更好，路线更差”。</figcaption></figure>
+</section>
+
+<section id="zh-wp4r2" data-key="wp4r2" data-short="WP4 第二轮概要">
+<h2>第二轮：相机校正能不能更贴近真实？</h2>
+<dl class="brief">
+  <dt>目标</dt><dd>弄清补救方法提升的质量到底从哪里来，以及能不能改进它的相机校正，让相机回到真实的位置，而不只是回到画面看起来最好的位置。</dd>
+  <dt>做法</dt><dd>在两个真实场景里做了三个实验。第一，把第一轮的 24 张地图用四种方式打分，把留出照片怎么摆放的影响和亮度校正的影响分开。第二，让软件用不同的速度调整相机朝向和相机位置，或者只调整其中一个。第三，加一个几何检查：比较两张照片之间互相对应的点。挑选规则在运行之前就定好了：先在一个场景里、用一次训练做初选，再在两个场景里、各用两次新的训练做确认。一共 116 次训练，56 张地图重新打分。</dd>
+  <dt>结果</dt><dd>补救方法多出来的分数，大部分来自打分时每张留出照片的摆放方式。只有相机朝向不准时，补救方法也会移动本来正确的相机位置。几何检查在初选里表现好，被选中了，但在确认中只有 4 组里的 2 组把相机误差降得足够多。结论是<b>未通过确认</b>。</dd>
+  <dt>含义</dt><dd>这是一个负结果：第二轮没有得到更好的、可以采用的相机校正；按事先定好的规则，之后也不再重新挑选。地图看起来对，不等于相机被放回了正确的位置，所以补救方法给出的相机路线需要单独检查。</dd>
+</dl>
+</section>
+
+<section id="zh-wp4r2res" data-key="wp4r2res" data-short="第二轮的结果">
+<h2>第二轮：得到了什么</h2>
+<p>下面的表格和图用简称表示各种建图方式。除了普通地图，它们都同时校正亮度。</p>
+<div class="tbl"><table>
+<thead><tr><th>简称</th><th>建图时软件可以调整什么</th></tr></thead>
+<tbody>
+<tr><td><b>fixed</b></td><td>什么都不调：普通地图</td></tr>
+<tr><td><b>H</b></td><td>第一轮的补救方法：相机朝向和位置，用相同的速度调整</td></tr>
+<tr><td><b>L</b></td><td>和 H 一样，但两者都慢十倍</td></tr>
+<tr><td><b>S</b></td><td>和 H 一样，但位置比朝向慢十倍</td></tr>
+<tr><td><b>D</b></td><td>开始和 H 一样，然后在训练的五分之一到一半之间逐渐慢到十分之一</td></tr>
+<tr><td><b>只调朝向</b>（DOFrot）</td><td>和 H 一样，但只调朝向；位置保持输入的值</td></tr>
+<tr><td><b>只调位置</b>（DOFtrans）</td><td>和 H 一样，但只调位置；朝向保持输入的值</td></tr>
+<tr><td><b>+E</b>（HE、LE、SE、DE）</td><td>同上，再加上照片两两之间的几何检查</td></tr>
+</tbody></table></div>
+<p>给留出的照片打分之前，要先把它放进地图里，有两种放法：<b>共用摆放</b>，整条相机路线用同一个对齐；<b>按邻居摆放</b>，按它旁边几张训练照片的校正量来移动它，和第一轮一样。<b>相机误差</b>是把两条路线对齐之后，估计的相机位置和真实位置之间的典型距离。</p>
+
+<h3>补救方法的提升从哪里来</h3>
+<p>第一轮给每张留出照片打分之前，先用离它最近的几张训练照片的校正量来摆放它。第二轮把同样的 24 张地图，再用整条相机路线共用一个摆放的方式打分，分别带和不带亮度校正。用相邻照片摆放解释了大部分差别：它带来 3.70 到 5.99 dB（两个场景的平均，随设置不同），亮度校正只带来 0.45 到 1.08 dB。如果共用一个摆放（亮度已校正），补救方法在干净输入上比普通地图低 2.70 dB，在路线拉长和越走越偏时也更低；在朝向不准（+1.86 dB）和位置不准（+3.44 dB）时仍然更高。</p>
+<div class="tbl"><table>
+<thead><tr><th>输入（第一轮最强的一档）</th><th class="n">亮度校正带来</th><th class="n">按邻居摆放带来</th><th class="n">H − fixed，共用摆放</th><th class="n">H − fixed，按邻居摆放</th></tr></thead>
+<tbody>
+<tr><td>干净</td><td class="n">+1.08</td><td class="n">+3.79</td><td class="n">−2.70</td><td class="n">+1.09</td></tr>
+<tr><td>朝向不准</td><td class="n">+0.45</td><td class="n">+5.99</td><td class="n">+1.86</td><td class="n">+7.74</td></tr>
+<tr><td>位置不准</td><td class="n">+0.78</td><td class="n">+4.81</td><td class="n">+3.44</td><td class="n">+8.19</td></tr>
+<tr><td>路线拉长</td><td class="n">+0.73</td><td class="n">+5.88</td><td class="n">−0.52</td><td class="n">+1.01</td></tr>
+<tr><td>越走越偏</td><td class="n">+0.94</td><td class="n">+4.76</td><td class="n">−1.21</td><td class="n">+1.42</td></tr>
+<tr><td>亮度</td><td class="n">+1.05</td><td class="n">+3.70</td><td class="n">+0.54</td><td class="n">+4.24</td></tr>
+</tbody></table></div>
+<p class="cap">PSNR，单位 dB；第一轮的地图（H）和 WP2 的普通地图（fixed），办公室和书桌的平均，各训练两次。亮度一列是在共用摆放下量的；按邻居摆放一列是在它之上再加的，亮度已校正。连普通地图单靠按邻居摆放也能多得 4.35 dB（路线拉长）和 2.12 dB（越走越偏）：这两种输入的整条路线被平滑地弯曲了，邻居的校正量正好把这个弯曲抵消掉。</p>
+<p>一张书桌的留出照片，所有相机都转偏了 7.34°，照片按事先定好的规则挑出（这张地图的典型照片）。四张图里的地图是同一张，变的只是从哪里去画它。</p>
+<div class="gallery three">
+<figure><img src="assets/figures/wp4v2_view_photo.jpg" width="640" height="480" alt="真实的书桌照片"><figcaption>真实照片</figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_shared.jpg" width="640" height="480" alt="按共用摆放画出的地图"><figcaption>共用摆放<br><b>11.5 dB</b></figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_neigh.jpg" width="640" height="480" alt="按邻居摆放画出的地图"><figcaption>按邻居摆放<br><b>17.9 dB</b></figcaption></figure>
+<div></div>
+<figure><img src="assets/figures/wp4v2_view_shared_err.jpg" width="640" height="480" alt="共用摆放时的距离误差"><figcaption>距离误差，共用摆放</figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_neigh_err.jpg" width="640" height="480" alt="按邻居摆放时的距离误差"><figcaption>距离误差，按邻居摆放</figcaption></figure>
+</div>
+<div class="errscale"><span>0 m</span><i></i><span>0.5 m 及以上</span></div>
+<p class="cap">两种摆放都校正了亮度。灰色：没有测到深度。共用摆放时，画面相对真实照片错开了；按邻居摆放时对得好得多。两种摆放下的距离误差看起来差不多。</p>
+
+<h3>朝向不准，有一部分被移动相机来弥补</h3>
+<p>在书桌场景里，每个相机的朝向都偏了 7.34 度，但位置完全正确（一次训练）。补救方法把相机平均移动了 6.05 cm，最后它的相机路线和真实路线相差 5.68 cm（典型误差）。如果让位置的调整比朝向慢十倍，相机离得更近（1.39 cm），但位置真的不准时它就修不回来了：5.62 cm，而正常速度时是 1.73 cm。</p>
+<div class="tbl"><table>
+<thead><tr><th>书桌，各训练一次</th><th class="n">画面质量，按邻居摆放</th><th class="n">相机误差</th><th class="n">朝向误差</th><th class="n">相机平均移动</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><b>每个相机都转偏（7.34°），位置正确</b></td></tr>
+<tr><td>fixed</td><td class="n">12.374 dB</td><td class="n">0.00 cm</td><td class="n">6.82°</td><td class="n">—</td></tr>
+<tr><td>H</td><td class="n">19.878 dB</td><td class="n">5.68 cm</td><td class="n">2.74°</td><td class="n">6.05 cm</td></tr>
+<tr><td>S</td><td class="n">19.706 dB</td><td class="n">1.39 cm</td><td class="n">2.32°</td><td class="n">1.29 cm</td></tr>
+<tr><td>只调朝向</td><td class="n">19.997 dB</td><td class="n">0.00 cm</td><td class="n">2.32°</td><td class="n">0.00 cm</td></tr>
+<tr><td>只调位置</td><td class="n">15.757 dB</td><td class="n">9.88 cm</td><td class="n">6.90°</td><td class="n">9.45 cm</td></tr>
+<tr><td colspan="5"><b>每个相机都挪偏（7.46 cm），朝向几乎正确</b></td></tr>
+<tr><td>fixed</td><td class="n">15.158 dB</td><td class="n">7.81 cm</td><td class="n">0.49°</td><td class="n">—</td></tr>
+<tr><td>H</td><td class="n">23.431 dB</td><td class="n">1.73 cm</td><td class="n">1.00°</td><td class="n">7.20 cm</td></tr>
+<tr><td>S</td><td class="n">20.762 dB</td><td class="n">5.62 cm</td><td class="n">2.61°</td><td class="n">2.66 cm</td></tr>
+<tr><td>只调朝向</td><td class="n">19.074 dB</td><td class="n">7.81 cm</td><td class="n">3.30°</td><td class="n">0.00 cm</td></tr>
+<tr><td>只调位置</td><td class="n">23.381 dB</td><td class="n">1.09 cm</td><td class="n">0.94°</td><td class="n">7.70 cm</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>移动相机可以顶替转动相机。</b>“只调位置”完全不能改变朝向（6.90°），却把本来放对的相机挪开 9.45 cm，让画面从 12.374 升到 15.757 dB。</li>
+  <li><b>这里只调朝向和 H 一样好。</b>“只调朝向”的画面质量和 H 相同，位置完全没动。它的相机误差为零是设计决定的，不算结果。</li>
+  <li><b>反过来也一样。</b>位置不准时，“只调朝向”会转动相机来弥补（朝向误差从 0.49° 变成 3.30°）。</li>
+  <li><b>整体放慢没有用。</b>L 在朝向不准时只有 14.525 dB，位置不准时还剩 4.47 cm 的误差。</li>
+</ul>
+<figure class="wide"><img src="assets/figures/wp4v2_curves.jpg" width="1700" height="977" alt="H、L、S、D、只调朝向和只调位置在训练过程中的画面质量和相机误差"><figcaption>这些训练在过程中的变化（书桌，各一次，在训练的 0、10、30、60 和 100 % 时测量）。上面一行：每个相机都转偏；下面一行：每个相机都挪偏。各列：共用摆放（P01）和按邻居摆放（P11）的画面质量、相机误差（ATE）、朝向误差，以及相机移动了多远。大部分变化发生在训练的前十分之一。</figcaption></figure>
+
+<h3>几何检查</h3>
+<p>这个检查是这样工作的：软件在两张拍摄时间相近的训练照片里找到同一个点，比如一本书的角。给定两台相机，一张照片里看到的点，在另一张照片里必须落在某一条线上。它离这条线越远，说明两台相机越对不上，检查就把它们往一致的方向推一点。它只用照片，从不用真实的相机位置，并且在训练进行到 30 % 后关掉。</p>
+<figure class="wide"><img src="assets/figures/wp4v2_epipolar.jpg" width="1500" height="1317" alt="两张书桌照片里的对应点和它们的线，校正前后"><figcaption>来自每个相机都转偏的那次训练（HE）的一对书桌照片。a、b：八个对应点和它们的线，分别用输入的相机（点线）、训练到 30 % 时的相机（虚线）和最后的相机（实线）画出；最后这些线穿过了对应点。c：三个时刻每个点到它的线的距离，单位是像素（纵轴每一格是下一格的十倍）。d：最终地图在第一张照片上的距离误差。</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>书桌，每个相机都转偏，一次训练</th><th class="n">画面质量的变化，按邻居摆放</th><th class="n">相机误差的变化</th></tr></thead>
+<tbody>
+<tr><td>H → HE</td><td class="n">+0.700 dB</td><td class="n">−0.621 cm</td></tr>
+<tr><td>L → LE</td><td class="n">−0.434 dB</td><td class="n">+0.037 cm</td></tr>
+<tr><td>S → SE</td><td class="n">+0.145 dB</td><td class="n">−0.029 cm</td></tr>
+<tr><td>D → DE</td><td class="n">+1.022 dB</td><td class="n">−0.743 cm</td></tr>
+</tbody></table></div>
+<p class="cap">每个相机都转偏时，点到线的平均距离从 55.1 降到 6.6 像素（HE）。在另外四种输入上，无论哪种建图方式，检查对相机误差的改变都不到 0.06 cm。它让训练时间多了 2.1 到 2.9 %。</p>
+
+<h3>几何检查：被选中，然后未通过确认</h3>
+<p>初选里只有 HE 通过了全部保护规则。D 和 DE 在位置不准时把本来对的位置挪得稍多了一点（相机误差比 H 多 +0.231 和 +0.222 cm，限度是 +0.2 cm）；L、LE、S 和 SE 在位置不准时画面损失太多。</p>
+<!--CHART-WP4V2-->
+<p>在初选里（书桌场景，一次训练），给补救方法加上这个检查后，朝向不准时的相机误差降低了 0.621 cm，画面提升了 0.700 dB。它是唯一通过全部保护规则的变体，所以规则选中了它。要通过确认，它必须在 4 组新的情况（两个场景，各两次新的训练）里，每组都把这个误差降低至少 0.2 cm。它在 2 组里做到了（降低 0.314 和 0.557 cm），另外 2 组没有做到（降低 0.023 cm，以及升高 0.010 cm）。在位置不准和亮度变化的情况下，4 组都在限度之内。训练时间多花 9.0 %（书桌）和 8.8 %（办公室）。</p>
+<div class="tbl"><table>
+<thead><tr><th>HE − H</th><th class="n">相机误差，朝向不准（要求 ≤ −0.2 cm）</th><th class="n">相机误差，位置不准（要求 ≤ +0.2 cm）</th><th class="n">画面质量，亮度变化（要求 ≥ −0.2 dB）</th><th>通过</th></tr></thead>
+<tbody>
+<tr><td>书桌，新训练 A</td><td class="n">−0.314 cm</td><td class="n">−0.008 cm</td><td class="n">−0.012 dB</td><td>是</td></tr>
+<tr><td>书桌，新训练 B</td><td class="n">−0.023 cm</td><td class="n">+0.007 cm</td><td class="n">+0.001 dB</td><td>否</td></tr>
+<tr><td>办公室，新训练 A</td><td class="n">+0.010 cm</td><td class="n">−0.357 cm</td><td class="n">−0.013 dB</td><td>否</td></tr>
+<tr><td>办公室，新训练 B</td><td class="n">−0.557 cm</td><td class="n">−0.196 cm</td><td class="n">+0.497 dB</td><td>是</td></tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead><tr><th>每个相机都转偏，位置正确</th><th class="n">朝向误差：输入 → H / HE</th><th class="n">相机误差：H / HE</th><th class="n">相机移动：H / HE</th></tr></thead>
+<tbody>
+<tr><td>书桌，新训练 A</td><td class="n">6.92° → 3.07° / 2.72°</td><td class="n">5.84 / 5.52 cm</td><td class="n">6.01 / 5.88 cm</td></tr>
+<tr><td>书桌，新训练 B</td><td class="n">6.64° → 2.48° / 2.33°</td><td class="n">4.60 / 4.58 cm</td><td class="n">5.02 / 5.03 cm</td></tr>
+<tr><td>办公室，新训练 A</td><td class="n">4.11° → 1.40° / 1.42°</td><td class="n">4.27 / 4.28 cm</td><td class="n">4.97 / 4.99 cm</td></tr>
+<tr><td>办公室，新训练 B</td><td class="n">4.22° → 1.39° / 1.35°</td><td class="n">5.07 / 4.51 cm</td><td class="n">5.22 / 4.95 cm</td></tr>
+</tbody></table></div>
+<p class="cap">四组里的相机一开始都在完全正确的位置上。H 和 HE 都把朝向修回了很大一部分，也都把相机从本来正确的位置挪开了大约 5 cm。检查只把这个距离减少了一点，而且不是每组都减少。</p>
+<div class="tbl"><table>
+<thead><tr><th>每张地图的训练时间（各 12 张）</th><th class="n">H</th><th class="n">HE</th><th class="n">多出</th></tr></thead>
+<tbody>
+<tr><td>书桌</td><td class="n">555.3 s</td><td class="n">596.0 s</td><td class="n">+9.0 %</td></tr>
+<tr><td>办公室</td><td class="n">544.4 s</td><td class="n">582.4 s</td><td class="n">+8.8 %</td></tr>
+</tbody></table></div>
+<p class="cap">多出的代价包括寻找对应点，每个场景只需做一次，大约 9 到 10 秒。多出 20 % 以上的方法会被算作代价高。</p>
+<p>所以这个检查<b>未通过确认</b>，按事先定好的规则，这一轮以负结果结束。初选只基于一次训练，而同一设置的两次训练之间的差别，和要求的 0.2 cm 差不多大。留出照片里封存的后一半，在最后只打了一次分，只作报告；它不改变任何结论，也没有用来重新挑选。在这些照片上，朝向不准时 HE − H 在四组里分别是 +0.563、+0.436、−0.177 和 +0.101 dB（书桌 A、书桌 B、办公室 A、办公室 B）。</p>
+</section>
+
+<section id="zh-wp4r3" data-key="wp4r3" data-short="WP4 第三轮概要">
+<h2>第三轮：直接从给定的相机位置画地图</h2>
+<dl class="brief">
+  <dt>目标</dt><dd>按机器人实际使用地图的方式来打分：每张照片都直接从给定的相机位置画出来，事后不再和真实的相机路线对齐。再看在交出地图之前做哪些校正有帮助。</dd>
+  <dt>做法</dt><dd>在两个真实场景里做了三个实验，每个选择都只用留出照片的前一半，规则事先定好。第一，用这种方式给第二轮的 72 张地图重新打分，分别不加和加上一个整张地图的挪动，这个挪动只根据给定的相机位置算出来。第二，在四种输入上比较三种建图方式：保持给定的相机；第一、二轮的补救方法，边建图边调整相机；以及一种新方式：先根据照片和深度读数把相机路线纠正好，再让相机保持不动来建图（84 次训练）。第三，把第一个相机放在正确的位置和朝向上并锁住（48 次训练）。</dd>
+  <dt>结果</dt><dd>旧地图整体偏了一点，大约 1.4 到 3.2 cm；不用真实路线把它挪回去，在干净输入上找回了大约 2 dB。先纠偏再建图，在四种输入上都胜过补救方法；输入有误时，也胜过保持给定的相机；但输入本来正确时，它反而更差。给补救方法也补上整体挪回之后，它和“先纠偏”的差距大多消失了：只有相机朝向不准时，“先纠偏”仍然明显更好。锁住第一个相机只让画面稍好一点，没能阻止整张地图偏移。</dd>
+  <dt>含义</dt><dd>如果地图要直接从给定的相机位置使用，整张地图偏几厘米就已经明显损失质量。输入有误时，建图前先纠正相机路线是更可靠的选择，但输入本来正确时就不该这样做。没有外部参照时，地图只能被带回它自己输入的坐标。计划中的网络阶段没有被触发，这个问题仍然没有答案。</dd>
+</dl>
+</section>
+
+<section id="zh-wp4r3res" data-key="wp4r3res" data-short="第三轮的结果">
+<h2>第三轮：得到了什么</h2>
+<h3>为什么直接从给定位置画</h3>
+<p>第一、二轮在给留出照片打分之前，都借助真实的相机路线先把它摆好：要么和真实路线对齐，要么按邻居的校正量移动。这样会掩盖一种误差：整张地图可能偏了一点。机器人以后想从某个位置看地图时，手里没有真实路线可以对齐。所以第三轮打分时，每张留出照片都直接从它给定的相机位置画出来，亮度取中性值。只有当两个场景里的每次训练方向都一致，并且每个场景的典型值至少 0.3 dB（或 0.3 cm）时，一个差别才算明确。</p>
+<div class="tbl"><table>
+<thead><tr><th>名称</th><th>地图怎么建</th></tr></thead>
+<tbody>
+<tr><td><b>保持给定的相机</b></td><td>相机完全保持给定的样子，误差也保留。</td></tr>
+<tr><td><b>边建边修</b></td><td>第一、二轮的补救方法：软件在建图时顺便调整每个相机。</td></tr>
+<tr><td><b>先纠偏，再建图</b></td><td>建图之前，软件先在相邻照片之间找对应点，用深度读数推算相机怎么移动，把整条相机路线纠正好；然后让这些相机保持不动来建图。</td></tr>
+<tr><td><b>边建边修，再整体挪回</b></td><td>“边建边修”得到的地图，事后整体挪回到给定的相机位置上。这是主实验之后补充的比较，只作报告。</td></tr>
+</tbody></table></div>
+<p>输入有四种：干净；每个相机都转错方向（朝向不准）；每个相机都挪了位置（位置不准）；以及两种误差同时出现但小一些。每个设置在每个场景里训练三次。</p>
+
+<h3>旧地图整体偏了一点</h3>
+<p>首先，不做新的训练，把第二轮的 72 张地图直接从给定位置画出来重新打分。对每张地图，软件比较它的相机最后停在哪里、原来给定在哪里，据此算出整张地图的一个挪动（加一个转动）。这一步从来没有用到真实的相机路线。结果发现这些地图整体偏了大约 1.4 到 3.2 cm，即使是干净输入也偏了 1.4 到 1.7 cm。把它们挪回去，干净输入在两个场景里都找回了大约 2 dB（+2.15 和 +2.11 dB），朝向或位置不准时找回 0.4 到 3.6 dB。局限是：如果给定的位置本身就错了，挪动只能把地图带回这些错误的位置。比如路线被拉长时，它比按真实路线对齐的分数最多还低 2.1 dB。</p>
+
+<h3>先纠偏，再建图</h3>
+<!--CHART-WP4V3-->
+<ul>
+  <li><b>和补救方法比：</b>“先纠偏”在四种输入上都更好，高 1.5 到 3.5 dB（每个场景的典型值）。</li>
+  <li><b>和保持给定的相机比：</b>只要输入有误，它就更好，高 0.9 到 4.1 dB。</li>
+  <li><b>干净输入时它更差：</b>比保持相机低 3.1 dB（书桌）和 2.6 dB（办公室）。那里给定的相机完全正确，而纠正后的路线离它们有 2.4 cm（书桌）和 1.8 cm（办公室）。</li>
+  <li><b>纠正后的路线几乎不受输入影响：</b>不管哪种输入，它离真实路线都是 1.8 到 2.6 cm，因为它来自照片和深度读数，给定的相机只是一个很弱的参考。它没有办法发现自己回到了走过的地方，所以没有减小慢慢累积的漂移。</li>
+  <li><b>代价：</b>每张地图建之前多算大约 68 s；训练本身并没有变慢。</li>
+</ul>
+
+<h3>更公平的比较：补救方法加上整体挪回</h3>
+<p>“先纠偏”最后得到的相机路线和它的输入是吻合的，而补救方法的地图可能整体偏移，就像旧地图那样。所以在主实验之后、最终检查之前，项目负责人批准了一个额外的比较，只作报告：把补救方法的地图整体挪回去，挪法和第一个实验相同。挪回去让补救方法提高了 0.9 到 3.1 dB。和“先纠偏”相比：</p>
+<ul>
+  <li>朝向不准时，补救方法仍然明显更差（书桌 −2.4 dB，办公室 −1.5 dB）；</li>
+  <li>干净输入时，它在留出照片的前一半上更好（+0.9 和 +0.6 dB），但在封存的后一半上差别小到不算数；</li>
+  <li>位置不准，以及两种误差同时出现时，没有明确的胜者：各次训练的方向并不一致。</li>
+</ul>
+<p>所以“先纠偏胜过补救方法”这个结果按测量的方式成立，但差距里很大一部分是整张地图的偏移，事后不用真实路线也能挪回来。这个比较是对主结果的限定，不是推翻。</p>
+
+<h3>锁住第一个相机</h3>
+<p>这里补救方法运行时，第一个相机放在正确的位置和朝向上并锁住。画面稍好一点，+0.2 到 +0.5 dB（干净输入和朝向不准时明确），但其他照片的相机路线没有稳定地变好，相邻两步之间的相机误差也没有下降。每次运行里，不管锁没锁，其他相机都一起偏移了 1.2 到 4.2 cm，而且大多朝同一个方向。所以锁住只是固定了地图坐标的起点，并不能让路线的其余部分留在原位。</p>
+
+<h3>网络阶段没有被触发</h3>
+<p>计划里还有一步：训练一个小网络，用来校正其他录像里的相机。按照这一轮拿到任何数据之前就定好的规则，只有当“先纠偏”在输入有误时表现出明显不足，才会跑这一步。它只在干净输入上不如别的方法，所以这一步没有跑，共享网络有没有帮助仍然不知道。</p>
+
+<h3>最终检查和局限</h3>
+<p>留出照片里封存的后一半，在所有决定之后只打了一次分，只作报告。在前一半上明确的 52 个比较，方向全部保持；4 个变弱，没有结论改变。局限：两个场景，每个设置训练三次，而同一设置的两次训练最多相差 0.263 dB，和 0.3 dB 的门槛很接近。“先纠偏”不能闭合回环。没有外部参照时，地图只能被带回输入的坐标。这一轮所有 GPU 工作一共用了 20.58 小时。</p>
+</section>
+
+<div class="part-title"><span>怎么看这些结果</span></div>
+<section id="zh-meaning" data-key="meaning" data-short="说明什么">
+<h2>这些结果说明什么</h2>
+<div class="key"><span class="label">如果你在做机器人</span>
+<p>先把力气花在弄准相机的位置上。像我们这样的房间，朝向误差最好远小于半度，位置误差小于半厘米。做不到的话，就让建图软件自己校正相机位置和亮度：在我们的测试里，每张照片只多几个数，就找回了大部分损失的质量。轻微的运动模糊不用太担心。</p></div>
+<div class="key"><span class="label">如果要选补救方法</span>
+<p>这个轻量的补救方法可以一直开着：它没有伤害用好数据建的地图。但它不是万能的。朝向错得太多、照片噪点多、照片太少，都需要别的办法；如果地图必须和真实建筑的布局对得上，还需要另外校正相机路线。另外，地图看起来对，不能证明相机也对：第二轮里，为了弥补朝向误差，补救方法把本来位置正确的相机移动了几厘米；一个更谨慎的变体也没有通过确认。第三轮补充了一点：地图将来怎么用很重要。如果直接从给定的相机位置画，整张地图偏几厘米就已经损失大约 2 dB。这时，对有误的输入，建图前先纠正相机路线更稳妥；但对本来正确的输入，这样做会损失质量。</p></div>
+<div class="key"><span class="label">如果在看别人的结果</span>
+<p>在一类场景里测出的容忍度，不能直接套到另一类场景：我们测到的就差了大约十倍。画面好看还不够：WP1 已经看到，两张地图可以看起来一样，距离却对不上。另外，打分方式本身就可能决定一个方法看起来是有用还是有害，WP2 和 WP4 里的相机校正就是例子。</p></div>
+</section>
+
+<section id="zh-caveats" data-key="caveats" data-short="还不能下的结论">
+<h2>还不能下的结论</h2>
+<ul>
+  <li><b>原因。</b>我们测的是会发生什么，没有测为什么。真实场景和生成的场景同时有很多不同。</li>
+  <li><b>别的地方也一样。</b>目前只有四个室内场景、一种软件，补救方法也只在两个真实场景里测过。更大的空间或者室外，情况可能不同。</li>
+  <li><b>测试范围之外。</b>WP4 只测了 WP2 失败点附近的强度。误差更大时补救方法会怎样，还不知道。</li>
+  <li><b>精确到最后一位。</b>大多数设置只跑了两次，界限是在测过的档位之间估算的，看个大概就好。</li>
+  <li><b>最终检查。</b>这份报告里的所有数字都来自留出照片的前一半。封存的后一半只在最后用一次，只作报告：WP4 第二轮和第三轮都在所有决定之后这样做了，没有改变任何结论。</li>
+  <li><b>模糊没有害处。</b>真实录像本来就带一点模糊，再加模糊的影响可能被盖住了。</li>
+</ul>
+<p>结果经过了自动检查，也由另一个 AI 模型复核过。WP2 还有一项没有了结，是生成房间那部分的一个检查脚本；WP4 还剩两处小的措辞问题。没有结果因此需要修改。WP4 第二轮的审计通过了。WP4 第三轮的审计以警告结束：还有三点留待决定（一个路线指标的汇总没有算、第一个实验的判定标签没有算、一份步骤报告的措辞），没有数字因此改变。</p>
+</section>
+
+<section id="zh-next" data-key="next" data-short="接下来">
+<h2>接下来</h2>
+<div class="flow">
+  <div><b>WP4 后续</b>在第一轮差距很小、又决定结论的地方补第三次训练；测更强的误差，或者在补救方法不够的地方换别的校正方式；可能再测几种误差同时出现。</div>
+  <div><b>最终检查</b>方法和规则都定下之后，对封存的照片只评一次。</div>
+  <div><b>WP3</b>从示例图入手，看地图是怎么垮掉的、为什么会垮。</div>
+</div>
+</section>
+
+<footer>
+<p>场景："办公室"和"书桌"是 TUM RGB-D 数据集（Sturm et al., 2012）的 <i>fr3/long_office_household</i> 和 <i>fr1/desk</i>；电脑生成的房间是 Replica 数据集（Straub et al., 2019）的 <i>room0</i> 和 <i>office0</i>。软件：Nerfstudio 中的 3D Gaussian Splatting（Kerbl et al., 2023）。所有数字都来自我们自己的训练，在验证照片上测得。WP4 的 PSNR 是用相邻照片的校正量摆放每张留出照片后测的；WP1 和 WP2 是从真实相机位置测的。WP4 第二轮还用整条相机路线共用一个摆放的方式打分，并把相机误差定义为：两条路线对齐之后，估计的相机位置和真实位置之间的典型距离（均方根）。WP4 第三轮则把每张留出照片直接从给定的相机位置画出来，不做摆放或对齐，亮度取中性值。</p>
+</footer>
+</article>

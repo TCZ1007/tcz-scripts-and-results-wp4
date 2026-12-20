@@ -1,0 +1,1381 @@
+{
+  "run": "trn_0p841cm_d1",
+  "method": "splatfacto",
+  "host": "forge",
+  "cwd": "/home/ryan/ws/vamr/wp2",
+  "extra_train_args": [],
+  "start_epoch": 1796122420.852371,
+  "start_iso": "2026-12-01T11:53:40+0100",
+  "nvidia_smi_sample_ms": 500,
+  "extra_parsed": {},
+  "condition_info": {
+    "family": "trn",
+    "level": 0.841,
+    "draw": 1,
+    "init": false,
+    "unit": "cm"
+  },
+  "planned_train_cmd": [
+    "ns-train",
+    "splatfacto",
+    "--vis",
+    "tensorboard",
+    "--output-dir",
+    "outputs",
+    "--experiment-name",
+    "trn_0p841cm_d1",
+    "--timestamp",
+    "run",
+    "nerfstudio-data",
+    "--data",
+    "data/conditions/trn_0p841cm_d1",
+    "--depth-unit-scale-factor",
+    "0.0002",
+    "--downscale-factor",
+    "1",
+    "--orientation-method",
+    "none",
+    "--center-method",
+    "none",
+    "--auto-scale-poses",
+    "False",
+    "--scale-factor",
+    "0.3719864320820986"
+  ],
+  "env": {
+    "conda_env": "nerfstudio_wp2",
+    "conda_prefix": "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+    "torch_extensions_dir": "/home/ryan/ws/vamr/wp2/.torch_extensions",
+    "pip_freeze_md5": "a69304e782dbe152ad55f2bcf5656014",
+    "pip_freeze_sha256": "e4b73a31d7bc331a2c0ab49f5f3a5ad1779b03b75786c4a6d3fe1346afb74d58",
+    "conda_explicit_sha256": "c3723b153c24931e630dc18590aac9b427c0e52a507c4608f67b5d3440beff34",
+    "plugin_installed": false,
+    "pip_extra_lines_vs_lock": [],
+    "pip_missing_lines_vs_lock": [],
+    "pip_ok_for_method": true,
+    "conda_matches_lock": true
+  },
+  "versions": {
+    "nerfstudio": "1.1.5",
+    "gsplat": "1.4.0",
+    "torch": "2.1.2+cu118",
+    "numpy": "1.24.4",
+    "opencv-python": "5.1.0.95",
+    "Pillow": "10.4.0"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "uuid": "GPU-cd1ab901-326b-5862-38b4-2dcc87746dc1",
+    "total_MiB": 16380,
+    "idle_used_MiB": 81,
+    "driver": "580.178.04",
+    "n_gpus": 1,
+    "compute_apps": ""
+  },
+  "data_manifest_summary": {
+    "files_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "n_files": 5098,
+    "download_date": "2026-11-24"
+  },
+  "condition_manifest": {
+    "run": "trn_0p841cm_d1",
+    "family": "trn",
+    "level": 0.841,
+    "unit": "cm",
+    "draw": 1,
+    "seed": 20461202,
+    "seed_rule": "20261201 + 100000*f + draw, f = 1 rot / 2 trn; zero family: no generator (-1)",
+    "sigma_per_axis": 0.4855515763884753,
+    "sigma_per_axis_unit": "cm",
+    "init_from_perturbed": false,
+    "noise_definition": "plan \u00a72: rot R'=R Exp(r) (OpenCV camera frame), C'=C; trn C'=C+t (world, m), R'=R; vec = (level_SI/sqrt3) z, z = default_rng(seed).standard_normal((217,3))",
+    "noise_override": null,
+    "normalization": {
+      "T_B0": [
+        [
+          0.9911213517189026,
+          -0.0056785764172673225,
+          0.1328391432762146,
+          0.38151514530181885
+        ],
+        [
+          -0.0056785764172673225,
+          0.9963681101799011,
+          0.08496072888374329,
+          -0.5188150405883789
+        ],
+        [
+          -0.1328391432762146,
+          -0.08496072888374329,
+          0.9874894618988037,
+          -1.485184907913208
+        ]
+      ],
+      "scale": 0.3719864320820986,
+      "source": "/home/ryan/ws/vamr/wp1/logs/train/B0_A/dataparser_transforms.json",
+      "dp_options": [
+        "--orientation-method",
+        "none",
+        "--center-method",
+        "none",
+        "--auto-scale-poses",
+        "False",
+        "--scale-factor",
+        "0.3719864320820986"
+      ]
+    },
+    "sha256": {
+      "transforms.json": "3cb03d90f74dcdb9e73f66005164193f4952be8542ebbfe4fba244edb18b88b8",
+      "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+      "noise.npz": "a08f0dd8e2f7f1c195986f4b80f196ed1c49af99d2889d1df04a394316d4ab26",
+      "noise_stats.json": "dcbf8fb945428bf1df4b977eed04afa9cb18772492b0ef8fb878623a6ce90384"
+    },
+    "generator_sha256": {
+      "10_make_condition.py": "5ad270c86902de452fabfc8ac6f48352f803d60d45bd3ee410a2c32f78a96d92",
+      "wp2_noise.py": "be19d9af1880a0e381beefa1ca053a9b9f6e06e4269a91fa6a3d7024a5d57fb6",
+      "tum_lib.py": "b50adf5cc8cc94817b0339aabcb38feba9e7fa40ea69e8f4201d13ccdbf56209"
+    },
+    "inputs_sha256": {
+      "wp1_transforms": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+      "wp1_ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+      "b0_dataparser_transforms": "719cca06437798b1a64afbd3684604f6fe2049fd12171fffed895ed389214158",
+      "convert_manifest": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186"
+    },
+    "symlinks": {
+      "rgb": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+      "depth": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth"
+    },
+    "pointcloud": null,
+    "n_points": 300000,
+    "created": "2026-12-01T11:53:35+0100",
+    "wall_s": 1.75
+  },
+  "snapshot_pre": {
+    "epoch": 1796122422.086205,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "wp1_derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "condition": {
+      "entries": {
+        "CONDITION_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "init_points.ply": "file",
+        "noise.npz": "file",
+        "noise_stats.json": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONDITION_MANIFEST.json": "40a90439c10114c4f4a5dc138db4217f59a5d4389b3f8608ee6465625300c864",
+        "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+        "noise.npz": "a08f0dd8e2f7f1c195986f4b80f196ed1c49af99d2889d1df04a394316d4ab26",
+        "noise_stats.json": "dcbf8fb945428bf1df4b977eed04afa9cb18772492b0ef8fb878623a6ce90384",
+        "transforms.json": "3cb03d90f74dcdb9e73f66005164193f4952be8542ebbfe4fba244edb18b88b8"
+      }
+    },
+    "wp1_witness": {
+      "root": "/home/ryan/ws/vamr/wp1",
+      "sha256": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "n_entries": 7508,
+      "expected": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "equal": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp2/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+      "mtime_ns": 1796083380066226010
+    }
+  },
+  "p_condition_ok": true,
+  "p_dataparser_ok": true,
+  "preflight_errors": [],
+  "preflight_ok": true,
+  "snapshot_post": {
+    "epoch": 1796123001.428266,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "wp1_derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "condition": {
+      "entries": {
+        "CONDITION_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "init_points.ply": "file",
+        "noise.npz": "file",
+        "noise_stats.json": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONDITION_MANIFEST.json": "40a90439c10114c4f4a5dc138db4217f59a5d4389b3f8608ee6465625300c864",
+        "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+        "noise.npz": "a08f0dd8e2f7f1c195986f4b80f196ed1c49af99d2889d1df04a394316d4ab26",
+        "noise_stats.json": "dcbf8fb945428bf1df4b977eed04afa9cb18772492b0ef8fb878623a6ce90384",
+        "transforms.json": "3cb03d90f74dcdb9e73f66005164193f4952be8542ebbfe4fba244edb18b88b8"
+      }
+    },
+    "wp1_witness": {
+      "root": "/home/ryan/ws/vamr/wp1",
+      "sha256": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "n_entries": 7508,
+      "expected": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "equal": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp2/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+      "mtime_ns": 1796083380066226010
+    }
+  },
+  "stages": {
+    "train": {
+      "start_epoch": 1796122425.345552,
+      "end_epoch": 1796122934.3969388,
+      "wall_s": 509.05,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "ns_eval": {
+      "start_epoch": 1796122934.415649,
+      "end_epoch": 1796122945.1790092,
+      "wall_s": 10.76,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "render": {
+      "start_epoch": 1796122945.1977844,
+      "end_epoch": 1796122958.5250049,
+      "wall_s": 13.33,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "metrics": {
+      "start_epoch": 1796122958.5435593,
+      "end_epoch": 1796122996.344004,
+      "wall_s": 37.8,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "depth_metrics": {
+      "start_epoch": 1796122996.3626082,
+      "end_epoch": 1796122997.062418,
+      "wall_s": 0.7,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "fixed_views": {
+      "start_epoch": 1796122997.081166,
+      "end_epoch": 1796122997.5394127,
+      "wall_s": 0.46,
+      "exit_code": 0,
+      "tee_exit": 0
+    }
+  },
+  "torch_mem": {
+    "train": {
+      "entry": "ns-train",
+      "module": "nerfstudio.scripts.train",
+      "argv": [
+        "ns-train",
+        "splatfacto",
+        "--vis",
+        "tensorboard",
+        "--output-dir",
+        "outputs",
+        "--experiment-name",
+        "trn_0p841cm_d1",
+        "--timestamp",
+        "run",
+        "nerfstudio-data",
+        "--data",
+        "data/conditions/trn_0p841cm_d1",
+        "--depth-unit-scale-factor",
+        "0.0002",
+        "--downscale-factor",
+        "1",
+        "--orientation-method",
+        "none",
+        "--center-method",
+        "none",
+        "--auto-scale-poses",
+        "False",
+        "--scale-factor",
+        "0.3719864320820986"
+      ],
+      "cwd": "/home/ryan/ws/vamr/wp2",
+      "start_epoch": 1796122425.4392476,
+      "end_epoch": 1796122933.652778,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 1014889472,
+        "max_memory_reserved_bytes": 1314914304,
+        "memory_allocated_at_exit_bytes": 128901120,
+        "memory_reserved_at_exit_bytes": 1080033280,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 967.9,
+        "max_memory_reserved_MiB": 1254.0
+      }
+    },
+    "ns_eval": {
+      "entry": "ns-eval",
+      "module": "nerfstudio.scripts.eval",
+      "argv": [
+        "ns-eval",
+        "--load-config",
+        "outputs/trn_0p841cm_d1/splatfacto/run/config.yml",
+        "--output-path",
+        "logs/train/trn_0p841cm_d1/ns_eval.json"
+      ],
+      "cwd": "/home/ryan/ws/vamr/wp2",
+      "start_epoch": 1796122934.509451,
+      "end_epoch": 1796122944.455009,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 243074560,
+        "max_memory_reserved_bytes": 276824064,
+        "memory_allocated_at_exit_bytes": 18760704,
+        "memory_reserved_at_exit_bytes": 276824064,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 231.8,
+        "max_memory_reserved_MiB": 264.0
+      }
+    }
+  },
+  "expected_iterations": 30000,
+  "snapshot_post_errors": [],
+  "snapshot_pre_post_diff": [],
+  "nerfstudio_run_dir": "outputs/trn_0p841cm_d1/splatfacto/run",
+  "config_key_fields": {
+    "method_name": "splatfacto",
+    "experiment_name": "trn_0p841cm_d1",
+    "timestamp": "run",
+    "output_dir": "outputs",
+    "vis": "tensorboard",
+    "seed": 42,
+    "max_num_iterations": 30000,
+    "mixed_precision": false,
+    "steps_per_eval_all_images": 1000,
+    "steps_per_eval_image": 100,
+    "steps_per_save": 2000,
+    "save_only_latest_checkpoint": true,
+    "dataparser": "NerfstudioDataParserConfig",
+    "data": "data/conditions/trn_0p841cm_d1",
+    "datamanager_data": null,
+    "downscale_factor": 1,
+    "depth_unit_scale_factor": 0.0002,
+    "eval_mode": "fraction",
+    "load_3D_points": true,
+    "scale_factor": 0.3719864320820986,
+    "auto_scale_poses": false,
+    "orientation_method": "none",
+    "center_method": "none",
+    "cache_images": "gpu",
+    "cache_images_type": "uint8",
+    "camera_optimizer_mode": "off",
+    "background_color": "random",
+    "output_depth_during_training": false,
+    "model_class": "SplatfactoModelConfig",
+    "datamanager_target": "<class 'nerfstudio.data.datamanagers.full_images_datamanager.FullImageDatamanager'>",
+    "steps_per_log": 10,
+    "max_buffer_size": 20
+  },
+  "config_mismatches": {},
+  "c06_config_diff_vs_b0": {
+    "diff_keys": [
+      "experiment_name",
+      "pipeline.datamanager.dataparser.auto_scale_poses",
+      "pipeline.datamanager.dataparser.center_method",
+      "pipeline.datamanager.dataparser.data",
+      "pipeline.datamanager.dataparser.orientation_method",
+      "pipeline.datamanager.dataparser.scale_factor"
+    ],
+    "disallowed": [],
+    "ok": true,
+    "values": {
+      "experiment_name": [
+        "'B0_A'",
+        "'trn_0p841cm_d1'"
+      ],
+      "pipeline.datamanager.dataparser.auto_scale_poses": [
+        "True",
+        "False"
+      ],
+      "pipeline.datamanager.dataparser.center_method": [
+        "'poses'",
+        "'none'"
+      ],
+      "pipeline.datamanager.dataparser.data": [
+        "data/tum_ns/fr3_long_office_household_s10",
+        "data/conditions/trn_0p841cm_d1"
+      ],
+      "pipeline.datamanager.dataparser.orientation_method": [
+        "'up'",
+        "'none'"
+      ],
+      "pipeline.datamanager.dataparser.scale_factor": [
+        "1.0",
+        "0.3719864320820986"
+      ]
+    }
+  },
+  "c06_dataparser_transforms": {
+    "scale": 0.3719864320820986,
+    "scale_b0": 0.3719864320820986,
+    "max_abs_transform_diff_vs_b0": 0.0
+  },
+  "ply_used": {
+    "path": "/home/ryan/ws/vamr/wp2/data/conditions/trn_0p841cm_d1/init_points.ply",
+    "sha256": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+    "manifest": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc"
+  },
+  "checkpoints": [
+    "splatfacto/run/nerfstudio_models/step-000029999.ckpt"
+  ],
+  "checkpoint": {
+    "path": "outputs/trn_0p841cm_d1/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "step": 29999,
+    "means_key": [
+      "_model.gauss_params.means"
+    ],
+    "n_gaussians": 222815,
+    "bytes": 167654098,
+    "nonfinite_param_keys": []
+  },
+  "final_checkpoint_valid": true,
+  "tensorboard_event_files": [
+    {
+      "path": "outputs/trn_0p841cm_d1/splatfacto/run/events.out.tfevents.1796122431.forge.63710.0",
+      "bytes": 229728790
+    }
+  ],
+  "tensorboard_scalar_tags": [
+    "ETA (time)",
+    "Eval Images Metrics Dict (all images)/fps",
+    "Eval Images Metrics Dict (all images)/lpips",
+    "Eval Images Metrics Dict (all images)/num_rays_per_sec",
+    "Eval Images Metrics Dict (all images)/psnr",
+    "Eval Images Metrics Dict (all images)/ssim",
+    "Eval Images Metrics/lpips",
+    "Eval Images Metrics/num_rays",
+    "Eval Images Metrics/psnr",
+    "Eval Images Metrics/ssim",
+    "GPU Memory (MB)",
+    "Test Rays / Sec",
+    "Train Iter (time)",
+    "Train Loss",
+    "Train Loss Dict/main_loss",
+    "Train Loss Dict/scale_reg",
+    "Train Metrics Dict/gaussian_count",
+    "Train Metrics Dict/psnr",
+    "Train Rays / Sec",
+    "Train Total (time)",
+    "learning_rate/means"
+  ],
+  "tb_field_checks": {
+    "loss": true,
+    "main_loss": true,
+    "gaussian_count": true,
+    "iter_time": true,
+    "eval_all": true,
+    "train_total_time": true,
+    "n_eval_all_expected": 29
+  },
+  "tensorboard": {
+    "n_loss_points": 3000,
+    "eval_image_steps_ok": true,
+    "iter_time_running_mean_sum_s": 411.126179035753,
+    "iter_time_recovered_sum_s": 400.3577854856849,
+    "iter_time_recovered_min_s": 0.006041411310434341,
+    "iter_time_note": "TB 'Train Iter (time)' is a running mean over max_buffer_size=20 steps; recovered_sum inverts it (writer.put_time). Wall-clock of train_iteration() incl. callbacks, no CUDA sync.",
+    "train_total_time_s": 501.9355773925781,
+    "train_total_time_note": "'Train Total (time)' = whole training loop incl. in-loop evals/saves (logged at step=max_iter)",
+    "eval_all_images": [
+      [
+        1000,
+        {
+          "psnr": 19.049049377441406,
+          "ssim": 0.6952567100524902,
+          "lpips": 0.42886799573898315,
+          "fps": 170.42649841308594,
+          "num_rays_per_sec": 52355016.0
+        }
+      ],
+      [
+        2000,
+        {
+          "psnr": 19.69676971435547,
+          "ssim": 0.7034339308738708,
+          "lpips": 0.38114792108535767,
+          "fps": 165.48760986328125,
+          "num_rays_per_sec": 50837800.0
+        }
+      ],
+      [
+        3000,
+        {
+          "psnr": 17.920583724975586,
+          "ssim": 0.6365718841552734,
+          "lpips": 0.5055990815162659,
+          "fps": 150.69125366210938,
+          "num_rays_per_sec": 46292356.0
+        }
+      ],
+      [
+        4000,
+        {
+          "psnr": 20.91802406311035,
+          "ssim": 0.7445970177650452,
+          "lpips": 0.3068392276763916,
+          "fps": 159.39842224121094,
+          "num_rays_per_sec": 48967192.0
+        }
+      ],
+      [
+        5000,
+        {
+          "psnr": 21.433332443237305,
+          "ssim": 0.7550325393676758,
+          "lpips": 0.2875131666660309,
+          "fps": 159.8330078125,
+          "num_rays_per_sec": 49100692.0
+        }
+      ],
+      [
+        6000,
+        {
+          "psnr": 19.050987243652344,
+          "ssim": 0.6703744530677795,
+          "lpips": 0.43311625719070435,
+          "fps": 146.2667999267578,
+          "num_rays_per_sec": 44933160.0
+        }
+      ],
+      [
+        7000,
+        {
+          "psnr": 21.800579071044922,
+          "ssim": 0.7637509703636169,
+          "lpips": 0.27370181679725647,
+          "fps": 161.18917846679688,
+          "num_rays_per_sec": 49517312.0
+        }
+      ],
+      [
+        8000,
+        {
+          "psnr": 21.805395126342773,
+          "ssim": 0.7632064819335938,
+          "lpips": 0.2681448459625244,
+          "fps": 161.92086791992188,
+          "num_rays_per_sec": 49742088.0
+        }
+      ],
+      [
+        9000,
+        {
+          "psnr": 19.547771453857422,
+          "ssim": 0.6858658790588379,
+          "lpips": 0.40006133913993835,
+          "fps": 147.7418670654297,
+          "num_rays_per_sec": 45386304.0
+        }
+      ],
+      [
+        10000,
+        {
+          "psnr": 21.86617660522461,
+          "ssim": 0.7625680565834045,
+          "lpips": 0.2611025273799896,
+          "fps": 164.252197265625,
+          "num_rays_per_sec": 50458272.0
+        }
+      ],
+      [
+        11000,
+        {
+          "psnr": 21.962987899780273,
+          "ssim": 0.7632906436920166,
+          "lpips": 0.2553967237472534,
+          "fps": 163.2141571044922,
+          "num_rays_per_sec": 50139388.0
+        }
+      ],
+      [
+        12000,
+        {
+          "psnr": 19.573368072509766,
+          "ssim": 0.6840049028396606,
+          "lpips": 0.38371968269348145,
+          "fps": 149.1192169189453,
+          "num_rays_per_sec": 45809428.0
+        }
+      ],
+      [
+        13000,
+        {
+          "psnr": 22.05777359008789,
+          "ssim": 0.7649125456809998,
+          "lpips": 0.2507063150405884,
+          "fps": 163.8227081298828,
+          "num_rays_per_sec": 50326336.0
+        }
+      ],
+      [
+        14000,
+        {
+          "psnr": 22.020679473876953,
+          "ssim": 0.7632555365562439,
+          "lpips": 0.24604210257530212,
+          "fps": 163.13607788085938,
+          "num_rays_per_sec": 50115404.0
+        }
+      ],
+      [
+        15000,
+        {
+          "psnr": 22.131868362426758,
+          "ssim": 0.7643778324127197,
+          "lpips": 0.2421700656414032,
+          "fps": 163.75946044921875,
+          "num_rays_per_sec": 50306904.0
+        }
+      ],
+      [
+        16000,
+        {
+          "psnr": 22.244543075561523,
+          "ssim": 0.7658625245094299,
+          "lpips": 0.23776230216026306,
+          "fps": 163.38771057128906,
+          "num_rays_per_sec": 50192704.0
+        }
+      ],
+      [
+        17000,
+        {
+          "psnr": 22.294525146484375,
+          "ssim": 0.7656118273735046,
+          "lpips": 0.23654930293560028,
+          "fps": 163.47715759277344,
+          "num_rays_per_sec": 50220184.0
+        }
+      ],
+      [
+        18000,
+        {
+          "psnr": 22.262298583984375,
+          "ssim": 0.7646147608757019,
+          "lpips": 0.2355581820011139,
+          "fps": 162.38247680664062,
+          "num_rays_per_sec": 49883896.0
+        }
+      ],
+      [
+        19000,
+        {
+          "psnr": 22.30441665649414,
+          "ssim": 0.7641475200653076,
+          "lpips": 0.23569810390472412,
+          "fps": 162.3344268798828,
+          "num_rays_per_sec": 49869132.0
+        }
+      ],
+      [
+        20000,
+        {
+          "psnr": 22.259315490722656,
+          "ssim": 0.7636035084724426,
+          "lpips": 0.23352403938770294,
+          "fps": 161.6872100830078,
+          "num_rays_per_sec": 49670308.0
+        }
+      ],
+      [
+        21000,
+        {
+          "psnr": 22.290803909301758,
+          "ssim": 0.7634959816932678,
+          "lpips": 0.23298044502735138,
+          "fps": 161.5045928955078,
+          "num_rays_per_sec": 49614208.0
+        }
+      ],
+      [
+        22000,
+        {
+          "psnr": 22.343074798583984,
+          "ssim": 0.7640320062637329,
+          "lpips": 0.231929749250412,
+          "fps": 160.6084442138672,
+          "num_rays_per_sec": 49338912.0
+        }
+      ],
+      [
+        23000,
+        {
+          "psnr": 22.266218185424805,
+          "ssim": 0.7626955509185791,
+          "lpips": 0.23167839646339417,
+          "fps": 160.47186279296875,
+          "num_rays_per_sec": 49296952.0
+        }
+      ],
+      [
+        24000,
+        {
+          "psnr": 22.235095977783203,
+          "ssim": 0.7610973715782166,
+          "lpips": 0.23079146444797516,
+          "fps": 160.47389221191406,
+          "num_rays_per_sec": 49297580.0
+        }
+      ],
+      [
+        25000,
+        {
+          "psnr": 22.35222816467285,
+          "ssim": 0.7640276551246643,
+          "lpips": 0.22866083681583405,
+          "fps": 159.85687255859375,
+          "num_rays_per_sec": 49108036.0
+        }
+      ],
+      [
+        26000,
+        {
+          "psnr": 22.30641746520996,
+          "ssim": 0.7625144720077515,
+          "lpips": 0.2286226600408554,
+          "fps": 158.89834594726562,
+          "num_rays_per_sec": 48813568.0
+        }
+      ],
+      [
+        27000,
+        {
+          "psnr": 22.330432891845703,
+          "ssim": 0.762692928314209,
+          "lpips": 0.2281072586774826,
+          "fps": 159.6317901611328,
+          "num_rays_per_sec": 49038880.0
+        }
+      ],
+      [
+        28000,
+        {
+          "psnr": 22.322561264038086,
+          "ssim": 0.7625414133071899,
+          "lpips": 0.22817331552505493,
+          "fps": 158.9622344970703,
+          "num_rays_per_sec": 48833200.0
+        }
+      ],
+      [
+        29000,
+        {
+          "psnr": 22.333377838134766,
+          "ssim": 0.7621007561683655,
+          "lpips": 0.2284018099308014,
+          "fps": 158.21556091308594,
+          "num_rays_per_sec": 48603820.0
+        }
+      ]
+    ],
+    "gpu_memory_MB_last": 967.8740234375,
+    "last_gaussian_count": [
+      29990,
+      222815
+    ],
+    "main_loss_first": [
+      [
+        0,
+        0.22968822717666626
+      ]
+    ]
+  },
+  "gaussians": {
+    "checkpoint": 222815,
+    "tb_last": [
+      29990,
+      222815
+    ],
+    "note": "TB gaussian_count is logged every steps_per_log steps; last logged step < final step."
+  },
+  "vram_nvidia_smi": {
+    "n_samples": 1157,
+    "n_unparsed_rows": 0,
+    "per_stage": {
+      "train": {
+        "n_samples": 1018,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 1549,
+        "peak_epoch": 1796122509.379,
+        "peak_s_after_stage_start": 84.0,
+        "peak_near_step": 4604
+      },
+      "ns_eval": {
+        "n_samples": 22,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 545,
+        "peak_epoch": 1796122944.468,
+        "peak_s_after_stage_start": 10.1
+      },
+      "render": {
+        "n_samples": 27,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.507,
+        "peak_MiB": 529,
+        "peak_epoch": 1796122954.979,
+        "peak_s_after_stage_start": 9.8
+      },
+      "metrics": {
+        "n_samples": 75,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 2355,
+        "peak_epoch": 1796122987.49,
+        "peak_s_after_stage_start": 28.9
+      },
+      "depth_metrics": {
+        "n_samples": 2,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.5,
+        "peak_MiB": 81,
+        "peak_epoch": 1796122996.493,
+        "peak_s_after_stage_start": 0.1
+      },
+      "fixed_views": {
+        "n_samples": 1,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.5,
+        "peak_MiB": 81,
+        "peak_epoch": 1796122997.493,
+        "peak_s_after_stage_start": 0.4
+      }
+    },
+    "timestamps_monotonic": true,
+    "peak_MiB": 2355,
+    "peak_epoch": 1796122987.49,
+    "first_epoch": 1796122422.36,
+    "last_epoch": 1796123000.494
+  },
+  "p10_post": {
+    "argv_recorded": [
+      "ns-train",
+      "splatfacto",
+      "--vis",
+      "tensorboard",
+      "--output-dir",
+      "outputs",
+      "--experiment-name",
+      "trn_0p841cm_d1",
+      "--timestamp",
+      "run",
+      "nerfstudio-data",
+      "--data",
+      "data/conditions/trn_0p841cm_d1",
+      "--depth-unit-scale-factor",
+      "0.0002",
+      "--downscale-factor",
+      "1",
+      "--orientation-method",
+      "none",
+      "--center-method",
+      "none",
+      "--auto-scale-poses",
+      "False",
+      "--scale-factor",
+      "0.3719864320820986"
+    ],
+    "argv_planned": [
+      "ns-train",
+      "splatfacto",
+      "--vis",
+      "tensorboard",
+      "--output-dir",
+      "outputs",
+      "--experiment-name",
+      "trn_0p841cm_d1",
+      "--timestamp",
+      "run",
+      "nerfstudio-data",
+      "--data",
+      "data/conditions/trn_0p841cm_d1",
+      "--depth-unit-scale-factor",
+      "0.0002",
+      "--downscale-factor",
+      "1",
+      "--orientation-method",
+      "none",
+      "--center-method",
+      "none",
+      "--auto-scale-poses",
+      "False",
+      "--scale-factor",
+      "0.3719864320820986"
+    ],
+    "diff_vs_b0": {
+      "positional_equal": true,
+      "changed": [
+        [
+          "trainer",
+          "--experiment-name",
+          "B0_A",
+          "trn_0p841cm_d1"
+        ],
+        [
+          "dataparser",
+          "--data",
+          "data/tum_ns/fr3_long_office_household_s10",
+          "data/conditions/trn_0p841cm_d1"
+        ]
+      ],
+      "added": [
+        [
+          "dataparser",
+          "--auto-scale-poses",
+          "False"
+        ],
+        [
+          "dataparser",
+          "--center-method",
+          "none"
+        ],
+        [
+          "dataparser",
+          "--orientation-method",
+          "none"
+        ],
+        [
+          "dataparser",
+          "--scale-factor",
+          "0.3719864320820986"
+        ]
+      ],
+      "removed": [],
+      "disallowed": [],
+      "ok": true
+    }
+  },
+  "ns_eval": {
+    "psnr": 22.3278865814209,
+    "psnr_std": 1.8476709127426147,
+    "ssim": 0.7621243000030518,
+    "ssim_std": 0.04952568933367729,
+    "lpips": 0.2267523556947708,
+    "lpips_std": 0.05186885967850685,
+    "fps": 136.5299530029297,
+    "fps_std": 25.668132781982422,
+    "checkpoint": "outputs/trn_0p841cm_d1/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "note": "nerfstudio's own metrics (float images, pytorch_msssim SSIM, LPIPS-AlexNet): appendix only, never mixed with unified"
+  },
+  "render_export": {
+    "config": "outputs/trn_0p841cm_d1/splatfacto/run/config.yml",
+    "out": "outputs/trn_0p841cm_d1/unified",
+    "start_epoch": 1796122948.6129427,
+    "checks": {
+      "pose_transform_is_none": true,
+      "eval_state_ok": true,
+      "dataparser_scale_matches_file": true,
+      "test_names_equal_split_file": true,
+      "train_names_equal_split_file": true,
+      "val_equals_test": true,
+      "train_test_partition_ok": true,
+      "all_cameras_640x480": true,
+      "intrinsics_equal_plan": true,
+      "no_distortion": true,
+      "single_intrinsics_set": true,
+      "outputs_all_finite": true,
+      "n_renders_gt": true,
+      "png_sizes_640x480": true,
+      "gt_bytes_equal_source_manifest": true,
+      "cache_equals_source_png": true,
+      "depth_alpha_saved": true
+    },
+    "errors": [],
+    "versions": {
+      "torch": "2.1.2+cu118",
+      "torchvision": "0.16.2+cu118",
+      "PIL": "10.4.0",
+      "numpy": "1.24.4"
+    },
+    "pose_transform": {
+      "kind": "none"
+    },
+    "checkpoint": "outputs/trn_0p841cm_d1/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "checkpoint_step": 29999,
+    "method_name": "splatfacto",
+    "model_state_after_load": {
+      "model.step": 30000,
+      "training": false,
+      "sh_degree_used": 3,
+      "eval_background_color": [
+        0.14900000393390656,
+        0.1647000014781952,
+        0.21570000052452087
+      ],
+      "downscale_factor_eval": 1
+    },
+    "dataparser_scale": 0.3719864320820986,
+    "dataparser_transforms_json": {
+      "transform": [
+        [
+          0.9911213517189026,
+          -0.0056785764172673225,
+          0.1328391432762146,
+          0.38151514530181885
+        ],
+        [
+          -0.0056785764172673225,
+          0.9963681101799011,
+          0.08496072888374329,
+          -0.5188150405883789
+        ],
+        [
+          -0.1328391432762146,
+          -0.08496072888374329,
+          0.9874894618988037,
+          -1.485184907913208
+        ]
+      ],
+      "scale": 0.3719864320820986
+    },
+    "test_names": [
+      "rgb/1341847980.786856.png",
+      "rgb/1341847983.570684.png",
+      "rgb/1341847986.326156.png",
+      "rgb/1341847989.202743.png",
+      "rgb/1341847991.950761.png",
+      "rgb/1341847994.769803.png",
+      "rgb/1341847997.546599.png",
+      "rgb/1341848000.426772.png",
+      "rgb/1341848003.310739.png",
+      "rgb/1341848005.997804.png",
+      "rgb/1341848008.738678.png",
+      "rgb/1341848011.486754.png",
+      "rgb/1341848014.234751.png",
+      "rgb/1341848017.018678.png",
+      "rgb/1341848019.766703.png",
+      "rgb/1341848022.586067.png",
+      "rgb/1341848025.430687.png",
+      "rgb/1341848028.186050.png",
+      "rgb/1341848031.094761.png",
+      "rgb/1341848033.811114.png",
+      "rgb/1341848036.790720.png",
+      "rgb/1341848039.642714.png",
+      "rgb/1341848042.522713.png",
+      "rgb/1341848045.306816.png",
+      "rgb/1341848048.222966.png",
+      "rgb/1341848050.934794.png",
+      "rgb/1341848053.789882.png",
+      "rgb/1341848056.534778.png",
+      "rgb/1341848059.282693.png",
+      "rgb/1341848062.063265.png",
+      "rgb/1341848064.810737.png",
+      "rgb/1341848067.694893.png"
+    ],
+    "n_train": 217,
+    "n_test": 32,
+    "cameras_summary": {
+      "train": 217,
+      "test": 32
+    },
+    "distinct_intrinsics": [
+      [
+        535.4000244140625,
+        539.2000122070312,
+        320.1000061035156,
+        247.60000610351562
+      ]
+    ],
+    "method_dir": "ours_29999",
+    "render_wall_s": 6.55,
+    "nonfinite_counts": {
+      "rgb": 0,
+      "depth": 0,
+      "alpha": 0
+    },
+    "torch": {
+      "max_memory_allocated_MiB": 225.9,
+      "max_memory_reserved_MiB": 260.0,
+      "note": "peaks reset after eval_setup (rendering loop only)"
+    },
+    "ok": true,
+    "end_epoch": 1796122957.833272
+  },
+  "render_export_same_checkpoint": true,
+  "unified": {
+    "method_dir": "ours_29999",
+    "PSNR": 22.326847076416016,
+    "SSIM": 0.7628098726272583,
+    "LPIPS": 0.2838618755340576,
+    "source": "official 3DGS metrics.py (gaussian_splatting env) on outputs/<run>/unified; LPIPS-VGG; GT = byte copy of the source PNG \u2014 MAIN TABLE",
+    "per_view_name_map": "per_view keys 00000.png.. = names.txt order = split file test order",
+    "aggregate_vs_per_view_mean_absdiff": {
+      "PSNR": 1.3113021850585938e-06,
+      "SSIM": 4.0978193283081055e-08,
+      "LPIPS": 1.1641532182693481e-08
+    }
+  },
+  "psnr_unified_minus_ns_eval_dB": -0.0010395050048828125,
+  "depth_metrics": {
+    "export": "outputs/trn_0p841cm_d1/unified",
+    "method_dir": "ours_29999",
+    "date": "2026-12-01T12:03:16+0100",
+    "constants": {
+      "depth_min_m": 0.1,
+      "depth_max_m": 5.0,
+      "alpha_min": 0.5,
+      "depth_png_per_metre": 5000.0
+    },
+    "rendered_depth_kind": "expected z-depth sum(w z)/sum(w) (gsplat RGB+ED), metres",
+    "errors": [],
+    "aggregate": {
+      "n_frames": 32,
+      "n_frames_all_invalid": 0,
+      "frame_mean_L1": 0.13000201767210348,
+      "frame_mean_AbsRel": 0.0705677794143261,
+      "frame_mean_RMSE": 0.28083510661817856,
+      "frame_mean_delta125": 0.9204317302534557,
+      "pooled_L1": 0.12929644396006212,
+      "pooled_AbsRel": 0.07074837384899085,
+      "pooled_RMSE": 0.3000778537371403,
+      "pooled_delta125": 0.9204205112729588,
+      "valid_frac_mean": 0.7968853759765625,
+      "valid_frac_min": 0.6355598958333334,
+      "frac_gt_invalid_mean": 0.16515065511067706,
+      "frac_out_of_range_mean": 0.03796396891276042,
+      "frac_alpha_masked_mean": 0.0,
+      "frac_nonfinite_pred_mean": 0.0,
+      "median_gt_valid_m_over_frames": 1.6795,
+      "median_pred_valid_m_over_frames": 1.658464252948761
+    },
+    "median_pred_pooled_m": 1.613682508468628,
+    "median_gt_pooled_m": 1.632,
+    "median_ratio_pooled": 0.988776046855777,
+    "names_equal_split_test": true,
+    "names_disjoint_from_train": true,
+    "gt_depth_sha256_equals_manifest": true,
+    "dataparser_scale": 0.3719864320820986,
+    "dataparser_scale_consistent": true,
+    "ok": true
+  },
+  "depth_median_ratio_pooled": 0.988776046855777,
+  "c15_c16_record": {
+    "valid_frac_mean": 0.7968853759765625,
+    "valid_frac_mean_ge_0.5": true,
+    "median_ratio_pooled": 0.988776046855777,
+    "median_ratio_in_[0.5,2]": true,
+    "gated": false,
+    "note": "plan \u00a710.1: valid-fraction and median-ratio are gates on E0 only; record-only on perturbed runs"
+  },
+  "ply_sources": {
+    "kind": "WP1 CONVERT_MANIFEST.ply (clean poses, then x T_B0)",
+    "n": 217,
+    "n_unique": 217,
+    "equal_train_set": true,
+    "intersect_test": []
+  },
+  "p_checks_pre": {
+    "condition": {
+      "P01_test_frames_unchanged": true,
+      "P02_train_frames_only_pose_changes": true,
+      "P03_noise_file_consistent": true,
+      "P04_zero_level_equals_original": true,
+      "P05_measured_matches_definition": true,
+      "P07_ply": true,
+      "P09_manifest_complete_and_sha256": true,
+      "P10_train_cmd_within_whitelist": true
+    },
+    "dataparser": {
+      "scale_bitwise_equal": true,
+      "transform_within_1e-6": true,
+      "test_names_equal": true,
+      "test_c2w_within_1e-6": true,
+      "no_prompt_text": true,
+      "cuda_not_initialized": true
+    },
+    "dataparser_mode": "p06",
+    "dataparser_max_abs_diff": {
+      "scale": {
+        "ref": 0.3719864320820986,
+        "cond": 0.3719864320820986,
+        "abs_diff": 0.0
+      },
+      "transform": {
+        "max_abs_diff": 0.0,
+        "bitwise": true
+      },
+      "test_c2w": {
+        "max_abs_diff": 0.0,
+        "bitwise": true
+      }
+    }
+  },
+  "fixed_views": {
+    "date": "2026-12-01T12:03:17+0100",
+    "errors": [],
+    "colour_scale_m": [
+      0.0,
+      0.5
+    ],
+    "invalid_colour": [
+      128,
+      128,
+      128
+    ],
+    "definition": "plan \u00a79: |d_pred - d_gt|, invalid = GT invalid / out of range / alpha < 0.5 / non-finite",
+    "ok": true
+  },
+  "forbidden_log_hits": [],
+  "gsplat_jit": {
+    "compile_message_lines": [],
+    "so_pre": {
+      "path": "/home/ryan/ws/vamr/wp2/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+      "mtime_ns": 1796083380066226010
+    },
+    "so_post": {
+      "path": "/home/ryan/ws/vamr/wp2/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+      "mtime_ns": 1796083380066226010
+    }
+  },
+  "oom_lines": [],
+  "nan_lines": [],
+  "c20": {
+    "num_ooms": {
+      "train": 0,
+      "ns_eval": 0
+    },
+    "nonfinite_counts": {
+      "render_export": {
+        "rgb": 0,
+        "depth": 0,
+        "alpha": 0
+      }
+    },
+    "depth_aggregate_finite": true,
+    "n_frames_all_invalid_record_only": 0,
+    "expected_stages": [
+      "train",
+      "ns_eval",
+      "render",
+      "metrics",
+      "depth_metrics",
+      "fixed_views"
+    ]
+  },
+  "checks": {
+    "C04_data_unchanged_pre_post_manifest": true,
+    "C05_git_clean_pre_post_and_versions": true,
+    "P08_wp1_witness_pre_eq_post_eq_s00": true,
+    "config_matches_plan": true,
+    "C06_config_option_A_diff_vs_B0_dpt_ply": true,
+    "C09_tb_fields_readable": true,
+    "C07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "C08_vram_sampled_timestamps_ok": true,
+    "torch_peak_recorded": true,
+    "P10_recorded_argv_equals_planned_and_within_whitelist": true,
+    "C10_ns_eval_json_valid": true,
+    "C02_cameras_640x480_intrinsics_no_distortion": true,
+    "C03_train_test_names_equal_split_file": true,
+    "C11_render_export_ok": true,
+    "C12_official_results_json_valid": true,
+    "C13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "C15_depth_metrics_test_only_valid_frac": true,
+    "C18_ply_sources_equal_train_disjoint_test": true,
+    "P01_P05_P07_P09_P10_preflight": true,
+    "P06_dataparser_preflight": true,
+    "fixed_views_exported": true,
+    "C01_no_forbidden_log_strings": true,
+    "C14_gsplat_jit_cache_hit": true,
+    "training_complete": true,
+    "preflight_clean": true,
+    "C20_no_oom_no_nan_all_stages_exit_zero": true
+  },
+  "notes": [],
+  "collector_errors": {},
+  "checks_not_applicable": {
+    "C17_identity_transform_and_interface_effective": "E0 only (plan \u00a710.1 C17)",
+    "C19": "B1 only (plan \u00a710.1)",
+    "C16_depth_unit_median_ratio_in_[0.5,2]": "record-only on perturbed runs (plan \u00a710.1); value in c15_c16_record"
+  },
+  "all_checks_pass": true,
+  "failure": null,
+  "end_iso": "2026-12-01T12:03:51+0100",
+  "pipeline_exit": 0
+}

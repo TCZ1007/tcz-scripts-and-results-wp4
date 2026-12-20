@@ -1,0 +1,2993 @@
+{
+ "created": "2026-12-06T00:56:17+0800",
+ "files": {
+  "open_test.py": {
+   "hits": [],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 0,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f",
+   "v2_sha256": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f"
+  },
+  "run_cpu.sh": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 2,
+     "text": "# Run one WP2 v2 CPU step on any host (tool: zsh login shell, va: bash) with the GPU hidden, logged with tee.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 6,
+     "text": "# Paths derive from this file's location (same bytes on tool and va, S02-19). stdin is /dev/null.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": "A3",
+     "executed": true,
+     "line": 27,
+     "text": "  source \"$HOME/miniforge3/etc/profile.d/conda.sh\" && conda activate nerfstudio_wp2 || exit 2",
+     "tokens": [
+      "forge"
+     ]
+    }
+   ],
+   "kind": "shell",
+   "n_executed": 1,
+   "n_executed_allowed": 1,
+   "n_hits": 3,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526",
+   "v2_sha256": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526"
+  },
+  "s03_70_check_condition.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 288,
+     "text": "                      kind=kind, note=\"joint: noise stage recomputed from the regenerated chain\")",
+     "tokens": [
+      "joint"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 1,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+   "v2_sha256": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece"
+  },
+  "s03_80_fixtures.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 13,
+     "text": "coverage        640x480, K = (500, 500, 319.5, 239.5), depth 2 m everywhere, camera translating along x so that the",
+     "tokens": [
+      "480",
+      "640"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 15,
+     "text": "                mean_m #{x in 0..639 : 0 <= x + d_m <= 639} / 640 within 1e-9; wrong = source-depth validity (1.0)",
+     "tokens": [
+      "640"
+     ]
+    },
+    {
+     "allow": "A2",
+     "executed": true,
+     "line": 80,
+     "text": "    H, W = 480, 640",
+     "tokens": [
+      "480",
+      "640"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 1,
+   "n_executed_allowed": 1,
+   "n_hits": 3,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+   "v2_sha256": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c"
+  },
+  "s04_11_ns_local.sh": {
+   "hits": [],
+   "kind": "shell",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 0,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3",
+   "v2_sha256": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3"
+  },
+  "s04_20_collect.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 9,
+     "text": "  set-reference --run R --attempt N                     copy the run's config.yml to outputs/reference/ (s05, once)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 100,
+     "text": "        errs.append(\"no successful JIT cold-compile record for slot %s (s05 step)\" % a.slot)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 361,
+     "text": "        if ref is None and spec[\"role\"] in (\"main\", \"xhost\"):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 362,
+     "text": "            bad.append(\"reference config %s missing (set in s05 from the va timing run)\" % R.REFERENCE_CONFIG)",
+     "tokens": [
+      "s05"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 4,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc",
+   "v2_sha256": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc"
+  },
+  "s04_30_evaluate.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 11,
+     "text": "metrics (v2_evlib.depth_metrics: GT = clean depth PNG / 5000, pred = depth / s, accumulation >= 0.5), RGB shift",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 46,
+     "text": "    \"\"\"sha256 of the LPIPS-alex weight files this env uses (plan \u00a73.3: recorded on both hosts, compared in s05)\"\"\"",
+     "tokens": [
+      "s05"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 2,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017",
+   "v2_sha256": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017"
+  },
+  "s04_50_calibrate.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 3,
+     "text": "  check-clean [--scene S] [--ws W]      \u00a78.3 on every successful clean reference (fixed: va main + tool __xhost; so3: va)",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 8,
+     "text": "  crosshost --scene S [--ws W]          \u00a78.2: the 5 tool __xhost fixed clean refs scored as perturbed runs with the va",
+     "tokens": [
+      "crosshost",
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 9,
+     "text": "                                        calibration -> outputs/crosshost_<scene>.json (pass/fail recorded; fail -> the",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 39,
+     "text": "            if not spec[\"is_clean\"] or spec[\"role\"] not in (\"main\", \"xhost\") or it[\"final\"] is None:",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 91,
+     "text": "        raise SystemExit(\"REFUSED: calibration exists (read-only after s06)\")",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 119,
+     "text": "def cmd_crosshost(a):",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 126,
+     "text": "    refs, _ = gather_refs(ws, a.scene, \"fixed\", role=\"xhost\", need_check=True)",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 129,
+     "text": "        if r[\"meta\"].get(\"host_key\") != \"tool\":",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 130,
+     "text": "            raise SystemExit(\"REFUSED: %s not trained on tool\" % r[\"spec\"][\"run_id\"])",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 143,
+     "text": "        g_tool = (r[\"meta\"].get(\"post\") or {}).get(\"n_gaussians\")",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 147,
+     "text": "                     \"diff_tool_minus_va\": {\"psnr\": v[\"psnr\"] - thr[\"psnr_per_run\"][kk], \"ssim\": v[\"m_ssim\"] - thr[\"m\"][kk],",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 149,
+     "text": "                                            \"n_gaussians\": (g_tool - g_va) if (g_tool is not None and g_va is not None)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 158,
+     "text": "    res = {\"scene\": a.scene, \"rule\": \"plan \u00a78.2: >= 4 of 5 stable (reproducibly stable) and tool mean val PSNR in \"",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 160,
+     "text": "           \"tool_mean_psnr\": mean_psnr, \"va_band\": [lo, hi], \"stable_ok\": stable_ok, \"psnr_ok\": psnr_ok,",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 162,
+     "text": "    V.write_json(RS.outp(ws, \"crosshost_%s.json\" % a.scene), res)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 163,
+     "text": "    RS.append_decision({\"type\": \"crosshost\", \"scene\": a.scene, \"pass\": res[\"pass\"], \"nS\": vt[\"nS\"],",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 164,
+     "text": "                        \"tool_mean_psnr\": mean_psnr, \"va_band\": [lo, hi]}, ws)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 165,
+     "text": "    print(\"CROSSHOST %s: %s (nS=%d, tool mean PSNR %.3f in [%.3f, %.3f]: %s)\" % (",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 177,
+     "text": "    p = sub.add_parser(\"crosshost\")",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 181,
+     "text": "    {\"check-clean\": cmd_check_clean, \"calibrate\": cmd_calibrate, \"crosshost\": cmd_crosshost}[a.cmd](a)",
+     "tokens": [
+      "crosshost"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 5,
+   "n_executed_allowed": 0,
+   "n_hits": 20,
+   "outcome": "move_to_changed",
+   "reasons": [
+    "executed hits not in allow-list A: s04_50_calibrate.py:39, s04_50_calibrate.py:91, s04_50_calibrate.py:119, s04_50_calibrate.py:177, s04_50_calibrate.py:181"
+   ],
+   "sha256": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73",
+   "v2_sha256": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73"
+  },
+  "s04_62_verify.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 11,
+     "text": "  quartet <cells.json> --m-range X                            interaction on quartets (clean seed != k -> exit 1)",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 181,
+     "text": "            res = SC.interaction(cells, a.m_range)",
+     "tokens": [
+      "interaction"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 1,
+   "n_executed_allowed": 0,
+   "n_hits": 2,
+   "outcome": "move_to_changed",
+   "reasons": [
+    "executed hits not in allow-list A: s04_62_verify.py:181"
+   ],
+   "sha256": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f",
+   "v2_sha256": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f"
+  },
+  "s04_79_drained_check.sh": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 3,
+     "text": "# (on tool locally, on va via `ssh va bash -s <ws> < this file`, so the checker that runs is always tool's reviewed copy).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": "A4",
+     "executed": true,
+     "line": 13,
+     "text": "for lk in outputs/queue/.queue_tool.lock outputs/queue/.queue_va.lock .slot_tool_gpu0.lock .slot_va_gpu6.lock .slot_va_gpu7.lock; do",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "shell",
+   "n_executed": 1,
+   "n_executed_allowed": 1,
+   "n_hits": 2,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6",
+   "v2_sha256": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6"
+  },
+  "s04_80_scan_sealed.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": true,
+     "line": 51,
+     "text": "    \"s00_move_attempt1.sh\": \"s00: old attempt folder inventory\",",
+     "tokens": [
+      "attempt1"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 56,
+     "text": "    \"s04_74_determinism.py\": \"data/<scene>/selftest_xhost only\",",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 70,
+     "text": "    \"s03_12_prepare_determinism.sh\": \"data/<scene>/{frames,raw_tum} of the workspace and of the throw-away .det_ws (tool)\",",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 3,
+   "n_executed_allowed": 0,
+   "n_hits": 3,
+   "outcome": "move_to_changed",
+   "reasons": [
+    "executed hits not in allow-list A: s04_80_scan_sealed.py:51, s04_80_scan_sealed.py:56, s04_80_scan_sealed.py:70",
+    "sha256 differs from the v2 copy"
+   ],
+   "sha256": "5671a10c88e63a04bd0b1c3086f9b0166b92a66e8f687b9c66592a519cc42792",
+   "v2_sha256": "89154681176391cfe1342a2822e318d1a274506c8b09c8f4e367dbd6a7da218b"
+  },
+  "tests/fixtures/pilot_E0_config.yml": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 182,
+     "text": "    densify_grad_thresh: 0.0008",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 183,
+     "text": "    densify_size_thresh: 0.01",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 196,
+     "text": "    num_random: 50000",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 210,
+     "text": "    stop_split_at: 15000",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "data",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 4,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "a9139e0bea1a489d6fd0ed8b01a2f42e0b8512ab5c0fcf1b148b590641e59969",
+   "v2_sha256": "a9139e0bea1a489d6fd0ed8b01a2f42e0b8512ab5c0fcf1b148b590641e59969"
+  },
+  "tests/fixtures/v2_campaign_s04.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 2,
+     "text": "\"\"\"WP2 v2 GPU campaign (EXPERIMENT_PLAN \u00a715 revision V1, DECISIONS O5; s04, 2026-12-02): one continuous s06-s10 campaign",
+     "tokens": [
+      "s06",
+      "s10"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 6,
+     "text": "outputs/campaign/.state.lock. va's slots claim locally; tool claims and reports over ssh (s04_71_campaign.py claim/complete;",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 7,
+     "text": "va cannot reach tool). Every claim is appended to outputs/queue/queue_campaign.json (order, slot, time).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 8,
+     "text": "  todo     {run_id: {stage, added, reason, va_only}}      stage: 0 clean refs (+ tool cross-host refs), 1 coarse grid,",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 9,
+     "text": "                                                          2 densify / so3 pairs, 3 fr1 joint",
+     "tokens": [
+      "densify",
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 12,
+     "text": "  fired    feeder bookkeeping (calibration, crosshost per scene, densify per scene/kind, so3 pairs, joint)",
+     "tokens": [
+      "crosshost",
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 16,
+     "text": "va; tool only the __xhost refs and unpaired main runs of a scene whose cross-host check PASSED; runs sent back after a tool",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 17,
+     "text": "OOM are va-only. Tool tail rule: tool takes a run that va could also run only if",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 18,
+     "text": "(va-eligible todo runs left after the claim) x t_va / 2 >= t_tool.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 19,
+     "text": "Feeder (va driver, V1 item 4): 20 va clean refs ok -> check-clean -> calibrate (lock) -> coarse grid; tool's 5 cross-host refs",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 20,
+     "text": "of a scene ok and calibration locked -> crosshost -> PASS/FAIL flag; a pose-kind coarse fixed partner ok -> its so3 pair;",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 21,
+     "text": "a (scene, kind)'s 12 coarse runs final -> plan_densify for that kind -> its runs; the fr1 coarse runs of the joint-axis kinds",
+     "tokens": [
+      "densify",
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 22,
+     "text": "final -> plan_joint -> 24 joint runs. Each advance -> decisions.jsonl + outputs/campaign/progress.txt (+ run lists",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 23,
+     "text": "outputs/queue/runlist_s06..s10.json for lock_manifest).",
+     "tokens": [
+      "runlist_s",
+      "s10"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 26,
+     "text": "the orchestrator's decision file is given); va unreachable from tool (tool stops itself).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 38,
+     "text": "STAGE = {\"clean\": 0, \"coarse\": 1, \"densify\": 2, \"so3\": 2, \"joint\": 3}",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 74,
+     "text": "    \"\"\"t_va (mean of va fixed and so3) and t_tool (tool fixed) in s from docs/timing.json (s05), else plan \u00a79\"\"\"",
+     "tokens": [
+      "s05",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 76,
+     "text": "    return {\"va\": (float(d[\"va\"][\"fixed\"]) + float(d[\"va\"][\"so3\"])) / 2.0, \"tool\": float(d[\"tool\"][\"fixed\"]), \"source\": src}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 104,
+     "text": "S05_RUNS = ((\"fr1\", \"fixed\", \"smoke_tool\"), (\"fr1\", \"so3\", \"smoke_tool\"), (\"fr1\", \"fixed\", \"smoke_va\"),",
+     "tokens": [
+      "fr1",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 105,
+     "text": "            (\"fr1\", \"so3\", \"smoke_va\"), (\"fr1\", \"fixed\", \"timing_va\"), (\"fr1\", \"so3\", \"timing_va\"),",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 106,
+     "text": "            (\"fr1\", \"fixed\", \"timing_tool\"))",
+     "tokens": [
+      "fr1",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 110,
+     "text": "    \"\"\"V1 item 4: the campaign starts only after s05 passed -> list of missing items (empty = pass): every smoke/timing",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 111,
+     "text": "    run successful (tool's records pushed to va), docs/timing.json, the reference config, the va JIT records, the",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 118,
+     "text": "            miss.append(\"s05 run %s has no successful attempt here\" % sp[\"run_id\"])",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 123,
+     "text": "    det = os.path.join(w, \"logs\", \"env\", \"crosshost_determinism.json\")        # copied from tool in s05 (runbook 2.2)",
+     "tokens": [
+      "crosshost",
+      "s05",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 125,
+     "text": "        miss.append(\"cross-host determinism verdict (logs/env/crosshost_determinism.json) missing or invalid\")",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 129,
+     "text": "def init(ws=None, cut_decision=None, xhost=True, require_s05=True):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 130,
+     "text": "    \"\"\"create the campaign state with the s06 runs (20 va clean refs + 10 tool cross-host refs). Refuses if a state exists,",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 131,
+     "text": "    if s05 did not pass (s05_gate), or if the s05 projection reached the cut gate without an orchestrator decision",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 138,
+     "text": "            raise RuntimeError(\"s05 not passed: %s\" % miss)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 141,
+     "text": "        raise RuntimeError(\"s05 projection > 34 h (cut gate): the orchestrator decides (pass --cut-decision FILE)\")",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 143,
+     "text": "         \"fired\": {\"calibration\": False, \"crosshost\": {sc: None for sc in R.SCENE_SHORT}, \"densify\": {}, \"so3\": [],",
+     "tokens": [
+      "crosshost",
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 144,
+     "text": "                   \"joint\": False}, \"stop\": None, \"ended\": False, \"cut_decision\": cut_decision, \"tool_seen_ns\": None,",
+     "tokens": [
+      "joint",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 146,
+     "text": "    s06 = []",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 150,
+     "text": "                    ((R.make_run_id(sc, [], k, \"fixed\", \"xhost\"),) if xhost else ()):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 151,
+     "text": "                _add(s, rid, \"clean\", \"s06 clean references (V1: tool cross-host refs in parallel)\")",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 152,
+     "text": "                s06.append(rid)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 155,
+     "text": "    write_runlist(ws, \"s06\", s06)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 156,
+     "text": "    for st in (\"s07\", \"s08\", \"s09\", \"s10\"):",
+     "tokens": [
+      "s07",
+      "s08",
+      "s09",
+      "s10"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 158,
+     "text": "    RS.append_decision({\"type\": \"campaign_init\", \"runs\": s06, \"t\": s[\"t\"]}, ws)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 159,
+     "text": "    log(ws, \"INIT campaign: %d s06 runs, t_va %.0f s, t_tool %.0f s (%s)\" % (len(s06), s[\"t\"][\"va\"], s[\"t\"][\"tool\"],",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 169,
+     "text": "def tool_eligible(spec, entry, s):",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 171,
+     "text": "    if spec[\"role\"] == \"xhost\":",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 177,
+     "text": "    return s[\"fired\"][\"crosshost\"].get(spec[\"scene\"]) is True",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 182,
+     "text": "    return va_eligible(spec, entry) if host == \"va\" else tool_eligible(spec, entry, s)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 186,
+     "text": "    \"\"\"V1 item 2: tool takes a run that va could also run only if (va-eligible todo left after the claim) x t_va / 2 >=",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 187,
+     "text": "    t_tool. Runs only tool can run (__xhost) are not subject to it.\"\"\"",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 189,
+     "text": "    return n_va * s[\"t\"][\"va\"] / 2.0 >= s[\"t\"][\"tool\"], n_va",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 198,
+     "text": "        if host == \"tool\":",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 199,
+     "text": "            s[\"tool_seen_ns\"] = time.time_ns()            # heartbeat for the stall rule (feed)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 210,
+     "text": "            if host == \"tool\" and va_eligible(spec, e):",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 212,
+     "text": "                tail = {\"n_va_after\": n_va, \"t_va\": s[\"t\"][\"va\"], \"t_tool\": s[\"t\"][\"tool\"]}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 240,
+     "text": "                              \"reason\": \"OOM on tool -> retry on va (plan \u00a78.5)\", \"va_only\": True}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 298,
+     "text": "TOOL_SILENT_S = 7200.0                                # tool-only work pending and no tool claim for 2 h -> report",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 302,
+     "text": "    \"\"\"-> reason or None: dangling claims beyond their lease, or tool-only runs pending while tool is silent\"\"\"",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 309,
+     "text": "    tool_only = [r for r in s[\"todo\"] if R.parse_run_id(r)[\"role\"] == \"xhost\"]",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 310,
+     "text": "    if tool_only:",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 311,
+     "text": "        seen = s.get(\"tool_seen_ns\") or s.get(\"created_ns\") or now",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 313,
+     "text": "            return \"tool silent for > %.0f s with %d tool-only cross-host run(s) pending (orchestrator decides)\" % (",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 314,
+     "text": "                TOOL_SILENT_S, len(tool_only))",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 351,
+     "text": "    \"\"\"one pass of the dependency rules (va). hooks: calibrate(), check_clean() -> bool, crosshost(scene) -> bool,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 352,
+     "text": "    plan_densify(scene, kind) -> run ids, plan_joint() -> run ids (default: the real scripts' functions). Returns events.\"\"\"",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 379,
+     "text": "            coarse = Q.runlist(\"s07\", ws)",
+     "tokens": [
+      "s07"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 380,
+     "text": "            write_runlist(ws, \"s07\", coarse)              # run list first, state commit last (re-firing is idempotent)",
+     "tokens": [
+      "s07"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 393,
+     "text": "        if fired[\"calibration\"] and fired[\"crosshost\"].get(sc) is None:      # scored with the va calibration",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 394,
+     "text": "            xr = [R.make_run_id(sc, [], k, \"fixed\", \"xhost\") for k in range(5)]",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 396,
+     "text": "                cx = RS.outp(ws, \"crosshost_%s.json\" % sc)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 400,
+     "text": "                    verdict = bool(hooks[\"crosshost\"](sc))",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 404,
+     "text": "                    s[\"fired\"][\"crosshost\"][sc] = verdict",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 405,
+     "text": "                RS.append_decision({\"type\": \"campaign_crosshost\", \"scene\": sc, \"pass\": verdict,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 406,
+     "text": "                                    \"effect\": \"tool joins the scene's unpaired runs\" if verdict else \"scene stays va-only\",",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 408,
+     "text": "                                    \"crosshost_sha256\": V.sha256_file(cx) if os.path.exists(cx) else None,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 410,
+     "text": "                log(ws, \"FEED cross-host %s: %s\" % (sc, \"PASS -> tool joins\" if verdict else \"FAIL -> va only\"))",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 411,
+     "text": "                ev.append(\"crosshost_%s\" % sc)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 421,
+     "text": "        write_runlist(ws, \"s09\", sorted(new_so3))",
+     "tokens": [
+      "s09"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 435,
+     "text": "    # 4 densify per (scene, kind)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 439,
+     "text": "            if key in fired[\"densify\"]:",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 443,
+     "text": "                pp = RS.outp(ws, sc, \"densify\", \"densify_plan_%s_%s.json\" % (sc, kind))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 444,
+     "text": "                runs = V.read_json(pp)[\"runs\"] if os.path.exists(pp) else hooks[\"plan_densify\"](sc, kind)   # restart-safe",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 445,
+     "text": "                write_runlist(ws, \"s08\", runs)",
+     "tokens": [
+      "s08"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 446,
+     "text": "                RS.append_decision({\"type\": \"campaign_densify_enqueued\", \"key\": key, \"runs\": runs,",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 451,
+     "text": "                        _add(s, r, \"densify\", \"densify plan %s (plan \u00a77.2, V1 item 4)\" % key)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 452,
+     "text": "                    s[\"fired\"][\"densify\"][key] = runs",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 453,
+     "text": "                log(ws, \"FEED densify %s: %d run(s)\" % (key, len(runs)))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 454,
+     "text": "                ev.append(\"densify_%s\" % key)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 455,
+     "text": "    # 5 joint (fr1)",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 456,
+     "text": "    if not fired[\"joint\"]:",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 457,
+     "text": "        need = [R.make_run_id(\"fr1\", [(kind, lv)], k, \"fixed\") for kind in JOINT_AXIS_KINDS",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 458,
+     "text": "                for lv in Q.coarse_levels(\"fr1\", kind) for k in (0, 1)]",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 460,
+     "text": "            jp = RS.outp(ws, \"fr1\", \"joint_axes.json\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 461,
+     "text": "            runs = V.read_json(jp)[\"runs\"] if os.path.exists(jp) else hooks[\"plan_joint\"]()            # restart-safe",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 462,
+     "text": "            write_runlist(ws, \"s10\", runs)",
+     "tokens": [
+      "s10"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 463,
+     "text": "            RS.append_decision({\"type\": \"campaign_joint_enqueued\", \"runs\": runs,",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 464,
+     "text": "                                \"joint_axes_sha256\": V.sha256_file(jp) if os.path.exists(jp) else None,",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 468,
+     "text": "                    _add(s, r, \"joint\", \"joint axes from fr1 coarse verdicts (plan \u00a77.4, V1 item 4)\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 469,
+     "text": "                s[\"fired\"][\"joint\"] = True",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 470,
+     "text": "            log(ws, \"FEED joint: %d run(s)\" % len(runs))",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 471,
+     "text": "            ev.append(\"joint\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 474,
+     "text": "        all_densify = len(s[\"fired\"][\"densify\"]) == len(R.SCENE_SHORT) * len(V.KINDS)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 475,
+     "text": "        if (not s[\"todo\"] and not s[\"claimed\"] and s[\"fired\"][\"calibration\"] and all_densify and s[\"fired\"][\"joint\"]",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 492,
+     "text": "    pd = importlib.import_module(\"plan_densify\")",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 493,
+     "text": "    pj = importlib.import_module(\"plan_joint\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 505,
+     "text": "    def crosshost(sc):",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 506,
+     "text": "        cal_mod.cmd_crosshost(argparse.Namespace(scene=sc, ws=ws))",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 507,
+     "text": "        return V.read_json(RS.outp(ws, \"crosshost_%s.json\" % sc))[\"pass\"]",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 509,
+     "text": "    def plan_densify(sc, kind):",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 514,
+     "text": "    def plan_joint():",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 516,
+     "text": "        p = RS.outp(ws, \"fr1\", \"joint_axes.json\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 518,
+     "text": "        RS.append_decision({\"type\": \"joint_axes\", \"axes\": {k: [v[\"low\"], v[\"high\"], v[\"flag\"]] for k, v in res[\"axes\"].items()},",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 522,
+     "text": "    return {\"check_clean\": check_clean, \"calibrate\": calibrate, \"crosshost\": crosshost, \"plan_densify\": plan_densify,",
+     "tokens": [
+      "crosshost",
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 523,
+     "text": "            \"plan_joint\": plan_joint}",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 535,
+     "text": "def simulate(ws, run_fn, durations, feed_hooks=None, max_events=5000, tool=True, oracle=None):",
+     "tokens": [
+      "5000",
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 537,
+     "text": "    tool_gpu0 whenever free; run_fn(run_id, slot) writes the run's synthetic records and returns a process_run-style result;",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 539,
+     "text": "    slots = [\"va_gpu6\", \"va_gpu7\"] + ([\"tool_gpu0\"] if tool else [])",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 114,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "8266e8ba0aaeb07e4f996f7efa2f0fdf57db5b0d1dbad333787dee737725c8bc",
+   "v2_sha256": "8266e8ba0aaeb07e4f996f7efa2f0fdf57db5b0d1dbad333787dee737725c8bc"
+  },
+  "tum_lib.py": {
+   "hits": [
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 19,
+     "text": "SEQ = \"rgbd_dataset_freiburg3_long_office_household\"                       # \u00a73 \u5e8f\u5217",
+     "tokens": [
+      "freiburg",
+      "rgbd_dataset"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 20,
+     "text": "SEQ_SHORT = \"fr3_long_office_household\"",
+     "tokens": [
+      "fr3"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 21,
+     "text": "TGZ_URL = \"https://cvg.cit.tum.de/rgbd/dataset/freiburg3/%s.tgz\" % SEQ     # \u00a73 \u4e0b\u8f7d",
+     "tokens": [
+      "freiburg"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 25,
+     "text": "DEPTH_PNG_PER_METRE = 5000.0                                               # \u00a73 \u6df1\u5ea6\u683c\u5f0f (5000 = 1 m, 0 = no data)",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 26,
+     "text": "DEPTH_UNIT_SCALE_FACTOR = 0.0002                                           # \u00a73 dataparser: 1/5000",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 27,
+     "text": "INTR = {\"fx\": 535.4, \"fy\": 539.2, \"cx\": 320.1, \"cy\": 247.6, \"w\": 640, \"h\": 480}   # \u00a73 \u5185\u53c2 (fr3 calibration)",
+     "tokens": [
+      "480",
+      "640",
+      "INTR",
+      "fr3"
+     ]
+    },
+    {
+     "allow": "A1",
+     "executed": true,
+     "line": 28,
+     "text": "ROS_INTR = {\"fx\": 525.0, \"fy\": 525.0, \"cx\": 319.5, \"cy\": 239.5, \"w\": 640, \"h\": 480}  # \u00a73 \u5907\u6ce8: D04 sensitivity only",
+     "tokens": [
+      "480",
+      "640",
+      "INTR"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 129,
+     "text": "    \"\"\"Greedy one-to-one association, equivalent to the TUM tool associate.py with offset 0 (plan \u00a73): all pairs with",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 335,
+     "text": "        pts, vv, uu = backproject(d, INTR, PLY_PIXEL_STRIDE)",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 387,
+     "text": "def pair_consistency(depth_i, depth_j, c2w_i, c2w_j, intr=INTR, stride=D04_PIXEL_STRIDE):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 417,
+     "text": "def find_d04_pairs(c2ws, get_depth, intr=INTR, n_pairs=D04_N_PAIRS):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 465,
+     "text": "def d04_negative_controls(depth_i_u16, depth_j_u16, c2w_i, c2w_j, intr=INTR):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 468,
+     "text": "      n2: depth factor 1/1000 instead of 1/5000 (5x scale)",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 11,
+   "n_executed_allowed": 7,
+   "n_hits": 13,
+   "outcome": "move_to_changed",
+   "reasons": [
+    "executed hits not in allow-list A: tum_lib.py:335, tum_lib.py:387, tum_lib.py:417, tum_lib.py:465"
+   ],
+   "sha256": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+   "v2_sha256": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e"
+  },
+  "v2_evlib.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 60,
+     "text": "    \"\"\"TUM depth PNG (uint16, 5000 = 1 m; 0 = no measurement) -> metres float64 (0 stays 0 = not a reference pixel)\"\"\"",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 1,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c",
+   "v2_sha256": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c"
+  },
+  "v2_pert.py": {
+   "hits": [],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 0,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+   "v2_sha256": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+  },
+  "v2_runpy.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": false,
+     "line": 4,
+     "text": "# guard is v2_runs.require_ws_and_devnull (cwd = wp2v2 workspace, stdin /dev/null) instead of the pilot's collect_run; only",
+     "tokens": [
+      "wp2v2"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 0,
+   "n_executed_allowed": 0,
+   "n_hits": 1,
+   "outcome": "reuse",
+   "reasons": [],
+   "sha256": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e",
+   "v2_sha256": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e"
+  },
+  "v2_score.py": {
+   "hits": [
+    {
+     "allow": null,
+     "executed": true,
+     "line": 2,
+     "text": "\"\"\"WP2 v2 part B (s04) scoring library \u2014 EXPERIMENT_PLAN \u00a76 (frozen), \u00a77.4 interaction. Pure numpy; no torch.",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 15,
+     "text": "  \u00a77.4      interaction on same-seed quartets.",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 363,
+     "text": "# ================================================================================ interaction (\u00a77.4)",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 364,
+     "text": "def interaction(cells, m_range):",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 366,
+     "text": "    A quartet whose clean run seed != k is REJECTED (raises, plan \u00a74.7 #4 (iii)). A missing single/joint run -> incomplete.",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 367,
+     "text": "    -> {cell: {'I': {k: value|None}, 'complete': {k: bool}, 'interaction': bool, 'sign', 'text'}}\"\"\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 387,
+     "text": "        text = \"no interaction detected\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 389,
+     "text": "            text = \"incomplete quartet(s); no interaction detected\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 392,
+     "text": "            text = (\"joint loss larger than the sum of the single losses\" if sign == \"+\"",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 393,
+     "text": "                    else \"joint loss smaller than the sum of the single losses\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 394,
+     "text": "        out[name] = {\"I\": I, \"complete\": comp, \"interaction\": bool(has), \"sign\": sign, \"text\": text, \"m_range\": m_range}",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 398,
+     "text": "# ============================================================================== densify / joint (\u00a77.2, \u00a77.4)",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 426,
+     "text": "def densify_kind(kind, levels, verdicts, realized, l0, done=(), input_hash=None):",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 461,
+     "text": "        stop = \"D: insufficient evidence (no successful coarse runs); no densify runs\"",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 468,
+     "text": "        stop = (\"C1: \" + base + \"; repeats added to mixed levels\") if runs else (\"C2: \" + base + \"; no densify runs\")",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": false,
+     "line": 489,
+     "text": "        raise ScoringError(\"densify plan for %s has %d runs > 6\" % (kind, len(kept)))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "allow": null,
+     "executed": true,
+     "line": 494,
+     "text": "def joint_axis(levels, verdicts):",
+     "tokens": [
+      "joint"
+     ]
+    }
+   ],
+   "kind": "python",
+   "n_executed": 6,
+   "n_executed_allowed": 0,
+   "n_hits": 17,
+   "outcome": "move_to_changed",
+   "reasons": [
+    "executed hits not in allow-list A: v2_score.py:2, v2_score.py:364, v2_score.py:387, v2_score.py:394, v2_score.py:426, v2_score.py:494"
+   ],
+   "sha256": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4",
+   "v2_sha256": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4"
+  }
+ },
+ "n_move_to_changed": 5,
+ "n_reuse": 13,
+ "pattern": "fr1|fr3|freiburg|rgbd_dataset|wp2v2|attempt1|/wp1|tool|forge|xhost|crosshost|densify|joint|interaction|runlist_s|PLANNED_STEPS|\\bs0[5-9]\\b|\\bs10\\b|640|480|5000|INTR",
+ "required_tags": [
+  "s03_13_sources",
+  "s03_15_tool_reports",
+  "s03_10_prepare_room0",
+  "s03_10_prepare_office0",
+  "s03_20_norm_room0",
+  "s03_20_norm_office0",
+  "s03_60_clean_room0",
+  "s03_60_clean_office0",
+  "s03_30_check_va_room0",
+  "s03_30_check_va_office0",
+  "s03_50_levels_room0",
+  "s03_50_levels_office0",
+  "s03_91_selftest_checks_room0",
+  "s03_91_selftest_checks_office0",
+  "s03_90_negctl_room0",
+  "s03_90_negctl_office0",
+  "s03_00_offline_tests",
+  "s03_00_offline_tests_b",
+  "s03_00_negctl_b",
+  "s03_00_campaign_sim",
+  "tool_check_room0",
+  "tool_check_office0"
+ ],
+ "rule": "EXPERIMENT_PLAN \u00a79 (frozen): scan + trace + allow-list A1-A4 + outcome; S02-17",
+ "scan_json_sha256": "56fb5670abe07dc0387c24db75ff40b40704e80999395d71cf009319ec892b95",
+ "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+ "trace_runs": [
+  {
+   "argv": [
+    "scripts/s04_71_campaign.py",
+    "simulate"
+   ],
+   "end": "2026-12-06T00:56:14+0800",
+   "end_ns": 1796489774179582450,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3057915,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:55:45+0800",
+   "tag": "s03_00_campaign_sim",
+   "trace_files": {
+    "s03_00_campaign_sim_3057915.txt": {
+     "n_lines": 6,
+     "sha256": "8565a55f9b97b53766baffd5b8c57d6fbd6c9e799cf5a0dd5ee9fa1928de37d3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/tests/negctl_b.py"
+   ],
+   "end": "2026-12-06T00:55:42+0800",
+   "end_ns": 1796489742734250211,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3056210,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:55:15+0800",
+   "tag": "s03_00_negctl_b",
+   "trace_files": {
+    "s03_00_negctl_b_3056210.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3056274.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056338.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056402.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056466.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056530.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056600.txt": {
+     "n_lines": 5,
+     "sha256": "c1133075f7f52c21c8f4cdb7b399dacc63e53965f08a1686ed08e224aad24a54"
+    },
+    "s03_00_negctl_b_3056667.txt": {
+     "n_lines": 7,
+     "sha256": "0626e66bda63ca5bc96078e5e8271fc4eb790e77f657cd9ff5354585846b80bd"
+    },
+    "s03_00_negctl_b_3056733.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3056797.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3056861.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056927.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3056993.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3057061.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3057125.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057192.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057258.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3057333.txt": {
+     "n_lines": 14,
+     "sha256": "2d822c2ad03a9df6170f0e2451d3afe292e643043c951e6c9bb605b52ff5b2f5"
+    },
+    "s03_00_negctl_b_3057400.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057471.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057537.txt": {
+     "n_lines": 3,
+     "sha256": "05aff175f458aa0838778da20e347eddcd8cc3f3ad484944eea4bd233fd5f339"
+    },
+    "s03_00_negctl_b_3057573.txt": {
+     "n_lines": 3,
+     "sha256": "05aff175f458aa0838778da20e347eddcd8cc3f3ad484944eea4bd233fd5f339"
+    },
+    "s03_00_negctl_b_3057586.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057652.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057718.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_negctl_b_3057794.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/tests/test_offline.py"
+   ],
+   "end": "2026-12-06T00:52:01+0800",
+   "end_ns": 1796489521266532312,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3052894,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:51:52+0800",
+   "tag": "s03_00_offline_tests",
+   "trace_files": {
+    "s03_00_offline_tests_3052894.txt": {
+     "n_lines": 16,
+     "sha256": "46ea2e360ace73c0c2633301af488493bc3307fc45dcd960f5770ac2bcbf27c5"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/tests/test_offline_b.py"
+   ],
+   "end": "2026-12-06T00:55:11+0800",
+   "end_ns": 1796489711739163567,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3053022,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:52:03+0800",
+   "tag": "s03_00_offline_tests_b",
+   "trace_files": {
+    "s03_00_offline_tests_b_3053022.txt": {
+     "n_lines": 16,
+     "sha256": "481a16fb9ff131aaaa9052a0a9ef9b0b93c135718df4e49229bce22fc1eabf97"
+    },
+    "s03_00_offline_tests_b_3053597.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3053664.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3053728.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3053803.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3053867.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3053931.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054027.txt": {
+     "n_lines": 3,
+     "sha256": "05aff175f458aa0838778da20e347eddcd8cc3f3ad484944eea4bd233fd5f339"
+    },
+    "s03_00_offline_tests_b_3054044.txt": {
+     "n_lines": 3,
+     "sha256": "05aff175f458aa0838778da20e347eddcd8cc3f3ad484944eea4bd233fd5f339"
+    },
+    "s03_00_offline_tests_b_3054053.txt": {
+     "n_lines": 8,
+     "sha256": "6c8e086a1a99e53c28d17575d85a3c7e8b56236d1ae4fbb9c408c7a237a4b7f2"
+    },
+    "s03_00_offline_tests_b_3054117.txt": {
+     "n_lines": 7,
+     "sha256": "e4389206d7b8c590c6e9c3b3346245e39aaaf222a767b7c6b9021e0843e2c458"
+    },
+    "s03_00_offline_tests_b_3054188.txt": {
+     "n_lines": 8,
+     "sha256": "7c5f12a6b9519044ce50bde6e7b826c7c4056dd6111dbba2626caca272b1b4d0"
+    },
+    "s03_00_offline_tests_b_3054252.txt": {
+     "n_lines": 7,
+     "sha256": "e4389206d7b8c590c6e9c3b3346245e39aaaf222a767b7c6b9021e0843e2c458"
+    },
+    "s03_00_offline_tests_b_3054320.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054412.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054501.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054582.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054652.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054719.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054788.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054852.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054916.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3054990.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055063.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055138.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055204.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055273.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055337.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055919.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055920.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055921.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    },
+    "s03_00_offline_tests_b_3055922.txt": {
+     "n_lines": 4,
+     "sha256": "f61463ef1fa43fe7d7372103d4e4600ae7e9972c37fe1f0bce03c450f13836b7"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_10_prepare_replica.py",
+    "office0"
+   ],
+   "end": "2026-12-05T22:01:03+0800",
+   "end_ns": 1796479263281961346,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2927621,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:00:19+0800",
+   "tag": "s03_10_prepare_office0",
+   "trace_files": {
+    "s03_10_prepare_office0_2927621.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_10_prepare_replica.py",
+    "room0"
+   ],
+   "end": "2026-12-05T22:00:16+0800",
+   "end_ns": 1796479216624585788,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2927261,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T21:59:29+0800",
+   "tag": "s03_10_prepare_room0",
+   "trace_files": {
+    "s03_10_prepare_room0_2927261.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_13_verify_sources.py"
+   ],
+   "end": "2026-12-05T21:59:24+0800",
+   "end_ns": 1796479164215460633,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2927037,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T21:59:20+0800",
+   "tag": "s03_13_sources",
+   "trace_files": {}
+  },
+  {
+   "argv": [
+    "scripts/s03_15_tool_reports.py"
+   ],
+   "end": "2026-12-05T21:59:27+0800",
+   "end_ns": 1796479167339902210,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2927162,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T21:59:26+0800",
+   "tag": "s03_15_tool_reports",
+   "trace_files": {}
+  },
+  {
+   "argv": [
+    "scripts/s03_20_norm.py",
+    "office0"
+   ],
+   "end": "2026-12-05T22:01:32+0800",
+   "end_ns": 1796479292313741320,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2928305,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:01:25+0800",
+   "tag": "s03_20_norm_office0",
+   "trace_files": {
+    "s03_20_norm_office0_2928305.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_20_norm.py",
+    "room0"
+   ],
+   "end": "2026-12-05T22:01:22+0800",
+   "end_ns": 1796479282892798369,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2928166,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:01:14+0800",
+   "tag": "s03_20_norm_room0",
+   "trace_files": {
+    "s03_20_norm_room0_2928166.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_30_check_replica.py",
+    "office0",
+    "--o8-host",
+    "va"
+   ],
+   "end": "2026-12-05T22:04:15+0800",
+   "end_ns": 1796479455205767703,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2929881,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:03:45+0800",
+   "tag": "s03_30_check_va_office0",
+   "trace_files": {
+    "s03_30_check_va_office0_2929881.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_30_check_replica.py",
+    "room0",
+    "--o8-host",
+    "va"
+   ],
+   "end": "2026-12-05T22:03:42+0800",
+   "end_ns": 1796479422520656489,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2929453,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:03:11+0800",
+   "tag": "s03_30_check_va_room0",
+   "trace_files": {
+    "s03_30_check_va_room0_2929453.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_50_levels.py",
+    "office0"
+   ],
+   "end": "2026-12-05T23:21:40+0800",
+   "end_ns": 1796484100750864349,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2943372,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:43:33+0800",
+   "tag": "s03_50_levels_office0",
+   "trace_files": {
+    "s03_50_levels_office0_2943372.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_50_levels.py",
+    "room0"
+   ],
+   "end": "2026-12-05T22:43:30+0800",
+   "end_ns": 1796481810271309879,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2930299,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:04:18+0800",
+   "tag": "s03_50_levels_room0",
+   "trace_files": {
+    "s03_50_levels_room0_2930299.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_60_make_condition.py",
+    "office0",
+    "--clean"
+   ],
+   "end": "2026-12-05T22:03:08+0800",
+   "end_ns": 1796479388655096730,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2928950,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:02:23+0800",
+   "tag": "s03_60_clean_office0",
+   "trace_files": {
+    "s03_60_clean_office0_2928950.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_60_make_condition.py",
+    "room0",
+    "--clean"
+   ],
+   "end": "2026-12-05T22:02:20+0800",
+   "end_ns": 1796479340345119845,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2928433,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T22:01:35+0800",
+   "tag": "s03_60_clean_room0",
+   "trace_files": {
+    "s03_60_clean_room0_2928433.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_90_negctl.py",
+    "office0"
+   ],
+   "end": "2026-12-06T00:51:49+0800",
+   "end_ns": 1796489509527020598,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3043626,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:42:12+0800",
+   "tag": "s03_90_negctl_office0",
+   "trace_files": {
+    "s03_90_negctl_office0_3043626.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3044087.txt": {
+     "n_lines": 1,
+     "sha256": "555b829fabebba48eb3f9cc89ecd0a9fd87d663842802d87c6f35a34e78509d5"
+    },
+    "s03_90_negctl_office0_3044158.txt": {
+     "n_lines": 1,
+     "sha256": "555b829fabebba48eb3f9cc89ecd0a9fd87d663842802d87c6f35a34e78509d5"
+    },
+    "s03_90_negctl_office0_3044224.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3044303.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3044859.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3045491.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3046125.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3048320.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3048952.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3049607.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3050252.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_office0_3052233.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_90_negctl.py",
+    "room0"
+   ],
+   "end": "2026-12-06T00:42:09+0800",
+   "end_ns": 1796488929485955798,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 3034254,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-06T00:32:08+0800",
+   "tag": "s03_90_negctl_room0",
+   "trace_files": {
+    "s03_90_negctl_room0_3034254.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3034726.txt": {
+     "n_lines": 1,
+     "sha256": "555b829fabebba48eb3f9cc89ecd0a9fd87d663842802d87c6f35a34e78509d5"
+    },
+    "s03_90_negctl_room0_3034790.txt": {
+     "n_lines": 1,
+     "sha256": "555b829fabebba48eb3f9cc89ecd0a9fd87d663842802d87c6f35a34e78509d5"
+    },
+    "s03_90_negctl_room0_3034856.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3034930.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3035532.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3036168.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3036828.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3039010.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3039674.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3040275.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3040931.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_90_negctl_room0_3042941.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_91_selftest_checks.py",
+    "office0"
+   ],
+   "end": "2026-12-06T00:32:04+0800",
+   "end_ns": 1796488325000715331,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2995351,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T23:56:54+0800",
+   "tag": "s03_91_selftest_checks_office0",
+   "trace_files": {
+    "s03_91_selftest_checks_office0_2995351.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_2995811.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_2996466.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_2999448.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3002449.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3005411.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3008415.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3011456.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3014537.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3016562.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3018597.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3020596.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3022632.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3024648.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3026640.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3027266.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3027909.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3028531.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3029173.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3029804.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3030441.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3031057.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3031695.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3032336.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3032964.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_office0_3033563.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_91_selftest_checks.py",
+    "room0"
+   ],
+   "end": "2026-12-05T23:56:51+0800",
+   "end_ns": 1796486211351581125,
+   "exit": 0,
+   "host": "is-ddbfr7aczqedftb7-devmachine-0",
+   "pid": 2956397,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T23:21:44+0800",
+   "tag": "s03_91_selftest_checks_room0",
+   "trace_files": {
+    "s03_91_selftest_checks_room0_2956397.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2956852.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2957487.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2960516.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2963458.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2966470.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2969448.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2972481.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2975490.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2977506.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2979539.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2981575.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2983577.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2985586.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2987622.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2988239.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2988905.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2989533.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2990180.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2990810.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2991489.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2992107.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2992729.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2993390.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2994014.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    },
+    "s03_91_selftest_checks_room0_2994670.txt": {
+     "n_lines": 10,
+     "sha256": "10f6ae83c4dc10c2cb2c35ec07ab9b347633f18d6c4efa095354f559f75fcff3"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_30_check_replica.py",
+    "office0",
+    "--o8-host",
+    "tool"
+   ],
+   "end": "2026-12-05T14:57:37+0100",
+   "end_ns": 1796479057368804799,
+   "exit": 0,
+   "host": "forge",
+   "pid": 391328,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T14:56:52+0100",
+   "tag": "tool_check_office0",
+   "trace_files": {
+    "tool_check_office0_391328.txt": {
+     "n_lines": 10,
+     "sha256": "b3d8f5333fcdaa01e274bf0c9eaf5a04c6a9524991dd5630217817dd57f0e30a"
+    }
+   }
+  },
+  {
+   "argv": [
+    "scripts/s03_30_check_replica.py",
+    "room0",
+    "--o8-host",
+    "tool"
+   ],
+   "end": "2026-12-05T14:56:52+0100",
+   "end_ns": 1796479012371751133,
+   "exit": 0,
+   "host": "forge",
+   "pid": 391146,
+   "scripts_digest": "a0caa87b18d3bcab6104ca9004c73f471c2676278f0fe10da44cd014ceecf6d9",
+   "start": "2026-12-05T14:56:07+0100",
+   "tag": "tool_check_room0",
+   "trace_files": {
+    "tool_check_room0_391146.txt": {
+     "n_lines": 10,
+     "sha256": "b3d8f5333fcdaa01e274bf0c9eaf5a04c6a9524991dd5630217817dd57f0e30a"
+    }
+   }
+  }
+ ],
+ "trace_tags_with_hits": [
+  "s03_00_campaign_sim",
+  "s03_00_negctl_b",
+  "s03_00_offline_tests",
+  "s03_00_offline_tests_b",
+  "s03_10_prepare_office0",
+  "s03_10_prepare_room0",
+  "s03_20_norm_office0",
+  "s03_20_norm_room0",
+  "s03_30_check_va_office0",
+  "s03_30_check_va_room0",
+  "s03_50_levels_office0",
+  "s03_50_levels_room0",
+  "s03_60_clean_office0",
+  "s03_60_clean_room0",
+  "s03_90_negctl_office0",
+  "s03_90_negctl_room0",
+  "s03_91_selftest_checks_office0",
+  "s03_91_selftest_checks_room0",
+  "tool_check_office0",
+  "tool_check_room0"
+ ]
+}

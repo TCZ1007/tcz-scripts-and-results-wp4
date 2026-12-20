@@ -1,0 +1,105 @@
+{
+ "E6": {
+  "A_R_rot_maxdev": 6.661338147750939e-16,
+  "A_R_trans_maxdev_m": 4.440892098500626e-16,
+  "A_S_bitwise_identity": true,
+  "A_T_bitwise_identity": true,
+  "A_U_bitwise_identity": true,
+  "pass": true,
+  "tolerance": 1e-09
+ },
+ "P_equals_X_bitwise": true,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 7.21423873703651e-15,
+   "A_trans_norm_cm": 5.438959822042073e-14,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.01,
+    "det": 1.000000000000001,
+    "final_residual_median_m": 1.0083684659440805e-15,
+    "final_weight_min": 1.0,
+    "n": 186,
+    "n_downweighted": 0,
+    "r0_median_m": 1.0083684659440805e-15,
+    "refits": 10,
+    "sv": [
+     21.00612965856057,
+     18.776023899175733,
+     1.0365203341450158
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity",
+    "dev_from_X0_invP0_max": 0.0,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "converged": true,
+    "iterations": 1,
+    "last_update_m": 0.0
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_exposure_1p19ev_k1_fixed/ns/fr3_exposure_1p19ev_k1_fixed/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "61c10764068bd19c819786acc2245d82d230ae68280c6c40d3cd302e8a8b7a08",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_exposure_1p19ev_k1_fixed/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "18e50f7f9e2ac42d44391ef01a7e547dc97a6e1087ab178bdddb6ae1e2dacc4b",
+  "first_frame": "rgb/1341847981.122985.png",
+  "n_train": 186,
+  "names_sha256": "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_exposure_1p19ev_k1_fixed/slim.ckpt",
+  "slim_ckpt_sha256": "a4f722748c2a14ec07ff41861148a349c0222fed778aa34a8a343df42a132e56"
+ },
+ "method": "fixed",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000001608631732,
+   "det_min": 0.9999998690652405,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.436101831842854e-07
+  },
+  "X": {
+   "det_max": 1.0000001608631732,
+   "det_min": 0.9999998690652405,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.436101831842854e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 2.6999063416076527,
+   "max_dist_X_to_meanP_m": 2.6999063416076527
+  }
+ }
+}

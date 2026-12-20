@@ -1,0 +1,200 @@
+{
+ "run_dir": "/data/vamr-va/vamr/wp2v2/outputs/fr1/runs/fr1_pose_trans_7p46cm_k1_fixed/a1",
+ "ckpt": "/data/vamr-va/vamr/wp2v2/outputs/fr1/runs/fr1_pose_trans_7p46cm_k1_fixed/a1/slim.ckpt",
+ "method": "splatfacto",
+ "scene": "fr1",
+ "condition": "data/fr1_desk/conditions/fr1_pose_trans_7p46cm_k1",
+ "step": 29999,
+ "n_gaussians": 172021,
+ "split": "val",
+ "scorer": "robust3dgs.v2.score",
+ "checks": {
+  "train_camera_check": {
+   "frames": [
+    {
+     "frame": "rgb/1305031453.423683.png",
+     "model_index": 0,
+     "rot_max_abs": 4.131426489806245e-08,
+     "centre_max_abs_scene": 7.475982144455884e-08
+    },
+    {
+     "frame": "rgb/1305031455.559669.png",
+     "model_index": 24,
+     "rot_max_abs": 5.539795355780086e-08,
+     "centre_max_abs_scene": 6.042022042407336e-08
+    },
+    {
+     "frame": "rgb/1305031458.127605.png",
+     "model_index": 48,
+     "rot_max_abs": 6.806471886111609e-08,
+     "centre_max_abs_scene": 1.4916262836006666e-08
+    },
+    {
+     "frame": "rgb/1305031460.391611.png",
+     "model_index": 71,
+     "rot_max_abs": 7.471229368505306e-08,
+     "centre_max_abs_scene": 3.7002909070160683e-08
+    },
+    {
+     "frame": "rgb/1305031462.591862.png",
+     "model_index": 95,
+     "rot_max_abs": 2.3312815899956263e-08,
+     "centre_max_abs_scene": 1.925774059663432e-08
+    },
+    {
+     "frame": "rgb/1305031464.727652.png",
+     "model_index": 119,
+     "rot_max_abs": 3.366900591661448e-08,
+     "centre_max_abs_scene": 1.980533670398188e-08
+    },
+    {
+     "frame": "rgb/1305031466.859665.png",
+     "model_index": 143,
+     "rot_max_abs": 2.7319927875524286e-08,
+     "centre_max_abs_scene": 9.815550883196522e-08
+    },
+    {
+     "frame": "rgb/1305031468.928141.png",
+     "model_index": 166,
+     "rot_max_abs": 3.266724224459949e-08,
+     "centre_max_abs_scene": 3.484825084054677e-08
+    },
+    {
+     "frame": "rgb/1305031471.059636.png",
+     "model_index": 190,
+     "rot_max_abs": 9.346032725510156e-08,
+     "centre_max_abs_scene": 9.630253422487911e-08
+    },
+    {
+     "frame": "rgb/1305031473.196069.png",
+     "model_index": 214,
+     "rot_max_abs": 5.6811537474388274e-08,
+     "centre_max_abs_scene": 1.4450773473673184e-08
+    }
+   ],
+   "tolerance": 1e-05,
+   "reference": "exported P_used",
+   "pass": true
+  },
+  "train_cameras_equal_input": {
+   "pass": true,
+   "rule": "dataparser training cameras = the condition's input poses (1e-6)"
+  },
+  "names_equal_split": true,
+  "exposure_interp_consistent": {
+   "max_abs": 0.0,
+   "pass": true
+  },
+  "depth_identity": {
+   "tolerance_m": 1e-06,
+   "worst_m": 0.0,
+   "pass": true,
+   "failures": []
+  },
+  "no_exposure_identity": {
+   "pass": true,
+   "rule": "no exposure model: P01 = P00 and P11 = P10 exactly"
+  },
+  "recompute": {
+   "ref": "/home/ryan/ws/vamr/wp4/outputs/wp2_rescore/fr1/fr1_pose_trans_7p46cm_k1_fixed/eval/val_metrics.json",
+   "P11_ref": "localw",
+   "max_abs_P00_db": 0.0,
+   "max_abs_P11_db": 0.0,
+   "tolerance_db": 0.02,
+   "pass": true
+  }
+ },
+ "alignment": {
+  "A": [
+   [
+    0.9999979898717718,
+    -0.000889489741472163,
+    0.0017969586572112158,
+    0.0005989806695253508
+   ],
+   [
+    0.0008879940543509188,
+    0.9999992588134144,
+    0.0008329700960666301,
+    -0.0024018366431876256
+   ],
+   [
+    -0.0017976982436849673,
+    -0.000831372733086426,
+    0.9999980385482781,
+    -0.0003157711033667798
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "info": {
+   "branch": "umeyama_centres",
+   "n": 215,
+   "residual_rms_m": 0.07545515483869246
+  },
+  "refined": false
+ },
+ "trajectory": {
+  "before": {
+   "ate_cm": 7.545515483869246,
+   "rot_err_mean_deg": 0.12438290069543567,
+   "rot_err_rms_deg": 0.12438290069543567,
+   "align_branch": "umeyama_centres",
+   "rpe1": {
+    "trans_rms_cm": 10.957276789687652,
+    "rot_rms_deg": 3.3589151263494737e-16,
+    "n": 214
+   },
+   "rpe10": {
+    "trans_rms_cm": 10.738286925695624,
+    "rot_rms_deg": 1.9537215891949393e-15,
+    "n": 205
+   },
+   "sim3_scale": 0.9953309821821488,
+   "sim3_ate_cm": 7.534536619814383,
+   "n": 215
+  },
+  "after": {
+   "ate_cm": 7.545515483869246,
+   "rot_err_mean_deg": 0.12438290069543567,
+   "rot_err_rms_deg": 0.12438290069543567,
+   "align_branch": "umeyama_centres",
+   "rpe1": {
+    "trans_rms_cm": 10.957276789687652,
+    "rot_rms_deg": 3.3589151263494737e-16,
+    "n": 214
+   },
+   "rpe10": {
+    "trans_rms_cm": 10.738286925695624,
+    "rot_rms_deg": 1.9537215891949393e-15,
+    "n": 205
+   },
+   "sim3_scale": 0.9953309821821488,
+   "sim3_ate_cm": 7.534536619814383,
+   "n": 215,
+   "move_cm": {
+    "mean": 0.0,
+    "median": 0.0,
+    "max": 0.0
+   }
+  },
+  "round1_after": {
+   "ate_trans_cm": 7.545515483869246,
+   "ate_rot_deg": 0.12438290069543566,
+   "rpe_trans_cm": 10.957276789687652,
+   "rpe_rot_deg": 3.3589151263494737e-16,
+   "align_branch": "umeyama_centres"
+  },
+  "measured_perturbation": {
+   "rot_rms_deg": 0.0,
+   "centre_rms_cm": 7.55581444024432
+  },
+  "n_train": 215
+ },
+ "method_state": {},
+ "wall_s": 10.2
+}

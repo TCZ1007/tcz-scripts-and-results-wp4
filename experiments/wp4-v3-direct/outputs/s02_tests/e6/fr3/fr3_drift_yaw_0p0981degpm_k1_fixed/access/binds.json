@@ -1,0 +1,244 @@
+{
+ "role": "P-est",
+ "binds": [
+  {
+   "path": "/usr",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/etc",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/sys",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/bin",
+   "kind": "symlink",
+   "target": "usr/bin",
+   "role": "system"
+  },
+  {
+   "path": "/sbin",
+   "kind": "symlink",
+   "target": "usr/sbin",
+   "role": "system"
+  },
+  {
+   "path": "/lib",
+   "kind": "symlink",
+   "target": "usr/lib",
+   "role": "system"
+  },
+  {
+   "path": "/lib64",
+   "kind": "symlink",
+   "target": "usr/lib64",
+   "role": "system"
+  },
+  {
+   "path": "/dev",
+   "kind": "dev-bind",
+   "role": "system"
+  },
+  {
+   "path": "/proc",
+   "kind": "proc",
+   "role": "system"
+  },
+  {
+   "path": "/tmp",
+   "kind": "tmpfs",
+   "role": "system"
+  },
+  {
+   "path": "/home/ryan",
+   "kind": "tmpfs",
+   "role": "home"
+  },
+  {
+   "path": "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+   "kind": "ro-bind",
+   "role": "env"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a",
+   "kind": "ro-bind",
+   "role": "code"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/v2rec/cameras",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/ns/fr3_drift_yaw_0p0981degpm_k1_fixed/robust-splatfacto/run/config.yml",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/slim.ckpt",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+   "kind": "bind",
+   "role": "output"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/access",
+   "kind": "tmpfs-ro",
+   "role": "masked"
+  }
+ ],
+ "cwd": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+ "env": {
+  "PATH": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin",
+  "HOME": "/home/ryan",
+  "PYTHONPATH": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a/Towards_Robuster_3DGS",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "XDG_CACHE_HOME": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache",
+  "TORCH_HOME": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache/torch",
+  "MPLCONFIGDIR": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache/mpl",
+  "CUDA_VISIBLE_DEVICES": "",
+  "LANG": "C.UTF-8"
+ },
+ "command": [
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+  "-m",
+  "robust3dgs.v3.exp1_estimate",
+  "--run-dir",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed",
+  "--out-dir",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+  "--method",
+  "fixed",
+  "--expect-names-sha256",
+  "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "--expect-ckpt-sha256",
+  "998990bb119b5640742c879bea7c2f75a5127dfdc95b98d36c9c575bf54b3c43"
+ ],
+ "argv": [
+  "/usr/bin/bwrap",
+  "--unshare-all",
+  "--die-with-parent",
+  "--new-session",
+  "--ro-bind",
+  "/usr",
+  "/usr",
+  "--ro-bind",
+  "/etc",
+  "/etc",
+  "--ro-bind",
+  "/sys",
+  "/sys",
+  "--symlink",
+  "usr/bin",
+  "/bin",
+  "--symlink",
+  "usr/sbin",
+  "/sbin",
+  "--symlink",
+  "usr/lib",
+  "/lib",
+  "--symlink",
+  "usr/lib64",
+  "/lib64",
+  "--dev-bind",
+  "/dev",
+  "/dev",
+  "--proc",
+  "/proc",
+  "--tmpfs",
+  "/tmp",
+  "--tmpfs",
+  "/home/ryan",
+  "--ro-bind",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/v2rec/cameras",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/v2rec/cameras",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/ns/fr3_drift_yaw_0p0981degpm_k1_fixed/robust-splatfacto/run/config.yml",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/ns/fr3_drift_yaw_0p0981degpm_k1_fixed/robust-splatfacto/run/config.yml",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/slim.ckpt",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/slim.ckpt",
+  "--bind",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+  "--tmpfs",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/access",
+  "--remount-ro",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/access",
+  "--chdir",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed",
+  "--clearenv",
+  "--setenv",
+  "PATH",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin",
+  "--setenv",
+  "HOME",
+  "/home/ryan",
+  "--setenv",
+  "PYTHONPATH",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a/Towards_Robuster_3DGS",
+  "--setenv",
+  "PYTHONNOUSERSITE",
+  "1",
+  "--setenv",
+  "PYTHONDONTWRITEBYTECODE",
+  "1",
+  "--setenv",
+  "XDG_CACHE_HOME",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache",
+  "--setenv",
+  "TORCH_HOME",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache/torch",
+  "--setenv",
+  "MPLCONFIGDIR",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/.cache/mpl",
+  "--setenv",
+  "CUDA_VISIBLE_DEVICES",
+  "",
+  "--setenv",
+  "LANG",
+  "C.UTF-8",
+  "/usr/bin/strace",
+  "-f",
+  "-y",
+  "-s",
+  "4096",
+  "--seccomp-bpf",
+  "-e",
+  "trace=%file,io_uring_setup,io_uring_enter,io_uring_register,open_by_handle_at,recvmsg,recvmmsg",
+  "-o",
+  "/proc/self/fd/3",
+  "--",
+  "/usr/bin/sh",
+  "-c",
+  "exec 3>&- && exec /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v3.exp1_estimate --run-dir /home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed --out-dir /home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed --method fixed --expect-names-sha256 5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd --expect-ckpt-sha256 998990bb119b5640742c879bea7c2f75a5127dfdc95b98d36c9c575bf54b3c43"
+ ],
+ "strace_log": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/e6/fr3/fr3_drift_yaw_0p0981degpm_k1_fixed/access/strace.log",
+ "strace_log_fd": 3,
+ "launcher": "/usr/bin/sh",
+ "expected_exe": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+ "forbidden_calls": [
+  "io_uring_setup",
+  "io_uring_enter",
+  "io_uring_register",
+  "open_by_handle_at",
+  "recvmsg",
+  "recvmmsg"
+ ]
+}

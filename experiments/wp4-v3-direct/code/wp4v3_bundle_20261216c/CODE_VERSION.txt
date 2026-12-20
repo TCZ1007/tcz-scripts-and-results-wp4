@@ -1,0 +1,32 @@
+bundle: wp4v3_bundle_20261216c (WP4 v3, part B = new protocol: Frozen / NF / Robust, Uniform, experiment-2 and known-start
+  code; built in s04 on 2026-12-16, tool wp4v3/code/)
+based on: wp4v3_bundle_20261216b (tool wp4v3/code/wp4v3_bundle_20261216b, MANIFEST.sha256 sha256
+  943064c5f3c739d192aa6a0f61b1b2e4913afee98064e13642b416f3aef46faa); see bundle b's CODE_VERSION.txt for a and d
+changed against bundle b: only additions + this file (the bundle b -> c MANIFEST diff holds 29 added files and
+  CODE_VERSION.txt; every file of bundle b, including all files experiment 1 uses, is byte-identical)
+  wp2gen/                       copy of the WP2 v2 condition generator (8 files of wp2v2/scripts, sha256 equal to the s00
+                                facts at copy time); documented change of the copy for the Mixed pair (DECISIONS K5, DV1):
+                                v2_common.py (JOINT_PAIRS + (pose_rot, pose_trans), JOINT_PAIRS_ALL_SCENES), v2_cond.py
+                                (scene guard: this pair also on fr3), s03_70_check_condition.py (P02 joint invariant);
+                                the other 5 files unchanged
+  Towards_Robuster_3DGS/configs/wp4v3/methods.yaml   frozen, nf, robust, robust_origpc, robust_nf, cf, cl, robust_ks
+  Towards_Robuster_3DGS/robust3dgs/v3/
+    proto.py           frozen constants (R1-R7, N5, N11, S5) + SE(3) helpers
+    package.py         P-gen: frame pool, N / C / Y training packages, per-cell normalisation (K4), cloud (N8), score/,
+                       package scan (N2)
+    match_v3.py        R1/R2 matching cache;  ransac.py  R3 RANSAC + R7 Uniform;  pose_graph.py  R4-R6
+    solve.py           P-solve inner process;  psolve.py  P-solve host wrapper (sandbox, access check)
+    r8_known_answer.py R8 (a)-(g) known-answer tests on a reference trajectory (GT only in tests)
+    train_v3.py        P-map host wrapper;  ns_train_v3.py  launcher (N11 exports, N12 lock);  pmap_inner.py  P-map
+                       inner process (training, post-processing, delivery);  lock.py  first-frame lock (N12)
+    score_v3.py        P-score for new runs (U), trajectories (S1, N15), edges (R9), S2 pairs, cost (S6)
+    sandbox_v3.py      N1 profiles P-solve / P-map, negative-control and GPU probes;  probe_gpu.py  GPU probe
+    config_diff.py     N6 config comparison against the historical configs
+  Towards_Robuster_3DGS/tests/test_v3_{pose_graph,match,lock,newproto}.py   offline tests (CPU)
+  Details: wp4-v3-direct/refine-logs/CODE_CHANGES.md part B.
+read-only caches used by P-map (outside the bundle, sha256 manifests): wp4v3/.torch_extensions (O6, copy of the gsplat JIT
+  build, TORCH_EXT_MANIFEST.json), wp4v3/.torch_hub (AlexNet checkpoint, TORCH_HUB_MANIFEST.json; staged into each run's
+  own TORCH_HOME)
+env: nerfstudio_wp2 on tool (nerfstudio 1.1.5 6b60855, gsplat 1.4.0, torch 2.1.2+cu118, numpy 1.24.4), used read-only
+use: PYTHONPATH=<bundle>/Towards_Robuster_3DGS (never installed); PYTHONDONTWRITEBYTECODE=1
+tests (CPU): cd Towards_Robuster_3DGS && CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_v3_*.py'

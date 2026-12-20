@@ -1,0 +1,25 @@
+--- scripts/s04_60_report.py	2026-12-05 21:50:05.383467916 +0800
++++ /mnt/public/users/va/vamr/wp2replica/tools_s13/.stage_1xbk/s04_60_report.py	2026-12-07 19:54:24.000000000 +0800
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env python
+ """wp2-replica copy (s03, 2026-12-05; changed vs v2 only: the kind sets of this plan (4 kinds, so3 for the 2 pose kinds)
+ and no interaction table (no joint runs, D1); EXPERIMENT_PLAN §9). In wp2-replica --scene is room0/office0; the
+-fr1/fr3 examples and interaction.csv below are v2 text and do not apply. Original docstring:
++fr1/fr3 examples and interaction.csv below are v2 text and do not apply. s13 (2026-12-07, plan revision V2 §5; code review
++C2 MAJOR): the command line refuses while any plan revision V2 run of the scene exists, because the coarse folders
++report_<split>/ would then receive merged tables (V2 tables: s13_50_report_v2.py); score_scene/write_report unchanged.
++Original docstring:
+ WP2 v2 report tables (EXPERIMENT_PLAN §6, §7.4, §11; s04, 2026-12-02). CPU only.
+   python scripts/s04_60_report.py --scene fr3 --split val [--ws W]
+   python scripts/s04_60_report.py --scene fr1 --split test           (only after manifest.lock.json + test_opened.json)
+@@ -228,6 +231,10 @@
+     a = ap.parse_args()
+     if a.split == "test" and not R.test_is_open(a.ws):
+         raise SystemExit("REFUSED: the test split stays closed until manifest.lock.json + test_opened.json (plan §6.8)")
++    v2 = [it["spec"]["run_id"] for it in RS.collect(a.ws, a.scene, role=None) if R.is_v2_spec(it["spec"])]
++    if v2:                                               # plan revision V2 §5: coarse report folders stay coarse
++        raise SystemExit("REFUSED: %d plan revision V2 run(s) of %s exist (e.g. %s): report_%s/ would get merged tables; "
++                         "use s13_50_report_v2.py" % (len(v2), a.scene, v2[0], a.split))
+     sc = score_scene(a.scene, a.split, a.ws)
+     import importlib
+     verify = importlib.import_module("s04_62_verify")

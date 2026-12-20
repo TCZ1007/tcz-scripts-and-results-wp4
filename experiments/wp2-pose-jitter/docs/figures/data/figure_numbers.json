@@ -1,0 +1,2878 @@
+{
+ "generator": "scripts/90_figures.py",
+ "note": "values read back from the matplotlib artists after drawing",
+ "constants": {
+  "O11": {
+   "rot": {
+    "l_tol": 0.25,
+    "L_hi": 1.0,
+    "max": 4.0,
+    "interp": 0.3227,
+    "interp_exact": 0.32269724232172553
+   },
+   "trn": {
+    "l_tol": 0.5,
+    "L_hi": 4.0,
+    "max": 16.0,
+    "interp": 0.8311,
+    "interp_exact": 0.8310528872956711
+   }
+  },
+  "tol_dB": 1.0,
+  "B0": {
+   "PSNR": 23.34921646118164,
+   "SSIM": 0.7980374693870544,
+   "L1": 0.12582049144395258
+  },
+  "E0": {
+   "PSNR": 23.32833480834961,
+   "SSIM": 0.7983595728874207,
+   "L1": 0.12022461366797543
+  }
+ },
+ "files": {
+  "fig1_main_rot_trn.png": "5a4eb3d6731ec8aadbf1eef052aa01de531f8aa31c359b8488600b2bad7dca46",
+  "fig2a_grid_render.png": "e823f8b5fcea956792e020ff32fab4a2ae7d0417d235bc96a6faba30148333f3",
+  "fig2b_grid_depth_err.png": "cf70a5c119f12fd492cd4fcc21b221c45fec84173fccd0d60e85149bce15ea91",
+  "fig3_dpx_aux.png": "8bc3a77c5f91e01257006140773840a44d719bb8633ee3651c423c902944a643",
+  "fig4_init_pairs.png": "4d9374aa0f128b5fe222a5d3369b112c12a2a3c94dd4bfb6e18edd1e485ee97c"
+ },
+ "fig1": {
+  "rot_PSNR": {
+   "xscale": "log",
+   "xlabel": "",
+   "ylabel": "PSNR (dB)",
+   "title": "Rotation family (ℓ in deg)",
+   "xticks": [
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "shade": {
+    "x0": 0.125,
+    "x1": 0.25,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.25,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      23.32833480834961
+     ],
+     [
+      1.0,
+      23.32833480834961
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      23.34921646118164
+     ],
+     [
+      1.0,
+      23.34921646118164
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.125,
+      23.09411366780599
+     ],
+     [
+      0.21,
+      22.752766291300457
+     ],
+     [
+      0.25,
+      22.60001564025879
+     ],
+     [
+      0.354,
+      22.229794184366863
+     ],
+     [
+      0.5,
+      21.528345108032227
+     ],
+     [
+      0.595,
+      21.28950373331706
+     ],
+     [
+      1.0,
+      19.947254816691082
+     ],
+     [
+      2.0,
+      17.34575843811035
+     ],
+     [
+      4.0,
+      14.786905288696289
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.125,
+       23.071365356445312
+      ],
+      [
+       0.125,
+       23.12103843688965
+      ]
+     ],
+     [
+      [
+       0.21,
+       22.48779296875
+      ],
+      [
+       0.21,
+       22.889467239379883
+      ]
+     ],
+     [
+      [
+       0.354,
+       22.138269424438477
+      ],
+      [
+       0.354,
+       22.308616638183594
+      ]
+     ],
+     [
+      [
+       0.595,
+       21.05500602722168
+      ],
+      [
+       0.595,
+       21.45840072631836
+      ]
+     ],
+     [
+      [
+       1.0,
+       19.817611694335938
+      ],
+      [
+       1.0,
+       20.144975662231445
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.125,
+      23.09411366780599
+     ],
+     [
+      0.21,
+      22.752766291300457
+     ],
+     [
+      0.354,
+      22.229794184366863
+     ],
+     [
+      0.595,
+      21.28950373331706
+     ],
+     [
+      1.0,
+      19.947254816691082
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#2a78d6",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      0.25,
+      22.60001564025879
+     ],
+     [
+      0.5,
+      21.528345108032227
+     ],
+     [
+      2.0,
+      17.34575843811035
+     ],
+     [
+      4.0,
+      14.786905288696289
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "e0_minus_1dB": {
+    "xy": [
+     [
+      0.0,
+      22.32833480834961
+     ],
+     [
+      1.0,
+      22.32833480834961
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-."
+   },
+   "interp": {
+    "xy": [
+     [
+      0.32269724232172553,
+      0.0
+     ],
+     [
+      0.32269724232172553,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   }
+  },
+  "rot_SSIM": {
+   "xscale": "log",
+   "xlabel": "",
+   "ylabel": "SSIM",
+   "title": "",
+   "xticks": [
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "shade": {
+    "x0": 0.125,
+    "x1": 0.25,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.25,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      0.7983595728874207
+     ],
+     [
+      1.0,
+      0.7983595728874207
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      0.7980374693870544
+     ],
+     [
+      1.0,
+      0.7980374693870544
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.125,
+      0.7908710439999899
+     ],
+     [
+      0.21,
+      0.7776090502738953
+     ],
+     [
+      0.25,
+      0.7734923958778381
+     ],
+     [
+      0.354,
+      0.7572720050811768
+     ],
+     [
+      0.5,
+      0.7323209047317505
+     ],
+     [
+      0.595,
+      0.7243207097053528
+     ],
+     [
+      1.0,
+      0.6815664966901144
+     ],
+     [
+      2.0,
+      0.6100237369537354
+     ],
+     [
+      4.0,
+      0.551932692527771
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.125,
+       0.7891054153442383
+      ],
+      [
+       0.125,
+       0.7918928861618042
+      ]
+     ],
+     [
+      [
+       0.21,
+       0.7714429497718811
+      ],
+      [
+       0.21,
+       0.7819152474403381
+      ]
+     ],
+     [
+      [
+       0.354,
+       0.7550095319747925
+      ],
+      [
+       0.354,
+       0.7595345973968506
+      ]
+     ],
+     [
+      [
+       0.595,
+       0.717742919921875
+      ],
+      [
+       0.595,
+       0.727684497833252
+      ]
+     ],
+     [
+      [
+       1.0,
+       0.6770525574684143
+      ],
+      [
+       1.0,
+       0.6859182119369507
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.125,
+      0.7908710439999899
+     ],
+     [
+      0.21,
+      0.7776090502738953
+     ],
+     [
+      0.354,
+      0.7572720050811768
+     ],
+     [
+      0.595,
+      0.7243207097053528
+     ],
+     [
+      1.0,
+      0.6815664966901144
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#2a78d6",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      0.25,
+      0.7734923958778381
+     ],
+     [
+      0.5,
+      0.7323209047317505
+     ],
+     [
+      2.0,
+      0.6100237369537354
+     ],
+     [
+      4.0,
+      0.551932692527771
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   }
+  },
+  "rot_L1": {
+   "xscale": "log",
+   "xlabel": "nominal RMS perturbation ℓ (deg, log scale)",
+   "ylabel": "depth L1 (m)",
+   "title": "",
+   "xticks": [
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "shade": {
+    "x0": 0.125,
+    "x1": 0.25,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.25,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      0.12022461366797543
+     ],
+     [
+      1.0,
+      0.12022461366797543
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      0.12582049144395258
+     ],
+     [
+      1.0,
+      0.12582049144395258
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.125,
+      0.1297381982866875
+     ],
+     [
+      0.21,
+      0.13719866675381162
+     ],
+     [
+      0.25,
+      0.13117538175650822
+     ],
+     [
+      0.354,
+      0.1459817798823257
+     ],
+     [
+      0.5,
+      0.14051313381310251
+     ],
+     [
+      0.595,
+      0.14259383220955144
+     ],
+     [
+      1.0,
+      0.1651331354681277
+     ],
+     [
+      2.0,
+      0.25597890437279214
+     ],
+     [
+      4.0,
+      0.5287166857981314
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.125,
+       0.12587681618840768
+      ],
+      [
+       0.125,
+       0.13405619635430405
+      ]
+     ],
+     [
+      [
+       0.21,
+       0.12448862473701562
+      ],
+      [
+       0.21,
+       0.14832719623702284
+      ]
+     ],
+     [
+      [
+       0.354,
+       0.1318098683724755
+      ],
+      [
+       0.354,
+       0.1607738206896822
+      ]
+     ],
+     [
+      [
+       0.595,
+       0.13752137276566795
+      ],
+      [
+       0.595,
+       0.14535941694022664
+      ]
+     ],
+     [
+      [
+       1.0,
+       0.156988943364716
+      ],
+      [
+       1.0,
+       0.17042599035084968
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.125,
+      0.1297381982866875
+     ],
+     [
+      0.21,
+      0.13719866675381162
+     ],
+     [
+      0.354,
+      0.1459817798823257
+     ],
+     [
+      0.595,
+      0.14259383220955144
+     ],
+     [
+      1.0,
+      0.1651331354681277
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#2a78d6",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      0.25,
+      0.13117538175650822
+     ],
+     [
+      0.5,
+      0.14051313381310251
+     ],
+     [
+      2.0,
+      0.25597890437279214
+     ],
+     [
+      4.0,
+      0.5287166857981314
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   }
+  },
+  "trn_PSNR": {
+   "xscale": "log",
+   "xlabel": "",
+   "ylabel": "PSNR (dB)",
+   "title": "Translation family (ℓ in cm)",
+   "xticks": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "shade": {
+    "x0": 0.5,
+    "x1": 0.5,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      23.32833480834961
+     ],
+     [
+      1.0,
+      23.32833480834961
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      23.34921646118164
+     ],
+     [
+      1.0,
+      23.34921646118164
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.5,
+      22.873552958170574
+     ],
+     [
+      0.841,
+      22.315567016601562
+     ],
+     [
+      1.0,
+      22.29726219177246
+     ],
+     [
+      1.41,
+      21.58660888671875
+     ],
+     [
+      2.0,
+      21.047775268554688
+     ],
+     [
+      2.38,
+      20.47340265909831
+     ],
+     [
+      4.0,
+      19.018277486165363
+     ],
+     [
+      8.0,
+      16.911794662475586
+     ],
+     [
+      16.0,
+      14.723873138427734
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.5,
+       22.799970626831055
+      ],
+      [
+       0.5,
+       22.949798583984375
+      ]
+     ],
+     [
+      [
+       0.841,
+       22.293048858642578
+      ],
+      [
+       0.841,
+       22.326847076416016
+      ]
+     ],
+     [
+      [
+       1.41,
+       21.48519515991211
+      ],
+      [
+       1.41,
+       21.740867614746094
+      ]
+     ],
+     [
+      [
+       2.38,
+       20.37192153930664
+      ],
+      [
+       2.38,
+       20.647899627685547
+      ]
+     ],
+     [
+      [
+       4.0,
+       18.84192657470703
+      ],
+      [
+       4.0,
+       19.16390037536621
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.5,
+      22.873552958170574
+     ],
+     [
+      0.841,
+      22.315567016601562
+     ],
+     [
+      1.41,
+      21.58660888671875
+     ],
+     [
+      2.38,
+      20.47340265909831
+     ],
+     [
+      4.0,
+      19.018277486165363
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#eb6834",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      1.0,
+      22.29726219177246
+     ],
+     [
+      2.0,
+      21.047775268554688
+     ],
+     [
+      8.0,
+      16.911794662475586
+     ],
+     [
+      16.0,
+      14.723873138427734
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "e0_minus_1dB": {
+    "xy": [
+     [
+      0.0,
+      22.32833480834961
+     ],
+     [
+      1.0,
+      22.32833480834961
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-."
+   },
+   "interp": {
+    "xy": [
+     [
+      0.8310528872956711,
+      0.0
+     ],
+     [
+      0.8310528872956711,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   }
+  },
+  "trn_SSIM": {
+   "xscale": "log",
+   "xlabel": "",
+   "ylabel": "SSIM",
+   "title": "",
+   "xticks": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "shade": {
+    "x0": 0.5,
+    "x1": 0.5,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      0.7983595728874207
+     ],
+     [
+      1.0,
+      0.7983595728874207
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      0.7980374693870544
+     ],
+     [
+      1.0,
+      0.7980374693870544
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.5,
+      0.7828035950660706
+     ],
+     [
+      0.841,
+      0.7650840878486633
+     ],
+     [
+      1.0,
+      0.7618663311004639
+     ],
+     [
+      1.41,
+      0.7379179000854492
+     ],
+     [
+      2.0,
+      0.7185623049736023
+     ],
+     [
+      2.38,
+      0.6996138691902161
+     ],
+     [
+      4.0,
+      0.6588435371716818
+     ],
+     [
+      8.0,
+      0.6076010465621948
+     ],
+     [
+      16.0,
+      0.550294041633606
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.5,
+       0.7814128398895264
+      ],
+      [
+       0.5,
+       0.7854682803153992
+      ]
+     ],
+     [
+      [
+       0.841,
+       0.7628098726272583
+      ],
+      [
+       0.841,
+       0.7688650488853455
+      ]
+     ],
+     [
+      [
+       1.41,
+       0.7347179055213928
+      ],
+      [
+       1.41,
+       0.7427173256874084
+      ]
+     ],
+     [
+      [
+       2.38,
+       0.6962623596191406
+      ],
+      [
+       2.38,
+       0.7051628828048706
+      ]
+     ],
+     [
+      [
+       4.0,
+       0.6551752090454102
+      ],
+      [
+       4.0,
+       0.6646081805229187
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.5,
+      0.7828035950660706
+     ],
+     [
+      0.841,
+      0.7650840878486633
+     ],
+     [
+      1.41,
+      0.7379179000854492
+     ],
+     [
+      2.38,
+      0.6996138691902161
+     ],
+     [
+      4.0,
+      0.6588435371716818
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#eb6834",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      1.0,
+      0.7618663311004639
+     ],
+     [
+      2.0,
+      0.7185623049736023
+     ],
+     [
+      8.0,
+      0.6076010465621948
+     ],
+     [
+      16.0,
+      0.550294041633606
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   }
+  },
+  "trn_L1": {
+   "xscale": "log",
+   "xlabel": "nominal RMS perturbation ℓ (cm, log scale)",
+   "ylabel": "depth L1 (m)",
+   "title": "",
+   "xticks": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "shade": {
+    "x0": 0.5,
+    "x1": 0.5,
+    "facecolor": "#d9d9d9"
+   },
+   "ltol_line": {
+    "xy": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "e0": {
+    "xy": [
+     [
+      0.0,
+      0.12022461366797543
+     ],
+     [
+      1.0,
+      0.12022461366797543
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "--"
+   },
+   "b0": {
+    "xy": [
+     [
+      0.0,
+      0.12582049144395258
+     ],
+     [
+      1.0,
+      0.12582049144395258
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": ":"
+   },
+   "mean_line": {
+    "xy": [
+     [
+      0.5,
+      0.12593331488024034
+     ],
+     [
+      0.841,
+      0.13115595506499733
+     ],
+     [
+      1.0,
+      0.13502475493947208
+     ],
+     [
+      1.41,
+      0.14167869574778377
+     ],
+     [
+      2.0,
+      0.15102515411887624
+     ],
+     [
+      2.38,
+      0.15432253692874842
+     ],
+     [
+      4.0,
+      0.17657407859797258
+     ],
+     [
+      8.0,
+      0.23491739918934634
+     ],
+     [
+      16.0,
+      0.383189681364297
+     ]
+    ],
+    "marker": "None",
+    "fillstyle": "full",
+    "markerfacecolor": null,
+    "linestyle": "-"
+   },
+   "range": {
+    "segments": [
+     [
+      [
+       0.5,
+       0.12212020415540896
+      ],
+      [
+       0.5,
+       0.13102249593216186
+      ]
+     ],
+     [
+      [
+       0.841,
+       0.12970180773652581
+      ],
+      [
+       0.841,
+       0.1337640397863627
+      ]
+     ],
+     [
+      [
+       1.41,
+       0.13749819286543324
+      ],
+      [
+       1.41,
+       0.14558928045406094
+      ]
+     ],
+     [
+      [
+       2.38,
+       0.14694011441252394
+      ],
+      [
+       2.38,
+       0.16332759830380061
+      ]
+     ],
+     [
+      [
+       4.0,
+       0.17080431727284054
+      ],
+      [
+       4.0,
+       0.18117127476039918
+      ]
+     ]
+    ]
+   },
+   "mean_n3": {
+    "xy": [
+     [
+      0.5,
+      0.12593331488024034
+     ],
+     [
+      0.841,
+      0.13115595506499733
+     ],
+     [
+      1.41,
+      0.14167869574778377
+     ],
+     [
+      2.38,
+      0.15432253692874842
+     ],
+     [
+      4.0,
+      0.17657407859797258
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#eb6834",
+    "linestyle": "None"
+   },
+   "mean_n1": {
+    "xy": [
+     [
+      1.0,
+      0.13502475493947208
+     ],
+     [
+      2.0,
+      0.15102515411887624
+     ],
+     [
+      8.0,
+      0.23491739918934634
+     ],
+     [
+      16.0,
+      0.383189681364297
+     ]
+    ],
+    "marker": "D",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   }
+  }
+ },
+ "fig2": {
+  "render": {
+   "size_wh": [
+    4900,
+    1700
+   ],
+   "tiles": [
+    {
+     "row": 0,
+     "col": 0,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-mid_render.png",
+     "source_sha256": "6cb9d8750ffc3e119f7b4d0f511d7dc7d697238cc933bb185d64c95733253ced",
+     "box_xywh": [
+      300,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "82001074cd046b4dafb11083408b295cfaaccd5aa2eafd3fb7995bfd8a6230e8",
+     "box_xywh": [
+      952,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "32affd1c7a35e4999d4df2e5afbac7244728309f3556c484c6f20cefef03c802",
+     "box_xywh": [
+      1604,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "2b078a489e7434a7f562c5fef2e1122bf979283eb160c1093c0aadbff5b1758d",
+     "box_xywh": [
+      2256,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "b0983ff4041328c055995c2fcd072e7c0186c418b995fbb74efe46707f6c183f",
+     "box_xywh": [
+      2908,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "49af4be01a432e48477fe622c7580ef66920286fb1d33833ac45a82599a00791",
+     "box_xywh": [
+      3560,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 6,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-mid_render.png",
+     "source_sha256": "7053bd626bfe0f22e2c91cd26bb299d4b2e32e4b169db8cb9b24410cd1c374ca",
+     "box_xywh": [
+      4212,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-near_render.png",
+     "source_sha256": "681ed0b21d32537c046a8d54116063c87aa268906f2d983fa8c4c88b26abe9d4",
+     "box_xywh": [
+      300,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-near_render.png",
+     "source_sha256": "e0a1fa04af827df712f19713a719a8fa1ed3dcf84993babdd4d8a4d02b0e13ea",
+     "box_xywh": [
+      952,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-near_render.png",
+     "source_sha256": "d2be71fac854ab8fb3e0c3343b29f78c9a86e4f0a25b189282fd699a8404f2e9",
+     "box_xywh": [
+      1604,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-near_render.png",
+     "source_sha256": "88a1ef16d796194ca9210dfb627d46345d7afd3dd7d22538f155a00cb39c01d5",
+     "box_xywh": [
+      2256,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-near_render.png",
+     "source_sha256": "9f14a22c0a5b2f7c593aa937bad160490fde57878e19b6f67fba741aae07e8f6",
+     "box_xywh": [
+      2908,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-near_render.png",
+     "source_sha256": "89fb3462ce6350fc9e8138da26f01817863b21ab373f459ae370b62d3022d45b",
+     "box_xywh": [
+      3560,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 6,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-near_render.png",
+     "source_sha256": "73015713acab86b617affd14017cdbc6d1e2efc96be68fc9cbc20c5f7d0698d4",
+     "box_xywh": [
+      4212,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-far_render.png",
+     "source_sha256": "2c776eead78178bb35e214ea526ede6c5ae75b43f50847f5d44cfc9642cf4169",
+     "box_xywh": [
+      300,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-far_render.png",
+     "source_sha256": "cc44f8d9714a2908c469c4e85b2e5002ffd389c8ec7b54204a63b95a20055ff4",
+     "box_xywh": [
+      952,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-far_render.png",
+     "source_sha256": "a5ae949a16aea886e6de2be179f155894c505eb258bbf5ebc39ac8b18e9a0bd6",
+     "box_xywh": [
+      1604,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-far_render.png",
+     "source_sha256": "73d6969ff31a7f670538f7054fda880acb6a1a59aac209873de7d6b68b7aa41b",
+     "box_xywh": [
+      2256,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-far_render.png",
+     "source_sha256": "dfb402db134d17c5ca6fa62f51e80b4b952f702ad887fd2c26a8d9f09abac264",
+     "box_xywh": [
+      2908,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-far_render.png",
+     "source_sha256": "1eef0301f8167f38d543a0c47e531972fe3b3784733c3dd76e1d399ddc7a6b72",
+     "box_xywh": [
+      3560,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 6,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-far_render.png",
+     "source_sha256": "3cbe605129e57f19d61c5f901fca3878332692fadcda09796807c36e3f6a9519",
+     "box_xywh": [
+      4212,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    }
+   ],
+   "png_sha256": "e823f8b5fcea956792e020ff32fab4a2ae7d0417d235bc96a6faba30148333f3"
+  },
+  "depth_err": {
+   "size_wh": [
+    5300,
+    1700
+   ],
+   "tiles": [
+    {
+     "row": 0,
+     "col": 0,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "7d26ea0b590fda8490933ebc8c081d604a953092b51a21dbe8582d0964165bd0",
+     "box_xywh": [
+      300,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "914e954c56dd81614010fc1fc435ec952089d938e4c8d4c8b13128b13310cd7b",
+     "box_xywh": [
+      952,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "6e16ed26298f34c440b4d7019ee7ecf5d51dcc73fe3813131ff283f7d0a31c6e",
+     "box_xywh": [
+      1604,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "6d2319ba2df122796cbe64cb6ce9ccd90b836b5398ee14bb56837c9d50e9fa0f",
+     "box_xywh": [
+      2256,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "967cb720ec580a4370966cb0cabfa4116a71e92e6da3fc81beb89bda6bf2a38e",
+     "box_xywh": [
+      2908,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "d88ef7c16802508883f26e0ada0559b518ee7819ff1b1144984abca7d7b0a8e6",
+     "box_xywh": [
+      3560,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 0,
+     "col": 6,
+     "view": "V-mid",
+     "view_index": 7,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-mid_depth_err.png",
+     "source_sha256": "f72e083bf82fd09a87f73569d4584b49e77c5f900538f6bcb7b7225c1e6bdaa7",
+     "box_xywh": [
+      4212,
+      170,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "b4164644cd2da7d76f0f4d555c312f76a71c3d036eebf0dfd71499d66b8ad611",
+     "box_xywh": [
+      300,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "84faef572a5de4f157a98d3b90527a835ed4dce7e03ef77366d7bdf0bbb0b1dc",
+     "box_xywh": [
+      952,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "2b935afb641cd8793470758d97daccbd8512ee5fde79fe0ecad7045b0de5fbe8",
+     "box_xywh": [
+      1604,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "cf9c9b32081e1eede13cd005d82ee10d93d776b02a34d915f1f3b2cbfccfcc83",
+     "box_xywh": [
+      2256,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "a4c26d7d0f7fd953db2e68c1d9fdfedd9876005ef34b8f06a61a7c11a7522f8f",
+     "box_xywh": [
+      2908,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "50cfe6f9d40b7274958347c82064e619b624805e8805e3da34b06fdaa5bec6ce",
+     "box_xywh": [
+      3560,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 1,
+     "col": 6,
+     "view": "V-near",
+     "view_index": 12,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-near_depth_err.png",
+     "source_sha256": "986edbe466a01589f829f9ae477da5abb949877b6cbfa239c72cd5f5fa83666b",
+     "box_xywh": [
+      4212,
+      662,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "E0",
+     "label": "E0",
+     "role": "E0",
+     "source": "outputs/E0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "e6d1e4374c752c18fd87a9c8b9eaeef845602f27618a8dbbcbcd949904755d81",
+     "box_xywh": [
+      300,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_0p25deg_d0",
+     "label": "rot 0.25°",
+     "role": "ℓ_tol",
+     "source": "outputs/rot_0p25deg_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "a5ab9e9086d1ce79396b9d9471a4f5f637c95924e7b930b84f8d69f42286e95a",
+     "box_xywh": [
+      952,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_1deg_d0",
+     "label": "rot 1°",
+     "role": "L_hi",
+     "source": "outputs/rot_1deg_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "2895be437bcea0d04ca120192228f4c2baf5ea903bcffc416bb9ae5074b89e3e",
+     "box_xywh": [
+      1604,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "rot_4deg_d0",
+     "label": "rot 4°",
+     "role": "max",
+     "source": "outputs/rot_4deg_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "d38c51481ba705ea1d02096d847063ea6549840a7d7fe361a349936fa2fcb95f",
+     "box_xywh": [
+      2256,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_0p5cm_d0",
+     "label": "trn 0.5 cm",
+     "role": "ℓ_tol",
+     "source": "outputs/trn_0p5cm_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "fbab6bc1a393c695512b57975d7fac3a000891b0e9274a72763e1983c88a0bf4",
+     "box_xywh": [
+      2908,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_4cm_d0",
+     "label": "trn 4 cm",
+     "role": "L_hi",
+     "source": "outputs/trn_4cm_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "03309efafade8aa08c0c9b5940f37e47a40350bf27fa8ed1bf7df71b62bc6da0",
+     "box_xywh": [
+      3560,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    },
+    {
+     "row": 2,
+     "col": 6,
+     "view": "V-far",
+     "view_index": 1,
+     "run": "trn_16cm_d0",
+     "label": "trn 16 cm",
+     "role": "max",
+     "source": "outputs/trn_16cm_d0/fixed_views/V-far_depth_err.png",
+     "source_sha256": "65543a9d469a956889aa1bb81a180228b8f843d42ed1ec7bfc6351e5d147be21",
+     "box_xywh": [
+      4212,
+      1154,
+      640,
+      480
+     ],
+     "pixel_identical_readback": true
+    }
+   ],
+   "png_sha256": "cf70a5c119f12fd492cd4fcc21b221c45fec84173fccd0d60e85149bce15ea91",
+   "colorbar": {
+    "vmin": 0.0,
+    "vmax": 0.5,
+    "cmap": "viridis",
+    "extend": "max"
+   }
+  }
+ },
+ "fig3": {
+  "xscale": "log",
+  "xlabel": "d_px: mean pixel displacement of the training rays (derived, plan §2.4; mean over draws)",
+  "ylabel": "ΔPSNR = PSNR(E0) − PSNR(run) (dB)",
+  "title": "",
+  "xticks": [
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   20.0,
+   50.0
+  ],
+  "tol_1dB": {
+   "xy": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "marker": "None",
+   "fillstyle": "full",
+   "markerfacecolor": null,
+   "linestyle": "--"
+  },
+  "rot_mean_line": {
+   "xy": [
+    [
+     0.9202877209127872,
+     0.23422114054361978
+    ],
+    [
+     1.5460898305887305,
+     0.5755685170491537
+    ],
+    [
+     1.8770552077085247,
+     0.7283191680908203
+    ],
+    [
+     2.606294563855814,
+     1.0985406239827473
+    ],
+    [
+     3.754206070326314,
+     1.7999897003173828
+    ],
+    [
+     4.3807666991665455,
+     2.0388310750325522
+    ],
+    [
+     7.363234552300116,
+     3.381079991658529
+    ],
+    [
+     15.024003406317009,
+     5.982576370239258
+    ],
+    [
+     30.093376281645178,
+     8.54142951965332
+    ]
+   ],
+   "marker": "None",
+   "fillstyle": "full",
+   "markerfacecolor": null,
+   "linestyle": "-"
+  },
+  "rot_range": {
+   "segments": [
+    [
+     [
+      0.9202877209127872,
+      0.20729637145996094
+     ],
+     [
+      0.9202877209127872,
+      0.2569694519042969
+     ]
+    ],
+    [
+     [
+      1.5460898305887305,
+      0.43886756896972656
+     ],
+     [
+      1.5460898305887305,
+      0.8405418395996094
+     ]
+    ],
+    [
+     [
+      2.606294563855814,
+      1.0197181701660156
+     ],
+     [
+      2.606294563855814,
+      1.1900653839111328
+     ]
+    ],
+    [
+     [
+      4.3807666991665455,
+      1.86993408203125
+     ],
+     [
+      4.3807666991665455,
+      2.2733287811279297
+     ]
+    ],
+    [
+     [
+      7.363234552300116,
+      3.183359146118164
+     ],
+     [
+      7.363234552300116,
+      3.510723114013672
+     ]
+    ]
+   ]
+  },
+  "rot_mean_n3": {
+   "xy": [
+    [
+     0.9202877209127872,
+     0.23422114054361978
+    ],
+    [
+     1.5460898305887305,
+     0.5755685170491537
+    ],
+    [
+     2.606294563855814,
+     1.0985406239827473
+    ],
+    [
+     4.3807666991665455,
+     2.0388310750325522
+    ],
+    [
+     7.363234552300116,
+     3.381079991658529
+    ]
+   ],
+   "marker": "o",
+   "fillstyle": "full",
+   "markerfacecolor": "#2a78d6",
+   "linestyle": "None"
+  },
+  "rot_mean_n1": {
+   "xy": [
+    [
+     1.8770552077085247,
+     0.7283191680908203
+    ],
+    [
+     3.754206070326314,
+     1.7999897003173828
+    ],
+    [
+     15.024003406317009,
+     5.982576370239258
+    ],
+    [
+     30.093376281645178,
+     8.54142951965332
+    ]
+   ],
+   "marker": "D",
+   "fillstyle": "full",
+   "markerfacecolor": "#ffffff",
+   "linestyle": "None"
+  },
+  "trn_mean_line": {
+   "xy": [
+    [
+     1.3628845565663263,
+     0.45478185017903644
+    ],
+    [
+     2.2922029663705965,
+     1.0127677917480469
+    ],
+    [
+     2.686607601302167,
+     1.0310726165771484
+    ],
+    [
+     3.842636208794433,
+     1.7417259216308594
+    ],
+    [
+     5.371811742140326,
+     2.280559539794922
+    ],
+    [
+     6.485236424630273,
+     2.8549321492513022
+    ],
+    [
+     10.898311511690558,
+     4.310057322184245
+    ],
+    [
+     21.479169852537574,
+     6.416540145874023
+    ],
+    [
+     43.088039718836704,
+     8.604461669921875
+    ]
+   ],
+   "marker": "None",
+   "fillstyle": "full",
+   "markerfacecolor": null,
+   "linestyle": "-"
+  },
+  "trn_range": {
+   "segments": [
+    [
+     [
+      1.3628845565663263,
+      0.3785362243652344
+     ],
+     [
+      1.3628845565663263,
+      0.5283641815185547
+     ]
+    ],
+    [
+     [
+      2.2922029663705965,
+      1.0014877319335938
+     ],
+     [
+      2.2922029663705965,
+      1.0352859497070312
+     ]
+    ],
+    [
+     [
+      3.842636208794433,
+      1.5874671936035156
+     ],
+     [
+      3.842636208794433,
+      1.8431396484375
+     ]
+    ],
+    [
+     [
+      6.485236424630273,
+      2.6804351806640625
+     ],
+     [
+      6.485236424630273,
+      2.9564132690429688
+     ]
+    ],
+    [
+     [
+      10.898311511690558,
+      4.164434432983398
+     ],
+     [
+      10.898311511690558,
+      4.486408233642578
+     ]
+    ]
+   ]
+  },
+  "trn_mean_n3": {
+   "xy": [
+    [
+     1.3628845565663263,
+     0.45478185017903644
+    ],
+    [
+     2.2922029663705965,
+     1.0127677917480469
+    ],
+    [
+     3.842636208794433,
+     1.7417259216308594
+    ],
+    [
+     6.485236424630273,
+     2.8549321492513022
+    ],
+    [
+     10.898311511690558,
+     4.310057322184245
+    ]
+   ],
+   "marker": "o",
+   "fillstyle": "full",
+   "markerfacecolor": "#eb6834",
+   "linestyle": "None"
+  },
+  "trn_mean_n1": {
+   "xy": [
+    [
+     2.686607601302167,
+     1.0310726165771484
+    ],
+    [
+     5.371811742140326,
+     2.280559539794922
+    ],
+    [
+     21.479169852537574,
+     6.416540145874023
+    ],
+    [
+     43.088039718836704,
+     8.604461669921875
+    ]
+   ],
+   "marker": "D",
+   "fillstyle": "full",
+   "markerfacecolor": "#ffffff",
+   "linestyle": "None"
+  }
+ },
+ "fig4": {
+  "rot_PSNR": {
+   "xscale": "linear",
+   "xlabel": "",
+   "ylabel": "PSNR (dB)",
+   "title": "Rotation family",
+   "xticks": [
+    0.0,
+    1.0
+   ],
+   "clean_range": {
+    "segments": [
+     [
+      [
+       0.88,
+       19.817611694335938
+      ],
+      [
+       0.88,
+       20.144975662231445
+      ]
+     ]
+    ]
+   },
+   "clean_d12": {
+    "xy": [
+     [
+      0.88,
+      19.87917709350586
+     ],
+     [
+      0.88,
+      20.144975662231445
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "clean_d0": {
+    "xy": [
+     [
+      -0.12,
+      22.60001564025879
+     ],
+     [
+      0.88,
+      19.817611694335938
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#2a78d6",
+    "linestyle": "None"
+   },
+   "init_d0": {
+    "xy": [
+     [
+      0.12,
+      22.614974975585938
+     ],
+     [
+      1.12,
+      19.717443466186523
+     ]
+    ],
+    "marker": "X",
+    "fillstyle": "full",
+    "markerfacecolor": "#333333",
+    "linestyle": "None"
+   },
+   "levels": [
+    0.25,
+    1.0
+   ],
+   "xticklabels": [
+    "0.25°\n(n = 1 clean)",
+    "1°\n(n = 3 clean)"
+   ]
+  },
+  "rot_L1": {
+   "xscale": "linear",
+   "xlabel": "",
+   "ylabel": "depth L1 (m)",
+   "title": "",
+   "xticks": [
+    0.0,
+    1.0
+   ],
+   "clean_range": {
+    "segments": [
+     [
+      [
+       0.88,
+       0.156988943364716
+      ],
+      [
+       0.88,
+       0.17042599035084968
+      ]
+     ]
+    ]
+   },
+   "clean_d12": {
+    "xy": [
+     [
+      0.88,
+      0.17042599035084968
+     ],
+     [
+      0.88,
+      0.156988943364716
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "clean_d0": {
+    "xy": [
+     [
+      -0.12,
+      0.13117538175650822
+     ],
+     [
+      0.88,
+      0.16798447268881736
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#2a78d6",
+    "linestyle": "None"
+   },
+   "init_d0": {
+    "xy": [
+     [
+      0.12,
+      0.1282403258491478
+     ],
+     [
+      1.12,
+      0.18991445896492795
+     ]
+    ],
+    "marker": "X",
+    "fillstyle": "full",
+    "markerfacecolor": "#333333",
+    "linestyle": "None"
+   },
+   "levels": [
+    0.25,
+    1.0
+   ],
+   "xticklabels": [
+    "0.25°\n(n = 1 clean)",
+    "1°\n(n = 3 clean)"
+   ]
+  },
+  "trn_PSNR": {
+   "xscale": "linear",
+   "xlabel": "",
+   "ylabel": "PSNR (dB)",
+   "title": "Translation family",
+   "xticks": [
+    0.0,
+    1.0
+   ],
+   "clean_range": {
+    "segments": [
+     [
+      [
+       -0.12,
+       22.799970626831055
+      ],
+      [
+       -0.12,
+       22.949798583984375
+      ]
+     ],
+     [
+      [
+       0.88,
+       18.84192657470703
+      ],
+      [
+       0.88,
+       19.16390037536621
+      ]
+     ]
+    ]
+   },
+   "clean_d12": {
+    "xy": [
+     [
+      -0.12,
+      22.87088966369629
+     ],
+     [
+      -0.12,
+      22.799970626831055
+     ],
+     [
+      0.88,
+      19.04900550842285
+     ],
+     [
+      0.88,
+      18.84192657470703
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "clean_d0": {
+    "xy": [
+     [
+      -0.12,
+      22.949798583984375
+     ],
+     [
+      0.88,
+      19.16390037536621
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#eb6834",
+    "linestyle": "None"
+   },
+   "init_d0": {
+    "xy": [
+     [
+      0.12,
+      22.966022491455078
+     ],
+     [
+      1.12,
+      19.12196922302246
+     ]
+    ],
+    "marker": "X",
+    "fillstyle": "full",
+    "markerfacecolor": "#333333",
+    "linestyle": "None"
+   },
+   "levels": [
+    0.5,
+    4.0
+   ],
+   "xticklabels": [
+    "0.5 cm\n(n = 3 clean)",
+    "4 cm\n(n = 3 clean)"
+   ]
+  },
+  "trn_L1": {
+   "xscale": "linear",
+   "xlabel": "",
+   "ylabel": "depth L1 (m)",
+   "title": "",
+   "xticks": [
+    0.0,
+    1.0
+   ],
+   "clean_range": {
+    "segments": [
+     [
+      [
+       -0.12,
+       0.12212020415540896
+      ],
+      [
+       -0.12,
+       0.13102249593216186
+      ]
+     ],
+     [
+      [
+       0.88,
+       0.17080431727284054
+      ],
+      [
+       0.88,
+       0.18117127476039918
+      ]
+     ]
+    ]
+   },
+   "clean_d12": {
+    "xy": [
+     [
+      -0.12,
+      0.12212020415540896
+     ],
+     [
+      -0.12,
+      0.1246572445531502
+     ],
+     [
+      0.88,
+      0.17774664376067806
+     ],
+     [
+      0.88,
+      0.17080431727284054
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#ffffff",
+    "linestyle": "None"
+   },
+   "clean_d0": {
+    "xy": [
+     [
+      -0.12,
+      0.13102249593216186
+     ],
+     [
+      0.88,
+      0.18117127476039918
+     ]
+    ],
+    "marker": "o",
+    "fillstyle": "full",
+    "markerfacecolor": "#eb6834",
+    "linestyle": "None"
+   },
+   "init_d0": {
+    "xy": [
+     [
+      0.12,
+      0.12626620224228313
+     ],
+     [
+      1.12,
+      0.222994636166511
+     ]
+    ],
+    "marker": "X",
+    "fillstyle": "full",
+    "markerfacecolor": "#333333",
+    "linestyle": "None"
+   },
+   "levels": [
+    0.5,
+    4.0
+   ],
+   "xticklabels": [
+    "0.5 cm\n(n = 3 clean)",
+    "4 cm\n(n = 3 clean)"
+   ]
+  }
+ }
+}

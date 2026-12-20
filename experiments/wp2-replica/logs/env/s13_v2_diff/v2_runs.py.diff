@@ -1,0 +1,119 @@
+--- scripts/v2_runs.py	2026-12-05 21:50:08.066190698 +0800
++++ /mnt/public/users/va/vamr/wp2replica/tools_s13/.stage_1xbk/v2_runs.py	2026-12-07 19:58:53.000000000 +0800
+@@ -3,7 +3,10 @@
+ runs; executable specs bounded to the frozen 164-run set by planned_or_raise (C5); EXPERIMENT_PLAN §8, §9, X13).
+ wp2-replica run ids: room0_clean_k0_fixed, office0_pose_rot_0p241deg_k1_so3, room0_blur_0p00486s_k0_fixed; roles
+ __smoke_va / __timing_va (room0 clean k0 only). The fr1/fr3, joint, __xhost and tool examples below are v2 text and do
+-not apply. Original docstring:
++not apply. s13 (2026-12-07, plan revision V2 §8): role ctl_v2 (clean k0 fixed control, both scenes, va), V2 levels
++(V.REPLICA_LEVELS_V2) executable for the fixed arm with k 0/1 only, is_v2_spec(), test_is_open_v2(), and read_sealed_bytes
++refuses the sealed files of a V2 run until manifest_v2.lock.json + test_opened_v2.json (V2 §6); coarse rules unchanged.
++Original docstring:
+ WP2 v2 part B (s04) run library: run ids, run specs, paths, the planned ns-train argv and its whitelist, seed rules,
+ config.yml checks without importing nerfstudio, GPU slots and the VRAM sampler argv, the sealed-test guard.
+ CPU only; imports neither torch nor nerfstudio (the evaluator and the wrapper do). Written in s04 (2026-12-02) from
+@@ -40,8 +43,9 @@
+ MAX_ITERS = 30000                                                 # plan §3.1 splatfacto default
+ SMOKE_ITERS = 2000                                                # plan §9 smoke runs
+ ARMS = {"fixed": "off", "so3": "SO3xR3"}                          # plan §3.1
+-ROLES = ("main", "smoke_va", "timing_va")                         # wp2-replica: va only (plan §8, §10: smoke 2 + timing 2)
+-ROLE_HOST = {"smoke_va": "va", "timing_va": "va"}
++ROLES = ("main", "smoke_va", "timing_va", V.CTL_V2_ROLE)          # wp2-replica: va only (plan §8, §10: smoke 2 + timing 2;
++                                                                  # V2 §4.3: ctl_v2 = clean k0 fixed control per scene)
++ROLE_HOST = {"smoke_va": "va", "timing_va": "va", V.CTL_V2_ROLE: "va"}
+ SCENE_SHORT = ("room0", "office0")
+ 
+ # -------------------------------------------------------------------------------------------- hosts and slots
+@@ -170,6 +174,10 @@
+     k = int(k)
+     if scene not in SCENE_SHORT or arm not in ARMS or role not in ROLES:
+         raise ValueError("bad run spec %r %r %r" % (scene, arm, role))
++    if role == V.CTL_V2_ROLE:                                       # V2 §4.3: one clean k0 fixed control per scene
++        if not comps and k == 0 and arm == V.V2_ARM:
++            return
++        raise ValueError("role %s is only <scene> clean k0 fixed (plan revision V2 §4.3)" % role)
+     if role != "main":
+         if scene == "room0" and not comps and k == 0:
+             return
+@@ -182,8 +190,11 @@
+     if kind not in V.REPLICA_KINDS:
+         raise ValueError("kind %s is not a wp2-replica kind %s (D1)" % (kind, V.REPLICA_KINDS))
+     if float(lv) not in V.REPLICA_LEVELS[kind]:
+-        raise ValueError("level %r of %s is not a frozen level %s (plan §4.2; no densify, D1)" % (
+-            lv, kind, V.REPLICA_LEVELS[kind]))
++        if float(lv) not in V.REPLICA_LEVELS_V2[kind]:
++            raise ValueError("level %r of %s is not a frozen level %s or a V2 level %s (plan §4.2, revision V2 §3.3)" % (
++                lv, kind, V.REPLICA_LEVELS[kind], V.REPLICA_LEVELS_V2[kind]))
++        if arm != V.V2_ARM:
++            raise ValueError("V2 level %r of %s only for the %s arm (plan revision V2 §2)" % (lv, kind, V.V2_ARM))
+     if k not in V.REPLICA_K_PERT:
+         raise ValueError("repeat k %d not in %s (D1)" % (k, V.REPLICA_K_PERT))
+     if arm == "so3" and kind not in V.SO3_KINDS:
+@@ -437,6 +448,7 @@
+ # ----------------------------------------------------------------------------------------------- sealed test
+ SEALED = "sealed"
+ TEST_METRICS_KEY = os.path.join(SEALED, "test_metrics.json")   # key of the test metrics file in eval_record sha256 maps
++SCAN_MODULE = "s04_80_scan_sealed"                                # plan revision V2 §6 step 3: the static scan, run before the V2 lock
+ 
+ 
+ def sealed_dir(rdir):
+@@ -471,10 +483,58 @@
+         return float("inf")
+ 
+ 
++def is_v2_spec(spec):
++    """plan revision V2: a V2 run = the ctl_v2 control or a main run at a V2 level (V.REPLICA_LEVELS_V2)"""
++    if spec["role"] == V.CTL_V2_ROLE:
++        return True
++    if spec["role"] != "main" or len(spec["comps"]) != 1:
++        return False
++    kind, lv = spec["comps"][0]
++    return float(lv) in V.REPLICA_LEVELS_V2.get(kind, ()) and float(lv) not in V.REPLICA_LEVELS.get(kind, ())
++
++
++def test_is_open_v2(ws=None):
++    """plan revision V2 §6: the coarse test is open AND test_opened_v2.json is valid for the current manifest_v2.lock.json
++    (hash), the calibration is unchanged, and the V2 lock is strictly older than the V2 opening"""
++    if not test_is_open(ws):
++        return False
++    o = os.path.join(ws or V.WS, "outputs")
++    to, ml = os.path.join(o, V.TEST_OPENED_V2), os.path.join(o, V.MANIFEST_V2_LOCK)
++    cal = os.path.join(o, "calibration", "calibration.json")
++    if not (os.path.exists(to) and os.path.exists(ml)):
++        return False
++    t, m = V.read_json(to), V.read_json(ml)
++    if t.get("manifest_v2_lock_sha256") != V.sha256_file(ml) or t.get("calibration_sha256") != V.sha256_file(cal):
++        return False
++    if m.get("calibration_sha256") != V.sha256_file(cal):
++        return False
++    a, b = m.get("created_ns"), t.get("time_ns")
++    if not (isinstance(a, int) and isinstance(b, int) and a < b):
++        return False
++    return _iso(m.get("created")) <= _iso(t.get("time")) < float("inf")
++
++
++def _rdir_v2_state(rdir):
++    """'v2' / 'coarse' for a run directory <...>/outputs/<scene>/runs/<run_id>/a<N> (real path), 'unknown' otherwise"""
++    m = re.search(r"/outputs/(room0|office0)/runs/([A-Za-z0-9_.]+)/a\d+$", os.path.realpath(rdir))
++    if not m:
++        return "unknown"
++    try:
++        return "v2" if is_v2_spec(parse_run_id(m.group(2))) else "coarse"
++    except ValueError:
++        return "unknown"
++
++
+ def read_sealed_bytes(rdir, name, ws=None):
+-    """the ONLY reader of sealed files (used by open_test.py); refuses before the manifest lock + test_opened.json"""
++    """the ONLY reader of sealed files (used by open_test.py); refuses before the manifest lock + test_opened.json, and for a
++    V2 run also before manifest_v2.lock.json + test_opened_v2.json (plan revision V2 §6)"""
+     if not test_is_open(ws):
+         raise PermissionError("sealed test files may not be read before manifest.lock.json + test_opened.json (plan §6.8)")
++    if os.path.basename(name) != name or name in ("", ".", ".."):
++        raise PermissionError("sealed file name must be a plain file name: %r" % name)
++    if _rdir_v2_state(rdir) != "coarse" and not test_is_open_v2(ws):     # V2 run or unparsable path: fail closed
++        raise PermissionError("sealed test files of a V2 run (or of an unrecognised run directory) may not be read before "
++                              "manifest_v2.lock.json + test_opened_v2.json (plan revision V2 §6)")
+     with open(os.path.join(sealed_dir(rdir), name), "rb") as f:
+         return f.read()
+ 

@@ -1,0 +1,247 @@
+{
+ "cond_dir": "data/fr1_desk/conditions/fr1_stride_64_k1",
+ "start": "2026-12-03T14:14:32+0100",
+ "host": "forge",
+ "errors": [],
+ "scene": "fr1",
+ "components": [
+  [
+   "stride",
+   64
+  ]
+ ],
+ "k": 1,
+ "selftest": false,
+ "hooks": null,
+ "n1_config": {
+  "orientation_method": "none",
+  "center_method": "none",
+  "auto_scale_poses": "False",
+  "scale_factor": "0.7716238155816608",
+  "load_3D_points": "True"
+ },
+ "n1_dataparser_log_tail": "[14:14:33] Auto image downscale factor of 1                                                 nerfstudio_dataparser.py:484\n            Dataset is overriding train_indices to [1, 23, 46, 68]                          nerfstudio_dataparser.py:203\n[14:14:34]  Dataset is overriding val_indices to [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21,    nerfstudio_dataparser.py:203\n           24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 47, 49, 51, 53, 55, 57, 59, 61, 63,                              \n           65, 67, 70, 72, 74]                                                                                          \n            Dataset is overriding test_indices to [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22,  nerfstudio_dataparser.py:203\n           25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 48, 50, 52, 54, 56, 58, 60, 62, 64,                              \n           66, 69, 71, 73, 75]                                                                                          \n",
+ "items": {
+  "FILES": true,
+  "ID": true,
+  "P01": true,
+  "P02": true,
+  "P03": true,
+  "P05": true,
+  "PLY": true,
+  "N1": true
+ },
+ "details": {
+  "FILES": [
+   {
+    "n_listed": 4,
+    "n_found": 4,
+    "mismatched": [],
+    "sub_ok": true
+   },
+   {
+    "all_files_read_only": true,
+    "all_dirs_read_only": true,
+    "n_symlinks": 0,
+    "sub_ok": true
+   }
+  ],
+  "ID": [
+   {
+    "selftest_flag_matches_parent": true,
+    "sub_ok": true
+   },
+   {
+    "dir": "fr1_stride_64_k1",
+    "manifest_name": "fr1_stride_64_k1",
+    "expected": "fr1_stride_64_k1",
+    "sub_ok": true
+   },
+   {
+    "npz_kinds": [
+     "stride"
+    ],
+    "sub_ok": true
+   },
+   {
+    "stats_ok": true,
+    "sub_ok": true
+   },
+   {
+    "camera_and_transform_fields_ok": true,
+    "sub_ok": true
+   }
+  ],
+  "P01": [
+   {
+    "split": "val",
+    "list_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "list_equal": true,
+    "sub_ok": true
+   }
+  ],
+  "P02": [
+   {
+    "train_list_equal": true,
+    "n_kept": 4,
+    "sub_ok": true
+   },
+   {
+    "c2w_clean_npz_equals_split": true,
+    "sub_ok": true
+   },
+   {
+    "invariant": "no geometric kind: input poses = clean",
+    "sub_ok": true
+   },
+   {
+    "own_rgb_dir": false,
+    "sub_ok": true
+   }
+  ],
+  "P03": [
+   {
+    "poses_regenerated_equal": true,
+    "sub_ok": true
+   },
+   {
+    "kept_equal": true,
+    "sub_ok": true
+   },
+   {
+    "ply_rebuilt_twice_from_input_poses_equal": true,
+    "n_points_rebuilt": 17244,
+    "sub_ok": true
+   }
+  ],
+  "P05": [
+   {
+    "kind": "stride",
+    "sub_ok": true
+   }
+  ],
+  "PLY": [
+   {
+    "n_header": 17244,
+    "n_manifest": 17244,
+    "sub_ok": true
+   }
+  ],
+  "N1": [
+   {
+    "parsed_config_ok": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "train_c2w_vs_transforms_times_s": 0.0,
+    "sub_ok": true
+   },
+   {
+    "train_names_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "n_points_dataparser": 17244,
+    "sub_ok": true
+   },
+   {
+    "gsplat_imported": false,
+    "sub_ok": true
+   }
+  ]
+ },
+ "missing_items": [],
+ "ok": true,
+ "wall_s": 2.5,
+ "scripts_sha256": {
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+ }
+}

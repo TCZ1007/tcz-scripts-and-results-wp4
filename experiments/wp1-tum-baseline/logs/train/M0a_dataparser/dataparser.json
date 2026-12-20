@@ -1,0 +1,253 @@
+{
+  "run": "M0a_dataparser",
+  "argv": [
+    "splatfacto",
+    "--vis",
+    "tensorboard",
+    "--output-dir",
+    "outputs",
+    "--experiment-name",
+    "M0a_dataparser",
+    "--timestamp",
+    "run",
+    "nerfstudio-data",
+    "--data",
+    "data/tum_ns/fr3_long_office_household_s10",
+    "--depth-unit-scale-factor",
+    "0.0002",
+    "--downscale-factor",
+    "1"
+  ],
+  "cwd": "/home/ryan/ws/vamr/wp1",
+  "start_iso": "2026-11-28T13:51:45+0100",
+  "checks": {
+    "no_prompt_text": true,
+    "counts_equal_split_file": true,
+    "test_names_equal_split_file_in_order": true,
+    "train_names_equal_split_file_in_order": true,
+    "val_equals_test": true,
+    "all_cameras_640x480": true,
+    "intrinsics_equal_plan": true,
+    "no_distortion_perspective": true,
+    "depth_unit_scale_factor_is_2e-4": true,
+    "depth_files_match_conversion": true,
+    "scale_same_for_all_splits": true,
+    "ply_points_loaded_equal_file": true,
+    "ply_colors_within_1_level": true,
+    "image_tensors_equal_pil_decode_all_frames": true,
+    "depth_unit_check_pass": true,
+    "depth_unit_negative_control_detected": true,
+    "preflight_clean": true,
+    "nothing_written_pre_post_identical": true
+  },
+  "errors": [],
+  "snapshot_pre_errors": [],
+  "dataparser_config": {
+    "type": "NerfstudioDataParserConfig",
+    "data": "data/tum_ns/fr3_long_office_household_s10",
+    "downscale_factor": 1,
+    "depth_unit_scale_factor": 0.0002,
+    "eval_mode": "fraction",
+    "load_3D_points": true,
+    "auto_scale_poses": true,
+    "orientation_method": "up",
+    "center_method": "poses"
+  },
+  "dataparser_wall_s": 1.09,
+  "dataparser_stdout": "[13:51:48]  Dataset is overriding train_indices to [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, nerfstudio_dataparser.py:203\n           14, 15, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36,                              \n           37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59,                              \n           60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 78, 79, 81, 82,                              \n           83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 97, 98, 99, 100, 101, 102, 103,                              \n           105, 106, 107, 108, 109, 110, 111, 113, 114, 115, 116, 117, 118, 119, 121, 122,                              \n           123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 137, 138, 139, 140,                              \n           141, 142, 143, 145, 146, 147, 148, 149, 150, 151, 153, 154, 155, 156, 157, 158,                              \n           159, 161, 162, 163, 164, 165, 166, 167, 169, 170, 171, 172, 173, 174, 175, 177,                              \n           178, 179, 180, 181, 182, 183, 185, 186, 187, 188, 189, 190, 191, 193, 194, 195,                              \n           196, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 209, 210, 211, 212, 213,                              \n           214, 215, 217, 218, 219, 220, 221, 222, 223, 225, 226, 227, 228, 229, 230, 231,                              \n           233, 234, 235, 236, 237, 238, 239, 241, 242, 243, 244, 245, 246, 247]                                        \n[13:51:49]  Dataset is overriding test_indices to [0, 8, 16, 24, 32, 40, 48, 56, 64, 72,    nerfstudio_dataparser.py:203\n           80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200,                                 \n           208, 216, 224, 232, 240, 248]                                                                                \n            Dataset is overriding val_indices to [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, nerfstudio_dataparser.py:203\n           88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208,                                \n           216, 224, 232, 240, 248]                                                                                     \n",
+  "dataparser_output_chars": 2299,
+  "n_train": 217,
+  "n_test": 32,
+  "distinct_intrinsics": [
+    [
+      535.4000244140625,
+      539.2000122070312,
+      320.1000061035156,
+      247.60000610351562
+    ]
+  ],
+  "dataparser_scale": 0.3719864320820986,
+  "dataparser_transform": [
+    [
+      0.9911213517189026,
+      -0.0056785764172673225,
+      0.1328391432762146,
+      0.38151514530181885
+    ],
+    [
+      -0.0056785764172673225,
+      0.9963681101799011,
+      0.08496072888374329,
+      -0.5188150405883789
+    ],
+    [
+      -0.1328391432762146,
+      -0.08496072888374329,
+      0.9874894618988037,
+      -1.485184907913208
+    ]
+  ],
+  "ply": {
+    "n_file": 300000,
+    "n_loaded": 300000,
+    "max_color_level_diff": 0,
+    "frac_color_values_differing": 0.0,
+    "max_xyz_err_vs_own_transform_scene_units": 3.7094162852469026e-07
+  },
+  "n_image_mismatch": 0,
+  "unit_check": [
+    {
+      "i": 0,
+      "name": "rgb/1341847980.786856.png",
+      "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341847980.786879.png",
+      "n_in_range": 250318,
+      "max_rel_err_in_range": 7.091188913823576e-08,
+      "median_ratio_in_range": 0.9999999754201073,
+      "out_of_range_all_zero": true,
+      "n_zeroed_in_range": 0
+    },
+    {
+      "i": 16,
+      "name": "rgb/1341848025.430687.png",
+      "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341848025.430702.png",
+      "n_in_range": 255926,
+      "max_rel_err_in_range": 7.57695729394698e-08,
+      "median_ratio_in_range": 0.9999999776270995,
+      "out_of_range_all_zero": true,
+      "n_zeroed_in_range": 0
+    },
+    {
+      "i": 31,
+      "name": "rgb/1341848067.694893.png",
+      "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341848067.694912.png",
+      "n_in_range": 231367,
+      "max_rel_err_in_range": 7.57695729394698e-08,
+      "median_ratio_in_range": 0.9999999763413346,
+      "out_of_range_all_zero": true,
+      "n_zeroed_in_range": 0
+    }
+  ],
+  "unit_check_negative_control_1e-3": {
+    "depth_unit_scale_factor": 0.001,
+    "frames": [
+      {
+        "i": 0,
+        "name": "rgb/1341847980.786856.png",
+        "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341847980.786879.png",
+        "n_in_range": 250318,
+        "max_rel_err_in_range": 1.0,
+        "median_ratio_in_range": 0.0,
+        "out_of_range_all_zero": true,
+        "n_zeroed_in_range": 250318
+      },
+      {
+        "i": 16,
+        "name": "rgb/1341848025.430687.png",
+        "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341848025.430702.png",
+        "n_in_range": 255926,
+        "max_rel_err_in_range": 4.000000069390663,
+        "median_ratio_in_range": 0.0,
+        "out_of_range_all_zero": true,
+        "n_zeroed_in_range": 193816
+      },
+      {
+        "i": 31,
+        "name": "rgb/1341848067.694893.png",
+        "depth_file": "data/tum_ns/fr3_long_office_household_s10/depth/1341848067.694912.png",
+        "n_in_range": 231367,
+        "max_rel_err_in_range": 1.0,
+        "median_ratio_in_range": 0.0,
+        "out_of_range_all_zero": true,
+        "n_zeroed_in_range": 231367
+      }
+    ]
+  },
+  "snapshot_pre": {
+    "epoch": 1795870305.6403804,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp1/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "de28c07f6867b3ebd441a1b041a5cc7894a7aca3595160195ec9ca37c083f050",
+      "mtime_ns": 1795513316971888541
+    }
+  },
+  "snapshot_post": {
+    "epoch": 1795870312.3208733,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp1/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "de28c07f6867b3ebd441a1b041a5cc7894a7aca3595160195ec9ca37c083f050",
+      "mtime_ns": 1795513316971888541
+    }
+  },
+  "snapshot_post_errors": [],
+  "snapshot_pre_post_diff": [],
+  "missing_checks": [],
+  "unexpected_checks": [],
+  "ok": true,
+  "end_iso": "2026-11-28T13:51:52+0100"
+}

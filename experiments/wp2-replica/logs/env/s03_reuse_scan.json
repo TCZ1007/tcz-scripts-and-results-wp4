@@ -1,0 +1,1562 @@
+{
+ "candidates": [
+  "v2_pert.py",
+  "v2_score.py",
+  "v2_evlib.py",
+  "v2_runpy.py",
+  "tum_lib.py",
+  "s04_20_collect.py",
+  "s04_50_calibrate.py",
+  "s04_62_verify.py",
+  "open_test.py",
+  "s04_80_scan_sealed.py",
+  "s04_11_ns_local.sh",
+  "s04_79_drained_check.sh",
+  "run_cpu.sh",
+  "s03_70_check_condition.py",
+  "s03_80_fixtures.py",
+  "s04_30_evaluate.py",
+  "tests/fixtures/pilot_E0_config.yml",
+  "tests/fixtures/v2_campaign_s04.py"
+ ],
+ "created": "2026-12-05T21:59:18+0800",
+ "files": {
+  "open_test.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [],
+   "kind": "python",
+   "sha256": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f",
+   "v2_sha256": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f"
+  },
+  "run_cpu.sh": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 2,
+     "text": "# Run one WP2 v2 CPU step on any host (tool: zsh login shell, va: bash) with the GPU hidden, logged with tee.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "# Paths derive from this file's location (same bytes on tool and va, S02-19). stdin is /dev/null.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 27,
+     "text": "  source \"$HOME/miniforge3/etc/profile.d/conda.sh\" && conda activate nerfstudio_wp2 || exit 2",
+     "tokens": [
+      "forge"
+     ]
+    }
+   ],
+   "kind": "shell",
+   "sha256": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526",
+   "v2_sha256": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526"
+  },
+  "s03_70_check_condition.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 288,
+     "text": "                      kind=kind, note=\"joint: noise stage recomputed from the regenerated chain\")",
+     "tokens": [
+      "joint"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+   "v2_sha256": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece"
+  },
+  "s03_80_fixtures.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 13,
+     "text": "coverage        640x480, K = (500, 500, 319.5, 239.5), depth 2 m everywhere, camera translating along x so that the",
+     "tokens": [
+      "480",
+      "640"
+     ]
+    },
+    {
+     "line": 15,
+     "text": "                mean_m #{x in 0..639 : 0 <= x + d_m <= 639} / 640 within 1e-9; wrong = source-depth validity (1.0)",
+     "tokens": [
+      "640"
+     ]
+    },
+    {
+     "line": 80,
+     "text": "    H, W = 480, 640",
+     "tokens": [
+      "480",
+      "640"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+   "v2_sha256": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c"
+  },
+  "s04_11_ns_local.sh": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [],
+   "kind": "shell",
+   "sha256": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3",
+   "v2_sha256": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3"
+  },
+  "s04_20_collect.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 9,
+     "text": "  set-reference --run R --attempt N                     copy the run's config.yml to outputs/reference/ (s05, once)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 100,
+     "text": "        errs.append(\"no successful JIT cold-compile record for slot %s (s05 step)\" % a.slot)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 361,
+     "text": "        if ref is None and spec[\"role\"] in (\"main\", \"xhost\"):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 362,
+     "text": "            bad.append(\"reference config %s missing (set in s05 from the va timing run)\" % R.REFERENCE_CONFIG)",
+     "tokens": [
+      "s05"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc",
+   "v2_sha256": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc"
+  },
+  "s04_30_evaluate.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 11,
+     "text": "metrics (v2_evlib.depth_metrics: GT = clean depth PNG / 5000, pred = depth / s, accumulation >= 0.5), RGB shift",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "line": 46,
+     "text": "    \"\"\"sha256 of the LPIPS-alex weight files this env uses (plan \u00a73.3: recorded on both hosts, compared in s05)\"\"\"",
+     "tokens": [
+      "s05"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017",
+   "v2_sha256": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017"
+  },
+  "s04_50_calibrate.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 3,
+     "text": "  check-clean [--scene S] [--ws W]      \u00a78.3 on every successful clean reference (fixed: va main + tool __xhost; so3: va)",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "  crosshost --scene S [--ws W]          \u00a78.2: the 5 tool __xhost fixed clean refs scored as perturbed runs with the va",
+     "tokens": [
+      "crosshost",
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "line": 9,
+     "text": "                                        calibration -> outputs/crosshost_<scene>.json (pass/fail recorded; fail -> the",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 39,
+     "text": "            if not spec[\"is_clean\"] or spec[\"role\"] not in (\"main\", \"xhost\") or it[\"final\"] is None:",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 91,
+     "text": "        raise SystemExit(\"REFUSED: calibration exists (read-only after s06)\")",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "line": 119,
+     "text": "def cmd_crosshost(a):",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 126,
+     "text": "    refs, _ = gather_refs(ws, a.scene, \"fixed\", role=\"xhost\", need_check=True)",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 129,
+     "text": "        if r[\"meta\"].get(\"host_key\") != \"tool\":",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 130,
+     "text": "            raise SystemExit(\"REFUSED: %s not trained on tool\" % r[\"spec\"][\"run_id\"])",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 143,
+     "text": "        g_tool = (r[\"meta\"].get(\"post\") or {}).get(\"n_gaussians\")",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 147,
+     "text": "                     \"diff_tool_minus_va\": {\"psnr\": v[\"psnr\"] - thr[\"psnr_per_run\"][kk], \"ssim\": v[\"m_ssim\"] - thr[\"m\"][kk],",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 149,
+     "text": "                                            \"n_gaussians\": (g_tool - g_va) if (g_tool is not None and g_va is not None)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 158,
+     "text": "    res = {\"scene\": a.scene, \"rule\": \"plan \u00a78.2: >= 4 of 5 stable (reproducibly stable) and tool mean val PSNR in \"",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 160,
+     "text": "           \"tool_mean_psnr\": mean_psnr, \"va_band\": [lo, hi], \"stable_ok\": stable_ok, \"psnr_ok\": psnr_ok,",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 162,
+     "text": "    V.write_json(RS.outp(ws, \"crosshost_%s.json\" % a.scene), res)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 163,
+     "text": "    RS.append_decision({\"type\": \"crosshost\", \"scene\": a.scene, \"pass\": res[\"pass\"], \"nS\": vt[\"nS\"],",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 164,
+     "text": "                        \"tool_mean_psnr\": mean_psnr, \"va_band\": [lo, hi]}, ws)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 165,
+     "text": "    print(\"CROSSHOST %s: %s (nS=%d, tool mean PSNR %.3f in [%.3f, %.3f]: %s)\" % (",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 177,
+     "text": "    p = sub.add_parser(\"crosshost\")",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 181,
+     "text": "    {\"check-clean\": cmd_check_clean, \"calibrate\": cmd_calibrate, \"crosshost\": cmd_crosshost}[a.cmd](a)",
+     "tokens": [
+      "crosshost"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73",
+   "v2_sha256": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73"
+  },
+  "s04_62_verify.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 11,
+     "text": "  quartet <cells.json> --m-range X                            interaction on quartets (clean seed != k -> exit 1)",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 181,
+     "text": "            res = SC.interaction(cells, a.m_range)",
+     "tokens": [
+      "interaction"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f",
+   "v2_sha256": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f"
+  },
+  "s04_79_drained_check.sh": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 3,
+     "text": "# (on tool locally, on va via `ssh va bash -s <ws> < this file`, so the checker that runs is always tool's reviewed copy).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 13,
+     "text": "for lk in outputs/queue/.queue_tool.lock outputs/queue/.queue_va.lock .slot_tool_gpu0.lock .slot_va_gpu6.lock .slot_va_gpu7.lock; do",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "shell",
+   "sha256": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6",
+   "v2_sha256": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6"
+  },
+  "s04_80_scan_sealed.py": {
+   "equal_v2": false,
+   "exists": true,
+   "hits": [
+    {
+     "line": 51,
+     "text": "    \"s00_move_attempt1.sh\": \"s00: old attempt folder inventory\",",
+     "tokens": [
+      "attempt1"
+     ]
+    },
+    {
+     "line": 56,
+     "text": "    \"s04_74_determinism.py\": \"data/<scene>/selftest_xhost only\",",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 70,
+     "text": "    \"s03_12_prepare_determinism.sh\": \"data/<scene>/{frames,raw_tum} of the workspace and of the throw-away .det_ws (tool)\",",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "5671a10c88e63a04bd0b1c3086f9b0166b92a66e8f687b9c66592a519cc42792",
+   "v2_sha256": "89154681176391cfe1342a2822e318d1a274506c8b09c8f4e367dbd6a7da218b"
+  },
+  "tests/fixtures/pilot_E0_config.yml": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 182,
+     "text": "    densify_grad_thresh: 0.0008",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 183,
+     "text": "    densify_size_thresh: 0.01",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 196,
+     "text": "    num_random: 50000",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "line": 210,
+     "text": "    stop_split_at: 15000",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "data",
+   "sha256": "a9139e0bea1a489d6fd0ed8b01a2f42e0b8512ab5c0fcf1b148b590641e59969",
+   "v2_sha256": "a9139e0bea1a489d6fd0ed8b01a2f42e0b8512ab5c0fcf1b148b590641e59969"
+  },
+  "tests/fixtures/v2_campaign_s04.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 2,
+     "text": "\"\"\"WP2 v2 GPU campaign (EXPERIMENT_PLAN \u00a715 revision V1, DECISIONS O5; s04, 2026-12-02): one continuous s06-s10 campaign",
+     "tokens": [
+      "s06",
+      "s10"
+     ]
+    },
+    {
+     "line": 6,
+     "text": "outputs/campaign/.state.lock. va's slots claim locally; tool claims and reports over ssh (s04_71_campaign.py claim/complete;",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 7,
+     "text": "va cannot reach tool). Every claim is appended to outputs/queue/queue_campaign.json (order, slot, time).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 8,
+     "text": "  todo     {run_id: {stage, added, reason, va_only}}      stage: 0 clean refs (+ tool cross-host refs), 1 coarse grid,",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 9,
+     "text": "                                                          2 densify / so3 pairs, 3 fr1 joint",
+     "tokens": [
+      "densify",
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 12,
+     "text": "  fired    feeder bookkeeping (calibration, crosshost per scene, densify per scene/kind, so3 pairs, joint)",
+     "tokens": [
+      "crosshost",
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "line": 16,
+     "text": "va; tool only the __xhost refs and unpaired main runs of a scene whose cross-host check PASSED; runs sent back after a tool",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "line": 17,
+     "text": "OOM are va-only. Tool tail rule: tool takes a run that va could also run only if",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 18,
+     "text": "(va-eligible todo runs left after the claim) x t_va / 2 >= t_tool.",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 19,
+     "text": "Feeder (va driver, V1 item 4): 20 va clean refs ok -> check-clean -> calibrate (lock) -> coarse grid; tool's 5 cross-host refs",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 20,
+     "text": "of a scene ok and calibration locked -> crosshost -> PASS/FAIL flag; a pose-kind coarse fixed partner ok -> its so3 pair;",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 21,
+     "text": "a (scene, kind)'s 12 coarse runs final -> plan_densify for that kind -> its runs; the fr1 coarse runs of the joint-axis kinds",
+     "tokens": [
+      "densify",
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 22,
+     "text": "final -> plan_joint -> 24 joint runs. Each advance -> decisions.jsonl + outputs/campaign/progress.txt (+ run lists",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 23,
+     "text": "outputs/queue/runlist_s06..s10.json for lock_manifest).",
+     "tokens": [
+      "runlist_s",
+      "s10"
+     ]
+    },
+    {
+     "line": 26,
+     "text": "the orchestrator's decision file is given); va unreachable from tool (tool stops itself).",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 38,
+     "text": "STAGE = {\"clean\": 0, \"coarse\": 1, \"densify\": 2, \"so3\": 2, \"joint\": 3}",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "line": 74,
+     "text": "    \"\"\"t_va (mean of va fixed and so3) and t_tool (tool fixed) in s from docs/timing.json (s05), else plan \u00a79\"\"\"",
+     "tokens": [
+      "s05",
+      "tool"
+     ]
+    },
+    {
+     "line": 76,
+     "text": "    return {\"va\": (float(d[\"va\"][\"fixed\"]) + float(d[\"va\"][\"so3\"])) / 2.0, \"tool\": float(d[\"tool\"][\"fixed\"]), \"source\": src}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 104,
+     "text": "S05_RUNS = ((\"fr1\", \"fixed\", \"smoke_tool\"), (\"fr1\", \"so3\", \"smoke_tool\"), (\"fr1\", \"fixed\", \"smoke_va\"),",
+     "tokens": [
+      "fr1",
+      "tool"
+     ]
+    },
+    {
+     "line": 105,
+     "text": "            (\"fr1\", \"so3\", \"smoke_va\"), (\"fr1\", \"fixed\", \"timing_va\"), (\"fr1\", \"so3\", \"timing_va\"),",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "line": 106,
+     "text": "            (\"fr1\", \"fixed\", \"timing_tool\"))",
+     "tokens": [
+      "fr1",
+      "tool"
+     ]
+    },
+    {
+     "line": 110,
+     "text": "    \"\"\"V1 item 4: the campaign starts only after s05 passed -> list of missing items (empty = pass): every smoke/timing",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 111,
+     "text": "    run successful (tool's records pushed to va), docs/timing.json, the reference config, the va JIT records, the",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 118,
+     "text": "            miss.append(\"s05 run %s has no successful attempt here\" % sp[\"run_id\"])",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 123,
+     "text": "    det = os.path.join(w, \"logs\", \"env\", \"crosshost_determinism.json\")        # copied from tool in s05 (runbook 2.2)",
+     "tokens": [
+      "crosshost",
+      "s05",
+      "tool"
+     ]
+    },
+    {
+     "line": 125,
+     "text": "        miss.append(\"cross-host determinism verdict (logs/env/crosshost_determinism.json) missing or invalid\")",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 129,
+     "text": "def init(ws=None, cut_decision=None, xhost=True, require_s05=True):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 130,
+     "text": "    \"\"\"create the campaign state with the s06 runs (20 va clean refs + 10 tool cross-host refs). Refuses if a state exists,",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "line": 131,
+     "text": "    if s05 did not pass (s05_gate), or if the s05 projection reached the cut gate without an orchestrator decision",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 138,
+     "text": "            raise RuntimeError(\"s05 not passed: %s\" % miss)",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 141,
+     "text": "        raise RuntimeError(\"s05 projection > 34 h (cut gate): the orchestrator decides (pass --cut-decision FILE)\")",
+     "tokens": [
+      "s05"
+     ]
+    },
+    {
+     "line": 143,
+     "text": "         \"fired\": {\"calibration\": False, \"crosshost\": {sc: None for sc in R.SCENE_SHORT}, \"densify\": {}, \"so3\": [],",
+     "tokens": [
+      "crosshost",
+      "densify"
+     ]
+    },
+    {
+     "line": 144,
+     "text": "                   \"joint\": False}, \"stop\": None, \"ended\": False, \"cut_decision\": cut_decision, \"tool_seen_ns\": None,",
+     "tokens": [
+      "joint",
+      "tool"
+     ]
+    },
+    {
+     "line": 146,
+     "text": "    s06 = []",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "line": 150,
+     "text": "                    ((R.make_run_id(sc, [], k, \"fixed\", \"xhost\"),) if xhost else ()):",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 151,
+     "text": "                _add(s, rid, \"clean\", \"s06 clean references (V1: tool cross-host refs in parallel)\")",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "line": 152,
+     "text": "                s06.append(rid)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "line": 155,
+     "text": "    write_runlist(ws, \"s06\", s06)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "line": 156,
+     "text": "    for st in (\"s07\", \"s08\", \"s09\", \"s10\"):",
+     "tokens": [
+      "s07",
+      "s08",
+      "s09",
+      "s10"
+     ]
+    },
+    {
+     "line": 158,
+     "text": "    RS.append_decision({\"type\": \"campaign_init\", \"runs\": s06, \"t\": s[\"t\"]}, ws)",
+     "tokens": [
+      "s06"
+     ]
+    },
+    {
+     "line": 159,
+     "text": "    log(ws, \"INIT campaign: %d s06 runs, t_va %.0f s, t_tool %.0f s (%s)\" % (len(s06), s[\"t\"][\"va\"], s[\"t\"][\"tool\"],",
+     "tokens": [
+      "s06",
+      "tool"
+     ]
+    },
+    {
+     "line": 169,
+     "text": "def tool_eligible(spec, entry, s):",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 171,
+     "text": "    if spec[\"role\"] == \"xhost\":",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 177,
+     "text": "    return s[\"fired\"][\"crosshost\"].get(spec[\"scene\"]) is True",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 182,
+     "text": "    return va_eligible(spec, entry) if host == \"va\" else tool_eligible(spec, entry, s)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 186,
+     "text": "    \"\"\"V1 item 2: tool takes a run that va could also run only if (va-eligible todo left after the claim) x t_va / 2 >=",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 187,
+     "text": "    t_tool. Runs only tool can run (__xhost) are not subject to it.\"\"\"",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "line": 189,
+     "text": "    return n_va * s[\"t\"][\"va\"] / 2.0 >= s[\"t\"][\"tool\"], n_va",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 198,
+     "text": "        if host == \"tool\":",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 199,
+     "text": "            s[\"tool_seen_ns\"] = time.time_ns()            # heartbeat for the stall rule (feed)",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 210,
+     "text": "            if host == \"tool\" and va_eligible(spec, e):",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 212,
+     "text": "                tail = {\"n_va_after\": n_va, \"t_va\": s[\"t\"][\"va\"], \"t_tool\": s[\"t\"][\"tool\"]}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 240,
+     "text": "                              \"reason\": \"OOM on tool -> retry on va (plan \u00a78.5)\", \"va_only\": True}",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 298,
+     "text": "TOOL_SILENT_S = 7200.0                                # tool-only work pending and no tool claim for 2 h -> report",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 302,
+     "text": "    \"\"\"-> reason or None: dangling claims beyond their lease, or tool-only runs pending while tool is silent\"\"\"",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 309,
+     "text": "    tool_only = [r for r in s[\"todo\"] if R.parse_run_id(r)[\"role\"] == \"xhost\"]",
+     "tokens": [
+      "tool",
+      "xhost"
+     ]
+    },
+    {
+     "line": 310,
+     "text": "    if tool_only:",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 311,
+     "text": "        seen = s.get(\"tool_seen_ns\") or s.get(\"created_ns\") or now",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 313,
+     "text": "            return \"tool silent for > %.0f s with %d tool-only cross-host run(s) pending (orchestrator decides)\" % (",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 314,
+     "text": "                TOOL_SILENT_S, len(tool_only))",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 351,
+     "text": "    \"\"\"one pass of the dependency rules (va). hooks: calibrate(), check_clean() -> bool, crosshost(scene) -> bool,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 352,
+     "text": "    plan_densify(scene, kind) -> run ids, plan_joint() -> run ids (default: the real scripts' functions). Returns events.\"\"\"",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "line": 379,
+     "text": "            coarse = Q.runlist(\"s07\", ws)",
+     "tokens": [
+      "s07"
+     ]
+    },
+    {
+     "line": 380,
+     "text": "            write_runlist(ws, \"s07\", coarse)              # run list first, state commit last (re-firing is idempotent)",
+     "tokens": [
+      "s07"
+     ]
+    },
+    {
+     "line": 393,
+     "text": "        if fired[\"calibration\"] and fired[\"crosshost\"].get(sc) is None:      # scored with the va calibration",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 394,
+     "text": "            xr = [R.make_run_id(sc, [], k, \"fixed\", \"xhost\") for k in range(5)]",
+     "tokens": [
+      "xhost"
+     ]
+    },
+    {
+     "line": 396,
+     "text": "                cx = RS.outp(ws, \"crosshost_%s.json\" % sc)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 400,
+     "text": "                    verdict = bool(hooks[\"crosshost\"](sc))",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 404,
+     "text": "                    s[\"fired\"][\"crosshost\"][sc] = verdict",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 405,
+     "text": "                RS.append_decision({\"type\": \"campaign_crosshost\", \"scene\": sc, \"pass\": verdict,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 406,
+     "text": "                                    \"effect\": \"tool joins the scene's unpaired runs\" if verdict else \"scene stays va-only\",",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 408,
+     "text": "                                    \"crosshost_sha256\": V.sha256_file(cx) if os.path.exists(cx) else None,",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 410,
+     "text": "                log(ws, \"FEED cross-host %s: %s\" % (sc, \"PASS -> tool joins\" if verdict else \"FAIL -> va only\"))",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 411,
+     "text": "                ev.append(\"crosshost_%s\" % sc)",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 421,
+     "text": "        write_runlist(ws, \"s09\", sorted(new_so3))",
+     "tokens": [
+      "s09"
+     ]
+    },
+    {
+     "line": 435,
+     "text": "    # 4 densify per (scene, kind)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 439,
+     "text": "            if key in fired[\"densify\"]:",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 443,
+     "text": "                pp = RS.outp(ws, sc, \"densify\", \"densify_plan_%s_%s.json\" % (sc, kind))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 444,
+     "text": "                runs = V.read_json(pp)[\"runs\"] if os.path.exists(pp) else hooks[\"plan_densify\"](sc, kind)   # restart-safe",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 445,
+     "text": "                write_runlist(ws, \"s08\", runs)",
+     "tokens": [
+      "s08"
+     ]
+    },
+    {
+     "line": 446,
+     "text": "                RS.append_decision({\"type\": \"campaign_densify_enqueued\", \"key\": key, \"runs\": runs,",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 451,
+     "text": "                        _add(s, r, \"densify\", \"densify plan %s (plan \u00a77.2, V1 item 4)\" % key)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 452,
+     "text": "                    s[\"fired\"][\"densify\"][key] = runs",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 453,
+     "text": "                log(ws, \"FEED densify %s: %d run(s)\" % (key, len(runs)))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 454,
+     "text": "                ev.append(\"densify_%s\" % key)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 455,
+     "text": "    # 5 joint (fr1)",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 456,
+     "text": "    if not fired[\"joint\"]:",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 457,
+     "text": "        need = [R.make_run_id(\"fr1\", [(kind, lv)], k, \"fixed\") for kind in JOINT_AXIS_KINDS",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "line": 458,
+     "text": "                for lv in Q.coarse_levels(\"fr1\", kind) for k in (0, 1)]",
+     "tokens": [
+      "fr1"
+     ]
+    },
+    {
+     "line": 460,
+     "text": "            jp = RS.outp(ws, \"fr1\", \"joint_axes.json\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 461,
+     "text": "            runs = V.read_json(jp)[\"runs\"] if os.path.exists(jp) else hooks[\"plan_joint\"]()            # restart-safe",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 462,
+     "text": "            write_runlist(ws, \"s10\", runs)",
+     "tokens": [
+      "s10"
+     ]
+    },
+    {
+     "line": 463,
+     "text": "            RS.append_decision({\"type\": \"campaign_joint_enqueued\", \"runs\": runs,",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 464,
+     "text": "                                \"joint_axes_sha256\": V.sha256_file(jp) if os.path.exists(jp) else None,",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 468,
+     "text": "                    _add(s, r, \"joint\", \"joint axes from fr1 coarse verdicts (plan \u00a77.4, V1 item 4)\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 469,
+     "text": "                s[\"fired\"][\"joint\"] = True",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 470,
+     "text": "            log(ws, \"FEED joint: %d run(s)\" % len(runs))",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 471,
+     "text": "            ev.append(\"joint\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 474,
+     "text": "        all_densify = len(s[\"fired\"][\"densify\"]) == len(R.SCENE_SHORT) * len(V.KINDS)",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 475,
+     "text": "        if (not s[\"todo\"] and not s[\"claimed\"] and s[\"fired\"][\"calibration\"] and all_densify and s[\"fired\"][\"joint\"]",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "line": 492,
+     "text": "    pd = importlib.import_module(\"plan_densify\")",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 493,
+     "text": "    pj = importlib.import_module(\"plan_joint\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 505,
+     "text": "    def crosshost(sc):",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 506,
+     "text": "        cal_mod.cmd_crosshost(argparse.Namespace(scene=sc, ws=ws))",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 507,
+     "text": "        return V.read_json(RS.outp(ws, \"crosshost_%s.json\" % sc))[\"pass\"]",
+     "tokens": [
+      "crosshost"
+     ]
+    },
+    {
+     "line": 509,
+     "text": "    def plan_densify(sc, kind):",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 514,
+     "text": "    def plan_joint():",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 516,
+     "text": "        p = RS.outp(ws, \"fr1\", \"joint_axes.json\")",
+     "tokens": [
+      "fr1",
+      "joint"
+     ]
+    },
+    {
+     "line": 518,
+     "text": "        RS.append_decision({\"type\": \"joint_axes\", \"axes\": {k: [v[\"low\"], v[\"high\"], v[\"flag\"]] for k, v in res[\"axes\"].items()},",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 522,
+     "text": "    return {\"check_clean\": check_clean, \"calibrate\": calibrate, \"crosshost\": crosshost, \"plan_densify\": plan_densify,",
+     "tokens": [
+      "crosshost",
+      "densify"
+     ]
+    },
+    {
+     "line": 523,
+     "text": "            \"plan_joint\": plan_joint}",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 535,
+     "text": "def simulate(ws, run_fn, durations, feed_hooks=None, max_events=5000, tool=True, oracle=None):",
+     "tokens": [
+      "5000",
+      "tool"
+     ]
+    },
+    {
+     "line": 537,
+     "text": "    tool_gpu0 whenever free; run_fn(run_id, slot) writes the run's synthetic records and returns a process_run-style result;",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 539,
+     "text": "    slots = [\"va_gpu6\", \"va_gpu7\"] + ([\"tool_gpu0\"] if tool else [])",
+     "tokens": [
+      "tool"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "8266e8ba0aaeb07e4f996f7efa2f0fdf57db5b0d1dbad333787dee737725c8bc",
+   "v2_sha256": "8266e8ba0aaeb07e4f996f7efa2f0fdf57db5b0d1dbad333787dee737725c8bc"
+  },
+  "tum_lib.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 19,
+     "text": "SEQ = \"rgbd_dataset_freiburg3_long_office_household\"                       # \u00a73 \u5e8f\u5217",
+     "tokens": [
+      "freiburg",
+      "rgbd_dataset"
+     ]
+    },
+    {
+     "line": 20,
+     "text": "SEQ_SHORT = \"fr3_long_office_household\"",
+     "tokens": [
+      "fr3"
+     ]
+    },
+    {
+     "line": 21,
+     "text": "TGZ_URL = \"https://cvg.cit.tum.de/rgbd/dataset/freiburg3/%s.tgz\" % SEQ     # \u00a73 \u4e0b\u8f7d",
+     "tokens": [
+      "freiburg"
+     ]
+    },
+    {
+     "line": 25,
+     "text": "DEPTH_PNG_PER_METRE = 5000.0                                               # \u00a73 \u6df1\u5ea6\u683c\u5f0f (5000 = 1 m, 0 = no data)",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "line": 26,
+     "text": "DEPTH_UNIT_SCALE_FACTOR = 0.0002                                           # \u00a73 dataparser: 1/5000",
+     "tokens": [
+      "5000"
+     ]
+    },
+    {
+     "line": 27,
+     "text": "INTR = {\"fx\": 535.4, \"fy\": 539.2, \"cx\": 320.1, \"cy\": 247.6, \"w\": 640, \"h\": 480}   # \u00a73 \u5185\u53c2 (fr3 calibration)",
+     "tokens": [
+      "480",
+      "640",
+      "INTR",
+      "fr3"
+     ]
+    },
+    {
+     "line": 28,
+     "text": "ROS_INTR = {\"fx\": 525.0, \"fy\": 525.0, \"cx\": 319.5, \"cy\": 239.5, \"w\": 640, \"h\": 480}  # \u00a73 \u5907\u6ce8: D04 sensitivity only",
+     "tokens": [
+      "480",
+      "640",
+      "INTR"
+     ]
+    },
+    {
+     "line": 129,
+     "text": "    \"\"\"Greedy one-to-one association, equivalent to the TUM tool associate.py with offset 0 (plan \u00a73): all pairs with",
+     "tokens": [
+      "tool"
+     ]
+    },
+    {
+     "line": 335,
+     "text": "        pts, vv, uu = backproject(d, INTR, PLY_PIXEL_STRIDE)",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "line": 387,
+     "text": "def pair_consistency(depth_i, depth_j, c2w_i, c2w_j, intr=INTR, stride=D04_PIXEL_STRIDE):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "line": 417,
+     "text": "def find_d04_pairs(c2ws, get_depth, intr=INTR, n_pairs=D04_N_PAIRS):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "line": 465,
+     "text": "def d04_negative_controls(depth_i_u16, depth_j_u16, c2w_i, c2w_j, intr=INTR):",
+     "tokens": [
+      "INTR"
+     ]
+    },
+    {
+     "line": 468,
+     "text": "      n2: depth factor 1/1000 instead of 1/5000 (5x scale)",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+   "v2_sha256": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e"
+  },
+  "v2_evlib.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 60,
+     "text": "    \"\"\"TUM depth PNG (uint16, 5000 = 1 m; 0 = no measurement) -> metres float64 (0 stays 0 = not a reference pixel)\"\"\"",
+     "tokens": [
+      "5000"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c",
+   "v2_sha256": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c"
+  },
+  "v2_pert.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [],
+   "kind": "python",
+   "sha256": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+   "v2_sha256": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+  },
+  "v2_runpy.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 4,
+     "text": "# guard is v2_runs.require_ws_and_devnull (cwd = wp2v2 workspace, stdin /dev/null) instead of the pilot's collect_run; only",
+     "tokens": [
+      "wp2v2"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e",
+   "v2_sha256": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e"
+  },
+  "v2_score.py": {
+   "equal_v2": true,
+   "exists": true,
+   "hits": [
+    {
+     "line": 2,
+     "text": "\"\"\"WP2 v2 part B (s04) scoring library \u2014 EXPERIMENT_PLAN \u00a76 (frozen), \u00a77.4 interaction. Pure numpy; no torch.",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 15,
+     "text": "  \u00a77.4      interaction on same-seed quartets.",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 363,
+     "text": "# ================================================================================ interaction (\u00a77.4)",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 364,
+     "text": "def interaction(cells, m_range):",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 366,
+     "text": "    A quartet whose clean run seed != k is REJECTED (raises, plan \u00a74.7 #4 (iii)). A missing single/joint run -> incomplete.",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 367,
+     "text": "    -> {cell: {'I': {k: value|None}, 'complete': {k: bool}, 'interaction': bool, 'sign', 'text'}}\"\"\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 387,
+     "text": "        text = \"no interaction detected\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 389,
+     "text": "            text = \"incomplete quartet(s); no interaction detected\"",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 392,
+     "text": "            text = (\"joint loss larger than the sum of the single losses\" if sign == \"+\"",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 393,
+     "text": "                    else \"joint loss smaller than the sum of the single losses\")",
+     "tokens": [
+      "joint"
+     ]
+    },
+    {
+     "line": 394,
+     "text": "        out[name] = {\"I\": I, \"complete\": comp, \"interaction\": bool(has), \"sign\": sign, \"text\": text, \"m_range\": m_range}",
+     "tokens": [
+      "interaction"
+     ]
+    },
+    {
+     "line": 398,
+     "text": "# ============================================================================== densify / joint (\u00a77.2, \u00a77.4)",
+     "tokens": [
+      "densify",
+      "joint"
+     ]
+    },
+    {
+     "line": 426,
+     "text": "def densify_kind(kind, levels, verdicts, realized, l0, done=(), input_hash=None):",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 461,
+     "text": "        stop = \"D: insufficient evidence (no successful coarse runs); no densify runs\"",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 468,
+     "text": "        stop = (\"C1: \" + base + \"; repeats added to mixed levels\") if runs else (\"C2: \" + base + \"; no densify runs\")",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 489,
+     "text": "        raise ScoringError(\"densify plan for %s has %d runs > 6\" % (kind, len(kept)))",
+     "tokens": [
+      "densify"
+     ]
+    },
+    {
+     "line": 494,
+     "text": "def joint_axis(levels, verdicts):",
+     "tokens": [
+      "joint"
+     ]
+    }
+   ],
+   "kind": "python",
+   "sha256": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4",
+   "v2_sha256": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4"
+  }
+ },
+ "n_hits": 190,
+ "pattern": "fr1|fr3|freiburg|rgbd_dataset|wp2v2|attempt1|/wp1|tool|forge|xhost|crosshost|densify|joint|interaction|runlist_s|PLANNED_STEPS|\\bs0[5-9]\\b|\\bs10\\b|640|480|5000|INTR",
+ "v2_scripts": "/mnt/public/users/va/vamr/wp2v2/scripts"
+}

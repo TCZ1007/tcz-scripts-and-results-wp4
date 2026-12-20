@@ -1,0 +1,112 @@
+--- scripts/v2_queue.py	2026-12-05 21:50:08.059628979 +0800
++++ /mnt/public/users/va/vamr/wp2replica/tools_s13/.stage_1xbk/v2_queue.py	2026-12-07 19:57:14.000000000 +0800
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env python
+ """wp2-replica copy (s03, 2026-12-05; changed vs v2: run lists of this plan — s04_smoke, s04_timing (room0, va) and the
+ one campaign list s05 (164 runs: clean refs, coarse fixed grid, so3 pairs; plan §10, X23) with campaign_runs() giving its
+-three stages; va-only slots (allowed_slots), va-only assumed run time; EXPERIMENT_PLAN §7, §8, §9, §10). Original docstring:
++three stages; va-only slots (allowed_slots), va-only assumed run time; EXPERIMENT_PLAN §7, §8, §9, §10). s13 (2026-12-07,
++plan revision V2 §4, §8): static steps s14_ctl (2 ctl_v2 controls) and s14 (60 fine fixed runs from the locked
++levels_v2.json); s14 is built and run only after the ctl gate (outputs/ctl_check_v2.json, ok, hashes current; V2 §4.3);
++campaign_runs (164) and every coarse list unchanged. Original docstring:
+ WP2 v2 part B (s04) queue library: run lists per step, deterministic slot assignment, disk gates, slot/host locks,
+ make stage (condition build + check), retry rule. EXPERIMENT_PLAN §7.3, §8.1, §8.4, §8.5 (S02-10, S02-18); s04, 2026-12-02.
+ CPU only; the GPU work is done by s04_10_run.sh, called by the runner (s04_70_queue.py). Functions take injectable
+@@ -27,7 +30,8 @@
+ VA_START_MIN_FREE_GB = 150.0                          # plan §8.4 (RB, shared disk)
+ RUN_GATE_FREE_GB = 30.0
+ MAX_ATTEMPTS = 2                                      # plan §8.5: one retry, same seed
+-STEPS = ("s04_smoke", "s04_timing", "s05")            # wp2-replica plan §11, X23
++STEPS = ("s04_smoke", "s04_timing", "s05", "s14_ctl", "s14")   # wp2-replica plan §11, X23; V2 §4.1 (s14_ctl, s14)
++V2_N_RUNS = {"s14_ctl": 2, "s14": 60}                  # plan revision V2 §4.1
+ 
+ 
+ def qdir(ws=None):
+@@ -63,6 +67,10 @@
+     elif step == "s05":
+         c = campaign_runs(ws)
+         rids = c["clean"] + c["coarse"] + c["so3"]
++    elif step == "s14_ctl":                                   # V2 §4.3: one clean k0 fixed control per scene
++        rids = [R.make_run_id(sc, [], 0, V.V2_ARM, V.CTL_V2_ROLE) for sc in R.SCENE_SHORT]
++    elif step == "s14":                                       # V2 §4.1: locked levels_v2.json x k 0/1, fixed, both scenes
++        rids = v2_fine_runs(ws)
+     else:
+         raise ValueError("unknown step %r" % step)
+     if len(set(rids)) != len(rids):
+@@ -71,9 +79,54 @@
+         R.parse_run_id(r)
+     if step == "s05" and len(rids) != 164:
+         raise RuntimeError("s05 run list has %d runs, plan §10: 164" % len(rids))
++    if step in V2_N_RUNS and len(rids) != V2_N_RUNS[step]:
++        raise RuntimeError("%s run list has %d runs, plan revision V2 §4.1: %d" % (step, len(rids), V2_N_RUNS[step]))
+     return rids
+ 
+ 
++def v2_fine_runs(ws=None):
++    """plan revision V2 §4.1: every level of the locked data/<scene>/levels_v2.json (verified against its lock and against
++    V.REPLICA_LEVELS_V2) x k 0/1, fixed arm, both scenes; 60 run ids"""
++    out = []
++    for sc in R.SCENE_SHORT:
++        L = V.load_levels_v2(sc)
++        for kind in V.REPLICA_KINDS:
++            for lv in L["kinds"][kind]["levels"]:
++                if float(lv) in V.REPLICA_LEVELS[kind]:
++                    raise RuntimeError("V2 level %r of %s is a coarse level (V2 §3.2 C1)" % (lv, kind))
++                for k in V.REPLICA_K_PERT:
++                    out.append(R.make_run_id(sc, [(kind, float(lv))], k, V.V2_ARM))
++    return out
++
++
++def v2_ctl_gate(ws=None):
++    """plan revision V2 §4.3: the fine runs (s14) start only after outputs/ctl_check_v2.json says ok for both scenes and
++    the val metrics files it judged are unchanged -> (ok, why)"""
++    p = RS.outp(ws, V.CTL_CHECK_V2)
++    if not os.path.exists(p):
++        return False, "no outputs/%s (run the ctl_v2 controls and s13_40_ctl_check_v2.py first)" % V.CTL_CHECK_V2
++    d = V.read_json(p)
++    if d.get("ok") is not True:
++        return False, "%s says not ok: %s" % (V.CTL_CHECK_V2, d.get("why"))
++    if sorted(d.get("scenes", {})) != sorted(R.SCENE_SHORT):
++        return False, "%s does not cover both scenes" % V.CTL_CHECK_V2
++    cp = RS.cal_paths(ws)[0]
++    if not os.path.exists(cp) or d.get("calibration_sha256") != V.sha256_file(cp):
++        return False, "%s was made with another calibration" % V.CTL_CHECK_V2
++    for sc, r in d["scenes"].items():
++        if r.get("ok") is not True:
++            return False, "%s %s not ok" % (V.CTL_CHECK_V2, sc)
++        ctl = R.make_spec(sc, [], 0, V.V2_ARM, V.CTL_V2_ROLE)
++        fl = r.get("files") or []
++        if len(fl) != 6 or fl[0][0] != ctl["run_id"] or fl[0][1] != RS.final_attempt(ctl, ws):
++            return False, "%s %s: file list is not [control final attempt + 5 refs]" % (V.CTL_CHECK_V2, sc)
++        for rid, att, sha in fl:
++            f = os.path.join(R.run_dir(R.parse_run_id(rid), att, ws), "eval", "val_metrics.json")
++            if not os.path.exists(f) or V.sha256_file(f) != sha:
++                return False, "%s: %s a%d val metrics changed since the check" % (V.CTL_CHECK_V2, rid, att)
++    return True, "ok"
++
++
+ def crosshost_pass(ws=None):
+     out = {}
+     for sc in R.SCENE_SHORT:
+@@ -141,6 +194,10 @@
+ 
+ 
+ def build_queue(step, ws=None, retry=False):
++    if step == "s14":                                         # V2 §4.3: no fine run before the controls pass
++        ok, why = v2_ctl_gate(ws)
++        if not ok:
++            raise RuntimeError("REFUSED: s14 needs the ctl_v2 gate (plan revision V2 §4.3): %s" % why)
+     rids = retry_runlist(step, ws) if retry else runlist(step, ws)
+     xp = crosshost_pass(ws)
+     dt, src = run_seconds(ws)
+@@ -509,6 +566,10 @@
+ def run_host(queue, host, hooks, log, ws=None, stop=None):
+     """one thread per slot of this host; a 'stop' result stops all slots of the host after their current run"""
+     stop = stop or threading.Event()
++    if queue.get("step") == "s14":                            # V2 §4.3: checked again when the fine queue starts
++        ok, why = v2_ctl_gate(ws)
++        if not ok:
++            raise RuntimeError("REFUSED: s14 needs the ctl_v2 gate (plan revision V2 §4.3): %s" % why)
+     slots = [s for s in R.SLOT_ORDER if R.SLOTS[s]["host"] == host]
+     out, th = {}, []
+     for s in slots:

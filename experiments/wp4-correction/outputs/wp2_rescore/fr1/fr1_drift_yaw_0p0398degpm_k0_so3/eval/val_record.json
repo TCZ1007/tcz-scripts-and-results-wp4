@@ -1,0 +1,69 @@
+{
+ "run_dir": "/data/vamr-va/vamr/wp2v2/outputs/fr1/runs/fr1_drift_yaw_0p0398degpm_k0_so3/a1",
+ "method": "splatfacto",
+ "scene": "fr1",
+ "condition": "data/fr1_desk/conditions/fr1_drift_yaw_0p0398degpm",
+ "step": 29999,
+ "n_gaussians": 223455,
+ "split": "val",
+ "checks": {
+  "train_cameras_equal_input_poses": true,
+  "names_equal_split": true
+ },
+ "alignment": {
+  "A": [
+   [
+    0.9999961453537106,
+    0.0008674176462467688,
+    -0.0026375868418291567,
+    0.004547047787172409
+   ],
+   [
+    -0.0008482112819428302,
+    0.999973182811744,
+    0.007274214388597214,
+    -0.010367661092677415
+   ],
+   [
+    0.0026438258910895327,
+    -0.007271949118157413,
+    0.9999700640222587,
+    -0.00151147119500461
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "info": {
+   "branch": "umeyama_centres",
+   "n": 215,
+   "residual_rms_m": 0.009154348008163343
+  },
+  "refined": true
+ },
+ "trajectory": {
+  "before": {
+   "ate_trans_cm": 0.1769032786692786,
+   "ate_rot_deg": 0.13622866632240652,
+   "rpe_trans_cm": 0.00022212469247915147,
+   "rpe_rot_deg": 0.0019758240604684702,
+   "align_branch": "umeyama_centres"
+  },
+  "after": {
+   "ate_trans_cm": 0.9154348008163343,
+   "ate_rot_deg": 0.7503247722755855,
+   "rpe_trans_cm": 0.8554657996225221,
+   "rpe_rot_deg": 0.5782883952118676,
+   "align_branch": "umeyama_centres"
+  },
+  "n_train": 215
+ },
+ "method_state": {
+  "per_frame_trans_median_scene": 0.005731602199375629,
+  "per_frame_rot_median_deg": 0.46499258279800415
+ },
+ "wall_s": 89.3
+}

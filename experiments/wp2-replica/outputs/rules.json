@@ -1,0 +1,68 @@
+{
+ "plan": "EXPERIMENT_PLAN 2026-12-02 frozen (s02), \u00a76/\u00a77",
+ "n_clean": 5,
+ "vote_lead": 2,
+ "psnr_tol_db": 1.0,
+ "nonfinite": {
+  "ssim": -1.0,
+  "psnr": 0.0,
+  "lpips": 1.0
+ },
+ "depth_acc_min": 0.5,
+ "clean_check": {
+  "shift_max_px": 3.0,
+  "depth_ratio": [
+   0.95,
+   1.05
+  ],
+  "psnr_min": 15.0,
+  "cov_min": 0.5
+ },
+ "score_types": [
+  "aligned",
+  "unaligned"
+ ],
+ "primary": "aligned",
+ "max_iters": 30000,
+ "arms": {
+  "fixed": "off",
+  "so3": "SO3xR3"
+ },
+ "seeds": "machine.seed = train_cameras_sampling_seed = k",
+ "slots": {
+  "va_gpu6": {
+   "host": "va",
+   "phys": 6
+  },
+  "va_gpu7": {
+   "host": "va",
+   "phys": 7
+  }
+ },
+ "slot_order": [
+  "va_gpu6",
+  "va_gpu7"
+ ],
+ "export_tol_scene": 1e-05,
+ "roundtrip_tol_m": 1e-06,
+ "scenes": [
+  "room0",
+  "office0"
+ ],
+ "kinds": [
+  "pose_rot",
+  "pose_trans",
+  "blur",
+  "exposure"
+ ],
+ "so3_kinds": [
+  "pose_rot",
+  "pose_trans"
+ ],
+ "levels_source": "fr3 levels.json copied element by element (sha256 9d5cf4acdf6266e99fc86afae207fbc5183eb52dfdc9469869319e9c8c62ffb4, plan \u00a74.2)",
+ "densify": "none (D1, plan \u00a77.2)",
+ "joint_interaction": "none (D1, plan \u00a77.4)",
+ "repeats_per_level": 2,
+ "blur_time_base": "nominal 30 Hz (assumption, plan \u00a74.3, O6)",
+ "test": "global thresholds from val calibration / val_frozen, never recomputed on test"
+}

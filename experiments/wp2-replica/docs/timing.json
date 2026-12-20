@@ -1,0 +1,90 @@
+{
+ "runs": {
+  "va_fixed": {
+   "t_train_start_to_eval_end_s": 778.3,
+   "run_id": "room0_clean_k0_fixed__timing_va",
+   "attempt": 1,
+   "ok": true,
+   "host": "va",
+   "slot": "va_gpu6",
+   "stage_wall_s": {
+    "pre": 6.4,
+    "train": 724.9,
+    "slim": 8.4,
+    "eval": 44.9,
+    "drop_full": 0.7
+   },
+   "total_wall_s": 785.3,
+   "tb_train_total_s": 694.6849975585938,
+   "vram_peak_MiB": 2233,
+   "n_gaussians": 428742,
+   "run_dir_bytes": 662366324,
+   "log_dir_bytes": 8168556
+  },
+  "va_so3": {
+   "t_train_start_to_eval_end_s": 894.6,
+   "run_id": "room0_clean_k0_so3__timing_va",
+   "attempt": 1,
+   "ok": true,
+   "host": "va",
+   "slot": "va_gpu7",
+   "stage_wall_s": {
+    "pre": 6.4,
+    "train": 833.2,
+    "slim": 11.4,
+    "eval": 50.0,
+    "drop_full": 0.6
+   },
+   "total_wall_s": 901.6,
+   "tb_train_total_s": 802.4776611328125,
+   "vram_peak_MiB": 2337,
+   "n_gaussians": 488586,
+   "run_dir_bytes": 677596750,
+   "log_dir_bytes": 8186702
+  }
+ },
+ "per_run_s": {
+  "va": {
+   "fixed": 785.3,
+   "so3": 901.6
+  }
+ },
+ "per_run_note": "total stage wall time (pre+train+slim+eval+drop+post) of the va timing runs (room0 clean seed 0, 30k steps)",
+ "footprint_gb_per_run": 0.849,
+ "footprint_parts_bytes": {
+  "run_and_logs_max": 685783452,
+  "largest_condition": 163672459,
+  "conditions_measured": [
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p00139s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p00259s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p00486s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p00913s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p0171s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_blur_0p0321s",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_0p0093ev_k0",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_0p0312ev_k0",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_0p105ev_k0",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_0p354ev_k0",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_1p19ev_k0",
+   "/mnt/public/users/va/vamr/wp2replica/data/room0/selftest_levels_k0/room0_exposure_4ev_k0"
+  ]
+ },
+ "jit_compile_s": {
+  "va_gpu6": 317.8,
+  "va_gpu7": 317.8
+ },
+ "projection": {
+  "formula": "P = (106 t_fixed + 58 t_so3) / 2 / 3600 h (plan \u00a710, frozen)",
+  "n_fixed": 106,
+  "n_so3": 58,
+  "t_fixed_s": 778.3,
+  "t_so3_s": 894.6,
+  "t_definition": "train stage start -> eval stage end (stages.tsv), plan \u00a710",
+  "P_h": 18.665,
+  "budget_gate_h": 50.0,
+  "budget_gate_reached": false,
+  "consequence": "P > 50 h: s05 does not start; user gate 3 (plan \u00a710, \u00a711 s04)"
+ },
+ "created": "2026-12-06T02:42:13+0800",
+ "host": "is-ddbfr7aczqedftb7-devmachine-0"
+}

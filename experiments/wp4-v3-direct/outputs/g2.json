@@ -1,0 +1,594 @@
+{
+ "rule": "DECISIONS K2 (+ JC2-JC4), EXPERIMENT_PLAN \u00a75.2",
+ "conditions": {
+  "clean": {
+   "1a": {
+    "robust_minus_frozen_psnr_db": {
+     "fr1": [
+      -3.2149012883504255,
+      -3.128438658184475,
+      -3.1419140232933884
+     ],
+     "fr3": [
+      -2.5043615525768637,
+      -2.587994513973115,
+      -2.629996115161525
+     ]
+    },
+    "medians": {
+     "fr1": -3.1419140232933884,
+     "fr3": -2.587994513973115
+    },
+    "per_scene_criterion_met": {
+     "fr1": false,
+     "fr3": false
+    },
+    "holds": true
+   },
+   "1b": {
+    "holds": false,
+    "note": "(1b) applies to D' only"
+   },
+   "condition_1": true,
+   "2a": {
+    "per_scene": {
+     "fr1": {
+      "edge_trans_median_cm": 1.6183722622884453,
+      "edge_rot_median_deg": 0.852068931976127,
+      "n_accepted_pooled": 1683,
+      "n_candidates_pooled": 1893,
+      "rejected_fraction": 0.1109350237717908,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 645,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     },
+     "fr3": {
+      "edge_trans_median_cm": 1.5613414081942933,
+      "edge_rot_median_deg": 0.581124055971332,
+      "n_accepted_pooled": 1269,
+      "n_candidates_pooled": 1632,
+      "rejected_fraction": 0.22242647058823528,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 558,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     }
+    },
+    "holds": true
+   },
+   "2b": {
+    "uniform_minus_robust_centre_rmse_cm": {
+     "fr1": [
+      7.81341058181549,
+      7.836817852209432,
+      7.788306022142173
+     ],
+     "fr3": [
+      16.019276959229774,
+      15.979578084800696,
+      16.007938526806882
+     ]
+    },
+    "medians": {
+     "fr1": 7.81341058181549,
+     "fr3": 16.007938526806882
+    },
+    "sign": 1,
+    "holds": true
+   },
+   "condition_2_here": true
+  },
+  "rot": {
+   "1a": {
+    "robust_minus_frozen_psnr_db": {
+     "fr1": [
+      4.519871473312378,
+      3.5695197582244873,
+      3.360502878824871
+     ],
+     "fr3": [
+      4.207035156988329,
+      3.8145563986993594,
+      4.052867028021042
+     ]
+    },
+    "medians": {
+     "fr1": 3.5695197582244873,
+     "fr3": 4.052867028021042
+    },
+    "per_scene_criterion_met": {
+     "fr1": true,
+     "fr3": true
+    },
+    "holds": false
+   },
+   "1b": {
+    "robust_c_minus_robust_clean_centre_rmse_cm": {
+     "fr1": [
+      0.05695850104086464,
+      0.11254824947825037,
+      0.03887020847459821
+     ],
+     "fr3": [
+      0.059804456623953284,
+      0.09907134387033656,
+      0.056294466431300094
+     ]
+    },
+    "medians": {
+     "fr1": 0.05695850104086464,
+     "fr3": 0.059804456623953284
+    },
+    "holds": false
+   },
+   "condition_1": false,
+   "2a": {
+    "per_scene": {
+     "fr1": {
+      "edge_trans_median_cm": 1.6183722622884453,
+      "edge_rot_median_deg": 0.852068931976127,
+      "n_accepted_pooled": 1683,
+      "n_candidates_pooled": 1893,
+      "rejected_fraction": 0.1109350237717908,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 645,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     },
+     "fr3": {
+      "edge_trans_median_cm": 1.5613414081942933,
+      "edge_rot_median_deg": 0.581124055971332,
+      "n_accepted_pooled": 1269,
+      "n_candidates_pooled": 1632,
+      "rejected_fraction": 0.22242647058823528,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 558,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     }
+    },
+    "holds": true
+   },
+   "2b": {
+    "uniform_minus_robust_centre_rmse_cm": {
+     "fr1": [
+      8.279639957101836,
+      8.485071594053334,
+      9.052498296115495
+     ],
+     "fr3": [
+      16.32699468731403,
+      16.2407266729241,
+      16.24656327458127
+     ]
+    },
+    "medians": {
+     "fr1": 8.485071594053334,
+     "fr3": 16.24656327458127
+    },
+    "sign": 1,
+    "holds": true
+   },
+   "condition_2_here": true
+  },
+  "trans": {
+   "1a": {
+    "robust_minus_frozen_psnr_db": {
+     "fr1": [
+      2.3167295191023083,
+      2.443003786934746,
+      1.9372747209337007
+     ],
+     "fr3": [
+      3.946876310533094,
+      2.588059948336694,
+      2.9677882963611246
+     ]
+    },
+    "medians": {
+     "fr1": 2.3167295191023083,
+     "fr3": 2.9677882963611246
+    },
+    "per_scene_criterion_met": {
+     "fr1": true,
+     "fr3": true
+    },
+    "holds": false
+   },
+   "1b": {
+    "robust_c_minus_robust_clean_centre_rmse_cm": {
+     "fr1": [
+      0.05983649005312808,
+      0.04536329636353731,
+      0.1671780224603543
+     ],
+     "fr3": [
+      0.38749455802609734,
+      0.7346578299145499,
+      1.0193818538265922
+     ]
+    },
+    "medians": {
+     "fr1": 0.05983649005312808,
+     "fr3": 0.7346578299145499
+    },
+    "holds": false
+   },
+   "condition_1": false,
+   "2a": {
+    "per_scene": {
+     "fr1": {
+      "edge_trans_median_cm": 1.6183722622884453,
+      "edge_rot_median_deg": 0.852068931976127,
+      "n_accepted_pooled": 1683,
+      "n_candidates_pooled": 1893,
+      "rejected_fraction": 0.1109350237717908,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 645,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     },
+     "fr3": {
+      "edge_trans_median_cm": 1.5613414081942933,
+      "edge_rot_median_deg": 0.581124055971332,
+      "n_accepted_pooled": 1269,
+      "n_candidates_pooled": 1632,
+      "rejected_fraction": 0.22242647058823528,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 558,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     }
+    },
+    "holds": true
+   },
+   "2b": {
+    "uniform_minus_robust_centre_rmse_cm": {
+     "fr1": [
+      8.003144068530528,
+      7.84928432475423,
+      7.791369355878675
+     ],
+     "fr3": [
+      16.237701662980218,
+      15.801958702812986,
+      16.440955023363166
+     ]
+    },
+    "medians": {
+     "fr1": 7.84928432475423,
+     "fr3": 16.237701662980218
+    },
+    "sign": 1,
+    "holds": true
+   },
+   "condition_2_here": true
+  },
+  "mixed": {
+   "1a": {
+    "robust_minus_frozen_psnr_db": {
+     "fr1": [
+      1.2812736829121931,
+      0.8989570670657692,
+      0.8867926067776146
+     ],
+     "fr3": [
+      1.962415049152991,
+      1.8645120128508523,
+      1.73879854140743
+     ]
+    },
+    "medians": {
+     "fr1": 0.8989570670657692,
+     "fr3": 1.8645120128508523
+    },
+    "per_scene_criterion_met": {
+     "fr1": true,
+     "fr3": true
+    },
+    "holds": false
+   },
+   "1b": {
+    "robust_c_minus_robust_clean_centre_rmse_cm": {
+     "fr1": [
+      0.0022086346198126883,
+      0.015644194050081772,
+      0.026689198426983918
+     ],
+     "fr3": [
+      0.016848817509802716,
+      0.09147065616022654,
+      0.0869304736099783
+     ]
+    },
+    "medians": {
+     "fr1": 0.015644194050081772,
+     "fr3": 0.0869304736099783
+    },
+    "holds": false
+   },
+   "condition_1": false,
+   "2a": {
+    "per_scene": {
+     "fr1": {
+      "edge_trans_median_cm": 1.6183722622884453,
+      "edge_rot_median_deg": 0.852068931976127,
+      "n_accepted_pooled": 1683,
+      "n_candidates_pooled": 1893,
+      "rejected_fraction": 0.1109350237717908,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 645,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     },
+     "fr3": {
+      "edge_trans_median_cm": 1.5613414081942933,
+      "edge_rot_median_deg": 0.581124055971332,
+      "n_accepted_pooled": 1269,
+      "n_candidates_pooled": 1632,
+      "rejected_fraction": 0.22242647058823528,
+      "fallback_frames": 0.0,
+      "n_train_pooled": 558,
+      "fallback_fraction": 0.0,
+      "sub": {
+       "edge_trans_median_gt_1cm": true,
+       "edge_rot_median_gt_0p5deg": true,
+       "rejected_gt_10pct": true,
+       "fallback_gt_5pct": false
+      },
+      "holds": true
+     }
+    },
+    "holds": true
+   },
+   "2b": {
+    "uniform_minus_robust_centre_rmse_cm": {
+     "fr1": [
+      7.879829554605432,
+      7.834413914842241,
+      8.21042075099085
+     ],
+     "fr3": [
+      16.0920341919136,
+      15.929969312565358,
+      16.120373787385365
+     ]
+    },
+    "medians": {
+     "fr1": 7.879829554605432,
+     "fr3": 16.0920341919136
+    },
+    "sign": 1,
+    "holds": true
+   },
+   "condition_2_here": true
+  }
+ },
+ "D_star": [
+  "clean"
+ ],
+ "D_star_without_clean": [],
+ "conditions_in_D_star_with_2a_and_2b": [
+  "clean"
+ ],
+ "G2": true,
+ "G2_through_non_clean_condition": false,
+ "note_O3": "3b is decided by the orchestrator (O3: only if G2 and D* holds a condition other than Clean); not decided here",
+ "inputs_sha256": {
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k3_robust/eval_v3/val_summary.json": "3b5d6dc86ad60d4be021f31109fe0fa65ab271c02a223ecf565057e33d61da9e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k3_frozen/eval_v3/val_summary.json": "0235eb806b5722b42fd53ca8f38391cee705e0edaac59c9adcd514b596a06a48",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k3_robust/eval_v3/val_record.json": "5b9ee43b6b3be303514656b6989a803daaaedb5a1f460464e2417f0d04480f0a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k4_robust/eval_v3/val_summary.json": "008fb13699b3add90ccb39ce69847cae647555378b5c796e3f5f6dbd15c43c49",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k4_frozen/eval_v3/val_summary.json": "5eb4f3acb00c108b05f08930683b850e1b770b6b6d58b131456be993e7c16809",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k4_robust/eval_v3/val_record.json": "87e1598f07716b30991c1e646ff58e1dd6a3ad360a8c8c1d9d0c046290eafd9c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k5_robust/eval_v3/val_summary.json": "58a4fd0f16f36bbcf6837c4e5f9369531fbd9b184e8b0ad5190d566c68402cc9",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k5_frozen/eval_v3/val_summary.json": "2d4e15e09429d80fff43cdda6603fc72bae9f64f59024921544851f687b4d44a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k5_robust/eval_v3/val_record.json": "430e22358457ad7a3db8f18beaa0c45a6b8899220d77fa76856a49bc4576b563",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_robust/eval_v3/val_summary.json": "8abae5f8d5679da703e0e31a764916f526eb981e569a252f64d8d9d753c5fdd1",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/eval_v3/val_summary.json": "df776c111a8fa2f08e400fe373e23bb3050cdc70817ba461cd39b19519d42e2e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_robust/eval_v3/val_record.json": "ff11eaa6ee439396625600ca6ec8487634f11a17c2072d8fe732a5f71b8dad74",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k4_robust/eval_v3/val_summary.json": "fbca117fdfa4acbe3bc50863af7cabfd538a7e36fe0b947caae5f856dd2ea1dd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k4_frozen/eval_v3/val_summary.json": "65184dc1d1266d40771f9f2be22cb6fe3fa40e6a6634ae7ab9815412e1b466ba",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k4_robust/eval_v3/val_record.json": "b6d431e841f8b3d945dbbb5f6302c65866d8a2d24da294cd6894697f0e22226f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k5_robust/eval_v3/val_summary.json": "c0732fed3a682bef44c86c79d68b3b0476c3ed16f5e64fdf85e7c30012b8a52a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k5_frozen/eval_v3/val_summary.json": "ec0cf7ea0b937b90872ac4b6777c62cfa11118627b4c51580e953bcce653837a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k5_robust/eval_v3/val_record.json": "3690ef7a8b63fc248d16f895cc1446ea83c41d8f3184381d2b1421f41df24a74",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k3_robust/eval_v3/val_summary.json": "246067d9c3daa141de046c0c64497b39db4d1d0042b2c4f7be721d1daaef446c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k3_frozen/eval_v3/val_summary.json": "1e7b1447dbac8b39b289ab4304db48b6269ab1d1bd2034d56f46c80378e6c375",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k3_robust/eval_v3/val_record.json": "c1b7afd06a615ca6563b26c8d3466ed150a2eba1efe0d20648a2181fcf6033a4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k4_robust/eval_v3/val_summary.json": "69dd70bc77f6dee0cd6bc167e9c62ce31c073535cd197d7670264766f070639f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k4_frozen/eval_v3/val_summary.json": "133d197e76761d6238f03aa1a775842d302e1a14d92812558f1b809ed73c3c1d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k4_robust/eval_v3/val_record.json": "41363bd0d2ded55764e227cdc5ef0206e2c947cd575961d0e0ce8e6a7ba21afd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k5_robust/eval_v3/val_summary.json": "87d879dd7a1cc1e69782b212cb007f993c66d1edd5e6f30769ee09b862f42858",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k5_frozen/eval_v3/val_summary.json": "7e6f5b3801b3f1c40dfcb87d83bd16778edadea508f85aadbe0212fdcefd662b",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k5_robust/eval_v3/val_record.json": "7a6ff810d7a0da38ad08f050464d575a942525328b7beb082ee32974e262f593",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/val_summary.json": "a0a4f8919fb16a5553b5ab3e8d12d1d42156e24005a817e85b39301036a0ca80",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k3_frozen/eval_v3/val_summary.json": "1e4b50ee91fc2173057e4ed76a690531e2377f91fd866882776838b8805bc674",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/val_record.json": "03277ea0fcb72436b697cb93bc2f2d482a332efbc98f4a6d2b385cfecbbd4d91",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/val_summary.json": "0d43fbc2dbd29886ef93d7275ab1506966d3675854da32cfc6c924bd434adc98",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k4_frozen/eval_v3/val_summary.json": "f52ca250d8be607ec56a089b6e125eca10da6b2a99e5734651f35039cb049e43",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/val_record.json": "b04e2fe9694e786e3ff46a8f642d881583e846382e15b8bcbea7bace0ee74e5d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/val_summary.json": "9098d2a193f3df7dc45d7f623ae091f98bf0f64328535d2f1635f525b109081c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_frozen/eval_v3/val_summary.json": "f1ab75aece3cb4541c319a5166b9e6452f0e69ea210d9dc07b0aac660666983e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/val_record.json": "7ae874242720820d4b08644e2d6a839ddfe8665c0f725e6790834eaa4f9ce12c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k3_robust/eval_v3/val_summary.json": "dd2748e446482352f1965805e102e1c86221804228085639aba63deb08c26693",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k3_frozen/eval_v3/val_summary.json": "4d5f2233906a2f3a8c5932da584c7ac6471792abf2d8ff50a23e89560c5a58ba",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k3_robust/eval_v3/val_record.json": "3a8b4a52f380f91432e1f0bf7aaccbc4e12f0086696974bdc16b14eb0766a0a8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k4_robust/eval_v3/val_summary.json": "d8928b0df8cb62bed90430ed5a860389e2b6f4d11c6c27154d051afbe30fa082",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k4_frozen/eval_v3/val_summary.json": "a5ced6ae62aaec4fc31fe597ab1f24f7bfec66293cc7e0647380bb1e4e086e7c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k4_robust/eval_v3/val_record.json": "e5b56ac688de859f716107f96f60e9c47b2c5a5ca9d39c8642bb9957efc3a00f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k5_robust/eval_v3/val_summary.json": "e44b87572c5e758f746d6daf4bf25b97749cee04c5e6bb5d65fa6666f9a77bf8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k5_frozen/eval_v3/val_summary.json": "1462533f5f5210ac76abffe4e9fac33a1ad549cda4be00b085d0e0a6f9bcd8aa",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k5_robust/eval_v3/val_record.json": "8519ae9ae83d353997c97e6590dc7c4464ea6e9ef8e32a594db959ce38056580",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k3_robust/eval_v3/val_summary.json": "3575e5ea82155d951ccc51f1ef314a4c79a77701d14a7f9bd21d7e39364f74b8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k3_frozen/eval_v3/val_summary.json": "efbff8c23546dcad671e8a5943d573b23dfd09ebf35b00f03e0ee86cd64b2f36",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k3_robust/eval_v3/val_record.json": "c058574ffe42243caa91b501a046d341aaf98d26dec40be65a558cb8fc0ad42f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k4_robust/eval_v3/val_summary.json": "4fb3f6dec3fb51bfdea3d5440e8511a8503dd91d5aeb459d7d3df3aa94a63019",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k4_frozen/eval_v3/val_summary.json": "b3bfe9a897c9bd39d85bde85d6948950167020cbd6aa1bb429a32686aadaa695",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k4_robust/eval_v3/val_record.json": "29e4701d430a37a9533f333f27d24f41a908139019eb40e7aae97121b77aa553",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k5_robust/eval_v3/val_summary.json": "0855bb5fdeca8a214738a1801241c93b524def89cd77b729c0ecb06d8bc6207b",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k5_frozen/eval_v3/val_summary.json": "6949a5334293ece3d5a69b730e330bc57d207038474df47acb20aac546c411af",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_4p44deg_k5_robust/eval_v3/val_record.json": "13385d496ecf92b7e346f02f0f54a982bd568dc109c9f273c79f30b80224b207",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_robust/eval_v3/val_summary.json": "8a6503792e71fbfd66469e71d4e87beb8535c2b3294f5a2b72c503413f5306d2",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_frozen/eval_v3/val_summary.json": "d24ace36014f9c864da873ba1c06944812488e288333b00a99558f4f3608619b",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_robust/eval_v3/val_record.json": "2c4c6684b5123a1309d1eb19cca3c7497adf3e64d5fd6daa36f8f6298b5d859f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k4_robust/eval_v3/val_summary.json": "c6f5278160ebd67a7203f1cf5328f0393d05e05ad12558a8b514e4026183085d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k4_frozen/eval_v3/val_summary.json": "c90de5fee20051a2a28a8a7c236c62aa70f654d646c83ad89dd3ee4f2d018c97",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k4_robust/eval_v3/val_record.json": "8c6a591736fc91838d9a652e38025838a468bdbabe85828f6a3a9d3b16bc81f4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k5_robust/eval_v3/val_summary.json": "ec35390cbf58afb31a048492a302e6695483d291999bbc3a3d1bbe79b80b8191",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k5_frozen/eval_v3/val_summary.json": "85cf740f03431d040c300ead6b19ff55c6af7f4f5e892ee0dd08130a43e3916a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k5_robust/eval_v3/val_record.json": "b89b0f46356385c394be2417c5af093052af5d42faa17981c1fe5ea091b706f4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/val_summary.json": "60e5108ddb16972165d1d71950c6c9d0089e5fc427a7479da7196ff4b804fabf",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k3_frozen/eval_v3/val_summary.json": "e55b38be7a6658de9a81ca8a2ac79e137bdb5a1050bc6e96b4c004ef283911da",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/val_record.json": "cfea7bd74663305304fb1544243746b6ceab4b4852d5fb3e41a1ed6eb48f4d55",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/val_summary.json": "62f788f0f073ff4cc9eee7470b17fa43b4d3539a3e97606c3bde2f97e937d863",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k4_frozen/eval_v3/val_summary.json": "46f363ad652ce4b96fc0f8b6f758f128b66a7236717429946ed9fdabd06702cd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/val_record.json": "c4482548a16de22a64c794987a10a3e2365fe0bb2f4634bc8451fe61b75f4bed",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/val_summary.json": "a4d5e8b6b29d4acfdb3b6e149d63eeb6124b014c3376d6d2ab25d76a5740dba9",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k5_frozen/eval_v3/val_summary.json": "79543ce4032f600b8b9b39f4fac43318777983e3152b67372038ffd871863667",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/val_record.json": "3970fe4485127d2ce16c2fc05cc1e247433f1a5d340e64f59fd564bbe8cbc1f0",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k3_robust/eval_v3/edges.json": "321580a00bb158fa4152750445af6b18205dc8f64a41f92b8eda0f9fe432bfc1",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k3_robust/solve_record.json": "c9f547359a136755cdd1449bde7f41371c63a1fb1f005ef3f2e611f7bf1bb5df",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k4_robust/eval_v3/edges.json": "3892594c4da7e28fa35d049d1c6d31f0303d400ace68f5cc19fb7ebb9ed93e73",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k4_robust/solve_record.json": "d0592e5d71f70b72b892ee27124a4bc96e6ad8e0efded5aed68dab1f7931a060",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k5_robust/eval_v3/edges.json": "367f6fdfd78a91292e7d8b3603f1e79225363aa9c503758ed4471c380d01cabd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k5_robust/solve_record.json": "2ab0ef8ac8131b352e185b7b024a5c89f54491ddd5f20fc5ad9f441eeb6d5e41",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k3_robust/eval_v3/edges.json": "0c7a4ba0f38e853d50461cb03d26dc96be4f4e03a7d8bc500aa6fac5bd677efe",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k3_robust/solve_record.json": "d779ac6c48b941f781c3eed7c0f92c615a683e41bf1f73a177857b11ae153364",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k4_robust/eval_v3/edges.json": "2db2de5bd00895ab3c0ef06c4528b8b2671ffd74f5979bb8601ce9707a78b78a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k4_robust/solve_record.json": "13643cb69b96a46fe1d308c660774bb377dc4c0d32ed5cbf60022220805a3f70",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k5_robust/eval_v3/edges.json": "3aa0ff1c261701594e95062dcce0505a86fd3869fd32941f9cf7694574d6b9f4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k5_robust/solve_record.json": "39c0d5d1ce977b12b76019a0010ea0520a610b157c56a5122d11167665eb1bf8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k3_uniform/eval_v3/traj_metrics.json": "6f788c37b3e22844e021a20a69dbe835ecd96412c5799f51d979eb3cf4d930d5",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k3_robust/eval_v3/traj_metrics.json": "0dce64b53735bf47080b3c47993baaa39f51fa94dae6ef593cfc757ea5522eb5",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k4_uniform/eval_v3/traj_metrics.json": "2562a8063ff8ab50ddf7f300db1f144bbaa48e1bac09d9c66ab72c09b8eeb595",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k4_robust/eval_v3/traj_metrics.json": "a2d9074c0475cc4bf222e545b98f9db85f8574ea468eafc2ad4e735808228d83",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k5_uniform/eval_v3/traj_metrics.json": "e860c48997d7a3307964add6f8f206c3caa119f673d846fa0380328bee3aef17",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_clean_k5_robust/eval_v3/traj_metrics.json": "47fb5ae2a5e43bba12c05e7e10ffd713009abd4c1a3982c6d37110bb766a41f0",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k3_uniform/eval_v3/traj_metrics.json": "42120c29d3d4cd4520296c197114ce3cbaf39b00d4f85a5c959e66bd8ee50eda",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k3_robust/eval_v3/traj_metrics.json": "31f62baba1c5fb9afacd12672f4fe2d9628f95bead6b0e232eec1de5df677689",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k4_uniform/eval_v3/traj_metrics.json": "d668a16497cb1c938f33ef584935df9cfc686798ad6787ca42fbf2109b326c5d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k4_robust/eval_v3/traj_metrics.json": "b9fce230163508353a7acd87916ac4e36f8b16f0c948dce8f3c2089c93090219",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k5_uniform/eval_v3/traj_metrics.json": "d9f9b32a9c7fcc071374b389ecfa05c6315fe2b150d2fafb8b7b16d8281928b4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_clean_k5_robust/eval_v3/traj_metrics.json": "8167514ce1c32d25d5e9f7af439c9744cb2ec4754ce9c0bdb3b3cb245d6fbca9",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k3_robust/eval_v3/edges.json": "40b15f13dba7c0401c50b9246ff3c550b3d52f5afffe3b48ede3c25129da9a12",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k3_robust/solve_record.json": "a27281107ffc45214d615ef49acaabce1f67d75f1cac7656b7014c7f1377a82e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k4_robust/eval_v3/edges.json": "388e0ca46eca046c94700c37ba61c93562f5c4bf5f633d5b4a78989ae0584f2d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k4_robust/solve_record.json": "a5e15b7c7fe51b64d29759fa5d009706098d9e45921fbdac9d9ede07c9196dd2",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k5_robust/eval_v3/edges.json": "e59a0665581e93517dee557e00ac1664152f32acea00842561663e2119d02e7a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k5_robust/solve_record.json": "062e1e3b8e8c94866b50e3cf3d0e60622b8da3993b011e842cea3b28687baf2a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k3_robust/eval_v3/edges.json": "e7ededf3519b20873bfc91f4f5e890910e14265b4510a7965732dc594e2af11d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k3_robust/solve_record.json": "3a78931c630a0aac276cb9866529b6ac8823e411edf14f56fdb6391a5d420d1c",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k4_robust/eval_v3/edges.json": "5ed23cb4317384ba4cd2160f7e817d02832ea9eb21f97c3b150aae48887d713b",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k4_robust/solve_record.json": "5987e87fbb1eea515e21ed8772fcf75fa5b3a32f2510df69777a5981252d05dc",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k5_robust/eval_v3/edges.json": "5f74bf8aeecc428e0ab6a27eeb27acd486772cf2c569cd27e820ae7a10310c0e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k5_robust/solve_record.json": "ca96f4abe8ff51ebe26b445b65f6ca62b3525b7c99212f6ec15298863cf736ca",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k3_uniform/eval_v3/traj_metrics.json": "8eb080faf087f37af7ce42e9d48f63ea751cde703cd904a1fb8e62751d6053ab",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k3_robust/eval_v3/traj_metrics.json": "933fc3dc715365e1d0c79f4b3618b5c55b4f3f8a74ee64ef7084e39da9b65a49",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k4_uniform/eval_v3/traj_metrics.json": "9636af9a873cd4d5c9f1b46640e4afcd768de4e2e35b305ddfc8dc5a0ea431ba",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k4_robust/eval_v3/traj_metrics.json": "1a40008b15b35e933f53077904f3bb5076fa789d223a730ab02bb94ce3e3c527",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k5_uniform/eval_v3/traj_metrics.json": "27c3862682b225ebd093c2d7a57a1d7b7c1f97417549f6905960c0945e23a757",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_7p34deg_k5_robust/eval_v3/traj_metrics.json": "1ed6be509f1442a1df36da16de76df7ee29fda0cbc13efeb91edc8782c6bef59",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k3_uniform/eval_v3/traj_metrics.json": "952f955881386752ab6b32bdfc462a06aacaef07ce76b16af8b44ce77cf8b7c6",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k3_robust/eval_v3/traj_metrics.json": "bccdd4b20e313279b80b0301a1e60bee9181633910b889b2166c3e47555d139e",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k4_uniform/eval_v3/traj_metrics.json": "5ba1ef745fec652739a8c09b008d0f7bb251ae44ded81955b5d44b08ee101ac7",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k4_robust/eval_v3/traj_metrics.json": "8ca1b6debd571aa40ac780c398cc30dc4c469ef3ec3a54827de77c9003686459",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k5_uniform/eval_v3/traj_metrics.json": "03b21a5e2348663506a40a46fcc04afdd6336c48679fea7195148e12345ba802",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_4p44deg_k5_robust/eval_v3/traj_metrics.json": "b9a0651905c12feb7795bf269c7f071e65eb0f779365fa5ef975592b2eb1a743",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k3_robust/eval_v3/edges.json": "aee3d4f826886db98af23a19cd5120ce0307a4530d0e734d9261d5f6bdb074dd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k3_robust/solve_record.json": "7269aafd6209a00bb0144d4da770e813ee24c5142573522d2b853d2ef426cd19",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k4_robust/eval_v3/edges.json": "bae9d142de6bca834db8474c126620f775fdf4d02e0c0cf30b14a6c72a63b3fd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k4_robust/solve_record.json": "6d0a164772ea741c173c90c7ddb8df30ff6bce35b9c979ae983327e32688c012",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k5_robust/eval_v3/edges.json": "608db9fa58ba0b8c0e22e53e158948065a3a24eec1ad2579ed0470623f5be6fa",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k5_robust/solve_record.json": "1050133610cdea5be4a5a86940f79c540dd6e459b4fefdd2499facf519533a7b",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k3_robust/eval_v3/edges.json": "05468da12d7a8775048df28e2023e35efe69f61a89778264525ae11b73215334",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k3_robust/solve_record.json": "a4c7ebb1258ee37a50955a91ebd8df04fe1fff9918908e519ac335367ce072d8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k4_robust/eval_v3/edges.json": "4a9d4e3f59259c9ed83c66ec168ebc123432ea9624624ee770cd1c459c110519",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k4_robust/solve_record.json": "95dc734348dc09b87eb7b6730c80b46ddb57decf1d4bb151fd0d565af1c3b402",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k5_robust/eval_v3/edges.json": "1e446dde044c69abe3ef65a1962a440e39d3a1c56e1cd764fc0d9fe3bdb4a4c9",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k5_robust/solve_record.json": "0012d3c5562669cc703d43d2332222835def5a9eef765670ce327429775b6665",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k3_uniform/eval_v3/traj_metrics.json": "4dd64135f032e2ee18004c9520dd39b1683aceeb5f50f864c8d872e1b7d0b974",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k3_robust/eval_v3/traj_metrics.json": "aa73310c47a998b768a166b83f9c4390c336dc3dd5b36057c61672942b20f6b8",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k4_uniform/eval_v3/traj_metrics.json": "95749e6f7f8541449536736352f79c23186a995aa525dc728cd9b0b7aa09c10f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k4_robust/eval_v3/traj_metrics.json": "3963f412c540f7a1575f1cd712be876f9dcccb46ad826fea6cb95757d8d27b62",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k5_uniform/eval_v3/traj_metrics.json": "4ad8b11514af2097baac00e8c94925d2c1d82c7eadedb9227937c9774b359194",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_trans_7p46cm_k5_robust/eval_v3/traj_metrics.json": "c197193a99b56a2bfa0df9c361c34f322900405e65a5045cf1aff260f1e1a94a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k3_uniform/eval_v3/traj_metrics.json": "85f14964f49fb7bff55d1799d4ae9e23c1f20352c04e088f5539764ec20806fa",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k3_robust/eval_v3/traj_metrics.json": "b503d943cd41468bece9ffa2fff57d6610ff7c8d2be7fbbf8822464b5b4b24eb",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k4_uniform/eval_v3/traj_metrics.json": "35fb500e0909a338f7039d239b606083119aeb06e580460708759a0aeff60975",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k4_robust/eval_v3/traj_metrics.json": "93e2cac047d33ec41c7479b723f8d43462799d2d7b379b81c772bb3ec107d56f",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k5_uniform/eval_v3/traj_metrics.json": "fc775b747b1eff44f03ab47fe8382e0286ec97e3737626302bea3f73c03aaba7",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_trans_12p6cm_k5_robust/eval_v3/traj_metrics.json": "1e9d43f9f30964faa89f93cb0be188339ca637371330f98d1038a15e5282ec27",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/edges.json": "948039c51411bb0fe2ef366aa88ba0a0439ce4d643779e1923c6d067dad25485",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust/solve_record.json": "bf00d8fc5ecc624cb814a2f5ea63d642b9a60145f6895b3069eaba35a9766dad",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/edges.json": "0dbae53a1f46bbee5380efe35d32204eb4cface62902cacd5f5f8803cf7df245",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k4_robust/solve_record.json": "8154586df0f14d389d6b812af3bfd7d7bf552732f8cd424ba51d70bd5c81847d",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/edges.json": "37ab08590d3bf2375f224062f57ffd34909f6c0b9c0aa965fa0dd6a9946ca140",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust/solve_record.json": "1a19b3f5c741404bd528e1388d82262452688c187e1920badba5a286dfe0a350",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/edges.json": "9d1f3c661bca18d52a82e834284ac2eaddddd078b5ca2d963e36be15a86146fa",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust/solve_record.json": "20e42307e5d1d7e8b00d3202c87f6c1217b0738a1f655920b4ceec53c2443976",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/edges.json": "5c156bed7a499ea0678e29805c37347f4f0a881570dad1ca3fdb3274722fb673",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k4_robust/solve_record.json": "2f2b889b00f349398fefc25d65f5c59a20359f6224b54c3b28b20fe9fe5d6d60",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/edges.json": "eda436ff85ece9ca45c5cc569de6833ea9d73d6a4f1ee6f866581f39269806f4",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k5_robust/solve_record.json": "20c475bb43e5a8b26adcbe850bc94930dc34610b12c8806a92e35ab1f2ef9693",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k3_uniform/eval_v3/traj_metrics.json": "bae5d69deed25ee266f1a4abc0c3aa95562a14d92b28816b5beab0946d2c5c96",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/traj_metrics.json": "a155f3860f0765107ba3d5d393d0fc164651aba339996cdd9e4fe20f68ec85bd",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k4_uniform/eval_v3/traj_metrics.json": "242c94479dd08094976e87d9ea6622ecc905879482c6a18980522e04974cb7ce",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/traj_metrics.json": "eee1baff9343c21fb64c554673c00068283c8f58f75b651bf340438dd504baed",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k5_uniform/eval_v3/traj_metrics.json": "71a8bfd893a27c0a1d046a8496209aed0de4b61b8375bda1753a9ec16c030b29",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/traj_metrics.json": "e3f26df6357569e7ffe1f1e1ee3bb4c2c747d5b0aff5a5307931d321469e6af0",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k3_uniform/eval_v3/traj_metrics.json": "522b22461a2fc8af3709f5248730e29425ac83147de0392b18a41a5a1d50e5c7",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust/eval_v3/traj_metrics.json": "e5b8c7e62b11df2b10eb5dfcd549ce0dd7d1ef715651631420fef410617bbd95",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k4_uniform/eval_v3/traj_metrics.json": "835c0f847b7f0f98db8f06de33d0f50e3720fdbca0409ce1941d519679960924",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k4_robust/eval_v3/traj_metrics.json": "83debee86792d274c4cf259928c1a0c2cea73c66cbb958ac2a5d031b3d26e501",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k5_uniform/eval_v3/traj_metrics.json": "d3c5a8bd07ea039104d7fe4cda6a9396fcbcf10d5c279cef9d16a9012e9abde1",
+  "/home/ryan/ws/vamr/wp4v3/outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k5_robust/eval_v3/traj_metrics.json": "44b66d6e32a207a0581a7d042e4b067f4ec0dbc5e455071429011118aaacadab"
+ },
+ "n_inputs": 168,
+ "code": "scripts/s06_g2.py",
+ "code_sha256": "9b94eaeb42ddcc5f85123a4e9be9a9efdee86f0782beefc1751b5d9710bae017",
+ "time": "2026-12-17T12:08:16+0100"
+}

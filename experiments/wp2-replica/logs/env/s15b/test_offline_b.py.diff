@@ -1,0 +1,14 @@
+--- scripts/tests/test_offline_b.py	2026-12-05 21:50:17.294720723 +0800
++++ tools_s15b/stage/tests/test_offline_b.py	2026-12-08 18:14:11.310434841 +0800
+@@ -702,6 +702,11 @@
+     # the REAL make stage waits on the per-condition lock; the condition build is stubbed (returns failure, writes
+     # nothing) so no unplanned condition is built in data/
+     spec = R.make_spec("room0", [("exposure", V.REPLICA_LEVELS["exposure"][2])], 1, "fixed")   # a condition not built in s03
++    # s15b (audit V-C1, O18): that condition was built by the s05 campaign, so in the production workspace the
++    # precondition below no longer held. The spec keeps scene, comps and k (same stubbed build arguments) and only points
++    # at a reserved, never-planned condition name/path, so "not built", the lock wait and "nothing written" hold anywhere.
++    spec = dict(spec, cond_name="t24_reserved_never_built",
++                cond_rel=os.path.join(os.path.dirname(spec["cond_rel"]), "t24_reserved_never_built"))
+     assert not os.path.exists(os.path.join(V.WS, spec["cond_rel"]))
+     cl = Q.FileLock(Q.cond_lock_path(spec))
+     assert cl.acquire()

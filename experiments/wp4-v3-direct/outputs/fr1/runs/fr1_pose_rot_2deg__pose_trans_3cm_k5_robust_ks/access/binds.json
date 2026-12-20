@@ -1,0 +1,318 @@
+{
+ "role": "P-map",
+ "binds": [
+  {
+   "path": "/usr",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/etc",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/sys",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/bin",
+   "kind": "symlink",
+   "target": "usr/bin",
+   "role": "system"
+  },
+  {
+   "path": "/sbin",
+   "kind": "symlink",
+   "target": "usr/sbin",
+   "role": "system"
+  },
+  {
+   "path": "/lib",
+   "kind": "symlink",
+   "target": "usr/lib",
+   "role": "system"
+  },
+  {
+   "path": "/lib64",
+   "kind": "symlink",
+   "target": "usr/lib64",
+   "role": "system"
+  },
+  {
+   "path": "/dev",
+   "kind": "dev-bind",
+   "role": "system"
+  },
+  {
+   "path": "/proc",
+   "kind": "proc",
+   "role": "system"
+  },
+  {
+   "path": "/tmp",
+   "kind": "tmpfs",
+   "role": "system"
+  },
+  {
+   "path": "/home/ryan",
+   "kind": "tmpfs",
+   "role": "home"
+  },
+  {
+   "path": "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+   "kind": "ro-bind",
+   "role": "env"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+   "kind": "ro-bind",
+   "role": "code"
+  },
+  {
+   "path": "/data/vamr/wp4v3/data/pkg/fr1/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/train",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/data/vamr/wp4v3/data/pkg/fr1/frames_train",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/nerfstudio/nerfstudio",
+   "kind": "ro-bind",
+   "role": "code"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+   "kind": "ro-bind",
+   "role": "cache"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks",
+   "kind": "bind",
+   "role": "output"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/access",
+   "kind": "tmpfs-ro",
+   "role": "masked"
+  }
+ ],
+ "cwd": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks",
+ "env": {
+  "PATH": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home",
+  "XDG_CONFIG_HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home/.config",
+  "XDG_DATA_HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home/.local/share",
+  "PYTHONPATH": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d/Towards_Robuster_3DGS",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "XDG_CACHE_HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache",
+  "TORCH_HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/torch",
+  "MPLCONFIGDIR": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/mpl",
+  "CUDA_CACHE_PATH": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/nv",
+  "LANG": "C.UTF-8",
+  "TORCH_EXTENSIONS_DIR": "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+  "NERFSTUDIO_METHOD_CONFIGS": "robust-splatfacto=robust3dgs.methods.config:robust_splatfacto",
+  "FONTCONFIG_FILE": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.fonts.conf",
+  "ROCM_HOME": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.no_rocm"
+ },
+ "command": [
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+  "-m",
+  "robust3dgs.v3.pmap_inner",
+  "--spec",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/pmap_spec.json"
+ ],
+ "argv": [
+  "/usr/bin/bwrap",
+  "--unshare-all",
+  "--die-with-parent",
+  "--new-session",
+  "--ro-bind",
+  "/usr",
+  "/usr",
+  "--ro-bind",
+  "/etc",
+  "/etc",
+  "--ro-bind",
+  "/sys",
+  "/sys",
+  "--symlink",
+  "usr/bin",
+  "/bin",
+  "--symlink",
+  "usr/sbin",
+  "/sbin",
+  "--symlink",
+  "usr/lib",
+  "/lib",
+  "--symlink",
+  "usr/lib64",
+  "/lib64",
+  "--dev-bind",
+  "/dev",
+  "/dev",
+  "--proc",
+  "/proc",
+  "--tmpfs",
+  "/tmp",
+  "--tmpfs",
+  "/home/ryan",
+  "--ro-bind",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+  "--ro-bind",
+  "/data/vamr/wp4v3/data/pkg/fr1/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/train",
+  "/data/vamr/wp4v3/data/pkg/fr1/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/train",
+  "--ro-bind",
+  "/data/vamr/wp4v3/data/pkg/fr1/frames_train",
+  "/data/vamr/wp4v3/data/pkg/fr1/frames_train",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/nerfstudio/nerfstudio",
+  "/home/ryan/ws/vamr/nerfstudio/nerfstudio",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+  "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+  "--bind",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks",
+  "--tmpfs",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/access",
+  "--remount-ro",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/access",
+  "--chdir",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks",
+  "--clearenv",
+  "--setenv",
+  "PATH",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "--setenv",
+  "HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home",
+  "--setenv",
+  "XDG_CONFIG_HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home/.config",
+  "--setenv",
+  "XDG_DATA_HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.home/.local/share",
+  "--setenv",
+  "PYTHONPATH",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d/Towards_Robuster_3DGS",
+  "--setenv",
+  "PYTHONNOUSERSITE",
+  "1",
+  "--setenv",
+  "PYTHONDONTWRITEBYTECODE",
+  "1",
+  "--setenv",
+  "XDG_CACHE_HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache",
+  "--setenv",
+  "TORCH_HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/torch",
+  "--setenv",
+  "MPLCONFIGDIR",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/mpl",
+  "--setenv",
+  "CUDA_CACHE_PATH",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/nv",
+  "--setenv",
+  "LANG",
+  "C.UTF-8",
+  "--setenv",
+  "TORCH_EXTENSIONS_DIR",
+  "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+  "--setenv",
+  "NERFSTUDIO_METHOD_CONFIGS",
+  "robust-splatfacto=robust3dgs.methods.config:robust_splatfacto",
+  "--setenv",
+  "FONTCONFIG_FILE",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.fonts.conf",
+  "--setenv",
+  "ROCM_HOME",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.no_rocm",
+  "/usr/bin/strace",
+  "-f",
+  "-y",
+  "-s",
+  "4096",
+  "--seccomp-bpf",
+  "-e",
+  "trace=%file,io_uring_setup,io_uring_enter,io_uring_register,open_by_handle_at,recvmsg,recvmmsg",
+  "-o",
+  "/proc/self/fd/6",
+  "--",
+  "/usr/bin/sh",
+  "-c",
+  "exec 6>&- && exec /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python -m robust3dgs.v3.pmap_inner --spec /data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/pmap_spec.json"
+ ],
+ "strace_log": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/access/strace.log",
+ "strace_log_fd": 6,
+ "launcher": "/usr/bin/sh",
+ "expected_exe": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+ "forbidden_calls": [
+  "io_uring_setup",
+  "io_uring_enter",
+  "io_uring_register",
+  "open_by_handle_at",
+  "recvmsg",
+  "recvmmsg"
+ ],
+ "torch_extensions": {
+  "root": "/home/ryan/ws/vamr/wp4v3/.torch_extensions",
+  "n_files": 29,
+  "files_sha256": {
+   "gsplat_cuda/.ninja_deps": "35a46a47a020f605b10c014cdeecdbf0e59d55a9bafaa46f8870ccd23a6d6ad4",
+   "gsplat_cuda/.ninja_log": "f5b703e2efc7db4bcb04cbc382880fbc4fb9fbf8b9f417b0f3e94bbe71523b60",
+   "gsplat_cuda/build.ninja": "ad3182d25dc66b46f95f4cf057985bd6cdc6246de0af42ce5cdb1e1179096fc0",
+   "gsplat_cuda/compute_relocation.cuda.o": "ffee55966a3552858e6757350d7bba9c2418afc9415c8465b6b1e66c2be47fa0",
+   "gsplat_cuda/compute_sh_bwd.cuda.o": "cee6d75bf8402733ebba575ec8c242248efad3baa790b7b5be425e3d8c840800",
+   "gsplat_cuda/compute_sh_fwd.cuda.o": "3f1b077c80da1f2b6172b04adcbf98d0a8244ad4c0e76ae99175ebacc34609cb",
+   "gsplat_cuda/ext.o": "c40ff4344fa782519cbc759215dba894b82e37ea626173aff8ddc45871b94f21",
+   "gsplat_cuda/fully_fused_projection_2dgs_bwd.cuda.o": "59e0052b2b56acb723b5d1f9a88901a2fef35167d6e41dc2e22838f29240a092",
+   "gsplat_cuda/fully_fused_projection_2dgs_fwd.cuda.o": "950592d412ba1113fe04fc6830ff284bc20ee2ab07b8b5e86b822cfe3c2ad491",
+   "gsplat_cuda/fully_fused_projection_bwd.cuda.o": "04c8459f6e784fea799d080d750f934a11b9710f2d6b01d25069ca859b28d7dc",
+   "gsplat_cuda/fully_fused_projection_fwd.cuda.o": "b0aa7bce3658c2dd8402011f6eea27b9295302273d8caf00e475eebbd11f2a01",
+   "gsplat_cuda/fully_fused_projection_packed_2dgs_bwd.cuda.o": "17932ff1121454317c380a759980100ce3a5c41f3cbb0ba6f49c3cbcf3c992db",
+   "gsplat_cuda/fully_fused_projection_packed_2dgs_fwd.cuda.o": "15f061aaa9a518a8292c1f28ad38588d704fc0513269c52915380fab6eb41e21",
+   "gsplat_cuda/fully_fused_projection_packed_bwd.cuda.o": "df33d619e9360e12f35c623ee10726572ae80e3270077a03f9a01a44c2a1a8af",
+   "gsplat_cuda/fully_fused_projection_packed_fwd.cuda.o": "ee3e719d49a8f752a496c10f343f72ebb784fda3d770f26e9d0d5c0c2c703b9b",
+   "gsplat_cuda/gsplat_cuda.so": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+   "gsplat_cuda/isect_tiles.cuda.o": "a489ec1963ab4072033d7cb4df69513176fd04901845378a1f94414ec59d3fa5",
+   "gsplat_cuda/proj_bwd.cuda.o": "1630cb81c8cc39e9384586190a7f52466160d97368e0f9e7085810fab3182bcf",
+   "gsplat_cuda/proj_fwd.cuda.o": "18514c1911f6fbbafe9e42ef585ba9fabeb926aa74cbd7f5e47c234252674c4e",
+   "gsplat_cuda/quat_scale_to_covar_preci_bwd.cuda.o": "74404e23901520c7246ca8988243c4868e546ca974396a09407de65fd5e83b5e",
+   "gsplat_cuda/quat_scale_to_covar_preci_fwd.cuda.o": "07277dc3a43dbd79e88c35b1b5e4ad3ca79a584ddc4135dc050c5a4620e2a20c",
+   "gsplat_cuda/rasterize_to_indices_in_range.cuda.o": "30ce3fa3f98e7e3b931e41433ccdd2033bedd2caf4de1f23f6500c0f31aa46b5",
+   "gsplat_cuda/rasterize_to_indices_in_range_2dgs.cuda.o": "d99c50ed06cb3fbac467c96470a2ba57edb860662649e0017a955f05050101cf",
+   "gsplat_cuda/rasterize_to_pixels_2dgs_bwd.cuda.o": "833ded0e2ac6acbb45b968cfe2b4ca35af694d98438c3a8b10d8c6a38ae86eaf",
+   "gsplat_cuda/rasterize_to_pixels_2dgs_fwd.cuda.o": "b502b0e6428350230a243ab41f901445fe9eccb3bd1296363726a6e235dc758d",
+   "gsplat_cuda/rasterize_to_pixels_bwd.cuda.o": "e187a5afcfefd5c7c782fb8afd270433404f880fb86c48c27f0512ae246f1d52",
+   "gsplat_cuda/rasterize_to_pixels_fwd.cuda.o": "50f63b5a4fc1fa753d3b2e8d18a44f866e3f19ca317fb7cd87e66aca8432900d",
+   "gsplat_cuda/world_to_cam_bwd.cuda.o": "59ad416091e83f6f3204038040f78d0fbf5ef498dbceaf5192a6d11d2f34930d",
+   "gsplat_cuda/world_to_cam_fwd.cuda.o": "47fab4689cbf49df6aa7dd1e4c9d90e5549a1cc261b70726cbc3a5626c3771bc"
+  },
+  "manifest_sha256": "7397dfcf96139affb2f0c53c7af9a3d37e71374aca8ba296cdf7d39b9c08f135"
+ },
+ "torch_hub": {
+  "root": "/home/ryan/ws/vamr/wp4v3/.torch_hub",
+  "n_files": 1,
+  "files_sha256": {
+   "hub/checkpoints/alexnet-owt-7be5be79.pth": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+  },
+  "manifest_sha256": "b40a1145111941079fe7a94af3d7d5a74d2cfff94352726b5e5e2de2e33309f7"
+ },
+ "torch_hub_staged": {
+  "torch_home": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k5_robust_ks/.cache/torch",
+  "files_sha256": {
+   "hub/checkpoints/alexnet-owt-7be5be79.pth": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+  }
+ }
+}

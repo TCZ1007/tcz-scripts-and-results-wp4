@@ -1,0 +1,1196 @@
+{
+ "title": "s09 test tables (test，只报告；判定以验证集为准)",
+ "generated": "2026-12-17T20:49:16+0100",
+ "code": "wp4v3/scripts/s09_summary.py",
+ "note": "Test scored once (DECISIONS S4) after the lock outputs/test/test_lock.json; nothing chosen or changed after test. Experiment 1: historical models, poses read back through the old (clean-derived) norm.json metric conversion, GT not used to estimate U/T/R/S; their test scores were already seen in v2, so the exp-1 test rows are a re-evaluation, not blind (E9). Public TUM test views are reused (:390). Neutral exposure (E8).",
+ "val_vs_test": [
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 1.4756048255496559,
+    "fr3": 1.9257074786770723
+   },
+   "test_medians": {
+    "fr1": 0.8417589399549712,
+    "fr3": 2.309698134660721
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 3.5282013681199818,
+    "fr3": 2.437240231421683
+   },
+   "test_medians": {
+    "fr1": 3.3833846251169852,
+    "fr3": 3.025382846593857
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -3.723202774611817,
+    "fr3": -3.5083489125746037
+   },
+   "test_medians": {
+    "fr1": -3.723202774611817,
+    "fr3": -3.5083489125746037
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Translation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.255087269677057,
+    "fr3": 2.0996654572025424
+   },
+   "test_medians": {
+    "fr1": 1.701993068059286,
+    "fr3": 2.294525682926178
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -0.6666419013680889,
+    "fr3": -2.9384939163298416
+   },
+   "test_medians": {
+    "fr1": -0.6666419013680889,
+    "fr3": -2.9384939163298416
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-nf",
+   "condition": "Mixed",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.166908237669201,
+    "fr3": 2.361619149484941
+   },
+   "test_medians": {
+    "fr1": 1.5879833698272687,
+    "fr3": 2.79595223069191
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -3.1419140232933884,
+    "fr3": -2.587994513973115
+   },
+   "test_medians": {
+    "fr1": -3.37557209862603,
+    "fr3": -2.1478969156742096
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Clean",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.4123805763155572,
+    "fr3": 1.8258213160919254
+   },
+   "test_medians": {
+    "fr1": 2.4123805763155572,
+    "fr3": 1.8258213160919254
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 3.5695197582244873,
+    "fr3": 4.052867028021042
+   },
+   "test_medians": {
+    "fr1": 3.627405722935995,
+    "fr3": 4.410641372203827
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.4763569043556157,
+    "fr3": 1.8821124486711522
+   },
+   "test_medians": {
+    "fr1": 2.4763569043556157,
+    "fr3": 1.8821124486711522
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Translation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.3167295191023083,
+    "fr3": 2.9677882963611246
+   },
+   "test_medians": {
+    "fr1": 1.9574606683519153,
+    "fr3": 3.4187089800834656
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -4.843693676618252,
+    "fr3": -9.711170979472662
+   },
+   "test_medians": {
+    "fr1": -4.843693676618252,
+    "fr3": -9.711170979472662
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Mixed",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 0.8989570670657692,
+    "fr3": 1.8645120128508523
+   },
+   "test_medians": {
+    "fr1": 0.8282273080613862,
+    "fr3": 2.43571999669075
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "robust-frozen",
+   "condition": "Mixed",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -0.5311370110218414,
+    "fr3": -1.0768489866349757
+   },
+   "test_medians": {
+    "fr1": -0.5311370110218414,
+    "fr3": -1.0768489866349757
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "nf-frozen",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -4.6261983712514265,
+    "fr3": -4.447259718371974
+   },
+   "test_medians": {
+    "fr1": -4.250459618038601,
+    "fr3": -4.45759505033493
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s06",
+   "comparison": "nf-frozen",
+   "condition": "Clean",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.039419731806367,
+    "fr3": 2.3289247450694512
+   },
+   "test_medians": {
+    "fr1": 2.039419731806367,
+    "fr3": 2.3289247450694512
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "nf-frozen",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 6.192543619578169,
+    "fr3": 5.390461361245756
+   },
+   "test_medians": {
+    "fr1": 6.192543619578169,
+    "fr3": 5.390461361245756
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s06",
+   "comparison": "nf-frozen",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -4.360572783925793,
+    "fr3": -6.77267706314282
+   },
+   "test_medians": {
+    "fr1": -4.360572783925793,
+    "fr3": -6.77267706314282
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-cf",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 0.408853822284275,
+    "fr3": 0.5255904659148172
+   },
+   "test_medians": {
+    "fr1": 0.3680367999606666,
+    "fr3": 0.7242735326290131
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-cf",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 0.40940703286065094,
+    "fr3": 0.33489817957724455
+   },
+   "test_medians": {
+    "fr1": 0.32777653800116546,
+    "fr3": 0.20129361748695374
+   },
+   "test_verdict": "方向一致但在噪声内 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-(cf∘S)",
+   "condition": "Clean",
+   "metric": "centre_1on_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.2296268555614147,
+    "fr3": -0.3023046291701057
+   },
+   "test_medians": {
+    "fr1": -1.2296268555614147,
+    "fr3": -0.3023046291701057
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-(cf∘S)",
+   "condition": "Clean",
+   "metric": "centre_all_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.2267639253542324,
+    "fr3": -0.3014908871039821
+   },
+   "test_medians": {
+    "fr1": -1.2267639253542324,
+    "fr3": -0.3014908871039821
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-(cf∘S)",
+   "condition": "Rotation L5",
+   "metric": "centre_1on_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -3.9249053777455742,
+    "fr3": -0.3083152695177551
+   },
+   "test_medians": {
+    "fr1": -3.9249053777455742,
+    "fr3": -0.3083152695177551
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07",
+   "comparison": "cl-(cf∘S)",
+   "condition": "Rotation L5",
+   "metric": "centre_all_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -3.915767052476321,
+    "fr3": -0.3074853480405766
+   },
+   "test_medians": {
+    "fr1": -3.915767052476321,
+    "fr3": -0.3074853480405766
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − Robust",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 0.7619418568081322,
+    "fr3": 0.4546172234319883
+   },
+   "test_medians": {
+    "fr1": 0.7785563204023589,
+    "fr3": 0.11608022451400757
+   },
+   "test_verdict": "方向一致但在噪声内 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − Robust",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -2.489589558707344,
+    "fr3": -1.5273825122464082
+   },
+   "test_medians": {
+    "fr1": -2.2932716475592727,
+    "fr3": -2.0042445063591003
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − Robust",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.7927933148986126,
+    "fr3": 2.9053677368599025
+   },
+   "test_medians": {
+    "fr1": 2.7927933148986126,
+    "fr3": 2.9053677368599025
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Robust",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 0.8971979088253441,
+    "fr3": 0.6161430420414078
+   },
+   "test_medians": {
+    "fr1": 0.8454486264122849,
+    "fr3": 0.24197030067443848
+   },
+   "test_verdict": "方向一致但在噪声内 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Robust",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -2.4129178524017334,
+    "fr3": -1.5070121211390308
+   },
+   "test_medians": {
+    "fr1": -2.4244345559014224,
+    "fr3": -1.971472054719925
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Robust",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.7817698228273215,
+    "fr3": 2.8217030841771886
+   },
+   "test_medians": {
+    "fr1": 2.7817698228273215,
+    "fr3": 2.8217030841771886
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.4217204252878837,
+    "fr3": 2.4877961066461367
+   },
+   "test_medians": {
+    "fr1": 1.76019912295871,
+    "fr3": 2.534875124692917
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Clean",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -0.9182445940431296,
+    "fr3": -0.6641329775678908
+   },
+   "test_medians": {
+    "fr1": -0.9182445940431296,
+    "fr3": -0.6641329775678908
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 1.1152835157182484,
+    "fr3": 0.930228110282652
+   },
+   "test_medians": {
+    "fr1": 0.9628008471594924,
+    "fr3": 1.0539107918739319
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.2034298825188632,
+    "fr3": -0.7086671406410332
+   },
+   "test_medians": {
+    "fr1": -1.2034298825188632,
+    "fr3": -0.7086671406410332
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.240354541184583,
+    "fr3": -1.2732220342532088
+   },
+   "test_medians": {
+    "fr1": -1.240354541184583,
+    "fr3": -1.2732220342532088
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Mixed",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.9827938079833984,
+    "fr3": 2.609346205188384
+   },
+   "test_medians": {
+    "fr1": 2.281948539945814,
+    "fr3": 2.718887448310852
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − NF",
+   "condition": "Mixed",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.1526014707684735,
+    "fr3": -1.0117776508829048
+   },
+   "test_medians": {
+    "fr1": -1.1526014707684735,
+    "fr3": -1.0117776508829048
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.260824733310276,
+    "fr3": 2.384295832726263
+   },
+   "test_medians": {
+    "fr1": 1.658915837605793,
+    "fr3": 2.4398386776447296
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Clean",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -0.8771039471334199,
+    "fr3": -0.6343857055749946
+   },
+   "test_medians": {
+    "fr1": -0.8771039471334199,
+    "fr3": -0.6343857055749946
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 1.0386118094126378,
+    "fr3": 0.9098577191752746
+   },
+   "test_medians": {
+    "fr1": 1.0901129775577125,
+    "fr3": 1.0211383402347565
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.1043418075755769,
+    "fr3": -0.6651158148402656
+   },
+   "test_medians": {
+    "fr1": -1.1043418075755769,
+    "fr3": -0.6651158148402656
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Translation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.809286620881821,
+    "fr3": 1.2361324679466978
+   },
+   "test_medians": {
+    "fr1": 2.454992320802475,
+    "fr3": 1.3449390232563019
+   },
+   "test_verdict": "不稳定 (fr1 成立, fr3 不稳定)",
+   "test_sign": null,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.1648338558856075,
+    "fr3": -1.1611343563113392
+   },
+   "test_medians": {
+    "fr1": -1.1648338558856075,
+    "fr3": -1.1611343563113392
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Mixed",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.7362222406599273,
+    "fr3": 2.4026961172780688
+   },
+   "test_medians": {
+    "fr1": 2.1774416234758167,
+    "fr3": 2.4517458975315094
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘T − NF",
+   "condition": "Mixed",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -1.1158995913720207,
+    "fr3": -0.8783075058115317
+   },
+   "test_medians": {
+    "fr1": -1.1158995913720207,
+    "fr3": -0.8783075058115317
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Clean",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -2.231240749359131,
+    "fr3": -1.9594636117258375
+   },
+   "test_medians": {
+    "fr1": -2.4961684015062104,
+    "fr3": -1.9227199256420135
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Clean",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 1.131627789993877,
+    "fr3": 1.6534765672727239
+   },
+   "test_medians": {
+    "fr1": 1.131627789993877,
+    "fr3": 1.6534765672727239
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Rotation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 1.156601905822754,
+    "fr3": 2.3075442775603285
+   },
+   "test_medians": {
+    "fr1": 1.2029711670345726,
+    "fr3": 2.609699249267578
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Rotation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend worse)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 5.251110667793673,
+    "fr3": 4.703815532848341
+   },
+   "test_medians": {
+    "fr1": 5.251110667793673,
+    "fr3": 4.703815532848341
+   },
+   "test_verdict": "成立 (minuend worse)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Translation L5",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.971752987967596,
+    "fr3": 1.850634636417512
+   },
+   "test_medians": {
+    "fr1": 2.661472294065689,
+    "fr3": 2.405256509780884
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Translation L5",
+   "metric": "centre_rmse_cm",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": -1,
+   "val_medians": {
+    "fr1": -5.6009273251103755,
+    "fr3": -7.604883607097202
+   },
+   "test_medians": {
+    "fr1": -5.6009273251103755,
+    "fr3": -7.604883607097202
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": -1,
+   "consistent": true,
+   "split_independent": true
+  },
+  {
+   "experiment": "s07b",
+   "comparison": "NF∘R − Frozen",
+   "condition": "Mixed",
+   "metric": "psnr",
+   "val_verdict": "成立 (minuend better)",
+   "val_sign": 1,
+   "val_medians": {
+    "fr1": 2.0712984667883987,
+    "fr3": 1.9577789306640625
+   },
+   "test_medians": {
+    "fr1": 1.6054662863413505,
+    "fr3": 2.32952681183815
+   },
+   "test_verdict": "成立 (minuend better)",
+   "test_sign": 1,
+   "consistent": true,
+   "split_independent": false
+  }
+ ],
+ "val_vs_test_summary": {
+  "n": 52,
+  "n_consistent": 52,
+  "n_image_metric": 26,
+  "n_image_metric_consistent": 26
+ },
+ "exp1_G1_inputs_val_and_test": [
+  {
+   "condition": "Clean",
+   "val_fr1_T-U": 2.0419361193974814,
+   "val_fr1_R-U": 2.153863271077474,
+   "val_fr3_T-U": 1.9924517446948635,
+   "val_fr3_R-U": 2.1060974828658567,
+   "val_rule_met": true,
+   "test_fr1_T-U": 1.458511816130744,
+   "test_fr1_R-U": 1.5204394393497043,
+   "test_fr3_T-U": 2.0468568801879883,
+   "test_fr3_R-U": 2.1835967451334,
+   "test_rule_met": true
+  },
+  {
+   "condition": "Rotation L5",
+   "val_fr1_T-U": 0.49222364690568715,
+   "val_fr1_R-U": 0.38864497343699134,
+   "val_fr3_T-U": 1.573546947971467,
+   "val_fr3_R-U": 1.5638378973930114,
+   "val_rule_met": true,
+   "test_fr1_T-U": 0.5348168743981255,
+   "test_fr1_R-U": 0.427343315548367,
+   "test_fr3_T-U": 1.517820656299591,
+   "test_fr3_R-U": 1.5146630704402924,
+   "test_rule_met": true
+  },
+  {
+   "condition": "Translation L5",
+   "val_fr1_T-U": 2.9668957127465143,
+   "val_fr1_R-U": 3.619551367229885,
+   "val_fr3_T-U": 0.6497272060763452,
+   "val_fr3_R-U": 0.38267355580483714,
+   "val_rule_met": true,
+   "test_fr1_T-U": 2.58618336253696,
+   "test_fr1_R-U": 3.0141003264321222,
+   "test_fr3_T-U": 0.41672784090042114,
+   "test_fr3_R-U": 0.1381487399339676,
+   "test_rule_met": true
+  }
+ ],
+ "r0": [
+  {
+   "run_id": "fr1_clean_k1_nf_r0",
+   "scene": "fr1",
+   "test_U_psnr": 16.576714833577473,
+   "test_P00_psnr": 17.950396696726482,
+   "test_U_ssim": 0.6191028008858362,
+   "test_U_lpips": 0.22923627930382887,
+   "test_checks_pass": true,
+   "val_U_psnr": 16.57400788201226,
+   "val_P00_psnr": 18.498875379562378
+  },
+  {
+   "run_id": "fr1_pose_trans_7p46cm_k1_nf_r0",
+   "scene": "fr1",
+   "test_U_psnr": 14.119292391671074,
+   "test_P00_psnr": 17.714185423321194,
+   "test_U_ssim": 0.5427752741509013,
+   "test_U_lpips": 0.33456730594237644,
+   "test_checks_pass": true,
+   "val_U_psnr": 13.971999698215061,
+   "val_P00_psnr": 18.194707261191475
+  },
+  {
+   "run_id": "fr3_clean_k1_nf_r0",
+   "scene": "fr3",
+   "test_U_psnr": 18.01629301905632,
+   "test_P00_psnr": 20.296278804540634,
+   "test_U_ssim": 0.6452012844383717,
+   "test_U_lpips": 0.22539583127945662,
+   "test_checks_pass": true,
+   "val_U_psnr": 17.57285278074203,
+   "val_P00_psnr": 19.761311900231146
+  },
+  {
+   "run_id": "fr3_pose_trans_12p6cm_k1_nf_r0",
+   "scene": "fr3",
+   "test_U_psnr": 16.473433136940002,
+   "test_P00_psnr": 17.198512107133865,
+   "test_U_ssim": 0.599935244768858,
+   "test_U_lpips": 0.2995500578545034,
+   "test_checks_pass": true,
+   "val_U_psnr": 16.236309420677923,
+   "val_P00_psnr": 17.098653454934396
+  }
+ ],
+ "spot": {
+  "spot": [
+   {
+    "what": "exp1 fr1_pose_trans_7p46cm_k1_H R−U (dB, test)",
+    "table": 3.1487239996592202,
+    "recomputed": 3.1487239996592202,
+    "file": "/data/vamr/wp4v3/outputs/exp1/fr1/fr1_pose_trans_7p46cm_k1_H/sealed_v3/test_metrics.json",
+    "abs_diff": 0.0
+   },
+   {
+    "what": "s06 robust−nf fr1 Mixed k3 PSNR (dB, test)",
+    "table": 1.5879833698272687,
+    "recomputed": 1.5879833698272687,
+    "abs_diff": 0.0
+   },
+   {
+    "what": "O12 NF∘R − Robust fr3 Clean k4 PSNR (dB, test)",
+    "table": 0.24197030067443848,
+    "recomputed": 0.24197030067443848,
+    "abs_diff": 0.0
+   },
+   {
+    "what": "s07 cl−cf fr1 Rotation L5 k5 PSNR (dB, test)",
+    "table": 0.3450377517276326,
+    "recomputed": 0.3450377517276326,
+    "abs_diff": 0.0
+   }
+  ],
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ "tables": {
+  "exp1": "/data/vamr/wp4v3/outputs/test/tables/exp1/s03_tables.json",
+  "s06": "/data/vamr/wp4v3/outputs/test/s06/s06_tables.json",
+  "s07": "/data/vamr/wp4v3/outputs/test/s07/s07_tables.json",
+  "s07b": "/data/vamr/wp4v3/outputs/test/s07b/s07b_tables.json"
+ },
+ "sources": {
+  "/data/vamr/wp4v3/outputs/exp1/tables/s03_tables.json": "e34245035af12cbdc96ba350c936c418dbdfdce43b1d8c6e124e35db69cfffb9",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k1_nf_r0/eval_v3/val_summary.json": "5c34d10509a9b24fda1cc988dac8d324d963f7f32472661b5b34fc60444d485e",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_clean_k1_nf_r0/sealed_v3/test_summary.json": "c201e9d896320552237c9b0edfddd068f8a40b58c3b3d0b47f4be6bdf6f6a140",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k1_nf_r0/eval_v3/val_summary.json": "49913694a7f14fd60177f7e8e5318c6d32e1db8acee284f0312f605350f82588",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_trans_7p46cm_k1_nf_r0/sealed_v3/test_summary.json": "daf3b81d1fc92958f637cb732b7cd9b9f0430a10210b2a7725f53a68cfddf2f7",
+  "/data/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k1_nf_r0/eval_v3/val_summary.json": "89302593dc37fd786e2329e2f1ffc399e738128a35a9afbd9ca41028c5cbc83b",
+  "/data/vamr/wp4v3/outputs/fr3/runs/fr3_clean_k1_nf_r0/sealed_v3/test_summary.json": "5b6d085ee39b86b659e1bc6b5efd1b15672efa036b4690a5102ef46fbd92e578",
+  "/data/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k1_nf_r0/eval_v3/val_summary.json": "64d6954833a53ba302eacc8a0b755cac1a54a34217a45af829646bcb31f2f09a",
+  "/data/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k1_nf_r0/sealed_v3/test_summary.json": "5fb78401cc1dffeeae49eeafe8dea5727d3182aa8c7f9f2158903adef9d7bac6",
+  "/data/vamr/wp4v3/outputs/s06/s06_tables.json": "2ee7c346058b9cbb76094d912b98ebe0d95bc1ecf8d25e3dea7b8999518e0cc8",
+  "/data/vamr/wp4v3/outputs/s07/s07_tables.json": "c3bbfb787081919d6fbb5b19dd4b5b4e89a84587d6d06212520d4fab0bdc3409",
+  "/data/vamr/wp4v3/outputs/s07b/s07b_tables.json": "802f2a38860d2edc0947e3c0d3c79b46bbf23ad763f15666c22f239ba82a4bb3",
+  "/data/vamr/wp4v3/outputs/test/s06/s06_tables.json": "b97e857dcb8ca163eab300d28032cb9a33dc834ac79e11f0a4d27e16dc05db03",
+  "/data/vamr/wp4v3/outputs/test/s07/s07_tables.json": "33ac50667bcc1ce17b5e93d016b623eadf762304c245ad15d04cd6e68c549f87",
+  "/data/vamr/wp4v3/outputs/test/s07b/s07b_tables.json": "c3bdc0b3904c9a74be45be13a4b5ca4fab06a3da4da659f50bfd5562c66d343c",
+  "/data/vamr/wp4v3/outputs/test/tables/exp1/s03_tables.json": "a624ce579f8f77e9f8a8465c0df2253b56b339a7a4ad2ae6b98f86bf6ac25925"
+ }
+}

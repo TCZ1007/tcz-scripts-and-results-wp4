@@ -1,0 +1,99 @@
+{
+ "runs": {
+  "va_fixed": {
+   "run_id": "fr1_clean_k0_fixed__timing_va",
+   "attempt": 1,
+   "ok": true,
+   "host": "va",
+   "slot": "va_gpu6",
+   "stage_wall_s": {
+    "pre": 3.6,
+    "train": 461.1,
+    "slim": 7.4,
+    "eval": 39.2,
+    "drop_full": 0.7
+   },
+   "total_wall_s": 512.0,
+   "tb_train_total_s": 436.6122131347656,
+   "vram_peak_MiB": 1749,
+   "n_gaussians": 235680,
+   "run_dir_bytes": 298386159,
+   "log_dir_bytes": 8127859
+  },
+  "va_so3": {
+   "run_id": "fr1_clean_k0_so3__timing_va",
+   "attempt": 1,
+   "ok": true,
+   "host": "va",
+   "slot": "va_gpu7",
+   "stage_wall_s": {
+    "pre": 3.6,
+    "train": 570.3,
+    "slim": 7.2,
+    "eval": 39.7,
+    "drop_full": 0.6
+   },
+   "total_wall_s": 621.4,
+   "tb_train_total_s": 545.6030883789062,
+   "vram_peak_MiB": 1739,
+   "n_gaussians": 223497,
+   "run_dir_bytes": 300468959,
+   "log_dir_bytes": 8144943
+  },
+  "tool_fixed": {
+   "run_id": "fr1_clean_k0_fixed__timing_tool",
+   "attempt": 1,
+   "ok": true,
+   "host": "tool",
+   "slot": "tool_gpu0",
+   "stage_wall_s": {
+    "pre": 0.5,
+    "train": 523.8,
+    "slim": 1.3,
+    "eval": 12.1,
+    "drop_full": 0.1
+   },
+   "total_wall_s": 537.8,
+   "tb_train_total_s": 516.7955322265625,
+   "vram_peak_MiB": 1555,
+   "n_gaussians": 236061,
+   "run_dir_bytes": 5022988,
+   "log_dir_bytes": 8134426
+  }
+ },
+ "per_run_s": {
+  "va": {
+   "fixed": 512.0,
+   "so3": 621.4
+  },
+  "tool": {
+   "fixed": 537.8,
+   "so3": 537.8
+  }
+ },
+ "per_run_note": "total stage wall time (pre+train+slim+eval+drop+post) of the timing runs; tool so3 = tool fixed (tool runs no so3 run, plan \u00a78.1)",
+ "footprint_gb_per_run": 0.497,
+ "footprint_parts_bytes": {
+  "run_and_logs_max": 308613902,
+  "largest_condition": 187967966,
+  "conditions_measured": [
+   "/mnt/public/users/va/vamr/wp2v2/data/fr1_desk/selftest_xhost/fr1_blur_0p032s",
+   "/mnt/public/users/va/vamr/wp2v2/data/fr1_desk/selftest_xhost/fr1_noise_127dn_k0"
+  ]
+ },
+ "jit_compile_s": {
+  "va_gpu6": 433.5,
+  "va_gpu7": 342.3
+ },
+ "projection": {
+  "runs_plan": 438,
+  "throughput_runs_per_h_3slots": 19.4,
+  "idealized_h_3slots": 22.58,
+  "runs_va_only": 428,
+  "idealized_h_va_only": 33.69,
+  "cut_gate_h": 34.0,
+  "cut_gate_reached": false
+ },
+ "created": "2026-12-03T08:00:07+0800",
+ "host": "is-ddbfr7aczqedftb7-devmachine-0"
+}

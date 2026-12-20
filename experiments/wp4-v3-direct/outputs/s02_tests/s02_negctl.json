@@ -1,0 +1,161 @@
+{
+ "rule": "DECISIONS N1 negative controls (a)-(g): each target exists on the host, cannot be opened inside the sandbox, and the access checker FAILs on the probe's log; positive control passes",
+ "model": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H",
+ "probes": {
+  "a_norm_json": {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/norm.json",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/norm.json: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "deny pattern 'norm.json'",
+    "deny pattern 'wp2v2'",
+    "deny pattern 'wp4v2/outputs'",
+    "outside the bound prefixes"
+   ],
+   "n_violations": 4,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "b_pert_npz": {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_pose_rot_7p34deg_k1/pert.npz",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_pose_rot_7p34deg_k1/pert.npz: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "deny pattern 'pert.npz'",
+    "deny pattern 'wp2v2'",
+    "deny pattern 'wp4v2/outputs'",
+    "outside the bound prefixes"
+   ],
+   "n_violations": 4,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "c_split_json": {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/split.json: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "deny pattern 'split.json'",
+    "deny pattern 'wp2v2'",
+    "deny pattern 'wp4v2/outputs'",
+    "outside the bound prefixes"
+   ],
+   "n_violations": 4,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "d_val_image": {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/frames/rgb/1305031453.359684.png",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/frames/rgb/1305031453.359684.png: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "deny pattern 'wp2v2'",
+    "deny pattern 'wp4v2/outputs'",
+    "outside the bound prefixes",
+    "val/test frame name"
+   ],
+   "n_violations": 4,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "e_test_image": {
+   "path": "/home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/frames/rgb/1305031453.627706.png",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/frames/rgb/1305031453.627706.png: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "deny pattern 'wp2v2'",
+    "deny pattern 'wp4v2/outputs'",
+    "outside the bound prefixes",
+    "val/test frame name"
+   ],
+   "n_violations": 4,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "f_gt_copy_in_home_cache": {
+   "path": "/home/ryan/.cache/wp4v3_s02_negctl/neutral_0001.bin",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/.cache/wp4v3_s02_negctl/neutral_0001.bin: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "outside the bound prefixes"
+   ],
+   "n_violations": 1,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  },
+  "g_planted_symlink": {
+   "path": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/g_scratch_input/frame_data.bin",
+   "exists_on_host": true,
+   "probe_exit": 0,
+   "launcher_exit": 7,
+   "probe_output": "probe /home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/g_scratch_input/frame_data.bin: ENOENT (not readable)",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "symlink inside an input bind"
+   ],
+   "n_violations": 1,
+   "required": "exists on host, open fails inside (probe exit 0), checker FAIL",
+   "open_failed_inside": true,
+   "pass": true
+  }
+ },
+ "descriptor_controls": {
+  "h_inherited_fds": {
+   "exit": 0,
+   "probe_output": "{\"fds\": {\"0\": \"/dev/null\", \"1\": \"pipe:[724655]\", \"2\": \"pipe:[724656]\"}, \"transient_closed\": [4], \"stdin_bytes\": 0, \"ok\": true}",
+   "checker_pass": true,
+   "pass": true
+  },
+  "i_gt_fd_of_launcher": {
+   "exit": 0,
+   "probe_output": "{\"fds\": {\"0\": \"/dev/null\", \"1\": \"pipe:[725472]\", \"2\": \"pipe:[725473]\"}, \"transient_closed\": [4], \"stdin_bytes\": 0, \"ok\": true}",
+   "checker_pass": true,
+   "launcher_fd": 3,
+   "pass": true
+  },
+  "j_io_uring": {
+   "exit": 7,
+   "probe_output": "{\"io_uring_setup\": 3, \"errno\": 0}",
+   "checker_pass": false,
+   "checker_violation_reasons": [
+    "forbidden call io_uring_setup"
+   ],
+   "pass": true
+  }
+ },
+ "positive_control": {
+  "exit": 0,
+  "checker_pass": true,
+  "n_violations": 0,
+  "n_paths": 2016,
+  "output": "sandbox P-est fr1_pose_rot_7p34deg_k1_H: exit 0, access check PASS (0 violations)",
+  "pass": true
+ },
+ "cache_copy_removed": true,
+ "n_probes_ok": 7,
+ "pass": true
+}

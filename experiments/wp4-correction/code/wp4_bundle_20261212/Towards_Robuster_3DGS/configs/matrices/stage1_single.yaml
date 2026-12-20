@@ -1,0 +1,77 @@
+# Stage 1: methods compared within each single disturbance.
+# Every custom-method run exists twice through `variants`: without depth (rgb) and
+# with depth (depth initialisation + depth loss), because the use of depth is undecided.
+# External methods run once.   [DEFAULT] settings throughout; loss weights are untuned.
+name: stage1_single
+results_dir: results/stage1_single
+datasets: [configs/datasets/tum_fr3_office.yaml]
+data_seeds: [0]
+seeds: [0]
+train: {max_iterations: 30000}
+eval: {alignment: sim3, align_test_poses: auto}
+variants:
+  - {name: rgb, flags: {}, adapters: [robust_splatfacto]}
+  - {name: depth, flags: {depth_init: true, depth_loss: 0.2, depth_loss_warmup: 1000}, adapters: [robust_splatfacto]}
+groups:
+  # ---- reference: no disturbance
+  - degradations: [{name: clean, ops: []}]
+    methods:
+      - {name: baseline, adapter: robust_splatfacto}
+      - {name: dn_splatter, adapter: dn_splatter}
+      - {name: splatfacto_w, adapter: splatfacto_w}
+      - {name: bad_gaussians, adapter: bad_gaussians}
+
+  # ---- pose errors: jitter and drift
+  - degradations:
+      - {name: jitter_s1, ops: [{type: pose_jitter, severity: 1}]}
+      - {name: jitter_s2, ops: [{type: pose_jitter, severity: 2}]}
+      - {name: jitter_s3, ops: [{type: pose_jitter, severity: 3}]}
+      - {name: jitter_s4, ops: [{type: pose_jitter, severity: 4}]}
+      - {name: drift_s1, ops: [{type: pose_drift, severity: 1}]}
+      - {name: drift_s2, ops: [{type: pose_drift, severity: 2}]}
+      - {name: drift_s3, ops: [{type: pose_drift, severity: 3}]}
+      - {name: drift_s4, ops: [{type: pose_drift, severity: 4}]}
+    methods:
+      - {name: baseline, adapter: robust_splatfacto}
+      - {name: pose_opt, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3}}
+      - {name: pose_opt+precond, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_precond: true}}
+      - {name: pose_opt+prior, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_prior: 0.1}}
+      - {name: pose_opt+precond+prior, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_precond: true, pose_prior: 0.1}}
+      - {name: dn_splatter+pose_opt, adapter: dn_splatter, flags: {pose_opt: SO3xR3}}
+
+  # ---- exposure changes
+  - degradations:
+      - {name: exposure_s1, ops: [{type: exposure, severity: 1}]}
+      - {name: exposure_s2, ops: [{type: exposure, severity: 2}]}
+      - {name: exposure_s3, ops: [{type: exposure, severity: 3}]}
+      - {name: exposure_s4, ops: [{type: exposure, severity: 4}]}
+    methods:
+      - {name: baseline, adapter: robust_splatfacto}
+      - {name: exp_scalar, adapter: robust_splatfacto, flags: {exposure: scalar}}
+      - {name: exp_scalar+reg, adapter: robust_splatfacto, flags: {exposure: scalar, exposure_reg: 1.0}}
+      - {name: exp_affine+reg, adapter: robust_splatfacto, flags: {exposure: affine, exposure_reg: 1.0}}
+      - {name: exp_bilagrid, adapter: robust_splatfacto, flags: {exposure: bilateral_grid}}
+      - {name: exp_bilagrid+reg, adapter: robust_splatfacto, flags: {exposure: bilateral_grid, exposure_reg: 1.0}}
+      - {name: splatfacto_w, adapter: splatfacto_w}
+
+  # ---- motion blur on every training frame
+  - degradations:
+      - {name: blur_s1, ops: [{type: motion_blur, severity: 1}]}
+      - {name: blur_s2, ops: [{type: motion_blur, severity: 2}]}
+      - {name: blur_s3, ops: [{type: motion_blur, severity: 3}]}
+      - {name: blur_s4, ops: [{type: motion_blur, severity: 4}]}
+    methods:
+      - {name: baseline, adapter: robust_splatfacto}
+      - {name: bad_gaussians, adapter: bad_gaussians}
+
+  # ---- motion blur on half of the training frames: the case per-frame down-weighting is made for
+  - degradations:
+      - {name: blur_s1_half, ops: [{type: motion_blur, severity: 1, fraction: 0.5}]}
+      - {name: blur_s2_half, ops: [{type: motion_blur, severity: 2, fraction: 0.5}]}
+      - {name: blur_s3_half, ops: [{type: motion_blur, severity: 3, fraction: 0.5}]}
+      - {name: blur_s4_half, ops: [{type: motion_blur, severity: 4, fraction: 0.5}]}
+    methods:
+      - {name: baseline, adapter: robust_splatfacto}
+      - {name: blur_weight_0.5, adapter: robust_splatfacto, flags: {blur_weight: 0.5}}
+      - {name: blur_weight_1.0, adapter: robust_splatfacto, flags: {blur_weight: 1.0}}
+      - {name: bad_gaussians, adapter: bad_gaussians}

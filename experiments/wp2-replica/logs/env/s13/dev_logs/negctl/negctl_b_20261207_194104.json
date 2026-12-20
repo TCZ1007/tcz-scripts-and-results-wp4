@@ -1,0 +1,221 @@
+{
+ "controls": {
+  "N1_rb4_i_recompute_on_test": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "aligned m_range used 0.029999999999999916 != calibration 0.02000000000000013\n  x/aligned threshold q_min 0.4 != calibration 0.6\n  x/aligned threshold w 0.6 != calibration 0.4\n  x/aligned threshold c_poor 0.8400000000000002 != calibration 0.8599999999999998\n  x/aligned threshold m_range 0.029999999999999916 != calibration 0.02000000000000013\n  x/aligned class stable, q=0.5 vs q_min=0.6 -> degraded\n",
+   "good_tail": "OK\n",
+   "q_test": 0.5,
+   "right_class": "degraded",
+   "recomputed_class": "stable",
+   "q_min_val": 0.6,
+   "q_min_test_recomputed": 0.4
+  },
+  "N2a_rb4_ii_known_bad_input_claimed_stable": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  x/aligned class stable, q=0.0 vs q_min=0.6 -> degraded\n",
+   "good_tail": "OK\n",
+   "verdicts": [
+    [
+     "val",
+     "degraded",
+     true
+    ],
+    [
+     "test",
+     "degraded",
+     true
+    ]
+   ]
+  },
+  "N2b_rb4_ii_known_bad_input_poor_flag_dropped": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  x/aligned poor False, rule gives True\n",
+   "good_tail": "OK\n"
+  },
+  "N3_rb4_iii_quartet_seed_mismatch": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  ScoringError: quartet cell k=0 uses a clean run with seed 1 (must equal k; plan \u00a77.4)\n",
+   "good_tail": "{\n \"cell\": {\n  \"I\": {\n   \"0\": -1.1102230246251565e-16,\n   \"1\": -1.1102230246251565e-16\n  },\n  \"complete\": {\n   \"0\": true,\n   \"1\": true\n  },\n  \"interaction\": false,\n  \"sign\": null,\n  \"text\": \"no interaction detected\",\n  \"m_range\": 0.01\n }\n}\nOK\n"
+  },
+  "N4a_whitelist_extra_model_option": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  option --pipeline.model.cull-alpha-thresh (trainer) is not on the whitelist\n",
+   "good_tail": "OK\n"
+  },
+  "N4b_config_model_key_vs_reference": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  config key pipeline.model.cull_alpha_thresh differs from the reference config (not whitelisted)\n",
+   "good_tail": "OK\n"
+  },
+  "N5a_seed_mismatch_argv": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (2):\n  option --machine.seed (trainer) = '0', planned '1'\n  seed --machine.seed = '0' != k = 1\n",
+   "good_tail": "OK\n"
+  },
+  "N5b_seed_mismatch_config": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  config machine.seed = 42, expected 1\n",
+   "good_tail": "OK\n"
+  },
+  "N5c_sampling_seed_mismatch_argv": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (2):\n  option --pipeline.datamanager.train-cameras-sampling-seed (trainer) = '42', planned '1'\n  seed --pipeline.datamanager.train-cameras-sampling-seed = '42' != k = 1\n",
+   "good_tail": "OK\n"
+  },
+  "N5d_sampling_seed_mismatch_config": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  config pipeline.datamanager.train_cameras_sampling_seed = 42, expected 1\n",
+   "good_tail": "OK\n"
+  },
+  "N6_sealed_reader_scan": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "/open paths)\nDETECTED peek_test_metrics.py:2: d = json.load(open(os.path.join('outputs', 'office0', 'runs', 'r', 'a1', 'sealed', 'test_metrics.json'))) (mentions sealed outside the allowed write/open paths)\nDETECTED walk_outputs.py:2: for dp, dns, fns in os.walk('outputs'): (generic directory traversal outside the allow list (could enter sealed/))\nsealed scan: 3 finding(s), 101 allowed mention(s)\n",
+   "good_tail": "sealed scan: 0 finding(s), 101 allowed mention(s)\n",
+   "runtime_guard": "PermissionError"
+  },
+  "N7_calibration_bit_flip": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (1):\n  RuntimeError: calibration.json sha256 18ec0dbed63f4dfcd687fd21752bafb0d1603242977334bfc6885c08e16f4b31 != lock e00da66b1d5290034015c6efebe4953402a4d290026c0fff1155df1112969d82\n",
+   "good_tail": "calibration OK sha256=e00da66b1d5290034015c6efebe4953402a4d290026c0fff1155df1112969d82 (fixture mode: calibration.json vs its lock only; rules.json not verified)\nOK\n"
+  },
+  "N8a_va_vram_sampling_i0": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "VIOLATION (2):\n  sampler -i ['0'] != physical GPU 6 of slot va_gpu6\n  sampler argv differs from the planned command ['nvidia-smi', '-i', '6', '--query-gpu=timestamp,index,uuid,memory.used,utilization.gpu', '--format=csv,noheader,nounits', '-lms', '500'] (fields, format, 500 ms interval)\n",
+   "good_tail": "OK\n"
+  },
+  "N8b_vram_csv_wrong_gpu": {
+   "bad_exit": 1,
+   "good_exit": 0,
+   "expected_bad_exit": 1,
+   "as_expected": true,
+   "bad_tail": "{\"n_samples\": 1, \"peak_MiB\": 100, \"indices_seen\": [\"0\"], \"only_physical_index\": false, \"n_unparsed\": 0}",
+   "good_tail": "{\"n_samples\": 1, \"peak_MiB\": 100, \"indices_seen\": [\"6\"], \"only_physical_index\": true, \"n_unparsed\": 0}"
+  },
+  "N8c_wrapper_refuses_va_gpu0_5": {
+   "bad_exit": 2,
+   "good_exit": 0,
+   "expected_bad_exit": 2,
+   "as_expected": true,
+   "bad_tail": "ERROR: unknown slot va_gpu3\n",
+   "good_tail": "slot table accepts only ['va_gpu6', 'va_gpu7']"
+  },
+  "N8g_wrapper_refuses_non_host_workspace": {
+   "bad_exit": 2,
+   "good_exit": 0,
+   "expected_bad_exit": 2,
+   "as_expected": true,
+   "bad_tail": "ERROR: unknown workspace /mnt/public/users/va/vamr/wp2replica/dev_s13\n",
+   "good_tail": "slot table accepts only ['va_gpu6', 'va_gpu7']"
+  }
+ },
+ "n": 16,
+ "all_as_expected": true,
+ "skipped": {
+  "N8e_wrapper_refuses_busy_slot": "not run: /mnt/public/users/va/vamr/wp2replica/dev_s13 is not the va workspace /mnt/public/users/va/vamr/wp2replica (the wrapper refuses it before the slot lock; run negctl_b on va)"
+ },
+ "host": "is-ddbfr7aczqedftb7-devmachine-0",
+ "ws": "/mnt/public/users/va/vamr/wp2replica/dev_s13",
+ "created": "2026-12-07T19:41:04+0800",
+ "scripts_sha256": {
+  "lock_manifest.py": "935cd37ecc6b623f49cf2d3cdb5cb1f4bc8ca9f6fe2f4fe1454bed5e70a50813",
+  "open_test.py": "9d67af4dd7360601bc2db011ad3e0858cd75473640b50488781452395dc02996",
+  "run_cpu.sh": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526",
+  "s00_download_replica.sh": "442c8f8d1f8f2ca6b43110f1633278a39900ad484efa927e4acac2135f2757ea",
+  "s00_download_replica_v2.sh": "271bf2727cda98cf0528e787d7bf09a20d73a97789bc07c728e7918ddf049653",
+  "s01_data_facts.py": "8d4316512e263c8aa5fceba2540fb09fc1ddebed584f3afc2e96aea57ff8f9a8",
+  "s01_extract.sh": "a8e93e7d06b127d788f789c4d14eebe74f82708d260c52c6534aae4da496064d",
+  "s01_verify_copy.sh": "65dc3940634cd578a166447e57571a00e9d0d0a7687a417821bca3875a5846bd",
+  "s03_05_reuse_scan.py": "95603829816c359bee4a35f2cc00df6526de06f639d6a0e12a608d6de3d2e286",
+  "s03_10_prepare_replica.py": "42df76d387a934cd9f7f6857d26d3f185c3481c10adb4ba6b6a752b9973cfa16",
+  "s03_12_prepare_determinism.sh": "70cdf50d4571266a3ddd7403df885b5ac389f1ea4f2033fcc6bc505772457d15",
+  "s03_13_verify_sources.py": "2289a4728d089b07b6aff08ef677a2a1732fccd04a870c1dadd5d1300ea5286f",
+  "s03_14_prepared_manifest.py": "942d6a89f604d543a79ffe35e11d939e427ad00a201dd33f9cab07ab12f13b98",
+  "s03_15_tool_reports.py": "fb953e827d7f002f05e1028d7b830715cc0c5a819aa9471d21dd9c16fc76ecee",
+  "s03_20_norm.py": "d81440888e8fc324d22689c6b5bcb49d7a695bd5e65a5ef48af9d3b4fe0af5e9",
+  "s03_30_check_replica.py": "95fcafa11d94f71b7fe1fbe779b47d3eec12061857ab7d0417fa1233587c0341",
+  "s03_50_levels.py": "1ef341a81937897b31c2460ce2992d5cd790f69d34f7d8ad2e05b7e4cc209ca2",
+  "s03_60_make_condition.py": "14615ebfc7a27562b0f53cfbda1b1f65394fa83b6d7d6e4c2a9e64b5ad5ac56b",
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "s03_80_fixtures.py": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+  "s03_90_negctl.py": "c5be9a9d3f073f6fbcd88ec8fdbcccfaf761df4fc7baaf3cd6a3112220aa05b6",
+  "s03_91_selftest_checks.py": "16ba56a5187a6af9a656be187984e838e17f47e60db7dadb4647c3eea052abb1",
+  "s03_95_final_pipeline.sh": "3c5b867156ff1a9aa2a6e487c7d8ee5ce32246f997cc27b8edb8d34d278c6e18",
+  "s03_96_tool_trace.sh": "6f4f0d06f493960389e59d180a25aee6dcf08ee5c7601d9e712e78941f6356db",
+  "s03_97_tool_final.sh": "4eb0c73443567a79a90ac5a8c657fde6b77e481eda09172b4efa19dc16b5b458",
+  "s03_unzip_test_tool.sh": "05241f073055cb1ada76725807839df83d1f40baedc112b5e7dbc03c3fb5d493",
+  "s04_05_guard.sh": "07748c62f215f3acb534ad8eb32403f40370a7b0fde142fe24a492e95f5cf8ec",
+  "s04_10_run.sh": "db46b86e96673da5b79c371b56bc02a4bef979dd2971b7d6686659a691c0a5d4",
+  "s04_11_ns_local.sh": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3",
+  "s04_15_jit_warm.sh": "8a822ec210622df510ea832a3438c0bd794d7c23489b010233088b1334ba97d1",
+  "s04_20_collect.py": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc",
+  "s04_30_evaluate.py": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017",
+  "s04_50_calibrate.py": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73",
+  "s04_60_report.py": "79e7a195bbc28760501ec3def8075924647ae594fe4882ff3a92148ae35ec38a",
+  "s04_62_verify.py": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f",
+  "s04_70_queue.py": "908264b825bf5c3159728e344a932f76c618c61bf0af762d6b383ffc167cf37e",
+  "s04_71_campaign.py": "3289fcc9f364b3777c443b67b484615559f9ef1170db7402bcecabec8d3f456f",
+  "s04_76_timing.py": "ce9798fab3b6a768d83d5ba80119085872dd1c9105bc47a95c5f364440156be1",
+  "s04_79_drained_check.sh": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6",
+  "s04_80_scan_sealed.py": "5671a10c88e63a04bd0b1c3086f9b0166b92a66e8f687b9c66592a519cc42792",
+  "s13_10_levels_v2.py": "7c8c7b6d6812687a07bdc2b22a776363a7318556eaaddba3b7c5895930b62482",
+  "s13_20_conditions_v2.py": "7352a431402cd94ed2b4af31a8dc229b623b858ab26a247a35500bf3e89945a7",
+  "s13_40_ctl_check_v2.py": "c659e3d113012ce22bb61a0563b2ee63fd8907e4ad824bab583c2a73436bf611",
+  "s13_50_report_v2.py": "0f5ba0691ab711cc6f91f70a4d7b47b4fc2561a5c2da37d8f41db8fad5ed0add",
+  "s13_60_lock_v2.py": "3b084a9d95877d749fb057e4ccdf501a59a3ac405121d7c6ba98571de7f44f74",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_campaign.py": "773829fc433ce742f3d7ba7da3d0813fd6de99e12a075413f8e6f88db833d17a",
+  "v2_common.py": "3f52ef7a920dd1afb90e9283e4767853906adbf3515046ad2b68f3a1a0310ac6",
+  "v2_cond.py": "1f96977025b3f245db041e12354df03c0512e8243f6d25e2a86d9b3781d62c1a",
+  "v2_evlib.py": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+  "v2_queue.py": "e9a2e83253bc0999ae44730bf4c8a7b763951c29d4b1805700f9a499f019dbd6",
+  "v2_results.py": "663062fa70c672d889fd3395e5328d7dd9fe883eae1bbd0a6e0a859606aebbb4",
+  "v2_runpy.py": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e",
+  "v2_runs.py": "410471ae2c35baf022a96ad50b1f15deb5795d61d14d9bfd6cbac63a730079e6",
+  "v2_score.py": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4",
+  "tests/campaign_sim.py": "a5a7b9a9c84bd2f418846c8e6764a8bf57a89911fcaba179212fa8dbb7522394",
+  "tests/negctl_b.py": "dd8b1ae087fbf803d3ceb150e38684508760686994695c90625795e3b1a242e9",
+  "tests/test_offline.py": "22cc29f66623192ed78eb546921880f724bd4ed941e2f8f46c17ee03004da1c7",
+  "tests/test_offline_b.py": "db0575aa01a7a72894d6cb83c7ccbfe4ff839240f22ef5e513a419fcf09dfdb9",
+  "tests/test_v2.py": "3c78130693779af7192457925adf8c8b029c5e7e1861e3920242550815a53294"
+ }
+}

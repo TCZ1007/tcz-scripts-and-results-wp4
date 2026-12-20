@@ -1,0 +1,26 @@
+bundle: wp4v2_bundle_20261214d (WP4 round 2 = v2, tool; plan §4.1 revision V1, 2026-12-15)
+s03 change 3 (against wp4v2_bundle_20261214c, MANIFEST 9676be58...0d21): the s03 gate honours a hand-written K2/K3
+  acceptance file $OUT/gate_s03_k23_accepted.json bound to the sha256 of every K2/K3 input (user decision after the
+  data, plan revision V1); new queue commands k23-inputs, gate-check; checks.k23_input_files; tests; env.sh REPO ->
+  ...20261214d.  Details: refine-logs/CODE_CHANGES.md §7.
+previous version: wp4v2_bundle_20261214c, second s03 fix:
+s03 fix 2 (only change against wp4v2_bundle_20261214b, MANIFEST a119cc1c...a463): robust3dgs/v2/calib_lambda.py sets
+  model.optimizers = {} before the training-mode forward (no Trainer in calibration; splatfacto passes it to gsplat
+  step_pre_backward, which does not use it); env.sh REPO -> ...20261214c.  Details: refine-logs/CODE_CHANGES.md §6.
+previous version: wp4v2_bundle_20261214b, s03 fix 1:
+s03 fix (only change against wp4v2_bundle_20261214, MANIFEST 40f1f986...3b50): formal_v2/queue.py renamed to
+  formal_v2/wp4v2_queue.py (the name shadowed stdlib `queue` for every job started with cwd formal_v2, so
+  `import torch` failed in preflight); start.sh calls and usage text follow; env.sh REPO -> ...20261214b;
+  tests/test_v2_queue.py: queue path + new NoStdlibShadowing tests.  Details: refine-logs/CODE_CHANGES.md §5.
+previous version: wp4v2_bundle_20261214 (built in s02 on 2026-12-14)
+based on: wp4_bundle_20261212 (round 1, tool; MANIFEST.sha256 sha256 6ff6dba6…eae2d, tarball 7a7b3af9…e2c6),
+  CODE_VERSION.txt sha256 6053ec85313e0afe702a1bbc90ca004dbdb1f147603211e7666c2490e154a8f0
+changed against it (file, diff summary, reason, plan section: wp4-v2-pose/refine-logs/CODE_CHANGES.md):
+  modified  Towards_Robuster_3DGS/robust3dgs/methods/{camera,config,cli,data,model}.py  (new switches, all off by default)
+  new       Towards_Robuster_3DGS/robust3dgs/methods/schedulers.py, robust3dgs/v2/*, configs/wp4v2/methods.yaml,
+            tests/test_v2_*.py + tests/v2_dump_config.py, formal_v2/ (queue, env.sh, start.sh, make_k2.py, tracker copy)
+  unchanged formal/ (round-1 queue, kept byte-identical for reference; not used in v2), every other round-1 file
+round 1 below (unchanged):
+code: aaf7b3f8fe3cb992d7856f0d199e16d06e056195 + uncommitted changes (see round 1's CODE_VERSION.txt)
+env: nerfstudio_wp2 on tool (nerfstudio 1.1.5 6b60855, gsplat 1.4.0, torch 2.1.2+cu118, OpenCV 5.1.0), used read-only
+use: PYTHONPATH=<bundle>/Towards_Robuster_3DGS (never installed); tests: python -m unittest discover -s tests -p 'test_v2_*.py'

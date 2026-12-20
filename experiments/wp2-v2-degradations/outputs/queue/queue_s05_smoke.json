@@ -1,0 +1,48 @@
+{
+ "step": "s05_smoke",
+ "n_runs": 4,
+ "runs": [
+  "fr1_clean_k0_fixed__smoke_tool",
+  "fr1_clean_k0_so3__smoke_tool",
+  "fr1_clean_k0_fixed__smoke_va",
+  "fr1_clean_k0_so3__smoke_va"
+ ],
+ "assignment": {
+  "va_gpu6": [
+   "fr1_clean_k0_fixed__smoke_va"
+  ],
+  "va_gpu7": [
+   "fr1_clean_k0_so3__smoke_va"
+  ],
+  "tool_gpu0": [
+   "fr1_clean_k0_fixed__smoke_tool",
+   "fr1_clean_k0_so3__smoke_tool"
+  ]
+ },
+ "load_s": {
+  "va_gpu6": 360.0,
+  "va_gpu7": 360.0,
+  "tool_gpu0": 1200.0
+ },
+ "d_source": "plan \u00a79 assumption (va 6 min, tool 10 min)",
+ "d_table": {
+  "va": {
+   "fixed": 360.0,
+   "so3": 360.0
+  },
+  "tool": {
+   "fixed": 600.0,
+   "so3": 600.0
+  }
+ },
+ "crosshost_pass": {
+  "fr1": false,
+  "fr3": false
+ },
+ "slot_phys": {
+  "va_gpu6": 6,
+  "va_gpu7": 7,
+  "tool_gpu0": 0
+ },
+ "created": "2026-12-03T07:42:00+0800"
+}

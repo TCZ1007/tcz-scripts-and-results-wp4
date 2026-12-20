@@ -1,0 +1,98 @@
+{
+  "name": "nerfstudio",
+  "upstream": {
+    "repo": "https://github.com/nerfstudio-project/nerfstudio",
+    "tag": "v1.1.5",
+    "commit": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+    "official_install_doc": "docs/quickstart/installation.md (From source, Linux, Torch 2.1.2 with CUDA 11.8)"
+  },
+  "base": "conda: python=3.8 (conda-forge) + pip torch 2.1.2+cu118 + conda nvidia/label/cuda-11.8.0 cuda-toolkit (nvcc 11.8.89, in env)",
+  "conda_create": [
+    "python=3.8"
+  ],
+  "conda_phases": [
+    {
+      "after_pip_phase": 2,
+      "channel": "nvidia/label/cuda-11.8.0",
+      "pkgs": [
+        "cuda-toolkit"
+      ]
+    }
+  ],
+  "system_pkgs": [],
+  "pip_phases": [
+    [
+      "--upgrade pip"
+    ],
+    [
+      "torch==2.1.2+cu118",
+      "torchvision==0.16.2+cu118",
+      "--extra-index-url https://download.pytorch.org/whl/cu118"
+    ],
+    [
+      "--upgrade pip setuptools"
+    ],
+    [
+      "-e ."
+    ]
+  ],
+  "pip_phase_cwd": "<repo root> for phases 3-4",
+  "skipped_official_steps": [
+    "tiny-cuda-nn torch bindings (not used by splatfacto; REQUIREMENTS section 3)"
+  ],
+  "env": {
+    "CUDA_HOME": "<unset; torch.utils.cpp_extension finds nvcc in $CONDA_PREFIX/bin>",
+    "TORCH_CUDA_ARCH_LIST": "<unset; torch cpp_extension uses the visible GPU -> compute_89/sm_89>",
+    "MAX_JOBS": "<unset; gsplat sets 10 for its JIT build>",
+    "TORCH_EXTENSIONS_DIR": "<unset -> ~/.cache/torch_extensions/py38_cu118/gsplat_cuda; if set, <dir>/gsplat_cuda (no py38_cu118 level)>",
+    "TORCH_HOME": "<unset -> ~/.cache/torch>"
+  },
+  "run_commands": [],
+  "weight_dirs": {
+    "lpips_alexnet_backbone": {
+      "path": "~/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "source": "torchvision loader via torchmetrics LearnedPerceptualImagePatchSimilarity(normalize=True)",
+      "gated": false
+    },
+    "lpips_alex_lin_layers": {
+      "path": "<env>/site-packages/torchmetrics/functional/image/lpips_models/alex.pth",
+      "source": "bundled in the torchmetrics wheel",
+      "gated": false
+    }
+  },
+  "jit_extensions": {
+    "gsplat_cuda": {
+      "built": "on first gsplat CUDA call (gsplat 1.4.0 PyPI wheel has no prebuilt csrc)",
+      "dir": "$TORCH_EXTENSIONS_DIR/gsplat_cuda if TORCH_EXTENSIONS_DIR is set, else ~/.cache/torch_extensions/py38_cu118/gsplat_cuda"
+    }
+  },
+  "smoke": {
+    "import_names": [
+      "torch",
+      "torchvision",
+      "nerfstudio",
+      "nerfstudio.models.splatfacto",
+      "gsplat",
+      "torchmetrics",
+      "cv2",
+      "numpy"
+    ],
+    "gpu_tests": [
+      {
+        "cmd": "python scripts/02_kernel_witness.py",
+        "expect": "^WITNESS ALL OK$"
+      }
+    ],
+    "cli_checks": [
+      "nvidia-smi",
+      "nvcc --version",
+      "ns-train splatfacto --help",
+      "ns-train splatfacto colmap --help",
+      "pip check"
+    ]
+  },
+  "rendered_files": {
+    "all": "scripts/01_setup_env.sh (install steps in this order) + scripts/03_verify_env.sh (smoke)",
+    "note": "hand-written rendering of this spec; keep in sync"
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "n_frames": 215,
+ "n_candidates": 631,
+ "n_kept": 317,
+ "kept_per_gap": {
+  "1": 109,
+  "3": 161,
+  "10": 47
+ },
+ "status_counts": {
+  "ok": 317,
+  "few_matches": 8,
+  "inliers": 184,
+  "coverage": 0,
+  "cheirality": 120,
+  "parallax": 2
+ },
+ "frames_without_partner": 8,
+ "frac_without_partner": 0.037209302325581395,
+ "rule_10pct_triggered": false,
+ "build_time_s": 8.97,
+ "feature_time_s": 4.04,
+ "params": {
+  "detector": "cv2.SIFT_create() defaults",
+  "gray": "cv2.cvtColor(RGB2GRAY)",
+  "gaps": [
+   1,
+   3,
+   10
+  ],
+  "matcher": "BFMatcher NORM_L2 knn k=2 both ways",
+  "ratio": 0.75,
+  "mutual_nn": true,
+  "fundamental": {
+   "method": "FM_RANSAC",
+   "ransacReprojThreshold": 1.5,
+   "confidence": 0.999,
+   "maxIters": 10000,
+   "seed": "cv2.setRNGSeed(20261214 + pair_index)"
+  },
+  "min_inliers": 32,
+  "grid": 4,
+  "min_cells_each": 4,
+  "min_cheirality_frac": 0.5,
+  "min_median_parallax_deg": 0.5
+ },
+ "cand_columns": [
+  "pair_index",
+  "i",
+  "j",
+  "gap",
+  "status",
+  "n_matches",
+  "n_inliers",
+  "cells_a",
+  "cells_b",
+  "cheirality_frac",
+  "parallax_deg"
+ ],
+ "status_codes": [
+  "ok",
+  "few_matches",
+  "inliers",
+  "coverage",
+  "cheirality",
+  "parallax"
+ ],
+ "investigation": null,
+ "key": "0cd54ed0eb6eb5cdea0aa72a50131cf429dcccd18ef5a4713c597cd2daf1f6ff",
+ "npz_sha256": "ccad2ab1645297b6aa79597ed41acd238593eb613378c40672fd0ee176e55f24",
+ "first_condition": "/data/vamr/wp4v2/outputs/vamr/wp2v2/data/fr1_desk/conditions/fr1_exposure_1p27ev_k2",
+ "created": "2026-12-15T09:07:08+0100",
+ "opencv": "5.1.0"
+}

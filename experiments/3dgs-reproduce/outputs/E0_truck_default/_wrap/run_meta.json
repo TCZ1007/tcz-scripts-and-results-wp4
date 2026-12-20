@@ -1,0 +1,414 @@
+{
+  "run": "E0_truck_default",
+  "host": "forge",
+  "repo": "/home/ryan/ws/vamr/3dgs/gaussian-splatting",
+  "data_path": "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+  "extra_train_args": [],
+  "start_epoch": 1794767654.693319,
+  "start_iso": "2026-11-15T19:34:14+0100",
+  "nvidia_smi_sample_ms": 500,
+  "extra_parsed": {},
+  "git": {
+    "head": "54c035f7834b564019656c3e3fcc3646292f727d",
+    "status_tracked": "",
+    "status_all": " M submodules/simple-knn\n",
+    "submodule_status": " d8856f60c5384cc1975439193bb627d77d917d77 SIBR_viewers (0.9.6-153-gd8856f6)\n 9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0 submodules/diff-gaussian-rasterization (remotes/origin/dr_aa)\n 5c46b9c07008ae65cb81ab79cd677ecc1934b903 submodules/diff-gaussian-rasterization/third_party/glm (0.9.5.3-2728-g5c46b9c0)\n 1272e21a282342e89537159e4bad508b19b34157 submodules/fused-ssim (1272e21)\n 86710c2d4b46680c02301765dd79e465819c8f19 submodules/simple-knn (heads/main)\n",
+    "submodules_at_recorded_commit": true,
+    "submodule_tracked_changes_diff-gaussian-rasterization": "",
+    "submodule_tracked_changes_simple-knn": "",
+    "submodule_tracked_changes_fused-ssim": ""
+  },
+  "env": {
+    "spec_hash": "e175637c",
+    "conda_prefix": "/home/ryan/miniforge3/envs/gaussian_splatting",
+    "pip_freeze_sha256": "cb7b0fbf22d3d8d90e2ebb7f286eb71906dd07a34c70daca633f16afed911bfb",
+    "conda_explicit_sha256": "4e60c4712baa6a1b5f861479d9b19eb10e144f703661e534a8a1e9ded304d71f",
+    "pip_matches_lock": true,
+    "conda_matches_lock": true,
+    "lock_pip_sha256": "cb7b0fbf22d3d8d90e2ebb7f286eb71906dd07a34c70daca633f16afed911bfb",
+    "lock_conda_sha256": "4e60c4712baa6a1b5f861479d9b19eb10e144f703661e534a8a1e9ded304d71f",
+    "extension_so_sha256": {
+      "lib/python3.7/site-packages/diff_gaussian_rasterization/_C.cpython-37m-x86_64-linux-gnu.so": "39dcab94d43f805af3c57024f4134f10b2c4daadd8408aa36fcefec74ca36a3f",
+      "lib/python3.7/site-packages/simple_knn/_C.cpython-37m-x86_64-linux-gnu.so": "3c96a8a6d13811c25d7096d55d0ec5a0b4189364ffaaef6ef7cc9c2363744db6",
+      "lib/python3.7/site-packages/fused_ssim_cuda.cpython-37m-x86_64-linux-gnu.so": "77bfa24ea00018d6b9ee33692ec9af18294ed8d6c82c8aa6a1058eb02b40ebbc"
+    }
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "uuid": "GPU-cd1ab901-326b-5862-38b4-2dcc87746dc1",
+    "total_MiB": 16380,
+    "idle_used_MiB": 91,
+    "driver": "580.178.04",
+    "n_gpus": 1
+  },
+  "data_manifest": {
+    "source_url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip",
+    "zip_sha256": "816e62f22a161abbfe841d2a6b10cdf036e297c9fa289b3bfeee9c6ec526d7e1",
+    "zip_bytes": 682628995,
+    "truck_path": "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+    "truck_n_images": 251,
+    "truck_files_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "date": "2026-11-15T18:50:07+01:00"
+  },
+  "data_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+  "data_n_files": 255,
+  "data_image_sizes": {
+    "979x546": 251
+  },
+  "preflight_errors": [],
+  "preflight_ok": true,
+  "stages": {
+    "train": {
+      "start_epoch": 1794767658.8742113,
+      "end_epoch": 1794770242.2886112,
+      "wall_s": 2583.41,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "render": {
+      "start_epoch": 1794770242.3026671,
+      "end_epoch": 1794770336.110784,
+      "wall_s": 93.81,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "metrics": {
+      "start_epoch": 1794770336.1243598,
+      "end_epoch": 1794770375.4171548,
+      "wall_s": 39.29,
+      "exit_code": 0,
+      "tee_exit": 0
+    }
+  },
+  "torch_mem": {
+    "train": {
+      "script": "train.py",
+      "argv": [
+        "train.py",
+        "-s",
+        "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+        "-m",
+        "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default",
+        "--eval"
+      ],
+      "cwd": "/home/ryan/ws/vamr/3dgs/gaussian-splatting",
+      "start_epoch": 1794767658.8932116,
+      "end_epoch": 1794770241.75075,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 5638366720,
+        "max_memory_reserved_bytes": 7537164288,
+        "memory_allocated_at_exit_bytes": 0,
+        "memory_reserved_at_exit_bytes": 5614075904,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 5377.2,
+        "max_memory_reserved_MiB": 7188.0
+      }
+    },
+    "render": {
+      "script": "render.py",
+      "argv": [
+        "render.py",
+        "-m",
+        "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default"
+      ],
+      "cwd": "/home/ryan/ws/vamr/3dgs/gaussian-splatting",
+      "start_epoch": 1794770242.3215148,
+      "end_epoch": 1794770335.5661056,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 3625187840,
+        "max_memory_reserved_bytes": 4039114752,
+        "memory_allocated_at_exit_bytes": 2728735744,
+        "memory_reserved_at_exit_bytes": 4039114752,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 3457.2,
+        "max_memory_reserved_MiB": 3852.0
+      }
+    },
+    "metrics": {
+      "script": "metrics.py",
+      "argv": [
+        "metrics.py",
+        "-m",
+        "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default"
+      ],
+      "cwd": "/home/ryan/ws/vamr/3dgs/gaussian-splatting",
+      "start_epoch": 1794770336.1428006,
+      "end_epoch": 1794770374.752869,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 1266630144,
+        "max_memory_reserved_bytes": 1484783616,
+        "memory_allocated_at_exit_bytes": 0,
+        "memory_reserved_at_exit_bytes": 1484783616,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 1208.0,
+        "max_memory_reserved_MiB": 1416.0
+      }
+    }
+  },
+  "argv": {
+    "train": [
+      "train.py",
+      "-s",
+      "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+      "-m",
+      "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default",
+      "--eval"
+    ],
+    "render": [
+      "render.py",
+      "-m",
+      "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default"
+    ],
+    "metrics": [
+      "metrics.py",
+      "-m",
+      "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default"
+    ]
+  },
+  "expected_iterations": 30000,
+  "cfg_args": "Namespace(data_device='cuda', depths='', eval=True, images='images', model_path='/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default', resolution=-1, sh_degree=3, source_path='/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck', train_test_exp=False, white_background=False)",
+  "cfg_args_parsed": {
+    "data_device": "cuda",
+    "depths": "",
+    "eval": true,
+    "images": "images",
+    "model_path": "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default",
+    "resolution": -1,
+    "sh_degree": 3,
+    "source_path": "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+    "train_test_exp": false,
+    "white_background": false
+  },
+  "split": {
+    "rule": "official readColmapSceneInfo llffhold=8 (sorted names, idx%8==0)",
+    "n_images": 251,
+    "n_test": 32,
+    "n_train": 219,
+    "test_views": [
+      "000001.jpg",
+      "000009.jpg",
+      "000017.jpg",
+      "000025.jpg",
+      "000033.jpg",
+      "000041.jpg",
+      "000049.jpg",
+      "000057.jpg",
+      "000065.jpg",
+      "000073.jpg",
+      "000081.jpg",
+      "000089.jpg",
+      "000097.jpg",
+      "000105.jpg",
+      "000113.jpg",
+      "000121.jpg",
+      "000129.jpg",
+      "000137.jpg",
+      "000145.jpg",
+      "000153.jpg",
+      "000161.jpg",
+      "000169.jpg",
+      "000177.jpg",
+      "000185.jpg",
+      "000193.jpg",
+      "000201.jpg",
+      "000209.jpg",
+      "000217.jpg",
+      "000225.jpg",
+      "000233.jpg",
+      "000241.jpg",
+      "000249.jpg"
+    ]
+  },
+  "train_log": {
+    "last_progress_iter": 30000,
+    "resolution_notice": null,
+    "training_complete": true,
+    "oom_lines": [],
+    "evals": [
+      [
+        7000,
+        "test",
+        0.038496122346259654,
+        23.98128390312195
+      ],
+      [
+        7000,
+        "train",
+        0.03299308940768242,
+        24.98410110473633
+      ],
+      [
+        30000,
+        "test",
+        0.030844520777463913,
+        25.449054658412933
+      ],
+      [
+        30000,
+        "train",
+        0.02279895916581154,
+        27.5733211517334
+      ]
+    ]
+  },
+  "tensorboard_event_files": [
+    "events.out.tfevents.1794767659.forge.168433.0"
+  ],
+  "tensorboard": {
+    "n_loss_points": 30000,
+    "test_iterations": [
+      7000,
+      30000
+    ],
+    "total_points": [
+      [
+        7000,
+        1680282
+      ],
+      [
+        30000,
+        2050685
+      ]
+    ],
+    "eval_scalars": {
+      "test/loss_viewpoint - l1_loss": [
+        [
+          7000,
+          0.038496121764183044
+        ],
+        [
+          30000,
+          0.030844520777463913
+        ]
+      ],
+      "test/loss_viewpoint - psnr": [
+        [
+          7000,
+          23.98128318786621
+        ],
+        [
+          30000,
+          25.449054718017578
+        ]
+      ],
+      "train/loss_viewpoint - l1_loss": [
+        [
+          7000,
+          0.03299308940768242
+        ],
+        [
+          30000,
+          0.02279895916581154
+        ]
+      ],
+      "train/loss_viewpoint - psnr": [
+        [
+          7000,
+          24.984100341796875
+        ],
+        [
+          30000,
+          27.573320388793945
+        ]
+      ]
+    },
+    "iter_time_ms_mean": 52.92199538796743,
+    "iter_time_ms_sum_s": 1587.659861639023
+  },
+  "vram_nvidia_smi": {
+    "n_samples": 5445,
+    "per_stage": {
+      "train": {
+        "n_samples": 5166,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 8005,
+        "peak_epoch": 1794768658.056,
+        "peak_s_after_stage_start": 999.2,
+        "peak_near_iteration": 13200
+      },
+      "render": {
+        "n_samples": 188,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 4917,
+        "peak_epoch": 1794770255.308,
+        "peak_s_after_stage_start": 13.0
+      },
+      "metrics": {
+        "n_samples": 79,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 2943,
+        "peak_epoch": 1794770341.328,
+        "peak_s_after_stage_start": 5.2
+      }
+    },
+    "peak_MiB": 8005,
+    "peak_epoch": 1794768658.056,
+    "first_epoch": 1794767655.889,
+    "last_epoch": 1794770378.339
+  },
+  "gaussians": {
+    "7000": 1680282,
+    "30000": 2050685
+  },
+  "final_iteration": 30000,
+  "metrics": {
+    "method": "ours_30000",
+    "PSNR": 25.439199447631836,
+    "SSIM": 0.8807618021965027,
+    "LPIPS": 0.14328883588314056,
+    "aggregate_vs_per_view_mean_absdiff": {
+      "PSNR": 4.76837158203125e-07,
+      "SSIM": 7.450580596923828e-08,
+      "LPIPS": 7.2177499532699585e-09
+    },
+    "source": "official metrics.py results.json (test split only)",
+    "per_view_name_map": "per_view.json keys 00000.png.. = test_views in sorted order"
+  },
+  "compare_images": [
+    "_wrap/compare_00000_000001_render_vs_gt.png",
+    "_wrap/compare_00016_000129_render_vs_gt.png",
+    "_wrap/compare_00031_000249_render_vs_gt.png"
+  ],
+  "checks": {
+    "cfg_args_match": true,
+    "split_matches_official_cameras_json": true,
+    "split_identical_to_reference": true,
+    "ema_loss_finite": true,
+    "loss_curve_complete": true,
+    "official_evals_present": true,
+    "vram_sampled": true,
+    "torch_peak_recorded": true,
+    "final_ply_valid": true,
+    "test_renders_exact": true,
+    "train_renders_exact": true,
+    "results_json_valid": true,
+    "preflight_clean": true,
+    "pipeline_exit_zero": true,
+    "training_complete": true
+  },
+  "notes": [],
+  "collector_errors": {},
+  "all_checks_pass": true,
+  "failure": null,
+  "derived_points3D_ply_sha256": "3c6194b82d1459541477b5fdd887fe5ccaf5af57426116c77172f72a814093fe",
+  "end_iso": "2026-11-15T20:19:45+0100",
+  "pipeline_exit": 0
+}

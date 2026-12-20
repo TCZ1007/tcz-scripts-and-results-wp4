@@ -1,0 +1,258 @@
+{
+ "cond_dir": "data/fr1_desk/conditions/fr1_pose_rot_7p34deg_k4",
+ "start": "2026-12-16T22:42:36+0100",
+ "host": "forge",
+ "errors": [],
+ "scene": "fr1",
+ "components": [
+  [
+   "pose_rot",
+   7.34
+  ]
+ ],
+ "k": 4,
+ "selftest": false,
+ "hooks": null,
+ "n1_config": {
+  "orientation_method": "none",
+  "center_method": "none",
+  "auto_scale_poses": "False",
+  "scale_factor": "0.7716238155816608",
+  "load_3D_points": "True"
+ },
+ "n1_dataparser_log_tail": "5, 157, 158, 159,                              \n           161, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 175, 177, 178, 179, 181,                              \n           182, 183, 185, 186, 187, 189, 190, 191, 193, 194, 195, 197, 198, 199, 201, 202,                              \n           203, 205, 206, 207, 209, 210, 211, 213, 214, 215, 217, 218, 219, 221, 222, 223,                              \n           225, 226, 227, 229, 230, 231, 233, 234, 235, 237, 238, 239, 241, 242, 243, 245,                              \n           246, 247, 249, 250, 251, 253, 254, 255, 257, 258, 259, 261, 262, 263, 265, 266,                              \n           267, 269, 270, 271, 273, 274, 275, 277, 278, 279, 281, 282, 283, 285, 286]                                   \n[22:42:47]  Dataset is overriding val_indices to [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, nerfstudio_dataparser.py:203\n           88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208,                                \n           216, 224, 232, 240, 248, 256, 264, 272, 280]                                                                 \n            Dataset is overriding test_indices to [4, 12, 20, 28, 36, 44, 52, 60, 68, 76,   nerfstudio_dataparser.py:203\n           84, 92, 100, 108, 116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204,                                \n           212, 220, 228, 236, 244, 252, 260, 268, 276, 284]                                                            \n",
+ "items": {
+  "FILES": true,
+  "ID": true,
+  "P01": true,
+  "P02": true,
+  "P03": true,
+  "P05": true,
+  "PLY": true,
+  "N1": true
+ },
+ "details": {
+  "FILES": [
+   {
+    "n_listed": 4,
+    "n_found": 4,
+    "mismatched": [],
+    "sub_ok": true
+   },
+   {
+    "all_files_read_only": true,
+    "all_dirs_read_only": true,
+    "n_symlinks": 0,
+    "sub_ok": true
+   }
+  ],
+  "ID": [
+   {
+    "selftest_flag_matches_parent": true,
+    "sub_ok": true
+   },
+   {
+    "dir": "fr1_pose_rot_7p34deg_k4",
+    "manifest_name": "fr1_pose_rot_7p34deg_k4",
+    "expected": "fr1_pose_rot_7p34deg_k4",
+    "sub_ok": true
+   },
+   {
+    "npz_kinds": [
+     "pose_rot"
+    ],
+    "sub_ok": true
+   },
+   {
+    "stats_ok": true,
+    "sub_ok": true
+   },
+   {
+    "camera_and_transform_fields_ok": true,
+    "sub_ok": true
+   }
+  ],
+  "P01": [
+   {
+    "split": "val",
+    "list_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "list_equal": true,
+    "sub_ok": true
+   }
+  ],
+  "P02": [
+   {
+    "train_list_equal": true,
+    "n_kept": 215,
+    "sub_ok": true
+   },
+   {
+    "c2w_clean_npz_equals_split": true,
+    "sub_ok": true
+   },
+   {
+    "invariant": "pose_rot: centres unchanged",
+    "sub_ok": true
+   },
+   {
+    "own_rgb_dir": false,
+    "sub_ok": true
+   }
+  ],
+  "P03": [
+   {
+    "poses_regenerated_equal": true,
+    "sub_ok": true
+   },
+   {
+    "z": "pose_rot",
+    "sub_ok": true
+   },
+   {
+    "kept_equal": true,
+    "sub_ok": true
+   },
+   {
+    "ply_rebuilt_twice_from_input_poses_equal": true,
+    "n_points_rebuilt": 300000,
+    "sub_ok": true
+   }
+  ],
+  "P05": [
+   {
+    "kind": "pose_rot",
+    "recomputed": 7.040767673820664,
+    "stored": 7.040767673820664,
+    "sub_ok": true
+   },
+   {
+    "kind": "pose_rot",
+    "definition": 7.040767673820666,
+    "sub_ok": true
+   }
+  ],
+  "PLY": [
+   {
+    "n_header": 300000,
+    "n_manifest": 300000,
+    "sub_ok": true
+   }
+  ],
+  "N1": [
+   {
+    "parsed_config_ok": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "scale": 0.7716238155816608,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "dataparser_transform_minus_T": 0.0,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "max_abs_c2w_diff_vs_clean": 0.0,
+    "bitwise": true,
+    "same_frames": true,
+    "sub_ok": true
+   },
+   {
+    "train_c2w_vs_transforms_times_s": 0.0,
+    "sub_ok": true
+   },
+   {
+    "train_names_equal": true,
+    "sub_ok": true
+   },
+   {
+    "split": "train",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "val",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "split": "test",
+    "intrinsics_ok": true,
+    "fx": 546.7549438476562,
+    "fy": 543.0868530273438,
+    "cx": 320.0844421386719,
+    "cy": 251.85479736328125,
+    "w": 639,
+    "h": 479,
+    "camera_type": 1,
+    "sub_ok": true
+   },
+   {
+    "n_points_dataparser": 300000,
+    "sub_ok": true
+   },
+   {
+    "gsplat_imported": false,
+    "sub_ok": true
+   }
+  ]
+ },
+ "missing_items": [],
+ "ok": true,
+ "wall_s": 11.6,
+ "scripts_sha256": {
+  "s03_70_check_condition.py": "4cdc418173bf2321d313523735a6cf1ac457398051040709f35ade2d9fa71c42",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "141c8a79714f31b6181294409e579876ccdd3f960da0d01be3a1fac2df65c721",
+  "v2_cond.py": "c33e587fe8851e66b3f4313cef33cfaf00076077cac94e8c51c6245b0669a6f4",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2"
+ }
+}

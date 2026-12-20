@@ -1,0 +1,18 @@
+# Smoke test: the baseline on one example of every degradation and on all combined.
+name: smoke_degradations
+results_dir: results/smoke_degradations
+datasets: [configs/datasets/tum_fr3_office_tiny.yaml]
+data_seeds: [0]
+degradations:
+  - {name: clean, ops: []}
+  - {name: jitter_s2, ops: [{type: pose_jitter, severity: 2}]}
+  - {name: drift_s2, ops: [{type: pose_drift, severity: 2}]}
+  - {name: exposure_s2, ops: [{type: exposure, severity: 2}]}
+  - {name: blur_s2, ops: [{type: motion_blur, severity: 2}]}
+  - {name: blurkernel_s2, ops: [{type: motion_blur, severity: 2, mode: kernel}]}
+  - name: jitter_s2+exposure_s2+blur_s2
+    ops: [{type: pose_jitter, severity: 2}, {type: exposure, severity: 2}, {type: motion_blur, severity: 2}]
+methods:
+  - {name: baseline, adapter: splatfacto}
+seeds: [0]
+train: {max_iterations: 300}

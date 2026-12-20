@@ -1,0 +1,34 @@
+=== 2026-12-15 20:01:09 CET s06 reboot check on forge, uptime: up 3 minutes
+--- nvidia-smi
+0, NVIDIA GeForce RTX 4060 Ti, 580.196.07, 122 MiB, 0 %
+tmux: error connecting to /tmp/tmux-1000/default (No such file or directory)
+--- mounts
+/dev/nvme0n1p4 /data  rw,relatime
+/dev/nvme0n1p4  539G  276G  236G  54% /data
+/data/vamr/wp4v2/outputs
+/data/vamr/wp4v2/data
+--- bundles
+wp4v2_bundle_20261214d MANIFEST OK 7a0e2c5a3281f5b9
+wp4v2_bundle_20261214e MANIFEST OK 8a24d2f80a29e613
+wp4_bundle_r1 MANIFEST OK 6ff6dba6fc7991de
+--- lambda.json: e55df99d88f85fda 0.00014105213898773524
+--- candidate.json: f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc
+--- k2 folders vs their scratch build (byte-identical at build time, manifest build keys aside)
+OK   fr1_pose_rot_7p34deg_k2: 5 files, same as scratch build
+OK   fr1_pose_trans_7p46cm_k2: 5 files, same as scratch build
+OK   fr1_exposure_1p27ev_k2: 220 files, same as scratch build
+OK   fr3_pose_rot_4p44deg_k2: 5 files, same as scratch build
+OK   fr3_pose_trans_12p6cm_k2: 5 files, same as scratch build
+OK   fr3_exposure_1p19ev_k2: 191 files, same as scratch build
+--- match caches: matches.npz sha256 vs index.json
+OK   0cd54ed0 ccad2ab1645297b6
+OK   17ea6b40 3c643680f46942cb
+OK   78fa2b86 f8a11cd28239a947
+OK   9bae4992 87fa087e5b7c9b6f
+OK   d480a511 c7dc1da8ceb033e3
+OK   da8dc88d 8520473bd1c9c9b7
+--- finished s06 trainings: formal_log ok rows, val_summary.json parses, checks_pass, slim.ckpt present
+finished runs intact: 68 / 68 (ok rows T121+)
+--- interrupted run
+/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_exposure_1p19ev_k1_HE | slim.ckpt False | train_exit None | last ckpt step-000016000.ckpt | eval_v2 False
+RESULT PASS

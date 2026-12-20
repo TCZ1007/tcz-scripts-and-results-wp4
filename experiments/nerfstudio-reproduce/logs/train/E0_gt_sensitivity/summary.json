@@ -1,0 +1,51 @@
+{
+  "build_ok": true,
+  "checks": {
+    "e0_gt_results_valid": true,
+    "turbo_gt_results_valid": true,
+    "e0_gt_reproduces_published": true
+  },
+  "e0_gt": {
+    "ok": true,
+    "metrics": {
+      "SSIM": 0.8807618021965027,
+      "PSNR": 25.439199447631836,
+      "LPIPS": 0.14328883588314056
+    },
+    "cons": {
+      "PSNR": 4.76837158203125e-07,
+      "SSIM": 7.450580596923828e-08,
+      "LPIPS": 7.2177499532699585e-09
+    }
+  },
+  "turbo_gt": {
+    "ok": true,
+    "metrics": {
+      "SSIM": 0.8842737674713135,
+      "PSNR": 25.46718978881836,
+      "LPIPS": 0.1411793828010559
+    },
+    "cons": {
+      "PSNR": 1.430511474609375e-06,
+      "SSIM": 1.4901161193847656e-08,
+      "LPIPS": 6.51925802230835e-09
+    }
+  },
+  "e0_published": {
+    "SSIM": 0.8807618021965027,
+    "PSNR": 25.439199447631836,
+    "LPIPS": 0.14328883588314056
+  },
+  "e0_recomputed_minus_published": {
+    "PSNR": 0.0,
+    "SSIM": 0.0,
+    "LPIPS": 0.0
+  },
+  "E0_gt_swap_delta_turbo_minus_e0gt": {
+    "PSNR": 0.027990341186523438,
+    "SSIM": 0.003511965274810791,
+    "LPIPS": -0.0021094530820846558
+  },
+  "note": "E0 row of the 2x2 GT-decoder sensitivity table; renders are E0's own (official render.py). Main table GT = e0_gt. N0's row comes from collect_run (unified vs unified_gt_turbo).",
+  "all_checks_pass": true
+}

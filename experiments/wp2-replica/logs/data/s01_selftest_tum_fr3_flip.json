@@ -1,0 +1,88 @@
+{
+ "script": "/mnt/public/users/va/vamr/wp2replica/scripts/s01_data_facts.py",
+ "script_sha256": "8d4316512e263c8aa5fceba2540fb09fc1ddebed584f3afc2e96aea57ff8f9a8",
+ "started": "2026-12-05T07:23:58+0800",
+ "host": "is-ddbfr7aczqedftb7-devmachine-0",
+ "selftest_tum": {
+  "scene": "/mnt/public/users/va/vamr/wp2v2/data/fr3_long_office_household",
+  "known_convention": "opengl (c2w_cv flipped)",
+  "note": "TUM selected frames are ~1/10 of raw, so offsets 1 and 3 here",
+  "result": {
+   "offsets": {
+    "1": {
+     "summary": {
+      "opencv": {
+       "depth_res_median_m (median over pairs)": 0.10120724811410059,
+       "depth_res_within_1cm_frac (median over pairs)": 0.044555887168581984,
+       "photo_mae_dn (median over pairs)": 48.19931442668826,
+       "in_bounds_frac (median over pairs)": 0.9498290538241986
+      },
+      "opengl": {
+       "depth_res_median_m (median over pairs)": 0.010691452300250814,
+       "depth_res_within_1cm_frac (median over pairs)": 0.4812669676729665,
+       "photo_mae_dn (median over pairs)": 11.541380387075794,
+       "in_bounds_frac (median over pairs)": 0.9778103327368204
+      },
+      "identity_photo_mae_dn (median over pairs)": 32.1142626953125,
+      "n_pairs": 20,
+      "wins_depth": {
+       "opencv": 0,
+       "opengl": 20
+      },
+      "wins_photo": {
+       "opencv": 0,
+       "opengl": 20
+      }
+     }
+    },
+    "3": {
+     "summary": {
+      "opencv": {
+       "depth_res_median_m (median over pairs)": 0.3517336815907445,
+       "depth_res_within_1cm_frac (median over pairs)": 0.010622808196107537,
+       "photo_mae_dn (median over pairs)": 65.3546871848502,
+       "in_bounds_frac (median over pairs)": 0.7973985519517223
+      },
+      "opengl": {
+       "depth_res_median_m (median over pairs)": 0.013634283418698073,
+       "depth_res_within_1cm_frac (median over pairs)": 0.3858074545620539,
+       "photo_mae_dn (median over pairs)": 19.631817481160535,
+       "in_bounds_frac (median over pairs)": 0.9147516756925886
+      },
+      "identity_photo_mae_dn (median over pairs)": 49.88930555555555,
+      "n_pairs": 20,
+      "wins_depth": {
+       "opencv": 0,
+       "opengl": 20
+      },
+      "wins_photo": {
+       "opencv": 0,
+       "opengl": 20
+      }
+     }
+    }
+   },
+   "hypotheses": {
+    "opencv": "c2w_cv = traj",
+    "opengl": "c2w_cv = traj @ diag(1,-1,-1,1)"
+   },
+   "verdict": {
+    "winner": "opengl",
+    "wins_depth_all_offsets": {
+     "opencv": 0,
+     "opengl": 40
+    },
+    "wins_photo_winner_all_offsets": 40,
+    "n_pairs_total": 40,
+    "loser_over_winner_depth_residual_ratio_per_offset": {
+     "1": 9.466183383872584,
+     "3": 25.797738743524757
+    },
+    "rule": "one-sided iff winner wins >= 95 % of pairs on depth residual and on photometric MAE, and the loser/winner ratio of the median depth residual is >= 5 at every offset",
+    "one_sided": true
+   }
+  },
+  "PASS": true
+ },
+ "elapsed_s": 3.2
+}

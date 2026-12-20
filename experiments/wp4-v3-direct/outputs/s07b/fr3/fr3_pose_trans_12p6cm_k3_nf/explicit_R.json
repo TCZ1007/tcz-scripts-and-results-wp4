@@ -1,0 +1,121 @@
+{
+ "run_id": "fr3_pose_trans_12p6cm_k3_nf",
+ "branch": "R",
+ "A_index_sha256": "29aa58b24876a8a398adacc0741fc286ca9507db27ae52dd6511461ccf953094",
+ "checks": {
+  "delivery": true,
+  "G_equals_split_json": true,
+  "A_files_verified": true,
+  "estimator_before_scorer": true,
+  "ckpt_sha256_equal_estimator": true,
+  "scene_rot_block_SO3": true
+ },
+ "rule": "V1: PSNR >= 60 dB, p99.9 per-pixel |dRGB| <= 1/255, p99.9 depth rel <= 1e-4 (frozen support mask)",
+ "rot_block_dev_from_SO3": 4.0882400329650403e-11,
+ "views": [
+  {
+   "rgb_max_abs": 0.002832368016242981,
+   "psnr_db": 104.14427170317038,
+   "depth_pixels": 307200,
+   "depth_rel_max": 0.001905272091559305,
+   "rgb_p999_abs": 1.2636184692382812e-05,
+   "depth_rel_p999": 7.226987517840884e-06,
+   "n_pix": 307200,
+   "n_pix_rgb_gt_tol": 0,
+   "n_depth_rel_gt_tol": 13,
+   "pass_frozen_max_rule": false,
+   "pass": true,
+   "index": 0,
+   "view": "rgb/1341847982.194674.png"
+  },
+  {
+   "rgb_max_abs": 0.024245858192443848,
+   "psnr_db": 80.0161612791639,
+   "depth_pixels": 307200,
+   "depth_rel_max": 0.0035553178288906854,
+   "rgb_p999_abs": 1.1348754167556097e-05,
+   "depth_rel_p999": 2.6179054222051736e-05,
+   "n_pix": 307200,
+   "n_pix_rgb_gt_tol": 24,
+   "n_depth_rel_gt_tol": 24,
+   "pass_frozen_max_rule": false,
+   "pass": true,
+   "index": 8,
+   "view": "rgb/1341848004.657882.png"
+  },
+  {
+   "rgb_max_abs": 0.004436060786247253,
+   "psnr_db": 93.44807731557691,
+   "depth_pixels": 307200,
+   "depth_rel_max": 0.0006616498370369305,
+   "rgb_p999_abs": 2.2268414497372824e-05,
+   "depth_rel_p999": 8.925641395907033e-06,
+   "n_pix": 307200,
+   "n_pix_rgb_gt_tol": 4,
+   "n_depth_rel_gt_tol": 12,
+   "pass_frozen_max_rule": false,
+   "pass": true,
+   "index": 15,
+   "view": "rgb/1341848024.022671.png"
+  },
+  {
+   "rgb_max_abs": 0.030128002166748047,
+   "psnr_db": 76.67262433381981,
+   "depth_pixels": 307200,
+   "depth_rel_max": 0.010631918309783231,
+   "rgb_p999_abs": 9.5367431640625e-06,
+   "depth_rel_p999": 4.9071275558332705e-06,
+   "n_pix": 307200,
+   "n_pix_rgb_gt_tol": 55,
+   "n_depth_rel_gt_tol": 12,
+   "pass_frozen_max_rule": false,
+   "pass": true,
+   "index": 22,
+   "view": "rgb/1341848043.869697.png"
+  },
+  {
+   "rgb_max_abs": 0.002591550350189209,
+   "psnr_db": 99.53292400674655,
+   "depth_pixels": 307200,
+   "depth_rel_max": 0.0015984012210281194,
+   "rgb_p999_abs": 1.0097056627272893e-05,
+   "depth_rel_p999": 1.9863745032791675e-05,
+   "n_pix": 307200,
+   "n_pix_rgb_gt_tol": 0,
+   "n_depth_rel_gt_tol": 11,
+   "pass_frozen_max_rule": false,
+   "pass": true,
+   "index": 30,
+   "view": "rgb/1341848066.218688.png"
+  }
+ ],
+ "n_pass": 5,
+ "n_pass_frozen_max_rule": 0,
+ "restore_exact": true,
+ "scene_transform": {
+  "R": [
+   [
+    0.9999914778319909,
+    0.0023369962646480973,
+    -0.003403338338948454
+   ],
+   [
+    -0.002349077808961805,
+    0.9999909387388973,
+    -0.003550249786549994
+   ],
+   [
+    0.003395010579921474,
+    0.003558214237293151,
+    0.9999879064341746
+   ]
+  ],
+  "t": [
+   -0.0029174052527489724,
+   -0.002595614522868106,
+   -0.008810456506076147
+  ]
+ },
+ "wall_s": 9.32,
+ "pass": true
+}

@@ -1,0 +1,72 @@
+=== 2026-12-15 08:50:44 CET s05 post-checks (bundle wp4v2_bundle_20261214d, MANIFEST 7a0e2c5a3281f5b950288e83a2a5157ab59e7eaa699da850542c1a616abc3729)
+--- 1. record check (plan §6) -> outputs/checks/s05_records.json
+T027 fr1_drift_scale_1p62pct_k0_H   OK 
+T028 fr1_drift_yaw_0p165degpm_k0_H  OK 
+T029 fr1_clean_k0_L                 OK 
+T030 fr1_pose_rot_7p34deg_k0_L      OK 
+T031 fr1_pose_trans_7p46cm_k0_L     OK 
+T032 fr1_drift_scale_1p62pct_k0_L   OK 
+T033 fr1_drift_yaw_0p165degpm_k0_L  OK 
+T034 fr1_clean_k0_S                 OK 
+T035 fr1_drift_scale_1p62pct_k0_S   OK 
+T036 fr1_drift_yaw_0p165degpm_k0_S  OK 
+T037 fr1_clean_k0_D                 OK 
+T038 fr1_pose_rot_7p34deg_k0_D      OK 
+T039 fr1_pose_trans_7p46cm_k0_D     OK 
+T040 fr1_drift_scale_1p62pct_k0_D   OK 
+T041 fr1_drift_yaw_0p165degpm_k0_D  OK 
+T042 fr1_clean_k0_HE                OK 
+T043 fr1_drift_scale_1p62pct_k0_HE  OK 
+T044 fr1_drift_yaw_0p165degpm_k0_HE OK 
+T045 fr1_clean_k0_LE                OK 
+T046 fr1_pose_rot_7p34deg_k0_LE     OK 
+T047 fr1_pose_trans_7p46cm_k0_LE    OK 
+T048 fr1_drift_scale_1p62pct_k0_LE  OK 
+T049 fr1_drift_yaw_0p165degpm_k0_LE OK 
+T050 fr1_clean_k0_SE                OK 
+T051 fr1_drift_scale_1p62pct_k0_SE  OK 
+T052 fr1_drift_yaw_0p165degpm_k0_SE OK 
+T053 fr1_clean_k0_DE                OK 
+T054 fr1_pose_rot_7p34deg_k0_DE     OK 
+T055 fr1_pose_trans_7p46cm_k0_DE    OK 
+T056 fr1_drift_scale_1p62pct_k0_DE  OK 
+T057 fr1_drift_yaw_0p165degpm_k0_DE OK 
+T058 fr1_pose_rot_7p34deg_k0_DOFrot OK 
+T059 fr1_pose_rot_7p34deg_k0_DOFtrans OK 
+T060 fr1_pose_trans_7p46cm_k0_DOFrot OK 
+T061 fr1_pose_trans_7p46cm_k0_DOFtrans OK 
+ALL_OK
+--- 2. formal_log s05: rows, ok, distinct ids, ids with > 1 attempt
+rows 90 ok 90 distinct 90 multi 0
+--- 3. selection rerun (same script, same inputs) vs candidate.json
+decision: candidate HE
+decision: candidate HE
+f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc  /home/ryan/ws/vamr/wp4v2/outputs/candidate.json
+f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc  /home/ryan/ws/vamr/wp4v2/outputs/checks/s05_candidate_rerun1.json
+f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc  /home/ryan/ws/vamr/wp4v2/outputs/checks/s05_candidate_rerun2.json
+RERUN1 IDENTICAL
+RERUN2 IDENTICAL
+--- 4. E1 checks rerun vs e1_checks.json
+E1 checks: 56 models, 12 negative controls: PASS
+exit 0
+E1 RERUN IDENTICAL
+--- 5. OOM text in any train.log / score log of s05
+(end OOM list)
+--- 6. K2/K3 input files (T002-T005) vs checks/k23_inputs.json
+k23 inputs: 12 files, 0 changed []
+--- 7. read-only check: files newer than logs/env/s02_marker in round-1/WP2/va/env
+/home/ryan/ws/vamr/wp4: 0
+/data/vamr/wp4: 0
+/home/ryan/ws/vamr/wp2v2: 0
+/data/vamr/wp2v2: 0
+/data/vamr-va: 0
+/home/ryan/miniforge3/envs/nerfstudio_wp2: 0
+--- 8. s06 not started: s06 rows in formal_log, k2 condition folders, verdict.json
+s06 rows: 0
+k2 folders: 0
+verdict.json: no; sealed/test reads by s05: none scheduled (no test row run: 0)
+--- 9. GPU
+0, 91 MiB, 0 %
+(end compute apps)
+/dev/nvme1n1p4  539G  255G  257G  50% /data
+45G	/home/ryan/ws/vamr/wp4v2/outputs

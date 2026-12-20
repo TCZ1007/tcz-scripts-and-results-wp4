@@ -1,0 +1,94 @@
+usage: /home/ryan/miniforge3/envs/nerfstudio_wp1/bin/ns-train [-h] {depth-nerfacto,dnerf,generfacto,instant-ngp,instant-ngp-bounded,mipnerf,nerfacto,nerfacto-big,nerfacto-huge,neus,neus-facto,phototourism,semantic-nerfw,splatfacto,splatfacto-big,tensorf,vanilla-nerf,BioNeRF,igs2gs,in2n,in2n-small,in2n-tiny,kplanes,kplanes-dynamic,lerf,lerf-big,lerf-lite,nerfgs,nerfplayer-nerfacto,nerfplayer-ngp,nerfsh,pynerf,pynerf-occupancy-grid,pynerf-synthetic,seathru-nerf,seathru-nerf-lite,signerf,signerf_nerfacto,splatfacto-w,tetra-nerf,tetra-nerf-original,volinga,zipnerf}
+
+Train a radiance field with nerfstudio. For real captures, we recommend using the nerfacto model.
+
+Nerfstudio allows for customizing your training and eval configs from the CLI in a powerful way, but there are some things to understand.
+
+The most demonstrative and helpful example of the CLI structure is the difference in output between the following commands:
+
+
+    ns-train -h
+    ns-train nerfacto -h nerfstudio-data
+    ns-train nerfacto nerfstudio-data -h
+
+In each of these examples, the -h applies to the previous subcommand (ns-train, nerfacto, and nerfstudio-data).
+
+In the first example, we get the help menu for the ns-train script. In the second example, we get the help menu for the nerfacto model. In the third example, we get the help menu for the nerfstudio-data dataparser.
+
+With our scripts, your arguments will apply to the preceding subcommand in your command, and thus where you put your arguments matters! Any optional arguments you discover from running
+
+
+    ns-train nerfacto -h nerfstudio-data
+
+need to come directly after the nerfacto subcommand, since these optional arguments only belong to the nerfacto subcommand:
+
+
+    ns-train nerfacto {nerfacto optional args} nerfstudio-data
+
+╭─ options ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ -h, --help      show this help message and exit                                                                                                                 │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ subcommands ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ (required)                                                                                                                                                      │
+│   • depth-nerfacto                                                                                                                                              │
+│                 Nerfacto with depth supervision.                                                                                                                │
+│   • dnerf       Dynamic-NeRF model. (slow)                                                                                                                      │
+│   • generfacto  Generative Text to NeRF model                                                                                                                   │
+│   • instant-ngp                                                                                                                                                 │
+│                 Implementation of Instant-NGP. Recommended real-time model for unbounded scenes.                                                                │
+│   • instant-ngp-bounded                                                                                                                                         │
+│                 Implementation of Instant-NGP. Recommended for bounded real and synthetic scenes                                                                │
+│   • mipnerf     High quality model for bounded scenes. (slow)                                                                                                   │
+│   • nerfacto    Recommended real-time model tuned for real captures. This model will be continually updated.                                                    │
+│   • nerfacto-big                                                                                                                                                │
+│   • nerfacto-huge                                                                                                                                               │
+│                 Larger version of Nerfacto with higher quality.                                                                                                 │
+│   • neus        Implementation of NeuS. (slow)                                                                                                                  │
+│   • neus-facto  Implementation of NeuS-Facto. (slow)                                                                                                            │
+│   • phototourism                                                                                                                                                │
+│                 Uses the Phototourism data.                                                                                                                     │
+│   • semantic-nerfw                                                                                                                                              │
+│                 Predicts semantic segmentations and filters out transient objects.                                                                              │
+│   • splatfacto  Gaussian Splatting model                                                                                                                        │
+│   • splatfacto-big                                                                                                                                              │
+│                 Larger version of Splatfacto with higher quality.                                                                                               │
+│   • tensorf     tensorf                                                                                                                                         │
+│   • vanilla-nerf                                                                                                                                                │
+│                 Original NeRF model. (slow)                                                                                                                     │
+│   • BioNeRF     [External, run 'ns-train BioNeRF' to install] BioNeRF. Nerfstudio implementation                                                                │
+│   • igs2gs      [External, run 'ns-train igs2gs' to install] Instruct-GS2GS. Full model, used in paper                                                          │
+│   • in2n        [External, run 'ns-train in2n' to install] Instruct-NeRF2NeRF. Full model, used in paper                                                        │
+│   • in2n-small  [External, run 'ns-train in2n-small' to install] Instruct-NeRF2NeRF. Half precision model                                                       │
+│   • in2n-tiny   [External, run 'ns-train in2n-tiny' to install] Instruct-NeRF2NeRF. Half prevision with no LPIPS                                                │
+│   • kplanes     [External, run 'ns-train kplanes' to install] K-Planes model tuned to static blender scenes                                                     │
+│   • kplanes-dynamic                                                                                                                                             │
+│                 [External, run 'ns-train kplanes-dynamic' to install] K-Planes model tuned to dynamic DNeRF scenes                                              │
+│   • lerf        [External, run 'ns-train lerf' to install] LERF with OpenCLIP ViT-B/16, used in paper                                                           │
+│   • lerf-big    [External, run 'ns-train lerf-big' to install] LERF with OpenCLIP ViT-L/14                                                                      │
+│   • lerf-lite   [External, run 'ns-train lerf-lite' to install] LERF with smaller network and less LERF samples                                                 │
+│   • nerfgs      [External, run 'ns-train nerfgs' to install] NeRFGS, used in paper                                                                              │
+│   • nerfplayer-nerfacto                                                                                                                                         │
+│                 [External, run 'ns-train nerfplayer-nerfacto' to install] NeRFPlayer with nerfacto backbone                                                     │
+│   • nerfplayer-ngp                                                                                                                                              │
+│                 [External, run 'ns-train nerfplayer-ngp' to install] NeRFPlayer with instang-ngp-bounded backbone                                               │
+│   • nerfsh      [External, run 'ns-train nerfsh' to install] NeRF-SH, used in paper                                                                             │
+│   • pynerf      [External, run 'ns-train pynerf' to install] PyNeRF with proposal network. The default parameters are suited for outdoor scenes.                │
+│   • pynerf-occupancy-grid                                                                                                                                       │
+│                 [External, run 'ns-train pynerf-occupancy-grid' to install] PyNeRF with occupancy grid. The default parameters are suited for synthetic scenes. │
+│   • pynerf-synthetic                                                                                                                                            │
+│                 [External, run 'ns-train pynerf-synthetic' to install] PyNeRF with proposal network. The default parameters are suited for synthetic scenes.    │
+│   • seathru-nerf                                                                                                                                                │
+│                 [External, run 'ns-train seathru-nerf' to install] SeaThru-NeRF for underwater scenes.                                                          │
+│   • seathru-nerf-lite                                                                                                                                           │
+│                 [External, run 'ns-train seathru-nerf-lite' to install] SeaThru-NeRF for underwater scenes (smaller networks and batches).                      │
+│   • signerf     [External, run 'ns-train signerf' to install] SIGNeRF method (high quality) used in paper                                                       │
+│   • signerf_nerfacto                                                                                                                                            │
+│                 [External, run 'ns-train signerf_nerfacto' to install] SIGNeRF method combined with Nerfacto (faster training less quality)                     │
+│   • splatfacto-w                                                                                                                                                │
+│                 [External, run 'ns-train splatfacto-w' to install] Splatfacto in the wild                                                                       │
+│   • tetra-nerf  [External, run 'ns-train tetra-nerf' to install] Tetra-NeRF. Different sampler - faster and better                                              │
+│   • tetra-nerf-original                                                                                                                                         │
+│                 [External, run 'ns-train tetra-nerf-original' to install] Tetra-NeRF. Official implementation from the paper                                    │
+│   • volinga     [External, run 'ns-train volinga' to install] Real-time rendering model from Volinga. Directly exportable to NVOL format at https://volinga.ai/ │
+│   • zipnerf     [External, run 'ns-train zipnerf' to install] A pytorch implementation of 'Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields'            │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

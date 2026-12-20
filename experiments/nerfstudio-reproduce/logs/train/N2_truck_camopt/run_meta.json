@@ -1,0 +1,915 @@
+{
+  "run": "N2_truck_camopt",
+  "method": "splatfacto",
+  "host": "forge",
+  "cwd": "/home/ryan/ws/vamr/nerfstudio",
+  "extra_train_args": [
+    "--pipeline.model.camera-optimizer.mode",
+    "SO3xR3"
+  ],
+  "start_epoch": 1795027351.3535316,
+  "start_iso": "2026-11-18T19:42:31+0100",
+  "nvidia_smi_sample_ms": 500,
+  "extra_parsed": {
+    "pipeline.model.camera-optimizer.mode": "SO3xR3"
+  },
+  "profile": [
+    "splatfacto",
+    {
+      "pipeline.model.camera-optimizer.mode": "SO3xR3"
+    }
+  ],
+  "env": {
+    "spec_hash": "37fe5e5f",
+    "conda_prefix": "/home/ryan/miniforge3/envs/nerfstudio",
+    "pip_freeze_sha256": "c4499519e9a01124447787ac61cb756ad67f4379176c5b95f905f8eea6153c6e",
+    "conda_explicit_sha256": "8ae171cde390cc8b84e1e3606ef572c2bdce65e3452b8a65d3a0918d96a47e07",
+    "pip_matches_lock": true,
+    "conda_matches_lock": true
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "uuid": "GPU-cd1ab901-326b-5862-38b4-2dcc87746dc1",
+    "total_MiB": 16380,
+    "idle_used_MiB": 91,
+    "driver": "580.178.04",
+    "n_gpus": 1,
+    "compute_apps": ""
+  },
+  "data_manifest": {
+    "source_url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip",
+    "zip_sha256": "816e62f22a161abbfe841d2a6b10cdf036e297c9fa289b3bfeee9c6ec526d7e1",
+    "zip_bytes": 682628995,
+    "truck_path": "/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck",
+    "truck_n_images": 251,
+    "truck_files_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "date": "2026-11-15T18:50:07+01:00"
+  },
+  "snapshot_pre": {
+    "epoch": 1795027352.335516,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status_tracked": ""
+    },
+    "data_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "data_n_files": 255,
+    "images_stat": {
+      "n_files": 251,
+      "stat_sha256": "de6ec8e39893cca9432152843fec5fe8af5b50b79fda0fc39c8e01c0f47e8bc9"
+    },
+    "sparse_stat": {
+      "n_files": 5,
+      "stat_sha256": "8b54138fb86cfe14dfcfa38b5ac35ca17152b2a69dd48fe3e704f1043a49102e"
+    },
+    "truck_ns": {
+      "entries": {
+        "images": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "images_2": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "sparse": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/sparse"
+      },
+      "ok": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    }
+  },
+  "data_image_sizes": {
+    "979x546": 251
+  },
+  "preflight_errors": [],
+  "preflight_ok": true,
+  "snapshot_post": {
+    "epoch": 1795028434.848852,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status_tracked": ""
+    },
+    "data_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "data_n_files": 255,
+    "images_stat": {
+      "n_files": 251,
+      "stat_sha256": "de6ec8e39893cca9432152843fec5fe8af5b50b79fda0fc39c8e01c0f47e8bc9"
+    },
+    "sparse_stat": {
+      "n_files": 5,
+      "stat_sha256": "8b54138fb86cfe14dfcfa38b5ac35ca17152b2a69dd48fe3e704f1043a49102e"
+    },
+    "truck_ns": {
+      "entries": {
+        "images": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "images_2": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "sparse": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/sparse"
+      },
+      "ok": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    }
+  },
+  "stages": {
+    "train": {
+      "start_epoch": 1795027355.4793317,
+      "end_epoch": 1795028315.8048122,
+      "wall_s": 960.33,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "ns_eval": {
+      "start_epoch": 1795028315.8233824,
+      "end_epoch": 1795028328.6445453,
+      "wall_s": 12.82,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "render": {
+      "start_epoch": 1795028328.6634169,
+      "end_epoch": 1795028352.1561015,
+      "wall_s": 23.49,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "metrics": {
+      "start_epoch": 1795028352.1746657,
+      "end_epoch": 1795028392.5531893,
+      "wall_s": 40.38,
+      "exit_code": 0,
+      "tee_exit": 0
+    },
+    "metrics_gt_turbo": {
+      "start_epoch": 1795028392.571547,
+      "end_epoch": 1795028431.2852674,
+      "wall_s": 38.71,
+      "exit_code": 0,
+      "tee_exit": 0
+    }
+  },
+  "torch_mem": {
+    "train": {
+      "entry": "ns-train",
+      "module": "nerfstudio.scripts.train",
+      "argv": [
+        "ns-train",
+        "splatfacto",
+        "--vis",
+        "tensorboard",
+        "--output-dir",
+        "outputs",
+        "--experiment-name",
+        "N2_truck_camopt",
+        "--timestamp",
+        "run",
+        "--pipeline.model.camera-optimizer.mode",
+        "SO3xR3",
+        "colmap",
+        "--data",
+        "data/truck_ns",
+        "--colmap-path",
+        "sparse/0",
+        "--downscale-factor",
+        "2",
+        "--downscale-rounding-mode",
+        "ceil"
+      ],
+      "cwd": "/home/ryan/ws/vamr/nerfstudio",
+      "start_epoch": 1795027355.5141606,
+      "end_epoch": 1795028315.152158,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 2306280960,
+        "max_memory_reserved_bytes": 2348810240,
+        "memory_allocated_at_exit_bytes": 303723520,
+        "memory_reserved_at_exit_bytes": 1753219072,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 2199.4,
+        "max_memory_reserved_MiB": 2240.0
+      }
+    },
+    "ns_eval": {
+      "entry": "ns-eval",
+      "module": "nerfstudio.scripts.eval",
+      "argv": [
+        "ns-eval",
+        "--load-config",
+        "outputs/N2_truck_camopt/splatfacto/run/config.yml",
+        "--output-path",
+        "logs/train/N2_truck_camopt/ns_eval.json"
+      ],
+      "cwd": "/home/ryan/ws/vamr/nerfstudio",
+      "start_epoch": 1795028315.8581805,
+      "end_epoch": 1795028328.0437882,
+      "status": "ok",
+      "exit_code": 0,
+      "exception": null,
+      "torch": {
+        "device": "NVIDIA GeForce RTX 4060 Ti",
+        "max_memory_allocated_bytes": 498466816,
+        "max_memory_reserved_bytes": 526385152,
+        "memory_allocated_at_exit_bytes": 18412032,
+        "memory_reserved_at_exit_bytes": 526385152,
+        "num_alloc_retries": 0,
+        "num_ooms": 0,
+        "max_memory_allocated_MiB": 475.4,
+        "max_memory_reserved_MiB": 502.0
+      }
+    }
+  },
+  "expected_iterations": 30000,
+  "snapshot_post_errors": [],
+  "snapshot_pre_post_diff": [],
+  "nerfstudio_run_dir": "outputs/N2_truck_camopt/splatfacto/run",
+  "config_key_fields": {
+    "method_name": "splatfacto",
+    "experiment_name": "N2_truck_camopt",
+    "timestamp": "run",
+    "output_dir": "outputs",
+    "vis": "tensorboard",
+    "seed": 42,
+    "max_num_iterations": 30000,
+    "mixed_precision": false,
+    "steps_per_eval_all_images": 1000,
+    "steps_per_eval_image": 100,
+    "steps_per_save": 2000,
+    "save_only_latest_checkpoint": true,
+    "dataparser": "ColmapDataParserConfig",
+    "data": "data/truck_ns",
+    "datamanager_data": null,
+    "colmap_path": "sparse/0",
+    "images_path": "images",
+    "downscale_factor": 2,
+    "downscale_rounding_mode": "ceil",
+    "eval_mode": "interval",
+    "eval_interval": 8,
+    "load_3D_points": true,
+    "auto_scale_poses": true,
+    "orientation_method": "up",
+    "center_method": "poses",
+    "cache_images": "gpu",
+    "cache_images_type": "uint8",
+    "camera_optimizer_mode": "SO3xR3",
+    "background_color": "random",
+    "cull_alpha_thresh": 0.1,
+    "densify_grad_thresh": 0.0008,
+    "num_downscales": 2,
+    "resolution_schedule": 3000,
+    "sh_degree": 3,
+    "use_bilateral_grid": false,
+    "steps_per_log": 10,
+    "max_buffer_size": 20
+  },
+  "config_mismatches": {},
+  "checkpoints": [
+    "splatfacto/run/nerfstudio_models/step-000029999.ckpt"
+  ],
+  "checkpoint": {
+    "path": "outputs/N2_truck_camopt/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "step": 29999,
+    "means_key": [
+      "_model.gauss_params.means"
+    ],
+    "n_gaussians": 567224,
+    "bytes": 411513250
+  },
+  "camera_pose_adjustment": {
+    "available": true,
+    "key": "_model.camera_optimizer.pose_adjustment",
+    "n_cameras": 219,
+    "rotation_deg": {
+      "min": 0.0,
+      "mean": 0.025703659281134605,
+      "median": 0.02797645516693592,
+      "max": 0.1219465583562851
+    },
+    "translation_ns_units": {
+      "min": 4.67998834210448e-05,
+      "mean": 0.00038744916673749685,
+      "median": 0.0003663513343781233,
+      "max": 0.0011393188033252954
+    },
+    "dataparser_scale": 0.19107379241596803,
+    "translation_colmap_units": {
+      "min": 0.0002449309395160526,
+      "mean": 0.0020277465227991343,
+      "median": 0.001917329034768045,
+      "max": 0.005962716415524483
+    }
+  },
+  "final_checkpoint_valid": true,
+  "tensorboard_event_files": [
+    {
+      "path": "outputs/N2_truck_camopt/splatfacto/run/events.out.tfevents.1795027363.forge.28569.0",
+      "bytes": 479867232
+    }
+  ],
+  "tensorboard_scalar_tags": [
+    "ETA (time)",
+    "Eval Images Metrics Dict (all images)/fps",
+    "Eval Images Metrics Dict (all images)/lpips",
+    "Eval Images Metrics Dict (all images)/num_rays_per_sec",
+    "Eval Images Metrics Dict (all images)/psnr",
+    "Eval Images Metrics Dict (all images)/ssim",
+    "Eval Images Metrics/lpips",
+    "Eval Images Metrics/num_rays",
+    "Eval Images Metrics/psnr",
+    "Eval Images Metrics/ssim",
+    "GPU Memory (MB)",
+    "Test Rays / Sec",
+    "Train Iter (time)",
+    "Train Loss",
+    "Train Loss Dict/camera_opt_regularizer",
+    "Train Loss Dict/main_loss",
+    "Train Loss Dict/scale_reg",
+    "Train Metrics Dict/camera_opt_rotation_max",
+    "Train Metrics Dict/camera_opt_rotation_mean",
+    "Train Metrics Dict/camera_opt_translation_max",
+    "Train Metrics Dict/camera_opt_translation_mean",
+    "Train Metrics Dict/gaussian_count",
+    "Train Metrics Dict/psnr",
+    "Train Rays / Sec",
+    "Train Total (time)",
+    "learning_rate/camera_opt",
+    "learning_rate/means"
+  ],
+  "tb_field_checks": {
+    "loss": true,
+    "gaussian_count": true,
+    "iter_time": true,
+    "eval_all": true,
+    "train_total_time": true,
+    "n_eval_all_expected": 29
+  },
+  "tensorboard": {
+    "n_loss_points": 3000,
+    "eval_image_steps_ok": true,
+    "iter_time_running_mean_sum_s": 820.0403104517609,
+    "iter_time_recovered_sum_s": 806.8152990192175,
+    "iter_time_recovered_min_s": 0.00835740938782692,
+    "iter_time_note": "TB 'Train Iter (time)' is a running mean over max_buffer_size=20 steps; recovered_sum inverts it (writer.put_time). Wall-clock of train_iteration() incl. callbacks, no CUDA sync.",
+    "train_total_time_s": 950.9097900390625,
+    "train_total_time_note": "'Train Total (time)' = whole training loop incl. in-loop evals/saves (logged at step=max_iter)",
+    "eval_all_images": [
+      [
+        1000,
+        {
+          "psnr": 18.76900863647461,
+          "ssim": 0.5917141437530518,
+          "lpips": 0.48016852140426636,
+          "fps": 129.82424926757812,
+          "num_rays_per_sec": 69395480.0
+        }
+      ],
+      [
+        2000,
+        {
+          "psnr": 19.138317108154297,
+          "ssim": 0.6172419786453247,
+          "lpips": 0.41696953773498535,
+          "fps": 120.72138977050781,
+          "num_rays_per_sec": 64529688.0
+        }
+      ],
+      [
+        3000,
+        {
+          "psnr": 16.703567504882812,
+          "ssim": 0.5349536538124084,
+          "lpips": 0.5279474258422852,
+          "fps": 113.40367889404297,
+          "num_rays_per_sec": 60618120.0
+        }
+      ],
+      [
+        4000,
+        {
+          "psnr": 21.533950805664062,
+          "ssim": 0.7251304984092712,
+          "lpips": 0.3075580894947052,
+          "fps": 111.36408996582031,
+          "num_rays_per_sec": 59527884.0
+        }
+      ],
+      [
+        5000,
+        {
+          "psnr": 21.881298065185547,
+          "ssim": 0.7472944855690002,
+          "lpips": 0.26847410202026367,
+          "fps": 110.48637390136719,
+          "num_rays_per_sec": 59058720.0
+        }
+      ],
+      [
+        6000,
+        {
+          "psnr": 17.920623779296875,
+          "ssim": 0.6154884696006775,
+          "lpips": 0.4106287956237793,
+          "fps": 104.20991516113281,
+          "num_rays_per_sec": 55703740.0
+        }
+      ],
+      [
+        7000,
+        {
+          "psnr": 23.043628692626953,
+          "ssim": 0.7977029085159302,
+          "lpips": 0.21643586456775665,
+          "fps": 104.07848358154297,
+          "num_rays_per_sec": 55633484.0
+        }
+      ],
+      [
+        8000,
+        {
+          "psnr": 23.42765998840332,
+          "ssim": 0.8163063526153564,
+          "lpips": 0.19143183529376984,
+          "fps": 100.93450927734375,
+          "num_rays_per_sec": 53952924.0
+        }
+      ],
+      [
+        9000,
+        {
+          "psnr": 19.0745792388916,
+          "ssim": 0.6859418749809265,
+          "lpips": 0.31573131680488586,
+          "fps": 92.86480712890625,
+          "num_rays_per_sec": 49639400.0
+        }
+      ],
+      [
+        10000,
+        {
+          "psnr": 23.708036422729492,
+          "ssim": 0.8313760161399841,
+          "lpips": 0.16128143668174744,
+          "fps": 98.11502838134766,
+          "num_rays_per_sec": 52445816.0
+        }
+      ],
+      [
+        11000,
+        {
+          "psnr": 23.890901565551758,
+          "ssim": 0.836079478263855,
+          "lpips": 0.15175171196460724,
+          "fps": 96.91477966308594,
+          "num_rays_per_sec": 51804244.0
+        }
+      ],
+      [
+        12000,
+        {
+          "psnr": 19.18669319152832,
+          "ssim": 0.7033704519271851,
+          "lpips": 0.27972549200057983,
+          "fps": 90.635986328125,
+          "num_rays_per_sec": 48448016.0
+        }
+      ],
+      [
+        13000,
+        {
+          "psnr": 24.02944564819336,
+          "ssim": 0.8427225351333618,
+          "lpips": 0.1384294480085373,
+          "fps": 95.90264892578125,
+          "num_rays_per_sec": 51263220.0
+        }
+      ],
+      [
+        14000,
+        {
+          "psnr": 24.184284210205078,
+          "ssim": 0.8468472361564636,
+          "lpips": 0.1326097846031189,
+          "fps": 95.84748077392578,
+          "num_rays_per_sec": 51233740.0
+        }
+      ],
+      [
+        15000,
+        {
+          "psnr": 24.351543426513672,
+          "ssim": 0.8501046895980835,
+          "lpips": 0.12582337856292725,
+          "fps": 94.99687957763672,
+          "num_rays_per_sec": 50779060.0
+        }
+      ],
+      [
+        16000,
+        {
+          "psnr": 24.41585922241211,
+          "ssim": 0.8520166277885437,
+          "lpips": 0.12335668504238129,
+          "fps": 93.79701232910156,
+          "num_rays_per_sec": 50137688.0
+        }
+      ],
+      [
+        17000,
+        {
+          "psnr": 24.56160545349121,
+          "ssim": 0.8553617596626282,
+          "lpips": 0.12054570764303207,
+          "fps": 93.69629669189453,
+          "num_rays_per_sec": 50083864.0
+        }
+      ],
+      [
+        18000,
+        {
+          "psnr": 24.54047966003418,
+          "ssim": 0.854036808013916,
+          "lpips": 0.11941015720367432,
+          "fps": 92.67935180664062,
+          "num_rays_per_sec": 49540264.0
+        }
+      ],
+      [
+        19000,
+        {
+          "psnr": 24.61786460876465,
+          "ssim": 0.8552267551422119,
+          "lpips": 0.11752058565616608,
+          "fps": 92.59107971191406,
+          "num_rays_per_sec": 49493080.0
+        }
+      ],
+      [
+        20000,
+        {
+          "psnr": 24.657726287841797,
+          "ssim": 0.8563146591186523,
+          "lpips": 0.11610817909240723,
+          "fps": 92.02494049072266,
+          "num_rays_per_sec": 49190460.0
+        }
+      ],
+      [
+        21000,
+        {
+          "psnr": 24.675796508789062,
+          "ssim": 0.8562560081481934,
+          "lpips": 0.11519815027713776,
+          "fps": 91.04085540771484,
+          "num_rays_per_sec": 48664432.0
+        }
+      ],
+      [
+        22000,
+        {
+          "psnr": 24.65815544128418,
+          "ssim": 0.8560575246810913,
+          "lpips": 0.11504808813333511,
+          "fps": 90.53005981445312,
+          "num_rays_per_sec": 48391392.0
+        }
+      ],
+      [
+        23000,
+        {
+          "psnr": 24.725584030151367,
+          "ssim": 0.8571604490280151,
+          "lpips": 0.1131988987326622,
+          "fps": 90.17349243164062,
+          "num_rays_per_sec": 48200796.0
+        }
+      ],
+      [
+        24000,
+        {
+          "psnr": 24.75428581237793,
+          "ssim": 0.8573156595230103,
+          "lpips": 0.11267094314098358,
+          "fps": 89.63142395019531,
+          "num_rays_per_sec": 47911044.0
+        }
+      ],
+      [
+        25000,
+        {
+          "psnr": 24.775768280029297,
+          "ssim": 0.8574135303497314,
+          "lpips": 0.1122591644525528,
+          "fps": 89.4991455078125,
+          "num_rays_per_sec": 47840336.0
+        }
+      ],
+      [
+        26000,
+        {
+          "psnr": 24.7706241607666,
+          "ssim": 0.8573545813560486,
+          "lpips": 0.1117081269621849,
+          "fps": 88.98707580566406,
+          "num_rays_per_sec": 47566612.0
+        }
+      ],
+      [
+        27000,
+        {
+          "psnr": 24.777183532714844,
+          "ssim": 0.85757976770401,
+          "lpips": 0.11106084287166595,
+          "fps": 90.47842407226562,
+          "num_rays_per_sec": 48363792.0
+        }
+      ],
+      [
+        28000,
+        {
+          "psnr": 24.832862854003906,
+          "ssim": 0.8580976128578186,
+          "lpips": 0.11032961308956146,
+          "fps": 88.37239074707031,
+          "num_rays_per_sec": 47238044.0
+        }
+      ],
+      [
+        29000,
+        {
+          "psnr": 24.817325592041016,
+          "ssim": 0.8574000597000122,
+          "lpips": 0.11016722768545151,
+          "fps": 90.2029800415039,
+          "num_rays_per_sec": 48216560.0
+        }
+      ]
+    ],
+    "gpu_memory_MB_last": 2199.44091796875,
+    "last_gaussian_count": [
+      29990,
+      567224
+    ]
+  },
+  "gaussians": {
+    "checkpoint": 567224,
+    "tb_last": [
+      29990,
+      567224
+    ],
+    "note": "TB gaussian_count is logged every steps_per_log steps; last logged step < final step. No refinement happens between them for these runs (refine_every=100, stop_split_at=15000)."
+  },
+  "vram_nvidia_smi": {
+    "n_samples": 2164,
+    "n_unparsed_rows": 0,
+    "per_stage": {
+      "train": {
+        "n_samples": 1921,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.502,
+        "peak_MiB": 2551,
+        "peak_epoch": 1795027370.999,
+        "peak_s_after_stage_start": 15.5,
+        "peak_near_step": 100
+      },
+      "ns_eval": {
+        "n_samples": 25,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 793,
+        "peak_epoch": 1795028328.171,
+        "peak_s_after_stage_start": 12.3
+      },
+      "render": {
+        "n_samples": 47,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 781,
+        "peak_epoch": 1795028341.174,
+        "peak_s_after_stage_start": 12.5
+      },
+      "metrics": {
+        "n_samples": 81,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 2943,
+        "peak_epoch": 1795028357.677,
+        "peak_s_after_stage_start": 5.5
+      },
+      "metrics_gt_turbo": {
+        "n_samples": 78,
+        "bracketed": true,
+        "max_gap_incl_boundaries_s": 0.501,
+        "peak_MiB": 2943,
+        "peak_epoch": 1795028398.188,
+        "peak_s_after_stage_start": 5.6
+      }
+    },
+    "timestamps_monotonic": true,
+    "peak_MiB": 2943,
+    "peak_epoch": 1795028357.677,
+    "first_epoch": 1795027352.494,
+    "last_epoch": 1795028434.2
+  },
+  "ns_eval": {
+    "psnr": 24.83238983154297,
+    "psnr_std": 1.1313350200653076,
+    "ssim": 0.8580096960067749,
+    "ssim_std": 0.02087891288101673,
+    "lpips": 0.11005586385726929,
+    "lpips_std": 0.01720871776342392,
+    "fps": 85.45292663574219,
+    "fps_std": 15.771462440490723,
+    "checkpoint": "outputs/N2_truck_camopt/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "note": "nerfstudio's own metrics (float images, pytorch_msssim SSIM, LPIPS-AlexNet): appendix only, never mixed with unified"
+  },
+  "render_export": {
+    "config": "outputs/N2_truck_camopt/splatfacto/run/config.yml",
+    "out": "outputs/N2_truck_camopt/unified",
+    "start_epoch": 1795028332.048071,
+    "checks": {
+      "eval_state_ok": true,
+      "test_names_equal_split_ref": true,
+      "train_test_partition_ok": true,
+      "all_cameras_979x546": true,
+      "no_distortion": true,
+      "single_intrinsics_set": true,
+      "n_renders_gt_32": true,
+      "png_sizes_979x546": true,
+      "render_bytes_identical_in_both_dirs": true,
+      "main_gt_bytes_equal_e0_gt": true,
+      "turbo_gt_equals_nerfstudio_cache": true
+    },
+    "errors": [],
+    "versions": {
+      "torch": "2.1.2+cu118",
+      "torchvision": "0.16.2+cu118",
+      "PIL": "10.4.0",
+      "numpy": "1.24.4"
+    },
+    "checkpoint": "outputs/N2_truck_camopt/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+    "checkpoint_step": 29999,
+    "method_name": "splatfacto",
+    "model_state_after_load": {
+      "model.step": 30000,
+      "training": false,
+      "sh_degree_used": 3,
+      "eval_background_color": [
+        0.14900000393390656,
+        0.1647000014781952,
+        0.21570000052452087
+      ],
+      "downscale_factor_eval": 1
+    },
+    "test_image_filenames_sample": [
+      "data/truck_ns/images_2/000001.jpg",
+      "data/truck_ns/images_2/000009.jpg"
+    ],
+    "test_names": [
+      "000001.jpg",
+      "000009.jpg",
+      "000017.jpg",
+      "000025.jpg",
+      "000033.jpg",
+      "000041.jpg",
+      "000049.jpg",
+      "000057.jpg",
+      "000065.jpg",
+      "000073.jpg",
+      "000081.jpg",
+      "000089.jpg",
+      "000097.jpg",
+      "000105.jpg",
+      "000113.jpg",
+      "000121.jpg",
+      "000129.jpg",
+      "000137.jpg",
+      "000145.jpg",
+      "000153.jpg",
+      "000161.jpg",
+      "000169.jpg",
+      "000177.jpg",
+      "000185.jpg",
+      "000193.jpg",
+      "000201.jpg",
+      "000209.jpg",
+      "000217.jpg",
+      "000225.jpg",
+      "000233.jpg",
+      "000241.jpg",
+      "000249.jpg"
+    ],
+    "n_train": 219,
+    "n_test": 32,
+    "distinct_intrinsics": [
+      [
+        581.6273803710938,
+        578.1401977539062,
+        489.25,
+        272.75
+      ]
+    ],
+    "method_dir": "ours_29999",
+    "e0_gt_dir": "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default/test/ours_30000/gt",
+    "e0_gt_n_files": 32,
+    "render_wall_s": 14.68,
+    "turbo_vs_e0_gt_summary": {
+      "n_views_differing": 32,
+      "frac_px_diff_mean": 0.6148968750000001,
+      "mean_abs_mean": 0.6648003125,
+      "max_abs_max": 42,
+      "note": "recorded, not a check: libjpeg-turbo (nerfstudio env) vs IJG libjpeg 9 (E0's GT)"
+    },
+    "torch": {
+      "max_memory_allocated_MiB": 469.7,
+      "max_memory_reserved_MiB": 502.0,
+      "note": "peaks reset after eval_setup (rendering loop only)"
+    },
+    "ok": true,
+    "end_epoch": 1795028351.5753074
+  },
+  "render_export_same_checkpoint": true,
+  "test_names_file": "names.txt",
+  "unified": {
+    "method_dir": "ours_29999",
+    "PSNR": 24.784181594848633,
+    "SSIM": 0.8543845415115356,
+    "LPIPS": 0.16428035497665405,
+    "source": "official 3DGS metrics.py (gaussian_splatting env) on outputs/<run>/unified; LPIPS-VGG; GT = byte copy of E0's GT PNGs (IJG libjpeg 9 decode) \u2014 MAIN TABLE",
+    "per_view_name_map": "per_view keys 00000.png.. = names.txt order = SPLIT file order (= E0 order)",
+    "aggregate_vs_per_view_mean_absdiff": {
+      "PSNR": 1.0132789611816406e-06,
+      "SSIM": 7.450580596923828e-09,
+      "LPIPS": 1.3969838619232178e-09
+    }
+  },
+  "unified_gt_turbo": {
+    "PSNR": 24.83067512512207,
+    "SSIM": 0.8589144945144653,
+    "LPIPS": 0.16067473590373993,
+    "source": "same renders, GT = libjpeg-turbo decode (= nerfstudio's training/eval input) \u2014 SENSITIVITY ONLY",
+    "aggregate_vs_per_view_mean_absdiff": {
+      "PSNR": 2.4437904357910156e-06,
+      "SSIM": 5.774199962615967e-08,
+      "LPIPS": 2.3283064365386963e-10
+    }
+  },
+  "gt_swap_delta_turbo_minus_e0gt": {
+    "PSNR": 0.0464935302734375,
+    "SSIM": 0.0045299530029296875,
+    "LPIPS": -0.0036056190729141235
+  },
+  "psnr_unified_turbo_minus_ns_eval_dB": -0.0017147064208984375,
+  "psnr_unified_main_minus_ns_eval_dB": -0.04820823669433594,
+  "downscale_prompt_hits": [],
+  "gsplat_jit": {
+    "compile_message_lines": [],
+    "so_pre": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    },
+    "so_post": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    }
+  },
+  "oom_lines": [],
+  "checks": {
+    "04_data_digest_unchanged": true,
+    "05_git_clean_pre_post": true,
+    "06_config_and_transforms_copied": true,
+    "config_matches_plan": true,
+    "09_tb_fields_readable": true,
+    "07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "08_vram_sampled_timestamps_ok": true,
+    "torch_peak_recorded": true,
+    "10_ns_eval_json_valid": true,
+    "02_cameras_979x546": true,
+    "03_test_names_equal_split_file": true,
+    "11_render_export_ok": true,
+    "12_official_results_json_valid": true,
+    "13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "01_no_downscale_prompt": true,
+    "14_gsplat_jit_cache_hit": true,
+    "training_complete": true,
+    "preflight_clean": true,
+    "pipeline_exit_zero": true
+  },
+  "notes": [],
+  "collector_errors": {},
+  "all_checks_pass": true,
+  "failure": null,
+  "end_iso": "2026-11-18T20:01:33+0100",
+  "pipeline_exit": 0
+}

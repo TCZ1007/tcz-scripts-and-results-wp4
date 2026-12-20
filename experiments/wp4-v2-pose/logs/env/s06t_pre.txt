@@ -1,0 +1,41 @@
+=== 2026-12-15 20:47:37 CET s06t pre-checks on forge, uptime: up 49 minutes
+--- 1. GPU / driver
+0, NVIDIA GeForce RTX 4060 Ti, 580.196.07, 118 MiB, 0 %
+(end compute apps)
+tmux: no server running on /tmp/tmux-1000/default
+--- 2. /data
+/dev/nvme0n1p4 /data  rw,relatime
+/dev/nvme0n1p4  539G  277G  235G  55% /data
+/data/vamr/wp4v2/outputs
+/data/vamr/wp4v2/data
+outputs writable
+--- 3. bundles
+wp4v2_bundle_20261214d MANIFEST OK 7a0e2c5a3281f5b950288e83a2a5157ab59e7eaa699da850542c1a616abc3729
+wp4v2_bundle_20261214e MANIFEST OK 8a24d2f80a29e6138c024f750cf59fe0a7956748e9f72c14dc8d1ef5b358ce6f
+wp4_bundle_r1 MANIFEST OK 6ff6dba6fc7991de9468e22e0e7954f50217504a84cf69a7ada212a00d8eae2d
+REPO=/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214d/Towards_Robuster_3DGS
+--- 4. no earlier test scoring: test rows 0, test dir absent, sealed_v2 dirs 0
+--- 5. decision files
+f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc  /home/ryan/ws/vamr/wp4v2/outputs/candidate.json
+20cd1217ce9d86ce3a98ae0fa93e7ea2b49629e2d67df536a97d55042ddb815d  /home/ryan/ws/vamr/wp4v2/outputs/verdict.json
+e55df99d88f85fdab19b98231a9e950b01777019cee6faf525702269c9ca5136  /home/ryan/ws/vamr/wp4v2/outputs/lambda.json
+079be15e8c52599d8e9e18d952e4eb26ae0f0d226d6f9ec801378a1fc4ecf89e  /home/ryan/ws/vamr/wp4v2/outputs/e1_checks.json
+5d7f342643a63866171b2ba16f817204f91065662f34d3baf112630ac99a8040  /home/ryan/ws/vamr/wp4v2/outputs/checks/k23_inputs.json
+61bc99e077d5c34a270fe037f12c68d59c4da304370e2b987ce25411074e9c0a  /home/ryan/ws/vamr/wp4v2/outputs/plan.tsv
+marker: 2026-12-15 20:47:37.859009217 +0100
+--- 6. snapshot of outputs/ -> outputs/checks/s06t_pre_snapshot.json
+snapshot: 5992 files, 186 links, 16 s
+499cf21deb37b4f9ec280b1a1670d807255ca7dbfdca4bb81a9987cb9f30d7e9  /home/ryan/ws/vamr/wp4v2/outputs/checks/s06t_pre_snapshot.json
+--- 7. dry-run up to test
+tracker: /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214e/formal_v2/EXPERIMENT_TRACKER.md (217 rows)
+segment s03  plan {'prep': 1, 'smoke': 14, 'lambda': 1, 'rescore': 1, 'train': 1}  tracker {'prep': 1, 'smoke': 14, 'lambda': 1, 'rescore': 1, 'train': 1}  MATCH
+segment s04  plan {'train': 8}  tracker {'train': 8}  MATCH
+segment s05  plan {'train': 35, 'rescore': 55}  tracker {'train': 35, 'rescore': 55}  MATCH
+segment s06  plan {'prep': 4, 'train': 96}  tracker {'prep': 4, 'train': 96}  MATCH
+segment test plan {'test': 1}  tracker {'test': 1}  MATCH
+s06 trainings: 72 unconditional + 24 pairing (only if needed) = max 96
+test models (max): 196
+curve runs (snapshots): 12
+COUNTS MATCH THE TRACKER
+dry-run exit 0
+=== 2026-12-15 20:47:53 CET end s06t pre-checks

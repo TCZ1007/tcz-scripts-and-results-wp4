@@ -1,0 +1,27 @@
+# Derived from gaussian-splatting/environment.yml @ 54c035f (official file is NOT modified).
+# Differences vs official (each one verified by a logged failure, see docs/environment.md):
+#   FIX-1  mkl=2024.0       -> official solve now pulls mkl 2025.x, which lacks iJIT_NotifyEvent
+#                              needed by pytorch 1.12.1 (log 02_official_conda_env_create.log)
+#   FIX-2  cuda-nvcc 11.6 + cudart-dev + cccl (NVIDIA conda label, user-level, inside the env)
+#                           -> conda cudatoolkit has no nvcc; host has no CUDA SDK
+#                              (log 04_pip_submodules_after_mkl.log: "CUDA_HOME ... not set")
+#   The official `pip:` section is run as a separate step by scripts/01_setup_env.sh, from the
+#   repo root, with the same arguments conda uses (pip install -U -r ... --exists-action=b).
+name: gaussian_splatting
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - cudatoolkit=11.6
+  - plyfile
+  - python=3.7.13
+  - pip=22.3.1
+  - pytorch=1.12.1
+  - torchaudio=0.12.1
+  - torchvision=0.13.1
+  - tqdm
+  - mkl=2024.0                                          # FIX-1
+  - nvidia/label/cuda-11.6.2::cuda-nvcc=11.6.124        # FIX-2
+  - nvidia/label/cuda-11.6.2::cuda-cudart-dev=11.6.55   # FIX-2
+  - nvidia/label/cuda-11.6.2::cuda-cccl=11.6.55         # FIX-2

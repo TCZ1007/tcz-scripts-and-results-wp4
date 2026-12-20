@@ -1,0 +1,31 @@
+# Smoke test: every switch of the custom method once, a few hundred iterations each.
+name: smoke_switches
+results_dir: results/smoke_switches
+datasets: [configs/datasets/tum_fr3_office_tiny.yaml]
+seeds: [0]
+train: {max_iterations: 300}
+groups:
+  - degradations: [{name: clean, ops: []}]
+    methods:
+      - {name: stock, adapter: splatfacto}
+      - {name: all_off, adapter: robust_splatfacto}
+      - {name: depth_loss, adapter: robust_splatfacto, flags: {depth_loss: 0.2}}
+      - {name: depth_init, adapter: robust_splatfacto, flags: {depth_init: true}}
+  - degradations: [{name: jitter_s3, ops: [{type: pose_jitter, severity: 3}]}]
+    methods:
+      - {name: all_off, adapter: robust_splatfacto}
+      - {name: pose_opt, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_lr: 0.001, pose_lr_warmup_steps: 0}}
+      - {name: pose_opt+precond, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_lr: 0.001, pose_lr_warmup_steps: 0, pose_precond: true}}
+      - {name: pose_opt+prior, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_lr: 0.001, pose_lr_warmup_steps: 0, pose_prior: 1.0}}
+      - {name: pose_opt+depth_init, adapter: robust_splatfacto, flags: {pose_opt: SO3xR3, pose_lr: 0.001, pose_lr_warmup_steps: 0, depth_init: true}}
+  - degradations: [{name: exposure_s3, ops: [{type: exposure, severity: 3}]}]
+    methods:
+      - {name: all_off, adapter: robust_splatfacto}
+      - {name: exp_scalar, adapter: robust_splatfacto, flags: {exposure: scalar}}
+      - {name: exp_scalar+reg, adapter: robust_splatfacto, flags: {exposure: scalar, exposure_reg: 1.0}}
+      - {name: exp_affine, adapter: robust_splatfacto, flags: {exposure: affine}}
+      - {name: exp_bilagrid, adapter: robust_splatfacto, flags: {exposure: bilateral_grid}}
+  - degradations: [{name: blur_s3_half, ops: [{type: motion_blur, severity: 3, fraction: 0.5}]}]
+    methods:
+      - {name: all_off, adapter: robust_splatfacto}
+      - {name: blur_weight, adapter: robust_splatfacto, flags: {blur_weight: 0.8}}

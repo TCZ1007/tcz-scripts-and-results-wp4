@@ -1,0 +1,139 @@
+--- R0 check (v2 H fr1_clean k0 30000 vs v2 re-score of round-1 H), same call as the queue gate
+  "P11_db": 0.017810185750324337,
+  "ATE_cm": -0.001644917831731707,
+  "coverage_pp": 0.0
+ },
+ "tolerance": {
+  "P11_db": 0.2,
+  "ATE_cm": 0.2,
+  "coverage_pp": 1.0
+ },
+ "pass": true
+}
+PASS r0
+--- K3 diagnostic on the attempt-b smokes (same training code; bundle b = c except calib_lambda.py)
+PASS k3
+PASS k2
+--- pairwise d over the six H-config smokes (attempt b and c: v2 H, v2 H rerun, v2 HE lambda0, round-1 H)
+HE0_b    HE0_c    pose_max_abs 3.406e-04  loss_abs 0.000e+00  d 3.406e-04
+HE0_b    H_b      pose_max_abs 9.794e-05  loss_abs 1.192e-06  d 9.794e-05
+HE0_b    H_c      pose_max_abs 2.829e-03  loss_abs 2.891e-06  d 2.829e-03
+HE0_b    Hre_b    pose_max_abs 8.332e-05  loss_abs 1.252e-06  d 8.332e-05
+HE0_b    Hre_c    pose_max_abs 1.141e-03  loss_abs 8.643e-07  d 1.141e-03
+HE0_b    r1H_b    pose_max_abs 7.763e-05  loss_abs 5.960e-07  d 7.763e-05
+HE0_b    r1H_c    pose_max_abs 1.355e-03  loss_abs 3.099e-06  d 1.355e-03
+HE0_c    H_b      pose_max_abs 4.385e-04  loss_abs 1.192e-06  d 4.385e-04
+HE0_c    H_c      pose_max_abs 2.489e-03  loss_abs 2.891e-06  d 2.489e-03
+HE0_c    Hre_b    pose_max_abs 3.257e-04  loss_abs 1.252e-06  d 3.257e-04
+HE0_c    Hre_c    pose_max_abs 8.005e-04  loss_abs 8.643e-07  d 8.005e-04
+HE0_c    r1H_b    pose_max_abs 4.182e-04  loss_abs 5.960e-07  d 4.182e-04
+HE0_c    r1H_c    pose_max_abs 1.015e-03  loss_abs 3.099e-06  d 1.015e-03
+H_b      H_c      pose_max_abs 2.927e-03  loss_abs 1.699e-06  d 2.927e-03
+H_b      Hre_b    pose_max_abs 1.128e-04  loss_abs 5.960e-08  d 1.128e-04
+H_b      Hre_c    pose_max_abs 1.239e-03  loss_abs 2.056e-06  d 1.239e-03
+H_b      r1H_b    pose_max_abs 2.031e-05  loss_abs 1.788e-06  d 2.031e-05
+H_b      r1H_c    pose_max_abs 1.453e-03  loss_abs 1.907e-06  d 1.453e-03
+H_c      Hre_b    pose_max_abs 2.814e-03  loss_abs 1.639e-06  d 2.814e-03
+H_c      Hre_c    pose_max_abs 1.688e-03  loss_abs 3.755e-06  d 1.688e-03
+H_c      r1H_b    pose_max_abs 2.907e-03  loss_abs 3.487e-06  d 2.907e-03
+H_c      r1H_c    pose_max_abs 1.474e-03  loss_abs 2.086e-07  d 1.474e-03
+Hre_b    Hre_c    pose_max_abs 1.126e-03  loss_abs 2.116e-06  d 1.126e-03
+Hre_b    r1H_b    pose_max_abs 9.251e-05  loss_abs 1.848e-06  d 9.251e-05
+Hre_b    r1H_c    pose_max_abs 1.340e-03  loss_abs 1.848e-06  d 1.340e-03
+Hre_c    r1H_b    pose_max_abs 1.219e-03  loss_abs 2.682e-07  d 1.219e-03
+Hre_c    r1H_c    pose_max_abs 2.142e-04  loss_abs 3.964e-06  d 2.142e-04
+r1H_b    r1H_c    pose_max_abs 1.433e-03  loss_abs 3.695e-06  d 1.433e-03
+--- K1 of the 14 smokes
+fr1_pose_rot_7p34deg_k0_DE_smoke                        pass True exit_ok True loss True lr True (worst 2.2e-16) cam True dof None epi {'calls': 200, 'steps_with_term': 197, 'no_partner': 3, 'skipped_pairs': 0, 'skipped_points': 0} exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_DOFrot_smoke                    pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof {'closed_max_abs': 0.0, 'pose_groups': ['camera_opt_rot']} epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_DOFtrans_smoke                  pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof {'closed_max_abs': 0.0, 'pose_groups': ['camera_opt_trans']} epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_D_smoke                         pass True exit_ok True loss True lr True (worst 2.2e-16) cam True dof None epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_fixed_smoke                     pass True exit_ok True loss True lr True (worst 0.0e+00) cam True dof None epi None exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_HE_smoke                        pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi {'calls': 200, 'steps_with_term': 197, 'no_partner': 3, 'skipped_pairs': 0, 'skipped_points': 0} exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0                pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi {'calls': 200, 'steps_with_term': 197, 'no_partner': 3, 'skipped_pairs': 0, 'skipped_points': 0} exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_H_smoke                         pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_H_smoke_rerun                   pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_LE_smoke                        pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi {'calls': 200, 'steps_with_term': 197, 'no_partner': 3, 'skipped_pairs': 0, 'skipped_points': 0} exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_L_smoke                         pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_SE_smoke                        pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi {'calls': 200, 'steps_with_term': 197, 'no_partner': 3, 'skipped_pairs': 0, 'skipped_points': 0} exports 5 snaps 0
+fr1_pose_rot_7p34deg_k0_S_smoke                         pass True exit_ok True loss True lr True (worst 1.7e-16) cam True dof None epi None exports 5 snaps 4
+fr1_pose_rot_7p34deg_k0_DE_smoke
+fr1_pose_rot_7p34deg_k0_DOFrot_smoke
+fr1_pose_rot_7p34deg_k0_DOFtrans_smoke
+fr1_pose_rot_7p34deg_k0_D_smoke
+fr1_pose_rot_7p34deg_k0_fixed_smoke
+fr1_pose_rot_7p34deg_k0_HE_smoke
+fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0
+fr1_pose_rot_7p34deg_k0_H_smoke
+fr1_pose_rot_7p34deg_k0_H_smoke_rerun
+fr1_pose_rot_7p34deg_k0_LE_smoke
+fr1_pose_rot_7p34deg_k0_L_smoke
+fr1_pose_rot_7p34deg_k0_SE_smoke
+fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref
+fr1_pose_rot_7p34deg_k0_S_smoke
+--- lambda
+{'lambda': 0.00014105213898773524, 'median_g_base': 0.7701526949317562, 'median_g_E': 546.0056830465523, 'draws': 32, 'diagnostic_ij': {'median_g_base': 0.770152696350537, 'median_g_E': 768.9751507072278}, 'time': '2026-12-15T00:28:13+0100', 'slim_sha256': '1c1ea4bcc962b365a17925bd5cd71d6043934509c3dd97ce6ae93db6474e3c6a', 'cache_sha256': '87fa087e5b7c9b6f100ac7239c6c4cff3ce973ea9d1bae4766707d72fdc7ee8b'}
+--- RS summary
+{
+ "P00": {
+  "psnr": 18.212516201866997,
+  "ssim": 0.6703473180532455,
+  "lpips": 0.19128994850648773,
+  "mae": 0.06983397697506824,
+  "rmse": 0.1365931568358326,
+  "cov": 1.0
+ },
+ "P01": {
+  "psnr": 19.17660329076979,
+  "ssim": 0.6759939673874114,
+  "lpips": 0.18430307631691298,
+  "mae": 0.06983397697506824,
+  "rmse": 0.1365931568358326,
+  "cov": 1.0
+ },
+ "P10": {
+  "psnr": 21.49165455500285,
+  "ssim": 0.8088465945588218,
+  "lpips": 0.15076146605941984,
+  "mae": 0.06605822928149738,
+  "rmse": 0.12893813974187981,
+  "cov": 1.0
+ },
+ "P11": {
+  "psnr": 23.611283938090008,
+  "ssim": 0.815055819021331,
+  "lpips": 0.14303051742414633,
+  "mae": 0.06605822928149738,
+  "rmse": 0.12893813974187981,
+  "cov": 1.0
+ },
+ "psnr_differences": {
+  "P01-P00": 0.9640870889027914,
+  "P10-P00": 3.279138353135851,
+  "P11-P00": 5.398767736223009,
+  "P10-P01": 2.3150512642330594,
+  "P11-P01": 4.434680647320217,
+  "P11-P10": 2.119629383087158
+ },
+ "interaction": 1.155542294184367,
+ "trajectory": {
+  "ate_cm": 1.1582635841738556,
+  "rot_err_mean_deg": 0.6886873434750763,
+  "rot_err_rms_deg": 0.7845773154756437,
+  "rpe1": {
+   "trans_rms_cm": 0.9832030699816641,
+   "rot_rms_deg": 0.6493247537848251,
+   "n": 214
+  },
+  "rpe10": {
+   "trans_rms_cm": 1.5607805190276138,
+   "rot_rms_deg": 1.0013396558161047,
+   "n": 205
+  },
+  "sim3_scale": 1.0026172406058325,
+  "sim3_ate_cm": 1.1357494142561497
+ },
+ "coverage_P00": 1.0,
+ "checks_pass": true,
+ "checks_failed": []
+}

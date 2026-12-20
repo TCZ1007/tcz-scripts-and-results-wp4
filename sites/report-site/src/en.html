@@ -1,0 +1,555 @@
+<article data-lang="en" data-toc-label="Contents">
+
+<header class="hero">
+  <span class="eyebrow">VAMR project · progress report · 2026-12-18</span>
+  <h1>How much error can a robot's 3D map take, and can a simple fix help?</h1>
+  <p class="lede">We build photo-realistic 3D maps from camera images. Then we spoil the input on purpose to find out when the map breaks. Then we test one lightweight fix. This report covers each experiment: its goal, how we ran it, what came out and what it means. No background needed.</p>
+  <div class="roadmap" role="list">
+    <div role="listitem" class="done"><b>WP1</b>Build a clean reference map<em>Done</em></div>
+    <div role="listitem" class="done"><b>WP2</b>Spoil the input step by step<em>Done</em></div>
+    <div role="listitem" class="here"><b>WP3</b>Understand the failures<em>Started</em></div>
+    <div role="listitem" class="done"><b>WP4</b>Test one simple fix<em>Rounds 1 to 3 done</em></div>
+  </div>
+</header>
+
+<section id="en-short" data-key="short" data-short="The short version">
+<h2>The short version</h2>
+<ol class="findings">
+  <li><b>Knowing where the camera was is critical.</b> In our two real recordings, the map got clearly worse once the camera's direction was off by 0.3 to 0.5 degrees, or its position by about 7 millimetres.</li>
+  <li><b>Not every error hurts equally soon.</b> Motion blur barely mattered in the real recordings. Throwing away half of the photos already did.</li>
+  <li><b>A near-perfect map loses its perfection faster.</b> In computer-generated rooms, where the starting quality is far higher, errors about ten times smaller already cost the same amount of quality.</li>
+  <li><b>A lightweight fix works.</b> Letting the software adjust each photo's camera position and brightness while it builds the map improved the map in all 17 settings we tested. With badly placed cameras it gained up to 8 dB, at almost no extra training time.</li>
+  <li><b>It has limits.</b> Very large direction errors still break the map. Grain and missing photos are only partly helped. For slowly drifting paths, the map gets better while the estimated camera path gets slightly worse.</li>
+  <li><b>Making the camera correction more faithful did not hold up.</b> In WP4 round 2, an extra geometric check looked better in a first test with one scene and one training run, but in the follow-up it reached the required gain in only 2 of 4 cases, so it is not adopted. Round 2 also showed that the fix scores much higher when each held-back photo is placed using its neighbours' corrections than with one shared placement; with the shared placement it is even below the plain map on clean input.</li>
+  <li><b>Correcting the camera path before building helps, if the input is wrong.</b> In WP4 round 3, each held-back photo was drawn straight from its given camera position, without lining the map up with the true path. Correcting the camera path from the photos and depth readings before building beat the fix with all four tested inputs, and beat the plain map whenever the input was wrong; with input that was already right, it did harm. An extra comparison, added afterwards and only reported, showed that much of this gap is a shift of the whole map by a few centimetres, which can be undone without the true path: once the fix's map is shifted back, "correct first" stays clearly better only with a wrong camera direction, and the fix's small lead on clean input was too small to count on the sealed photos.</li>
+</ol>
+</section>
+
+<section id="en-question" data-key="question" data-short="Why we do this">
+<h2>Why we do this</h2>
+<p>A robot moving through a building wants a map that looks like the real place, so that it can be viewed from any angle. A recent technique, <b>3D Gaussian Splatting</b>, does this very well. It takes ordinary photos plus the camera's position for each one, and describes the scene as hundreds of thousands of small, soft, coloured blobs. Drawn together, they look like a photo.</p>
+<p>It is usually tested with carefully prepared data. A real robot is messier: it only roughly knows where it is, its camera changes brightness by itself, and images smear when it moves fast. The project asks two questions: <b>how much of this can the technique take, and can a simple fix help?</b> We answer them in four steps:</p>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>Question it answers</th></tr></thead>
+<tbody>
+<tr><td><b>WP1</b> Reference</td><td>How good is the map when nothing is wrong, and how do we measure "good"?</td></tr>
+<tr><td><b>WP2</b> Spoiling</td><td>Which errors hurt the map, and from what size on?</td></tr>
+<tr><td><b>WP3</b> Failures</td><td>What exactly goes wrong in a broken map, and why?</td></tr>
+<tr><td><b>WP4</b> A fix</td><td>Can one cheap change win back the lost quality, and what does it cost?</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="en-progress" data-key="progress" data-short="Where we are">
+<h2>Where we are</h2>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>What we did</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>WP1</b> Reference</td><td>Built a clean map of a real office and fixed how quality is measured. <a href="https://claude.ai/artifact/EbDH219Gb6mM6RzCbsFa5t">WP1 in detail</a></td><td><span class="pill ok">Done</span></td></tr>
+<tr><td><b>WP2</b> Real recordings</td><td>8 kinds of error, in two real scenes: 406 maps trained</td><td><span class="pill ok">Done</span></td></tr>
+<tr><td><b>WP2</b> Computer-generated rooms</td><td>4 of these errors, in two scenes where the true camera positions are known exactly: 226 maps trained</td><td><span class="pill ok">Done</span></td></tr>
+<tr><td><b>WP3</b> Failures</td><td>The measurements and example images exist. Explaining <i>why</i> maps fail is still to do</td><td><span class="pill mid">Started</span></td></tr>
+<tr><td><b>WP4</b> A fix, round 1</td><td>One fix and three variants of it, in the two real scenes, at the error sizes where WP2's maps start to fail: 240 runs</td><td><span class="pill ok">Round 1 done</span></td></tr>
+<tr><td><b>WP4</b> Round 2</td><td>Three experiments on making the fix's camera correction more faithful, in the two real scenes: 116 trainings and 56 re-scored maps. Result: nothing adopted (negative result)</td><td><span class="pill ok">Done</span></td></tr>
+<tr><td><b>WP4</b> Round 3</td><td>Each held-back photo drawn straight from its given camera position: 72 maps from round 2 re-scored, then 84 + 48 trainings in the two real scenes. Result: correcting the camera path before building wins when the input is wrong, but not on clean input</td><td><span class="pill ok">Done</span></td></tr>
+</tbody></table></div>
+</section>
+
+<div class="part-title"><span>How we test</span></div>
+<section id="en-method" data-key="method" data-short="The test, step by step">
+<h2>The test, step by step</h2>
+<p>Every experiment in this report follows the same four steps:</p>
+<div class="flow">
+  <div><b>Hold some photos back</b>About a quarter are never used for building the map</div>
+  <div><b>Spoil the rest</b>Add one kind of error, from tiny to huge</div>
+  <div><b>Build the map</b>Same software and settings every time</div>
+  <div><b>Compare</b>Does the map reproduce the photos we held back?</div>
+</div>
+<p>The comparison gives a quality score called <b>PSNR</b>, in decibels (dB). Higher means closer to the real photo. Our warning line is <b>a loss of 1 dB</b> against the clean map. It is a practical marker that the map has measurably suffered, not the point where it becomes useless. A loss of 3 dB means the average squared error in the picture has doubled.</p>
+<p>Three habits keep the results honest:</p>
+<ul>
+  <li><b>Repeats.</b> Training involves chance, so every setting is trained at least twice.</li>
+  <li><b>Rules first.</b> How a result is judged (for example, when one method counts as better than another) is written down before the runs start, and not changed afterwards.</li>
+  <li><b>A sealed final check.</b> The held-back photos are split in two. All results in this report use the first half. The second half stays unopened until the methods are final, and is then scored once.</li>
+</ul>
+</section>
+
+<section id="en-data" data-key="data" data-short="Where the data comes from">
+<h2>Where the data comes from</h2>
+<p>We did not record anything ourselves. All four scenes come from two public research datasets, so others can repeat our tests.</p>
+<div class="scenes">
+<div><img src="assets/renders/scene_fr3.jpg" width="640" height="480" alt="Photo of the office scene"><h3>Office <small>real</small></h3><p>A person walks a handheld camera around two desks for 87 seconds. We use 249 photos, 186 of them for building the map.</p><p class="q">Clean map: <b><!--C:fr3--> dB</b></p></div>
+<div><img src="assets/renders/scene_fr1.jpg" width="640" height="480" alt="Photo of the desk scene"><h3>Desk <small>real</small></h3><p>A 23-second sweep over cluttered desks. The camera moves fast, so some photos are already blurred. 287 photos, 215 for building.</p><p class="q">Clean map: <b><!--C:fr1--> dB</b></p></div>
+<div><img src="assets/renders/scene_room0.jpg" width="640" height="480" alt="Image of the living room scene"><h3>Living room <small>generated</small></h3><p>A bright room with sofas, rendered by computer. 200 images, 150 for building.</p><p class="q">Clean map: <b><!--C:room0--> dB</b></p></div>
+<div><img src="assets/renders/scene_office0.jpg" width="640" height="480" alt="Image of the lounge scene"><h3>Lounge <small>generated</small></h3><p>A darker room with a wall painting, rendered by computer. 200 images, 150 for building.</p><p class="q">Clean map: <b><!--C:office0--> dB</b></p></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Real recordings</th><th>Generated rooms</th></tr></thead>
+<tbody>
+<tr><td><b>Source</b></td><td><a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D</a>, Technical University of Munich</td><td><a href="https://github.com/facebookresearch/Replica-Dataset">Replica</a>, 3D scans of real rooms, in the rendered version published with <a href="https://github.com/cvg/nice-slam">NICE-SLAM</a></td></tr>
+<tr><td><b>Camera</b></td><td>Handheld colour and depth camera, 640×480 pixels</td><td>Virtual camera, 1200×680 pixels</td></tr>
+<tr><td><b>True camera positions</b></td><td>Measured by a motion-capture system: very good, not perfect</td><td>Known exactly</td></tr>
+<tr><td><b>Image flaws</b></td><td>Some blur, noise and brightness changes of their own</td><td>Almost none</td></tr>
+<tr><td><b>Used in</b></td><td>WP1 (office), WP2, WP4</td><td>WP2</td></tr>
+</tbody></table></div>
+<p>Why both? Real recordings show what a robot would face, but they already contain errors we cannot remove. In the generated rooms, nearly every error is one we added.</p>
+</section>
+
+<div class="part-title"><span>Experiment 1 · The clean reference (WP1)</span></div>
+<section id="en-wp1" data-key="wp1" data-short="WP1 in brief">
+<h2>The clean reference</h2>
+<dl class="brief">
+  <dt>Goal</dt><dd>Get a trustworthy starting point: one map of a real office from unspoiled data, a fixed set of photos for checking, and fixed ways of scoring. Every later result is a difference from this.</dd>
+  <dt>What we did</dt><dd>Built the office map twice: once from colour photos alone, once also using the depth camera, which measures distances directly. Scored both on the held-back photos, for picture quality and for distance.</dd>
+  <dt>What we found</dt><dd>The pictures are equally good, but the distances differ almost threefold.</dd>
+  <dt>What it means</dt><dd>A map can look right while its shape is off, so pictures alone do not prove a good map. All later tests build maps the first way, from colour photos alone.</dd>
+</dl>
+<div class="tbl"><table>
+<thead><tr><th>Office, clean data</th><th class="n">Picture quality</th><th class="n">Average distance error</th></tr></thead>
+<tbody><tr><td>Colour photos only</td><td class="n">23.349 dB</td><td class="n">12.6 cm</td></tr><tr><td>Colour photos + depth camera</td><td class="n">23.316 dB</td><td class="n">4.4 cm</td></tr></tbody></table></div>
+<p class="cap">The distance error is measured against the same type of depth camera, which favours the second map somewhat.</p>
+<h3>In more detail</h3>
+<figure class="wide"><img src="assets/figures/wp1_views.jpg" width="1800" height="864" alt="Three office views: real photo, the two maps, measured depth and distance errors"><figcaption>Three held-back office photos: the best, a typical and the worst one for the colour-only map. From left: the real photo; the colour-only map; the map that also used the depth camera; the distances the depth camera measured; how far each map's distances are off (dark = close, bright = far off, grey = no measurement). The pictures of the two maps are hard to tell apart, but the colour-only map gets many distances wrong.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Office, clean data, one training run each</th><th class="n">Colour photos only</th><th class="n">Colour + depth camera</th></tr></thead>
+<tbody>
+<tr><td>Picture quality, PSNR (higher is better)</td><td class="n">23.349 dB</td><td class="n">23.316 dB</td></tr>
+<tr><td>Picture similarity, SSIM (0 to 1, higher is better)</td><td class="n">0.7980</td><td class="n">0.7999</td></tr>
+<tr><td>Perceived difference, LPIPS (lower is better)</td><td class="n">0.2415</td><td class="n">0.2404</td></tr>
+<tr><td>Average distance error</td><td class="n">0.1258 m</td><td class="n">0.0441 m</td></tr>
+<tr><td>Distance error, with large misses weighted more (RMSE)</td><td class="n">0.2865 m</td><td class="n">0.1411 m</td></tr>
+<tr><td>Pixels whose distance is within 25 % of the measured one</td><td class="n">92.3 %</td><td class="n">98.6 %</td></tr>
+<tr><td>Training time</td><td class="n">8.8 min</td><td class="n">9.5 min</td></tr>
+<tr><td>Blobs in the finished map</td><td class="n">233,362</td><td class="n">242,019</td></tr>
+<tr><td>Peak graphics memory</td><td class="n">1,649 MiB</td><td class="n">1,579 MiB</td></tr>
+</tbody></table></div>
+<p class="cap">Training the colour-only map a second time changed its picture quality by 0.041 dB, so the two maps' pictures are equally good within the noise of training.</p>
+</section>
+
+<div class="part-title"><span>Experiment 2 · Spoiling the input (WP2)</span></div>
+<section id="en-wp2" data-key="wp2" data-short="WP2 in brief">
+<h2>Spoiling the input on purpose</h2>
+<dl class="brief">
+  <dt>Goal</dt><dd>For each kind of error a robot makes, find out how large it may get before the map clearly suffers (our 1 dB line), and how the damage grows beyond that.</dd>
+  <dt>What we did</dt><dd>Eight kinds of error, each at six main strengths from harmless to extreme, plus extra steps where the map starts to change. Four scenes, every setting trained at least twice: 632 maps in all. We also tried the software's own camera correction and some pairs of errors.</dd>
+  <dt>What we found</dt><dd>Wrong camera positions and directions hurt first and most. Fewer photos also hurt early. Blur barely mattered in the real recordings. The near-perfect generated rooms tolerate errors about ten times smaller than the real ones.</dd>
+  <dt>What it means</dt><dd>Effort should go first into knowing where the camera is. A tolerance measured in one kind of scene does not carry over to another. And since camera errors matter most, a fix that corrects them is the obvious candidate for WP4.</dd>
+</dl>
+</section>
+
+<section id="en-settings" data-key="settings" data-short="The eight errors">
+<h2>The eight kinds of error</h2>
+<div class="tbl"><table>
+<thead><tr><th>Error</th><th>What we do to the input</th><th>Tested from … to</th><th>Scenes</th></tr></thead>
+<tbody>
+<tr><td><b>Wrong direction</b></td><td>Turn each camera randomly</td><td><!--R:pose_rot--></td><td>all four</td></tr>
+<tr><td><b>Wrong position</b></td><td>Shift each camera randomly</td><td><!--R:pose_trans--></td><td>all four</td></tr>
+<tr><td><b>Stretched path</b></td><td>Make the whole camera path too long</td><td><!--R:drift_scale--></td><td>real</td></tr>
+<tr><td><b>Turning drift</b></td><td>Let the direction error grow with every metre</td><td><!--R:drift_yaw--></td><td>real</td></tr>
+<tr><td><b>Motion blur</b></td><td>Smear each photo along the camera's movement</td><td><!--R:blur--></td><td>all four</td></tr>
+<tr><td><b>Brightness</b></td><td>Make each photo randomly brighter or darker</td><td><!--R:exposure--></td><td>all four</td></tr>
+<tr><td><b>Grain</b></td><td>Add random noise to every pixel</td><td><!--R:noise--></td><td>real</td></tr>
+<tr><td><b>Fewer photos</b></td><td>Keep only every second, fourth, … photo</td><td><!--R:stride--></td><td>real</td></tr>
+</tbody></table></div>
+<p>The first four are errors in where the robot thinks its camera was. The last four are flaws in the photos themselves. This is what the spoiled photos look like:</p>
+<div class="gallery">
+<figure><img src="assets/renders/in_clean.jpg" width="640" height="480" alt="Original photo"><figcaption>Original</figcaption></figure>
+<figure><img src="assets/renders/in_blur.jpg" width="640" height="480" alt="Photo with motion blur"><figcaption>Motion blur, strongest</figcaption></figure>
+<figure><img src="assets/renders/in_noise.jpg" width="640" height="480" alt="Photo with grain"><figcaption>Grain, second strongest</figcaption></figure>
+<figure><img src="assets/renders/in_exposure.jpg" width="640" height="480" alt="Darkened photo"><figcaption>Brightness, second strongest</figcaption></figure>
+<figure><img src="assets/renders/in_exposure2.jpg" width="640" height="480" alt="Brightened photo"><figcaption>… and the next photo in the same set</figcaption></figure>
+</div>
+<p>How the 632 maps divide up:</p>
+<div class="tbl"><table>
+<thead><tr><th>Maps trained for…</th><th class="n">Real</th><th class="n">Generated</th></tr></thead>
+<tbody>
+<tr><td>Clean maps and control runs</td><td class="n">30</td><td class="n">22</td></tr>
+<tr><td>Each error at its main strengths</td><td class="n">192</td><td class="n">96</td></tr>
+<tr><td>Extra strengths and repeats</td><td class="n">64</td><td class="n">60</td></tr>
+<tr><td>Automatic camera correction on</td><td class="n">96</td><td class="n">48</td></tr>
+<tr><td>Two errors at once</td><td class="n">24</td><td class="n">0</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>406</b></td><td class="n"><b>226</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="en-see" data-key="see" data-short="Wrong direction, seen">
+<h2>What a wrong camera direction looks like</h2>
+<p>Here we pretend the robot misjudged where its camera was pointing. Move the slider to make the error larger. Both pictures are drawn from maps of the office, at a viewpoint neither map has seen. On the right, the software was allowed to correct the cameras itself (more on that below).</p>
+<!--SLIDER-->
+<p>Up to about a quarter of a degree you will hardly notice anything. Near 1 degree the desk starts to dissolve. At 19 degrees nothing can be saved.</p>
+</section>
+
+<section id="en-pose" data-key="pose" data-short="Direction and position">
+<h2>Result: direction and position, in all scenes</h2>
+<!--CHART-pose-->
+<ul>
+  <li><b>Real scenes:</b> quality drops past the warning line at 0.29 degrees (office) and 0.49 degrees (desk), or at 7.5 and 6.4 millimetres. Turning a camera by 0.29 degrees shifts what it sees on a wall 2 metres away by about 1 centimetre.</li>
+  <li><b>Generated rooms:</b> the line is crossed much earlier, at 0.022 and 0.032 degrees, or about 1 millimetre. At 1 degree they have lost <!--D:room0:pose_rot:1.04--> and <!--D:office0:pose_rot:1.04--> dB, the office only <!--D:fr3:pose_rot:1.04--> dB.</li>
+</ul>
+<p>This does not mean the generated rooms look worse. They start out almost perfect, and on this scale a tiny flaw in a near-perfect picture costs as much as a large flaw in a soft one.</p>
+</section>
+
+<section id="en-drift" data-key="drift" data-short="Errors that build up">
+<h2>Result: errors that build up along the way</h2>
+<p>Robots often track their position step by step, so small mistakes add up. We tested a path that is too long and a direction that slowly turns away.</p>
+<!--CHART-drift-->
+<p>A path stretched by only 0.3% (office) or 0.4% (desk) costs 1 dB. So does a turn of 0.04 to 0.05 degrees per metre, which is about half a degree after 10 metres. Stretching the office path by about 1% already costs <!--D:fr3:drift_scale:1.15--> dB.</p>
+</section>
+
+<section id="en-image" data-key="image" data-short="Spoiled photos">
+<h2>Result: blur, brightness, grain and fewer photos</h2>
+<!--CHART-image-->
+<ul>
+  <li><b>Motion blur</b> made no measurable difference in the real scenes, even at the strongest setting. One possible reason is that those recordings are already slightly soft. In the generated rooms the strongest blur cost <!--D:room0:blur:0.0321--> and <!--D:office0:blur:0.0321--> dB.</li>
+  <li><b>Brightness</b> changes are tolerated up to about 30 to 40% in the real scenes, but only about 3% in the generated ones.</li>
+  <li><b>Grain</b> costs 1 dB at 16 to 18 steps (out of 255). The eye objects sooner: the map learns the grain as if it were part of the furniture, as the picture below shows.</li>
+  <li><b>Fewer photos.</b> Keeping half of them costs <!--D:fr3:stride:2--> dB in the office and <!--D:fr1:stride:2--> dB at the desk. Keeping one in 8 costs <!--D:fr3:stride:8--> and <!--D:fr1:stride:8--> dB.</li>
+</ul>
+</section>
+
+<section id="en-fewer" data-key="fewer" data-short="Two errors, examples">
+<h2>Result: two errors at once, and example pictures</h2>
+<p>At the desk we paired direction with blur, position with blur, and brightness with grain, 12 combinations in all. In none of them did the two errors make each other worse. The direction and position errors were mild, so this may not hold for strong ones.</p>
+<h3>What a spoiled office map looks like</h3>
+<div class="gallery three"><figure><img src="assets/renders/out_pose_trans.jpg" width="640" height="480" alt="Wrong position, 2.9 cm"><figcaption>Wrong position, 2.9 cm<br><b>PSNR change <!--N:fr3:pose_trans:2.93--> dB</b></figcaption></figure><figure><img src="assets/renders/out_drift_yaw.jpg" width="640" height="480" alt="Turning drift, 0.41° per metre"><figcaption>Turning drift, 0.41° per metre<br><b>PSNR change <!--N:fr3:drift_yaw:0.406--> dB</b></figcaption></figure><figure><img src="assets/renders/out_exposure.jpg" width="640" height="480" alt="Brightness, second strongest"><figcaption>Brightness, second strongest<br><b>PSNR change <!--N:fr3:exposure:1.19--> dB</b></figcaption></figure><figure><img src="assets/renders/out_noise.jpg" width="640" height="480" alt="Grain, 42 of 255 steps"><figcaption>Grain, 42 of 255 steps<br><b>PSNR change <!--N:fr3:noise:42.1--> dB</b></figcaption></figure><figure><img src="assets/renders/out_stride.jpg" width="640" height="480" alt="One photo in 4 kept"><figcaption>One photo in 4 kept<br><b>PSNR change <!--N:fr3:stride:4.0--> dB</b></figcaption></figure><figure><img src="assets/renders/out_blur.jpg" width="640" height="480" alt="Motion blur, 32 ms"><figcaption>Motion blur, 32 ms<br><b>PSNR change <!--N:fr3:blur:0.0321--> dB</b></figcaption></figure></div>
+<p class="cap">The change in PSNR is the average over all validation photos. A single view can look better or worse than that.</p>
+</section>
+
+<section id="en-limits" data-key="limits" data-short="All limits at a glance">
+<h2>All limits at a glance</h2>
+<p>How large each error has to be before the map loses 1 dB. The rows use different units, so compare across a row, not down a column.</p>
+<div class="tbl"><table><thead><tr><th>1 dB is lost at…</th><th>Office</th><th>Desk</th><th>Living room</th><th>Lounge</th></tr></thead><tbody><tr><td><b>Wrong direction</b></td><td><!--L:pose_rot:fr3--></td><td><!--L:pose_rot:fr1--></td><td><!--L:pose_rot:room0--></td><td><!--L:pose_rot:office0--></td></tr><tr><td><b>Wrong position</b></td><td><!--L:pose_trans:fr3--></td><td><!--L:pose_trans:fr1--></td><td><!--L:pose_trans:room0--></td><td><!--L:pose_trans:office0--></td></tr><tr><td><b>Stretched path</b></td><td><!--L:drift_scale:fr3--></td><td><!--L:drift_scale:fr1--></td><td><!--L:drift_scale:room0--></td><td><!--L:drift_scale:office0--></td></tr><tr><td><b>Turning drift</b></td><td><!--L:drift_yaw:fr3--></td><td><!--L:drift_yaw:fr1--></td><td><!--L:drift_yaw:room0--></td><td><!--L:drift_yaw:office0--></td></tr><tr><td><b>Motion blur</b></td><td><!--L:blur:fr3--></td><td><!--L:blur:fr1--></td><td><!--L:blur:room0--></td><td><!--L:blur:office0--></td></tr><tr><td><b>Brightness</b></td><td><!--L:exposure:fr3--></td><td><!--L:exposure:fr1--></td><td><!--L:exposure:room0--></td><td><!--L:exposure:office0--></td></tr><tr><td><b>Grain</b></td><td><!--L:noise:fr3--></td><td><!--L:noise:fr1--></td><td><!--L:noise:room0--></td><td><!--L:noise:office0--></td></tr><tr><td><b>Fewer photos</b></td><td><!--L:stride:fr3--></td><td><!--L:stride:fr1--></td><td><!--L:stride:room0--></td><td><!--L:stride:office0--></td></tr></tbody></table></div>
+<!--CHART-TOL-->
+<ul>
+  <li><b>Office:</b> the more forgiving real scene for position, the stricter one for direction. It suffers more from fewer photos.</li>
+  <li><b>Desk:</b> handles direction errors best of all four. Its clean map is the weakest, as the recording is fast and shaky.</li>
+  <li><b>Living room and lounge:</b> the two generated rooms behave alike: excellent clean maps, very small tolerances.</li>
+</ul>
+</section>
+
+<section id="en-refine" data-key="refine" data-short="Can it correct itself?">
+<h2>Can the software correct itself?</h2>
+<p>The software has a switch that lets it adjust the camera positions while building the map. In WP2 we trained the same maps with the switch off and on, and scored them the usual way: each held-back photo is drawn from its true camera position.</p>
+<!--CHART-REFINE-->
+<div class="tbl"><table><thead><tr><th></th><th>Office</th><th>Desk</th><th>Living room</th><th>Lounge</th></tr></thead><tbody><tr><td><b>Clean input</b><br>Off → on (dB)</td><td><!--F:fr3:0--></td><td><!--F:fr1:0--></td><td><!--F:room0:0--></td><td><!--F:office0:0--></td></tr><tr><td><b>Direction error</b><br>Off → on (dB)</td><td><!--F:fr3:1.04--></td><td><!--F:fr1:1.8--></td><td><!--F:room0:0.241--></td><td><!--F:office0:0.241--></td></tr></tbody></table></div>
+<ul>
+  <li><b>With moderately wrong positions, it helps a lot.</b> In the office, at an error of 1 degree, quality rose from 19.4 to 21.7 dB. In the living room, at 0.24 degrees, it rose from 27.0 to 33.3 dB.</li>
+  <li><b>With very wrong positions, neither works.</b></li>
+  <li><b>With good camera positions, it seemed to hurt:</b> in all four scenes the clean map scored 1.5 to 6.0 dB lower.</li>
+</ul>
+<div class="note"><span class="label">Corrected in WP4</span>
+<p>That drop says more about how we scored than about the maps. Once the software has nudged its cameras, the map sits slightly shifted against the true positions, so drawing it from the true positions is unfair to it. In WP4 we place each held-back photo using the corrections of its neighbouring photos instead. Scored that way, the same correction is 0.87 dB <i>better</i> than no correction on clean input, in the two real scenes. The generated rooms were not re-scored.</p></div>
+</section>
+
+<div class="part-title"><span>Experiment 3 · A lightweight fix (WP4)</span></div>
+<section id="en-wp4" data-key="wp4" data-short="WP4 in brief">
+<h2>Testing one lightweight fix</h2>
+<dl class="brief">
+  <dt>Goal</dt><dd>Find out whether one cheap change to how the map is built wins back the quality WP2 lost, without harming maps built from good data, and what it costs in time and memory.</dd>
+  <dt>What we did</dt><dd>While the map is built, the software may adjust each photo's camera position and direction, and its brightness. We tested this in the two real scenes, at the error sizes where WP2's maps start to fail: 17 settings, mostly two training runs each, compared against the plain map, WP2's camera correction and three variants of the fix. 240 runs in all.</dd>
+  <dt>What we found</dt><dd>The fix scored best in all 17 settings. It is the clear winner in 12; in the other 5, another method came so close that we count it as a tie. It recovered up to 8 dB with wrong camera positions and 4 dB with brightness changes, did no harm on clean input, and costs about the same training time as the plain map.</dd>
+  <dt>What it means</dt><dd>Camera and brightness errors of the size a robot really makes can largely be absorbed by the map-builder itself, almost for free. Very large direction errors, grain and missing photos still need other answers.</dd>
+</dl>
+</section>
+
+<section id="en-fix" data-key="fix" data-short="The fix, in plain words">
+<h2>The fix, in plain words</h2>
+<p>WP2 pointed to two weak spots: the map breaks when the camera positions are a little off, and when the photos differ in brightness. The fix lets the map-builder treat both as unknowns it may adjust while it learns the scene:</p>
+<ul>
+  <li><b>Camera nudge.</b> Each photo's camera may move and turn a little, so that the photos agree with each other. This is the switch from WP2, set to move ten times faster.</li>
+  <li><b>Brightness gain.</b> Each photo gets one number that makes it a little brighter or darker, so the map does not have to paint lighting changes into the scene.</li>
+</ul>
+<p>That is 7 extra numbers per photo, next to hundreds of thousands of blobs in the map. To see which part does what, we compared five ways of building the map:</p>
+<div class="tbl"><table>
+<thead><tr><th>Way of building</th><th>What it may adjust</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><b>Plain</b></td><td>nothing</td><td>the starting point (WP2's maps)</td></tr>
+<tr><td><b>WP2's camera correction</b></td><td>camera, at the original speed</td><td>what WP2 already had (WP2's maps)</td></tr>
+<tr><td><b>Camera only</b></td><td>camera, ten times faster</td><td>part of the fix</td></tr>
+<tr><td><b>Brightness only</b></td><td>brightness</td><td>part of the fix</td></tr>
+<tr><td><b>The fix</b></td><td>camera, ten times faster, and brightness</td><td><b>main method</b></td></tr>
+<tr><td><b>The fix + blur model</b></td><td>also how each photo was smeared</td><td>a richer variant</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="en-wp4test" data-key="wp4test" data-short="How we tested it">
+<h2>How we tested it</h2>
+<ul>
+  <li><b>Where it matters.</b> We did not repeat all of WP2. For each kind of error we tested only the one to three strengths around the point where WP2's plain map crosses the 1 dB line, from just before to clearly after it. With the clean input, that makes 17 settings.</li>
+  <li><b>Which methods where.</b> Each setting compares the methods that could plausibly help there: for example camera-only for position errors, brightness-only for brightness, the blur model for blur. The fix ran everywhere, also where it should have nothing to do, to catch side effects.</li>
+  <li><b>Reuse.</b> The plain maps and WP2's camera correction were not trained again. We took WP2's own maps and scored them the new way. That gives 120 new trainings and 120 re-scored WP2 maps. Before starting, we retrained a few WP2 maps on our machine and checked that they matched.</li>
+  <li><b>Repeats.</b> Every setting was trained twice, except grain and fewer photos (once).</li>
+  <li><b>Fair scoring.</b> A map that has nudged its cameras is slightly shifted. We therefore place each held-back photo using the corrections of its about 5 nearest training photos. Without this, the comparison is unfair to every method that corrects cameras (see the note in WP2).</li>
+  <li><b>Rules fixed in advance.</b> A method beats another only if it leads by at least 0.2 dB, in both scenes and in every training run. If no method beats the others, the simplest of the tied methods is named.</li>
+</ul>
+<p>All runs were made on one graphics card, one at a time, in a little over a day.</p>
+</section>
+
+<section id="en-wp4res" data-key="wp4res" data-short="What the fix achieved">
+<h2>Result: what the fix achieved</h2>
+<!--CHART-WP4-->
+<ul>
+  <li><b>Best everywhere.</b> The fix had the highest score in all 17 settings and is the clear winner in 12 of them. In every setting, the method named as winner was above the plain map in both scenes and every training run.</li>
+  <li><b>Five near-ties.</b> With the mildest direction error, the two milder position errors, the milder turning drift and the strongest blur, another method came within the margin. There the simplest method of the tie is named, because it does the job with less: camera-only, WP2's camera correction, or the fix itself rather than the fix with the blur model.</li>
+  <li><b>Large rescues where WP2 failed.</b> With the strongest wrong direction (4.4 to 7.3 degrees) quality rose from <!--W:pose_rot:5:plain--> to <!--W:pose_rot:5:fix--> dB, a gain of 7.74 dB. With the strongest wrong position (7.5 to 12.6 cm) it gained 8.19 dB, and with the strongest brightness changes (photos up to about 2.4 times brighter or darker) 4.24 dB.</li>
+  <li><b>No harm on good data.</b> On clean input the fix is 1.09 dB <i>better</i> than the plain map. It made no setting worse, including those it does not target.</li>
+</ul>
+<h3>Does it move the breaking point?</h3>
+<p>Here a map counts as failed once it has lost more than 1 dB against its own clean version. At the strongest strength we tested:</p>
+<div class="tbl"><table>
+<thead><tr><th>Loss against its own clean map</th><th class="n">Plain map</th><th class="n">With the fix</th><th>Breaking point</th></tr></thead>
+<tbody>
+<tr><td><b>Wrong position</b></td><td class="n">7.68 dB</td><td class="n">0.58 dB</td><td>moved past all tested strengths</td></tr>
+<tr><td><b>Brightness</b></td><td class="n">3.36 dB</td><td class="n">0.21 dB</td><td>moved past all tested strengths</td></tr>
+<tr><td><b>Wrong direction</b></td><td class="n">9.31 dB</td><td class="n">2.66 dB</td><td>moved one step later; still fails at the strongest, but by much less</td></tr>
+<tr><td><b>Grain</b></td><td class="n">2.87 dB</td><td class="n">2.54 dB</td><td>still fails (one strength tested)</td></tr>
+<tr><td><b>Fewer photos</b> (1 in 4)</td><td class="n">1.98 dB</td><td class="n">2.39 dB</td><td>still fails (one strength tested)</td></tr>
+</tbody></table></div>
+<p>With fewer photos the fix loses a little more against its own clean map, but it starts higher, so it still ends above the plain map. For blur and slowly drifting paths, neither the plain map nor the fix crossed the line in this test, so there was no breaking point to move.</p>
+<h3>All 17 settings in numbers</h3>
+<p>Picture quality (PSNR, dB) in each tested setting, averaged over the office and the desk, with two training runs each (one for grain and fewer photos). WP2's camera correction was only run for the camera errors, so the other rows have no value for it.</p>
+<!--TABLE-WP4-->
+</section>
+
+<section id="en-wp4cost" data-key="wp4cost" data-short="Costs and catches">
+<h2>Result: costs and catches</h2>
+<div class="tbl"><table>
+<thead><tr><th>Per map, on our graphics card</th><th class="n">Training + scoring</th><th class="n">Extra numbers per photo</th></tr></thead>
+<tbody>
+<tr><td>Plain map</td><td class="n">10.3 min</td><td class="n">0</td></tr>
+<tr><td><b>The fix</b></td><td class="n">10.5 min</td><td class="n">7</td></tr>
+<tr><td>The fix + blur model</td><td class="n">18.9 min</td><td class="n">13 + 1 shared</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>The fix is nearly free.</b> It costs about as much time as the plain map, and its memory use stays under 2 GB.</li>
+  <li><b>The blur model is not.</b> It takes 1.92 times as long to train as the fix. It makes blurred maps look better by a measure that judges pictures more like the human eye does, but it lowers PSNR a little, most on clean data. It is therefore not part of the main fix.</li>
+  <li><b>Drifting paths: better map, worse path.</b> When the camera path slowly drifts, the fix makes the map look better from nearby, but it does not straighten the path. In all four drift settings, the camera positions it ends up with are on average further from the truth than the drifted input it started from: for example 2.79 cm instead of 1.89 cm with the stronger stretched path. If a robot needs the map to line up with the real building, the fix alone is not enough.</li>
+  <li><b>Close calls.</b> Some comparisons between the fix and its simpler parts are within 0.3 dB, and rest on two training runs. The same training run on our two machines differed by about 0.1 to 0.15 dB, so these small gaps are not firm. The large gains are far beyond it.</li>
+</ul>
+<h3>Drifting paths: a better map, but not a better path</h3>
+<div class="tbl"><table>
+<thead><tr><th>Camera error after training</th><th class="n">Plain map (= the drifted input)</th><th class="n">WP2's camera correction</th><th class="n">The fix</th></tr></thead>
+<tbody>
+<tr><td>Stretched path, milder</td><td class="n">0.43 cm</td><td class="n">0.86 cm</td><td class="n">1.67 cm</td></tr>
+<tr><td>Stretched path, stronger</td><td class="n">1.89 cm</td><td class="n">2.01 cm</td><td class="n">2.79 cm</td></tr>
+<tr><td>Turning drift, milder</td><td class="n">0.38 cm</td><td class="n">0.82 cm</td><td class="n">1.53 cm</td></tr>
+<tr><td>Turning drift, stronger</td><td class="n">1.59 cm</td><td class="n">1.49 cm</td><td class="n">2.07 cm</td></tr>
+</tbody></table></div>
+<p class="cap">Camera error: the typical distance between the estimated and the true camera positions after the two paths are aligned, averaged over the office and the desk and two training runs. The plain map does not move its cameras, so its value is the error of the drifted input.</p>
+<figure class="wide"><img src="assets/figures/wp4_drift.jpg" width="1600" height="644" alt="Map gain against change in camera error in the four drift settings"><figcaption>The same four settings as a picture. Upwards: how much better the map scores than the plain map. Rightwards: how much further from the truth the cameras end up than in the plain map. Blue squares (so3): WP2's camera correction; orange diamonds (so3hi+exp): the fix. Large markers are averages, small ones single runs (circles desk, squares office). Everything in the grey area is "better map, worse path".</figcaption></figure>
+</section>
+
+<section id="en-wp4r2" data-key="wp4r2" data-short="WP4 round 2 in brief">
+<h2>Round 2: can the camera correction be made more faithful?</h2>
+<dl class="brief">
+  <dt>Goal</dt><dd>Find out where the fix's gain in quality really comes from, and whether its camera correction can be changed so that it puts the cameras back where they truly were, not only where the pictures look best.</dd>
+  <dt>What we did</dt><dd>Three experiments in the two real scenes. First, we scored round 1's 24 maps in four ways, to separate the effect of how the held-back photos are placed from the effect of the brightness correction. Second, we let the software adjust camera direction and camera position at different speeds, or only one of the two. Third, we added a geometric check that compares matching points between pairs of photos. The rules for choosing were fixed before the runs: a first selection in one scene with one training run, then a confirmation in both scenes with two new training runs each. 116 trainings and 56 re-scored maps in all.</dd>
+  <dt>What we found</dt><dd>Most of the fix's extra score comes from how each held-back photo is placed when the map is scored. When only the camera direction is wrong, the fix also moves the camera positions, which were right. The geometric check looked good in the first selection and was chosen, but in the confirmation it lowered the camera error enough in only 2 of 4 cases. It is <b>not confirmed</b>.</dd>
+  <dt>What it means</dt><dd>A negative result: round 2 gives no better camera correction to adopt, and by the rules fixed in advance nothing is picked again afterwards. A map that looks right does not prove that the cameras were put back in the right place, so the camera path the fix produces has to be checked on its own.</dd>
+</dl>
+</section>
+
+<section id="en-wp4r2res" data-key="wp4r2res" data-short="Round 2, what came out">
+<h2>Round 2: what came out</h2>
+<p>The tables and figures below use short names for the ways of building a map. All of them also correct the brightness, except the plain map.</p>
+<div class="tbl"><table>
+<thead><tr><th>Name</th><th>What the software may adjust while it builds the map</th></tr></thead>
+<tbody>
+<tr><td><b>fixed</b></td><td>nothing: the plain map</td></tr>
+<tr><td><b>H</b></td><td>the fix from round 1: camera direction and position, at the same speed</td></tr>
+<tr><td><b>L</b></td><td>like H, but both ten times slower</td></tr>
+<tr><td><b>S</b></td><td>like H, but the position ten times slower than the direction</td></tr>
+<tr><td><b>D</b></td><td>like H at first, then slowing down to a tenth between a fifth and half of the training</td></tr>
+<tr><td><b>rotation only</b> (DOFrot)</td><td>like H, but only the direction; the positions stay as given</td></tr>
+<tr><td><b>position only</b> (DOFtrans)</td><td>like H, but only the position; the directions stay as given</td></tr>
+<tr><td><b>+E</b> (HE, LE, SE, DE)</td><td>the same, plus the geometric check between pairs of photos</td></tr>
+</tbody></table></div>
+<p>A held-back photo is scored after it has been placed in the map in one of two ways: with a <b>shared placement</b>, one alignment for the whole camera path, or with a <b>neighbour placement</b>, moved by the corrections of the training photos next to it, as in round 1. The <b>camera error</b> is the typical distance between the estimated and the true camera positions after the two paths are aligned.</p>
+
+<h3>Where the fix's gain comes from</h3>
+<p>Round 1 scored each held-back photo after placing it with the corrections of its nearest training photos. Round 2 also scored the same 24 maps with one shared placement for the whole camera path, with and without the brightness correction. The placement with the neighbours explains most of the difference: it adds 3.70 to 5.99 dB (average of the two scenes, depending on the setting), the brightness correction only 0.45 to 1.08 dB. With one shared placement (brightness corrected), the fix is below the plain map on clean input (by 2.70 dB) and with a stretched path or turning drift, and still above it with a wrong direction (+1.86 dB) and a wrong position (+3.44 dB).</p>
+<div class="tbl"><table>
+<thead><tr><th>Input (strongest of round 1)</th><th class="n">Brightness correction adds</th><th class="n">Neighbour placement adds</th><th class="n">H − fixed, shared placement</th><th class="n">H − fixed, neighbour placement</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td class="n">+1.08</td><td class="n">+3.79</td><td class="n">−2.70</td><td class="n">+1.09</td></tr>
+<tr><td>Wrong direction</td><td class="n">+0.45</td><td class="n">+5.99</td><td class="n">+1.86</td><td class="n">+7.74</td></tr>
+<tr><td>Wrong position</td><td class="n">+0.78</td><td class="n">+4.81</td><td class="n">+3.44</td><td class="n">+8.19</td></tr>
+<tr><td>Stretched path</td><td class="n">+0.73</td><td class="n">+5.88</td><td class="n">−0.52</td><td class="n">+1.01</td></tr>
+<tr><td>Turning drift</td><td class="n">+0.94</td><td class="n">+4.76</td><td class="n">−1.21</td><td class="n">+1.42</td></tr>
+<tr><td>Brightness</td><td class="n">+1.05</td><td class="n">+3.70</td><td class="n">+0.54</td><td class="n">+4.24</td></tr>
+</tbody></table></div>
+<p class="cap">PSNR in dB, round 1's maps (H) and WP2's plain maps (fixed), average of the office and the desk, two training runs each. The brightness column is measured with the shared placement; the neighbour column is added on top of it, with brightness corrected. Even the plain map gains 4.35 dB (stretched path) and 2.12 dB (turning drift) from the neighbour placement alone: there the whole input path is bent smoothly, and the neighbours undo that bend.</p>
+<p>One held-back desk photo, with every camera turned by 7.34°, picked by a rule fixed in advance (the typical photo of this map). The map is the same in all four pictures; only the place it is drawn from changes.</p>
+<div class="gallery three">
+<figure><img src="assets/figures/wp4v2_view_photo.jpg" width="640" height="480" alt="Real desk photo"><figcaption>Real photo</figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_shared.jpg" width="640" height="480" alt="Map drawn with the shared placement"><figcaption>Shared placement<br><b>11.5 dB</b></figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_neigh.jpg" width="640" height="480" alt="Map drawn with the neighbour placement"><figcaption>Neighbour placement<br><b>17.9 dB</b></figcaption></figure>
+<div></div>
+<figure><img src="assets/figures/wp4v2_view_shared_err.jpg" width="640" height="480" alt="Distance error with the shared placement"><figcaption>Distance error, shared placement</figcaption></figure>
+<figure><img src="assets/figures/wp4v2_view_neigh_err.jpg" width="640" height="480" alt="Distance error with the neighbour placement"><figcaption>Distance error, neighbour placement</figcaption></figure>
+</div>
+<div class="errscale"><span>0 m</span><i></i><span>0.5 m or more</span></div>
+<p class="cap">Brightness corrected in both. Grey: no measured depth. With the shared placement the picture is shifted against the real photo; with the neighbour placement it lines up much better. The distance errors look much alike in the two.</p>
+
+<h3>A wrong direction is partly answered by moving the camera</h3>
+<p>In the desk scene, with every camera turned wrongly by 7.34 degrees but placed at exactly the right spot (one training run), the fix moved the cameras by 6.05 cm on average, and its camera path ended 5.68 cm (typical error) from the true one. Letting it adjust the position ten times more slowly than the direction kept the cameras closer (1.39 cm), but then it could no longer repair wrong positions: 5.62 cm, against 1.73 cm at the normal speeds.</p>
+<div class="tbl"><table>
+<thead><tr><th>Desk, one run each</th><th class="n">Quality, neighbour placement</th><th class="n">Camera error</th><th class="n">Direction error</th><th class="n">Cameras moved, on average</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><b>Every camera turned (7.34°), positions exact</b></td></tr>
+<tr><td>fixed</td><td class="n">12.374 dB</td><td class="n">0.00 cm</td><td class="n">6.82°</td><td class="n">—</td></tr>
+<tr><td>H</td><td class="n">19.878 dB</td><td class="n">5.68 cm</td><td class="n">2.74°</td><td class="n">6.05 cm</td></tr>
+<tr><td>S</td><td class="n">19.706 dB</td><td class="n">1.39 cm</td><td class="n">2.32°</td><td class="n">1.29 cm</td></tr>
+<tr><td>rotation only</td><td class="n">19.997 dB</td><td class="n">0.00 cm</td><td class="n">2.32°</td><td class="n">0.00 cm</td></tr>
+<tr><td>position only</td><td class="n">15.757 dB</td><td class="n">9.88 cm</td><td class="n">6.90°</td><td class="n">9.45 cm</td></tr>
+<tr><td colspan="5"><b>Every camera shifted (7.46 cm), directions almost exact</b></td></tr>
+<tr><td>fixed</td><td class="n">15.158 dB</td><td class="n">7.81 cm</td><td class="n">0.49°</td><td class="n">—</td></tr>
+<tr><td>H</td><td class="n">23.431 dB</td><td class="n">1.73 cm</td><td class="n">1.00°</td><td class="n">7.20 cm</td></tr>
+<tr><td>S</td><td class="n">20.762 dB</td><td class="n">5.62 cm</td><td class="n">2.61°</td><td class="n">2.66 cm</td></tr>
+<tr><td>rotation only</td><td class="n">19.074 dB</td><td class="n">7.81 cm</td><td class="n">3.30°</td><td class="n">0.00 cm</td></tr>
+<tr><td>position only</td><td class="n">23.381 dB</td><td class="n">1.09 cm</td><td class="n">0.94°</td><td class="n">7.70 cm</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Moving the camera can stand in for turning it.</b> "Position only" cannot change the directions at all (6.90°), yet it lifts the picture from 12.374 to 15.757 dB by moving correctly placed cameras 9.45 cm away.</li>
+  <li><b>Turning alone does as well as H here.</b> "Rotation only" reaches the same picture quality as H and leaves the positions untouched. Its zero camera error is built in, not a result.</li>
+  <li><b>The same happens the other way round.</b> With wrong positions, "rotation only" turns the cameras to make up for them (direction error from 0.49° to 3.30°).</li>
+  <li><b>Slowing everything down does not work.</b> L stays at 14.525 dB with wrong directions and leaves 4.47 cm with wrong positions.</li>
+</ul>
+<figure class="wide"><img src="assets/figures/wp4v2_curves.jpg" width="1700" height="977" alt="Quality and camera errors during training for H, L, S, D, rotation only and position only"><figcaption>How these runs develop during training (desk, one run each, measured at 0, 10, 30, 60 and 100 % of the training). Top row: every camera turned; bottom row: every camera shifted. Columns: picture quality with the shared placement (P01) and with the neighbour placement (P11), camera error (ATE), direction error and how far the cameras have moved. Most of the change happens in the first tenth of the training.</figcaption></figure>
+
+<h3>The geometric check</h3>
+<p>The check works like this. The software finds the same spot, for example the corner of a book, in two training photos taken close together. Given the two cameras, a spot seen in one photo must lie on a certain line in the other. The further it lies from that line, the more the two cameras disagree, and the check nudges them towards agreement. It uses only the photos, never the true camera positions, and it is switched off after 30 % of the training.</p>
+<figure class="wide"><img src="assets/figures/wp4v2_epipolar.jpg" width="1500" height="1317" alt="Matching spots and their lines in two desk photos, before and after the correction"><figcaption>One pair of desk photos from the run with every camera turned (HE). a, b: eight matching spots and their lines, with the cameras as given (dotted), after 30 % of the training (dashed) and at the end (solid); at the end the lines run through the spots. c: the distance between each spot and its line, in pixels, at the three moments (each step on the scale is ten times the one below). d: distance error of the final map for the first photo.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Desk, every camera turned, one run</th><th class="n">Quality change, neighbour placement</th><th class="n">Camera error change</th></tr></thead>
+<tbody>
+<tr><td>H → HE</td><td class="n">+0.700 dB</td><td class="n">−0.621 cm</td></tr>
+<tr><td>L → LE</td><td class="n">−0.434 dB</td><td class="n">+0.037 cm</td></tr>
+<tr><td>S → SE</td><td class="n">+0.145 dB</td><td class="n">−0.029 cm</td></tr>
+<tr><td>D → DE</td><td class="n">+1.022 dB</td><td class="n">−0.743 cm</td></tr>
+</tbody></table></div>
+<p class="cap">With every camera turned, the average distance between spots and lines fell from 55.1 to 6.6 pixels (HE). With the other four inputs the check changed the camera error by less than 0.06 cm for every way of building. It added 2.1 to 2.9 % to the training time.</p>
+
+<h3>The geometric check: chosen, then not confirmed</h3>
+<p>Only HE passed all the protective rules of the first selection. D and DE moved correct positions slightly too much when the positions were wrong (camera error +0.231 and +0.222 cm against H; the limit is +0.2 cm), and L, LE, S and SE lost too much quality with wrong positions.</p>
+<!--CHART-WP4V2-->
+<p>In the first selection (desk scene, one training run), adding the check to the fix lowered the camera error with wrong directions by 0.621 cm and improved the picture by 0.700 dB. It was the only variant that passed all the protective rules, so the rules chose it. To be confirmed, it then had to lower that error by at least 0.2 cm in each of 4 new cases: two scenes, two new training runs each. It did so in 2 cases (0.314 and 0.557 cm lower) and not in the other 2 (0.023 cm lower, and 0.010 cm higher). With wrong positions and with brightness changes it stayed within the limits in all 4 cases. It costs 9.0 % (desk) and 8.8 % (office) more training time.</p>
+<div class="tbl"><table>
+<thead><tr><th>HE − H</th><th class="n">Camera error, wrong direction (needed: ≤ −0.2 cm)</th><th class="n">Camera error, wrong position (needed: ≤ +0.2 cm)</th><th class="n">Quality, brightness changes (needed: ≥ −0.2 dB)</th><th>Passed</th></tr></thead>
+<tbody>
+<tr><td>Desk, new run A</td><td class="n">−0.314 cm</td><td class="n">−0.008 cm</td><td class="n">−0.012 dB</td><td>yes</td></tr>
+<tr><td>Desk, new run B</td><td class="n">−0.023 cm</td><td class="n">+0.007 cm</td><td class="n">+0.001 dB</td><td>no</td></tr>
+<tr><td>Office, new run A</td><td class="n">+0.010 cm</td><td class="n">−0.357 cm</td><td class="n">−0.013 dB</td><td>no</td></tr>
+<tr><td>Office, new run B</td><td class="n">−0.557 cm</td><td class="n">−0.196 cm</td><td class="n">+0.497 dB</td><td>yes</td></tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead><tr><th>Every camera turned, positions exact</th><th class="n">Direction error: input → H / HE</th><th class="n">Camera error: H / HE</th><th class="n">Cameras moved: H / HE</th></tr></thead>
+<tbody>
+<tr><td>Desk, new run A</td><td class="n">6.92° → 3.07° / 2.72°</td><td class="n">5.84 / 5.52 cm</td><td class="n">6.01 / 5.88 cm</td></tr>
+<tr><td>Desk, new run B</td><td class="n">6.64° → 2.48° / 2.33°</td><td class="n">4.60 / 4.58 cm</td><td class="n">5.02 / 5.03 cm</td></tr>
+<tr><td>Office, new run A</td><td class="n">4.11° → 1.40° / 1.42°</td><td class="n">4.27 / 4.28 cm</td><td class="n">4.97 / 4.99 cm</td></tr>
+<tr><td>Office, new run B</td><td class="n">4.22° → 1.39° / 1.35°</td><td class="n">5.07 / 4.51 cm</td><td class="n">5.22 / 4.95 cm</td></tr>
+</tbody></table></div>
+<p class="cap">The cameras started at exactly the right positions in all four cases. Both H and HE recover much of the direction, and both move the cameras about 5 cm away from where they were right. The check reduces this only a little, and not in every case.</p>
+<div class="tbl"><table>
+<thead><tr><th>Training time per map (12 maps each)</th><th class="n">H</th><th class="n">HE</th><th class="n">Extra</th></tr></thead>
+<tbody>
+<tr><td>Desk</td><td class="n">555.3 s</td><td class="n">596.0 s</td><td class="n">+9.0 %</td></tr>
+<tr><td>Office</td><td class="n">544.4 s</td><td class="n">582.4 s</td><td class="n">+8.8 %</td></tr>
+</tbody></table></div>
+<p class="cap">The extra cost includes finding the matching spots, which takes about 9 to 10 seconds once per scene. Above 20 % extra, a method would have counted as expensive.</p>
+<p>So the check is <b>not confirmed</b>, and by the rules fixed in advance this round ends with a negative result. The first selection rests on one training run, and two runs of the same setting can differ by about as much as the 0.2 cm required. The sealed second half of the held-back photos was scored once at the very end, only as a report; it changes no conclusion and was not used to choose again. On those photos, HE − H with wrong directions was +0.563, +0.436, −0.177 and +0.101 dB in the four cases (desk A, desk B, office A, office B).</p>
+</section>
+
+<section id="en-wp4r3" data-key="wp4r3" data-short="WP4 round 3 in brief">
+<h2>Round 3: drawing the map straight from the given camera position</h2>
+<dl class="brief">
+  <dt>Goal</dt><dd>Score the maps the way a robot would use them: each photo is drawn straight from the camera position it is given, with no lining up against the true camera path afterwards. Then find out which corrections, made before the map is handed over, help.</dd>
+  <dt>What we did</dt><dd>Three experiments in the two real scenes, every choice made on the first half of the held-back photos with rules fixed in advance. First, we re-scored 72 maps from round 2 this way, with and without a shift of the whole map that is worked out from the given camera positions only. Second, we compared three ways of building on four kinds of input: keep the given cameras; the fix from rounds 1 and 2, which adjusts the cameras while building; and a new way that first corrects the camera path from the photos and the depth readings, then builds with the cameras held still (84 trainings). Third, we put the first camera at its correct position and direction and locked it there (48 trainings).</dd>
+  <dt>What we found</dt><dd>The old maps sit slightly shifted as a whole, by about 1.4 to 3.2 cm, and shifting them back without the true path won back about 2 dB on clean input. Correcting first and then building beat the fix with all four inputs, and beat keeping the given cameras whenever the input was wrong; when the input was already right, it did worse. Once the fix also gets the whole-map shift back, most of its gap to "correct first" disappears: only with a wrong camera direction does "correct first" stay clearly better. Locking the first camera helped the picture only a little and did not stop the whole map from shifting.</dd>
+  <dt>What it means</dt><dd>When a map is used straight from given camera positions, a shift of the whole map by a few centimetres already costs visible quality. Correcting the camera path before building is the more dependable choice when the input is wrong, but not when the input is already right. Without an outside reference, a map can only be brought back to the coordinates of its own input. The planned network stage was not triggered, so that question stays open.</dd>
+</dl>
+</section>
+
+<section id="en-wp4r3res" data-key="wp4r3res" data-short="Round 3, what came out">
+<h2>Round 3: what came out</h2>
+<h3>Why draw straight from the given position</h3>
+<p>In rounds 1 and 2, each held-back photo was placed with the help of the true camera path before it was scored: lined up with it, or moved by its neighbours' corrections. That hides one kind of error: the whole map can sit a little off. A robot that later wants a view from a given spot has no true path to line the map up with. In round 3 the scoring therefore draws each held-back photo straight from its given camera position, with neutral brightness. A difference counts as clear only if every training run in both scenes points the same way and the typical value per scene is at least 0.3 dB (or 0.3 cm).</p>
+<div class="tbl"><table>
+<thead><tr><th>Name</th><th>How the map is built</th></tr></thead>
+<tbody>
+<tr><td><b>Keep the given cameras</b></td><td>The cameras stay exactly as they were given, errors included.</td></tr>
+<tr><td><b>Fix while building</b></td><td>The fix from rounds 1 and 2: the software adjusts each camera while it builds the map.</td></tr>
+<tr><td><b>Correct first, then build</b></td><td>Before building, the software matches spots between nearby photos, uses the depth readings to work out how the camera moved, and corrects the whole camera path. It then builds the map with these cameras held still.</td></tr>
+<tr><td><b>Fix while building, then shift back</b></td><td>The map from "fix while building", moved as a whole back onto the given camera positions afterwards. An extra comparison, added after the main experiment and only reported.</td></tr>
+</tbody></table></div>
+<p>The inputs: clean; every camera turned the wrong way (wrong direction); every camera shifted (wrong position); and a smaller error of both kinds at once. Each setting was trained three times per scene.</p>
+
+<h3>The old maps sit slightly shifted</h3>
+<p>First, without any new training, we re-scored 72 maps from round 2 by drawing straight from the given positions. For each map, the software compared where its cameras ended up with where they were given, and worked out one shift (and turn) of the whole map from that. The true camera path was never used for this. The maps turned out to be shifted as a whole by about 1.4 to 3.2 cm, even on clean input by 1.4 to 1.7 cm. Moving them back won back about 2 dB on clean input in both scenes (+2.15 and +2.11 dB) and 0.4 to 3.6 dB with a wrong direction or position. The limit: if the given positions are themselves wrong, the shift can only bring the map back to those wrong positions. With a stretched path, for example, it stayed up to 2.1 dB below a score lined up with the true path.</p>
+
+<h3>Correct first, then build</h3>
+<!--CHART-WP4V3-->
+<ul>
+  <li><b>Against the fix:</b> "correct first" was better with all four inputs, by 1.5 to 3.5 dB (typical values per scene).</li>
+  <li><b>Against keeping the given cameras:</b> better whenever the input was wrong, by 0.9 to 4.1 dB.</li>
+  <li><b>With clean input it did worse:</b> 3.1 dB (desk) and 2.6 dB (office) below keeping the cameras. The given cameras were exactly right there, while the corrected path lay 2.4 cm (desk) and 1.8 cm (office) away from them.</li>
+  <li><b>The corrected path hardly depends on the input:</b> it lay 1.8 to 2.6 cm from the true one with every input, because it comes from the photos and depth readings and uses the given cameras only as a weak hint. It has no way to notice that it has come back to a known place, so it did not reduce slowly building drift.</li>
+  <li><b>Cost:</b> about 68 s of extra computing before each map is built; the training itself is not slower.</li>
+</ul>
+
+<h3>A fairer comparison: the fix with the shift back</h3>
+<p>"Correct first" ends with a camera path that matches its input, while the fix's map can sit shifted, as the old maps did. So, after the main experiment and before the final check, the project lead approved one extra comparison, only to be reported: the fix's maps moved back as a whole, worked out as in the first experiment. The shift back gained the fix 0.9 to 3.1 dB. Against "correct first":</p>
+<ul>
+  <li>with a wrong direction, the fix stayed clearly worse (−2.4 dB desk, −1.5 dB office);</li>
+  <li>with clean input, it was better on the first half of the held-back photos (+0.9 and +0.6 dB), but on the sealed second half the difference was too small to count;</li>
+  <li>with a wrong position, and with both errors, there was no clear winner: the training runs did not all point the same way.</li>
+</ul>
+<p>So the result "correct first beats the fix" stands as measured, but much of the gap is a shift of the whole map, which can be undone afterwards without the true path. The comparison qualifies the main result; it does not overturn it.</p>
+
+<h3>Locking the first camera</h3>
+<p>Here the fix ran with the first camera put at its correct position and direction and locked there. The picture improved a little, by +0.2 to +0.5 dB (clear on clean input and with a wrong direction), but the camera path of the other photos did not get reliably better, and the step-to-step camera error did not go down. In every run, locked or not, the other cameras shifted together by 1.2 to 4.2 cm, mostly in the same direction. So the lock only fixes where the map's coordinates start; it does not keep the rest of the path in place.</p>
+
+<h3>The network stage was not triggered</h3>
+<p>The plan had one more step: train a small network that corrects cameras in other recordings. By a rule fixed before any data of this round, it would run only if "correct first" showed a clear weakness with wrong input. It fell short only with clean input, so the step was not run, and whether a shared network helps remains open.</p>
+
+<h3>Final check and limits</h3>
+<p>The sealed second half of the held-back photos was scored once, after all decisions, only as a report. All 52 comparisons that were clear on the first half kept their direction; 4 became weaker, and no conclusion changed. The limits: two scenes and three training runs per setting, and two runs of the same setting can differ by up to 0.263 dB, close to the 0.3 dB bar. "Correct first" cannot close loops. Without an outside reference, a map can only be brought back to the coordinates of its input. All GPU work of the round took 20.58 hours.</p>
+</section>
+
+<div class="part-title"><span>What to make of it</span></div>
+<section id="en-meaning" data-key="meaning" data-short="What this means">
+<h2>What this means</h2>
+<div class="key"><span class="label">For someone building a robot</span>
+<p>Invest first in knowing where the camera is. For rooms like ours, aim for well under half a degree and under half a centimetre. Where that is out of reach, let the map-builder correct camera positions and brightness itself: in our tests that won back most of the lost quality for a few extra numbers per photo. Slight motion blur is a smaller worry.</p></div>
+<div class="key"><span class="label">For choosing a fix</span>
+<p>The lightweight fix can stay switched on: it did not harm maps built from good data. It is not a cure-all. Very large direction errors, grainy photos and too few photos need other measures, and a map that must match the real building's layout needs a separately corrected camera path. A map that looks right is no proof that the cameras are right: in round 2 the fix moved correctly placed cameras by several centimetres to make up for a wrong direction, and a more careful variant was not confirmed. Round 3 adds that how the map will be used matters: drawn straight from given camera positions, a map shifted as a whole by a few centimetres already loses about 2 dB. Correcting the camera path before building is then the safer choice for wrong input, but it costs quality on input that is already right.</p></div>
+<div class="key"><span class="label">For judging other people's results</span>
+<p>A tolerance measured in one kind of scene does not carry over to another: ours differ by roughly a factor of ten. Nice pictures alone are not enough: as WP1 showed, two maps can look the same and still disagree about distances. And how a map is scored can decide whether a method looks helpful or harmful, as the camera correction in WP2 and WP4 showed.</p></div>
+</section>
+
+<section id="en-caveats" data-key="caveats" data-short="What we cannot say yet">
+<h2>What we cannot say yet</h2>
+<ul>
+  <li><b>Why.</b> We measured what happens, not the cause. The real and generated scenes differ in many ways at once.</li>
+  <li><b>Everywhere.</b> These are four indoor scenes and one piece of software, and the fix was tested in the two real ones only. Larger or outdoor spaces may behave differently.</li>
+  <li><b>Beyond the tested range.</b> WP4 tested only the strengths around WP2's breaking points. What the fix does with even larger errors is not known yet.</li>
+  <li><b>To the last digit.</b> Most settings were run only twice, and the limits are estimated between tested steps. Read them as "roughly here".</li>
+  <li><b>The final check.</b> All numbers in this report come from the first half of the held-back photos. The sealed second half is used only at the end, once, as a report: WP4 rounds 2 and 3 did this after all their decisions, and it changed no conclusion.</li>
+  <li><b>That blur is harmless.</b> The real recordings already contain some blur, which may hide the effect of adding more.</li>
+</ul>
+<p>The results were cross-checked automatically and by a second AI model. For WP2, one item is still open, a checking script in the generated-rooms study. For WP4, two small wording points remain. No result has had to change because of either. WP4 round 2 passed its audit. WP4 round 3's audit ended with a warning: three points are left open for a decision (a summary of one path measure that was never computed, verdict labels for the first experiment that were never computed, and the wording of one step report); no number changed.</p>
+</section>
+
+<section id="en-next" data-key="next" data-short="What comes next">
+<h2>What comes next</h2>
+<div class="flow">
+  <div><b>More WP4</b>A third training run where round 1's close calls decide the conclusion; stronger errors beyond the tested range, or other corrections where the fix fell short; possibly several errors at once.</div>
+  <div><b>Final check</b>Once the methods and rules are final, score the sealed photos once.</div>
+  <div><b>WP3</b>Look into how maps fall apart and why, starting from the example images.</div>
+</div>
+</section>
+
+<footer>
+<p>Scenes: "office" and "desk" are <i>fr3/long_office_household</i> and <i>fr1/desk</i> from the TUM RGB-D benchmark (Sturm et al., 2012). The generated rooms are <i>room0</i> and <i>office0</i> from the Replica dataset (Straub et al., 2019). Software: Nerfstudio's version of 3D Gaussian Splatting (Kerbl et al., 2023). All numbers come from our own training runs, measured on the validation photos. In WP4, PSNR is scored with each held-back photo placed using its neighbours' corrections; in WP1 and WP2, from its true camera position. WP4 round 2 also scores with one shared placement for the whole camera path, and measures the camera error as the typical distance (root mean square) between the estimated and the true camera positions after aligning the two paths. WP4 round 3 draws each held-back photo straight from its given camera position, with no placement or alignment and neutral brightness.</p>
+</footer>
+</article>

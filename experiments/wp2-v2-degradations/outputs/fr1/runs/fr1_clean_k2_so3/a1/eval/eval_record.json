@@ -1,0 +1,227 @@
+{
+ "run_id": "fr1_clean_k2_so3",
+ "attempt": 1,
+ "start": "2026-12-03T08:38:56+0800",
+ "host": "is-ddbfr7aczqedftb7-devmachine-0",
+ "checks": {
+  "condition_manifest_unchanged": true,
+  "pert_clean_equals_split": true,
+  "slim_keys": true,
+  "eval_state": true,
+  "camera_optimizer_mode": true,
+  "dataparser_scale_bitwise": true,
+  "train_cameras_equal_input_poses": true,
+  "roundtrip_clean": true,
+  "export_equals_recompute": true,
+  "val_names_equal_split": true,
+  "val_our_camera_equals_dataparser": true,
+  "val_intrinsics": true,
+  "val_all_views": true,
+  "test_split_ok (details sealed)": true,
+  "sealed_written": true,
+  "val_views_written": true
+ },
+ "errors": [],
+ "scripts_sha256": {
+  "lock_manifest.py": "f5e76846cfbe8226b043acf48c34dceaf1fdc132832fbe7a0c20dc1c2f29df11",
+  "open_test.py": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f",
+  "plan_densify.py": "2cb22a3ce280a3ea52bf511d7298b684a5f24ba7faf2ba4cb86c8d883345d9fb",
+  "plan_joint.py": "20ef07021e076afc30156bfa514fc3c84f1531a8cbf5aa1d6a5e296779daf111",
+  "run_cpu.sh": "1a96c306471e5e9926d12968d219f93a2a390b42232ed9fa1b1d3d99ee08b37b",
+  "s00_env_facts.sh": "fd89b0d2643f81d71a82c92346d0bfb339f85cf0b0de0377dc2a844032b859bf",
+  "s00_move_attempt1.sh": "1f5d05895d2d45a6f1f51b0c69c6201476316085424a0258ab6da1c5f1fd78ce",
+  "s03_01_tum_calib.py": "c70c00c96f06f60fe68a2cbe0c5d83bea35ad1868fc45f213f0fc03edaba2df5",
+  "s03_02_fr1_archive.py": "5a6f905e9bb87085cb0b9e9d4822f6b29935064730a8428f938f66e4225ea11f",
+  "s03_10_prepare_scene.py": "09e240c8ccd646e43e030f559234f4425020c080182709a8762fcba3c2d14bce",
+  "s03_20_norm.py": "64ba55d641802872224e97873a581103ba5bf1120da4d2a04a757ef3fd536ef4",
+  "s03_30_check_data.py": "257d39fd2aeca91f47f513a1f9f11a1872c927d92249508aa2414b2b0d50167c",
+  "s03_50_levels.py": "52b69e49154dd43b3dfd1f9ebce02cdedc66959572739c3b4e1585f8c2de0d5f",
+  "s03_60_make_condition.py": "04d16fc1ba0a1458e2bf91c4421a706e4e19b61da0c8a69920dc757bbb95b1c3",
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "s03_80_fixtures.py": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+  "s03_90_negctl.py": "aebba54ef7a84341097fba60785a0781be04dee4baac2e64d20978d62277b06e",
+  "s03_91_selftest_checks.py": "884d40f05ff93bdd97653424bd17f963d45cac8bef9486b9e1664f1e168ba73a",
+  "s03_95_final_pipeline.sh": "ea2b60dccadf35fdce3a3001a23d31066f3cfe7c913987270d07cedc5ddbe25c",
+  "s04_05_guard.sh": "5582c1f67cb512b175de129e4c6dcabe45ddc9514b5819c06a8e9dfc8eb9181e",
+  "s04_10_run.sh": "128b6e5d6fe462cbdc2c81fd2f39263742221f54d62c1f8b314074e035609632",
+  "s04_15_jit_warm.sh": "c11c854312dc4816579cb6cc27545fa19058becbe1904495106e94cfd76f8eca",
+  "s04_20_collect.py": "24f3c1af405d7b057fddab908dbac62dd9fa147d340b751ff034de08253da49f",
+  "s04_30_evaluate.py": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017",
+  "s04_50_calibrate.py": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73",
+  "s04_60_report.py": "673139cb9ce5609eac01bc9cee9bc9c509d7b58c9ab9113ecbae0a020ece2c13",
+  "s04_62_verify.py": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f",
+  "s04_70_queue.py": "e02b94341bf989b22e2274238632314820c5f9c133cb0203d3775345fbbcb321",
+  "s04_71_campaign.py": "4afccda7b8a439c50088d9ac92e9883390a709b473e392e6a08fd4cc8219e1d0",
+  "s04_72_push_results.sh": "a40d3f2d21b3ebcc5833c8010c53c9be5004cd45667014f0bc58a119fe1cd421",
+  "s04_74_determinism.py": "c88a414b5e591412c6aa868f12ae7283489c6f0a736fcd8f18ef02df755a629f",
+  "s04_76_timing.py": "de62fcbffef48141915252f1c7c8766166d94ee6eed30bad855a195fc9dd4bee",
+  "s04_78_copy_code_to_va.sh": "c47eddb67301667567993a16bf176b7f1a3fff3df178e240dc3b1f1312e2983a",
+  "s04_80_scan_sealed.py": "28375fa3930e42689d1aac44ca13e9d2fbce4467f3d86e17075ace84c12d4146",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_campaign.py": "8266e8ba0aaeb07e4f996f7efa2f0fdf57db5b0d1dbad333787dee737725c8bc",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_evlib.py": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+  "v2_queue.py": "19d9035f22cc7e31d04007911b74c7e320afa2b0b8660a109d57ecf8060b792f",
+  "v2_results.py": "ade8bd00d091aaaaa5ff0f2d4e34b51ba1db792e4eba1e622489804a812aeb48",
+  "v2_runpy.py": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e",
+  "v2_runs.py": "898172209363e76a9d690c8a2249ae1e505bcfa56a4cb389709152a428f5e3cf",
+  "v2_score.py": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4",
+  "tests/campaign_sim.py": "b6cf76f9b0a3a0646064fd37d7147f4a24013c1963410f653feb4c8cb64ec954",
+  "tests/negctl_b.py": "1475e20800d5f84d3031e19a3f50b53a113e8f13df69a42735bd3ed4e5edbc34",
+  "tests/test_offline.py": "c33c491a383b079754395d1dbfcbe9935f634bee3b9b45f27085fa6da332759c",
+  "tests/test_offline_b.py": "f6c083c3c22994e33de38210662400862ef0c6638a8cfe9b2779c7c90416a8ca"
+ },
+ "slim_sha256": "3a84d99e4824c3b0a3bed4f5a8fbeda1e97d34f6a77a3244225c2ff465c5ee27",
+ "step": 29999,
+ "n_gaussians": 222314,
+ "train_cameras_vs_input": {
+  "max_abs_centre_m": 2.1681411999097122e-07,
+  "max_abs_rot_elem": 1.474881538010564e-07
+ },
+ "roundtrip_clean_max_abs_m": 7.251614864145495e-08,
+ "export": {
+  "n_exported": 215,
+  "max_abs_export_vs_recompute_scene": 1.1275971179003363e-07,
+  "pose_adjustment_trans_norm_max": 0.026087244915896233,
+  "pose_adjustment_rot_deg_max": 1.9050101818038117
+ },
+ "alignment": {
+  "A": [
+   [
+    0.9999976376756385,
+    -0.001940294872776813,
+    -0.0009797443284208034,
+    0.0019613351694682812
+   ],
+   [
+    0.0019470272117283367,
+    0.9999741750146515,
+    0.006917975773670448,
+    -0.010849887287087648
+   ],
+   [
+    0.0009662961136142342,
+    -0.006919867020035705,
+    0.9999755905582125,
+    -0.0010724068510179485
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "info": {
+   "branch": "umeyama_centres",
+   "n": 215,
+   "residual_rms_m": 0.008866251262567898
+  },
+  "P_source": "optimized (export)"
+ },
+ "trajectory": {
+  "before": {
+   "ate_trans_cm": 0.0,
+   "ate_rot_deg": 0.0,
+   "rpe_trans_cm": 5.900100414293889e-16,
+   "rpe_rot_deg": 3.3589151263494737e-16,
+   "align_branch": "identity"
+  },
+  "after": {
+   "ate_trans_cm": 0.8866251262567898,
+   "ate_rot_deg": 0.7155731568131862,
+   "rpe_trans_cm": 0.856587034078125,
+   "rpe_rot_deg": 0.5803143605113866,
+   "align_branch": "umeyama_centres"
+  },
+  "after_is_before": false,
+  "n_train_kept": 215
+ },
+ "val_summary": {
+  "unaligned": {
+   "psnr_mean": 19.80874840418498,
+   "ssim_mean": 0.6986982441610761,
+   "lpips_mean": 0.17363742573393715,
+   "cov_mean": 0.9999963305191949,
+   "mae_mean_finite": 0.07132357042481109,
+   "n_views_depth_nan": 0,
+   "rgb_shift_median_px": 1.7388353678407258,
+   "depth_ratio_median_pooled": 0.9764032363891602,
+   "n_pooled_depth_px": 8669438,
+   "nonfinite": {
+    "ssim": 0,
+    "psnr": 0,
+    "lpips": 0
+   },
+   "nonfinite_outputs": {
+    "rgb": 0,
+    "depth": 0,
+    "accumulation": 0
+   }
+  },
+  "aligned": {
+   "psnr_mean": 19.182182153065998,
+   "ssim_mean": 0.665485315852695,
+   "lpips_mean": 0.18559187423023912,
+   "cov_mean": 0.9999974462512193,
+   "mae_mean_finite": 0.06972718616906762,
+   "n_views_depth_nan": 0,
+   "rgb_shift_median_px": 2.0561900658952434,
+   "depth_ratio_median_pooled": 0.9804646372795105,
+   "n_pooled_depth_px": 8669447,
+   "nonfinite": {
+    "ssim": 0,
+    "psnr": 0,
+    "lpips": 0
+   },
+   "nonfinite_outputs": {
+    "rgb": 0,
+    "depth": 0,
+    "accumulation": 0
+   }
+  }
+ },
+ "val_diagnostics": {
+  "camera_convention_max_abs": 0.0
+ },
+ "lpips_weights_sha256": {
+  "torchmetrics/alex.pth": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+  "torchmetrics/squeeze.pth": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76",
+  "torchmetrics/vgg.pth": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+  "~/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+ },
+ "torch_val_phase": {
+  "max_memory_allocated_MiB": 204.5,
+  "max_memory_reserved_MiB": 228.0,
+  "note": "snapshot before the test split (later values are sealed)"
+ },
+ "wall_s_until_test": 37.32,
+ "sealed_sha256": {
+  "sealed/test_V-mid_rgb.png": "9feaef61797289f6ee62f9de2152d1f49a7140966814663163e16a7fc05ca1f5",
+  "sealed/test_V-mid_depth_m.npy": "790f655aa9a44188211829848d70a5e2295a9c0e385eaf2da33b9bc34064d4e2",
+  "sealed/test_V-mid_acc.npy": "28256b58d905db36f2f3c1e9ccb4c48de8201246c1dddccdca1f4b11f5a4d48e",
+  "sealed/test_V-far_rgb.png": "c1cebf7693c296beec266a6af9c870c69d7bdfad3b888ba859c25afea5c7fde0",
+  "sealed/test_V-far_depth_m.npy": "2b4e4376ddc53124b519b9ff08addd66b6cd2ac205d9a3541340f24385016e34",
+  "sealed/test_V-far_acc.npy": "f56aeb2bd9ae8aa771d71de95006505ed432662c5dde286e561ad74585414fa4",
+  "sealed/test_V-near_rgb.png": "9e33afffa5506524106d02f96eb4391b0f43631378dadab11e00f8afa0e6a6e3",
+  "sealed/test_V-near_depth_m.npy": "766c58a391d59432a8922b742523fa9241be4670e9506027d6340a2f2d2842b5",
+  "sealed/test_V-near_acc.npy": "18ec6e9b3ed35e806fbaf6b6f4fad3246eca7e45dbcb7fc9997e57545b61a2e1",
+  "sealed/test_metrics.json": "9c65c05054cb54a9d926750cd6d5b863d54bf2abb0ffb2e43aeba5c3bae8d47c",
+  "sealed/test_eval_record.json": "6e55e53577938db90cb221e2cc8b52b38a3773dccd36e5a7e0fb3e4278715cd4"
+ },
+ "views_sha256": {
+  "eval/views/val_V-mid_rgb.png": "cd7bfaf18af1ab1ec3d84fe39d23f5e96863033e5f26461f721f630b29a8ec79",
+  "eval/views/val_V-mid_depth_m.npy": "75d5a5b3be89193d9a5e920c49313a03851eed2ba6166d24af2ef701b82fe8be",
+  "eval/views/val_V-mid_acc.npy": "ed24718bb3adc2ec79e09742a5db6cadbe400ceafbed2cc9dc62f9a78e9f7313",
+  "eval/views/val_V-far_rgb.png": "2e3f6cb8b9725995c407a8c67d0668049d68c1bbcc57ef509e850fbc966f5f33",
+  "eval/views/val_V-far_depth_m.npy": "88c0375dca3b1c2c8ee4d3d8c6aee4c5ea83a7eb2719c436344ec6a7c3fc51b0",
+  "eval/views/val_V-far_acc.npy": "c3b90391fbbf8ff8ff8df0510acd1e929aa6529c5f04d87d0c522f419f5b20c4",
+  "eval/views/val_V-near_rgb.png": "f25833f4752dafa929293b501bb71bf09f9faac4b1f00ddd84663bd04df8db26",
+  "eval/views/val_V-near_depth_m.npy": "4cc862724a4c25b1829fe98f9020ca75c5980572595b2b644b96f9f9f84d48f4",
+  "eval/views/val_V-near_acc.npy": "b1264bcd94415fb8d4508d51c5ed70679716f28ea3fbd541a3b6c57926b9ed46"
+ },
+ "ok": true,
+ "end": "2026-12-03T08:39:38+0800"
+}

@@ -1,0 +1,94 @@
+=== 2026-12-15 21:26:14 CET s06t post-checks
+--- 0. queue log tail
+segment s06 :  76 /  76 done
+
+=== 12-15 21:25 DONE: test (UNTIL=test)
+EXIT=0
+--- 1-4. s06t_post_check.py -> outputs/checks/s06t_post.json
+snapshot: 7177 files, 186 links, 15 s
+{
+ "pre_test_hashes": {
+  "candidate.json": "f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc",
+  "verdict.json": "20cd1217ce9d86ce3a98ae0fa93e7ea2b49629e2d67df536a97d55042ddb815d",
+  "time": "2026-12-15 20:48:49",
+  "n_models": 172
+ },
+ "list_equal_expected": true,
+ "pre_hashes_equal_brief": true,
+ "decision_files_now_vs_pre_extra": {
+  "candidate.json": true,
+  "verdict.json": true,
+  "lambda.json": true,
+  "e1_checks.json": true,
+  "checks/k23_inputs.json": true,
+  "plan.tsv": true
+ },
+ "test_views_per_scene": {
+  "fr1": 36,
+  "fr3": 32
+ },
+ "models_ok": 172,
+ "models": 172,
+ "formal_log_test_rows": {
+  "rows": 172,
+  "ok": 172,
+  "failed": 0,
+  "distinct_ids": 172,
+  "first": "2026-12-15 20:49",
+  "last": "2026-12-15 21:25"
+ },
+ "snapshot_summary": {
+  "changed": {
+   "OTHER": 2,
+   "formal_log.tsv": 1,
+   "cost.json (eval_wall_s of the test scoring)": 116,
+   "start.log": 1
+  },
+  "added": {
+   "checks/s06t_* (this step)": 2,
+   "sealed_v2 of a listed model": 1032,
+   "logs/test_*.log": 149,
+   "test/": 2
+  },
+  "removed": 0
+ },
+ "val_result_files": {
+  "in_pre": 1918,
+  "changed": []
+ },
+ "k23_inputs": {
+  "files": 12,
+  "changed": []
+ },
+ "problems": [
+  "unexpected file changes: {'changed': {'OTHER': 2, 'formal_log.tsv': 1, 'cost.json (eval_wall_s of the test scoring)': 116, 'start.log': 1}, 'added': {'checks/s06t_* (this step)': 2, 'sealed_v2 of a listed model': 1032, 'logs/test_*.log': 149, 'test/': 2}, 'removed': 0}"
+ ],
+ "RESULT": "FAIL"
+}
+cost.json changed: 116
+--- 5. decision files now
+f667c7e9121b9d2aa7730c22e33199af59dccdbc6eec9b6cc47ec6f24cd7a0bc  /home/ryan/ws/vamr/wp4v2/outputs/candidate.json
+20cd1217ce9d86ce3a98ae0fa93e7ea2b49629e2d67df536a97d55042ddb815d  /home/ryan/ws/vamr/wp4v2/outputs/verdict.json
+e55df99d88f85fdab19b98231a9e950b01777019cee6faf525702269c9ca5136  /home/ryan/ws/vamr/wp4v2/outputs/lambda.json
+079be15e8c52599d8e9e18d952e4eb26ae0f0d226d6f9ec801378a1fc4ecf89e  /home/ryan/ws/vamr/wp4v2/outputs/e1_checks.json
+38bd51f5e4c30838ddf069d8b4f752a53331620f5285826ec67d535278bf7f14  /home/ryan/ws/vamr/wp4v2/outputs/test/pre_test_hashes.json
+b5111b8b712357fd670435ebdcba0431d2838c49ddf09305188d55119f23378a  /home/ryan/ws/vamr/wp4v2/outputs/test/pre_test_extra_hashes.json
+--- 6. read-only check: files newer than logs/env/s06t_marker in round-1/WP2/va/env
+/home/ryan/ws/vamr/wp4: 0
+/data/vamr/wp4: 0
+/home/ryan/ws/vamr/wp2v2: 0
+/data/vamr/wp2v2: 0
+/data/vamr-va: 0
+/home/ryan/miniforge3/envs/nerfstudio_wp2: 0
+--- 7. bundles
+wp4v2_bundle_20261214d MANIFEST OK
+wp4v2_bundle_20261214e MANIFEST OK
+wp4_bundle_r1 MANIFEST OK
+--- 8. OOM / Traceback in test logs: 0
+--- 9. GPU
+0, 118 MiB, 0 %
+(end compute apps)
+tmux: no server running on /tmp/tmux-1000/default
+/dev/nvme0n1p4  539G  282G  230G  56% /data
+72G	/home/ryan/ws/vamr/wp4v2/outputs
+=== 2026-12-15 21:26:30 CET end

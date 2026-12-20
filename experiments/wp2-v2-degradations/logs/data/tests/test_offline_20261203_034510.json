@@ -1,0 +1,201 @@
+{
+ "n_tests": 24,
+ "n_pass": 24,
+ "n_fail": 0,
+ "tests": {
+  "t01_tum_lib_copy_identity": {
+   "pass": true,
+   "record": {
+    "sha256_without_line2": "07d51f846017de345281d41a0b7218b0f2bdd2197f3d457b632c0d9c6f96e634"
+   },
+   "s": 0.0
+  },
+  "t02_random_streams": {
+   "pass": true,
+   "record": {
+    "first_value_fr3_rot_k0": 2.70856044591374
+   },
+   "s": 0.01
+  },
+  "t03_rounding_and_names": {
+   "pass": true,
+   "record": {},
+   "s": 0.01
+  },
+  "t04_srgb_roundtrip": {
+   "pass": true,
+   "record": {
+    "L_128": 0.21586050011389926
+   },
+   "s": 0.0
+  },
+  "t05_rotations": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t06_pose_rot": {
+   "pass": true,
+   "record": {
+    "l_hat": 2.04151556776417,
+    "expect": 2.0415155677641694
+   },
+   "s": 0.0
+  },
+  "t07_pose_trans": {
+   "pass": true,
+   "record": {
+    "l_hat": 2.7902664223691986
+   },
+   "s": 0.0
+  },
+  "t08_drift_scale": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t09_drift_yaw": {
+   "pass": true,
+   "record": {
+    "rb2_correct_rel_err": 1.1842378929335002e-15,
+    "rb2_wrong_abs_err": 17.221906088731025
+   },
+   "s": 0.06
+  },
+  "t10_align_se3": {
+   "pass": true,
+   "record": {
+    "align": {
+     "correct_err_rad": 6.123233995736766e-17,
+     "wrong_err_deg": 90.0,
+     "branch": "rotations"
+    },
+    "align_collinear": {
+     "correct_err_rad": 6.123233995736766e-17,
+     "wrong_err_deg": 90.0,
+     "branch": "rotations"
+    },
+    "random_se3_err": 1.3322676295501878e-15
+   },
+   "s": 0.0
+  },
+  "t11_ate_rpe": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t12_dbar": {
+   "pass": true,
+   "record": {
+    "shift_px": 2.5
+   },
+   "s": 0.0
+  },
+  "t13_gbar": {
+   "pass": true,
+   "record": {
+    "g": 0.2000000000000001
+   },
+   "s": 0.02
+  },
+  "t14_exposure": {
+   "pass": true,
+   "record": {
+    "-1.0": -0.9959634622596313,
+    "-0.3": -0.3011648615826663,
+    "0.2": 0.19976516163230423,
+    "1.0": 1.0009643382670035
+   },
+   "s": 0.03
+  },
+  "t15_noise": {
+   "pass": true,
+   "record": {
+    "sigma_hat": 5.004694315791303
+   },
+   "s": 0.03
+  },
+  "t16_stride": {
+   "pass": true,
+   "record": {
+    "fr3_n186_s64_min_kept": 3,
+    "fr1_n215_s64_min_kept": 4
+   },
+   "s": 0.0
+  },
+  "t17_blur_zero_velocity_identity": {
+   "pass": true,
+   "record": {},
+   "s": 3.66
+  },
+  "t18_blur_coverage_rb3": {
+   "pass": true,
+   "record": {
+    "analytic": 0.75,
+    "impl": 0.75,
+    "M": 16
+   },
+   "s": 1.79
+  },
+  "t19_blur_known_shift_and_M": {
+   "pass": true,
+   "record": {
+    "M": 22,
+    "p99": 10.60000000000008
+   },
+   "s": 1.48
+  },
+  "t20_trajectory": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t21_pointcloud_equals_tum_lib": {
+   "pass": true,
+   "record": {
+    "n_final": 46075
+   },
+   "s": 0.16
+  },
+  "t22_input_hash": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t23_ply_roundtrip": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  },
+  "t24_normalize_comps": {
+   "pass": true,
+   "record": {},
+   "s": 0.0
+  }
+ },
+ "wall_s": 7.3,
+ "host": "is-ddbfr7aczqedftb7-devmachine-0",
+ "created": "2026-12-03T03:45:10+0800",
+ "scripts_sha256": {
+  "run_cpu.sh": "1a96c306471e5e9926d12968d219f93a2a390b42232ed9fa1b1d3d99ee08b37b",
+  "s00_env_facts.sh": "fd89b0d2643f81d71a82c92346d0bfb339f85cf0b0de0377dc2a844032b859bf",
+  "s00_move_attempt1.sh": "1f5d05895d2d45a6f1f51b0c69c6201476316085424a0258ab6da1c5f1fd78ce",
+  "s03_01_tum_calib.py": "c70c00c96f06f60fe68a2cbe0c5d83bea35ad1868fc45f213f0fc03edaba2df5",
+  "s03_02_fr1_archive.py": "5a6f905e9bb87085cb0b9e9d4822f6b29935064730a8428f938f66e4225ea11f",
+  "s03_10_prepare_scene.py": "09e240c8ccd646e43e030f559234f4425020c080182709a8762fcba3c2d14bce",
+  "s03_20_norm.py": "64ba55d641802872224e97873a581103ba5bf1120da4d2a04a757ef3fd536ef4",
+  "s03_30_check_data.py": "257d39fd2aeca91f47f513a1f9f11a1872c927d92249508aa2414b2b0d50167c",
+  "s03_50_levels.py": "52b69e49154dd43b3dfd1f9ebce02cdedc66959572739c3b4e1585f8c2de0d5f",
+  "s03_60_make_condition.py": "04d16fc1ba0a1458e2bf91c4421a706e4e19b61da0c8a69920dc757bbb95b1c3",
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "s03_80_fixtures.py": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+  "s03_90_negctl.py": "aebba54ef7a84341097fba60785a0781be04dee4baac2e64d20978d62277b06e",
+  "s03_91_selftest_checks.py": "884d40f05ff93bdd97653424bd17f963d45cac8bef9486b9e1664f1e168ba73a",
+  "s03_95_final_pipeline.sh": "ea2b60dccadf35fdce3a3001a23d31066f3cfe7c913987270d07cedc5ddbe25c",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+  "tests/test_offline.py": "c33c491a383b079754395d1dbfcbe9935f634bee3b9b45f27085fa6da332759c"
+ }
+}

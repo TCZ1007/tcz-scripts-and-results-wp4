@@ -1,0 +1,222 @@
+usage: /home/ryan/miniforge3/envs/nerfstudio_wp1/bin/ns-train splatfacto [-h] [SPLATFACTO OPTIONS] [{nerfstudio-data,minimal-parser,arkit-data,blender-data,instant-ngp-data,nuscenes-data,dnerf-data,phototourism-data,dycheck-data,scannet-data,sdfstudio-data,nerfosr-data,sitcoms3d-data,scannetpp-data,colmap}]
+
+Gaussian Splatting model
+
+╭─ options ──────────────────────────────────────────────────────╮╭─ machine options ───────────────────────────────────────────────╮╭─ logging options ───────────────────────────────────────────────╮
+│ -h, --help                                                     ││ Machine configuration                                           ││ Logging configuration                                           │
+│       show this help message and exit                          ││ ─────────────────────────────────────────────────────────────── ││ ─────────────────────────────────────────────────────────────── │
+│ --output-dir PATH                                              ││ --machine.seed INT                                              ││ --logging.relative-log-dir PATH                                 │
+│       relative or absolute output directory to save all        ││       random seed initialization (default: 42)                  ││       relative path to save all logged events (default: .)      │
+│       checkpoints and logging (default: outputs)               ││ --machine.num-devices INT                                       ││ --logging.steps-per-log INT                                     │
+│ --method-name {None}|STR                                       ││       total number of devices (e.g., gpus) available for        ││       number of steps between logging stats (default: 10)       │
+│       Method name. Required to set in python or via cli        ││       train/eval (default: 1)                                   ││ --logging.max-buffer-size INT                                   │
+│       (default: splatfacto)                                    ││ --machine.num-machines INT                                      ││       maximum history size to keep for computing running        │
+│ --experiment-name {None}|STR                                   ││       total number of distributed machines available (for DDP)  ││       averages of stats.                                        │
+│       Experiment name. If None, will automatically be set to   ││       (default: 1)                                              ││       e.g. if 20, averages will be computed over past 20        │
+│       dataset name (default: None)                             ││ --machine.machine-rank INT                                      ││       occurrences. (default: 20)                                │
+│ --project-name {None}|STR                                      ││       current machine's rank (for DDP) (default: 0)             ││ --logging.profiler {none,basic,pytorch}                         │
+│       Project name. (default: nerfstudio-project)              ││ --machine.dist-url STR                                          ││       how to profile the code;                                  │
+│ --timestamp STR                                                ││       distributed connection point (for DDP) (default: auto)    ││       "basic" - prints speed of all decorated functions at the  │
+│       Experiment timestamp. (default: '{timestamp}')           ││ --machine.device-type {cpu,cuda,mps}                            ││       end of a program.                                         │
+│ --vis {viewer,wandb,tensorboard,comet,viewer+wandb,            ││       device type to use for training (default: cuda)           ││       "pytorch" - same as basic, but it also traces few         │
+│ viewer+tensorboard,viewer+comet,viewer_legacy}                 │╰─────────────────────────────────────────────────────────────────╯│       training steps. (default: basic)                          │
+│       Which visualizer to use. (default: viewer)               │╭─ viewer options ────────────────────────────────────────────────╮╰─────────────────────────────────────────────────────────────────╯
+│ --data {None}|PATH                                             ││ Viewer configuration                                            │╭─ logging.local-writer options ──────────────────────────────────╮
+│       Alias for --pipeline.datamanager.data (default: None)    ││ ─────────────────────────────────────────────────────────────── ││ if provided, will print stats locally. if None, will disable    │
+│ --prompt {None}|STR                                            ││ --viewer.relative-log-filename STR                              ││ printing                                                        │
+│       Alias for --pipeline.model.prompt (default: None)        ││       Filename to use for the log file. (default:               ││ ─────────────────────────────────────────────────────────────── │
+│ --relative-model-dir PATH                                      ││       viewer_log_filename.txt)                                  ││ --logging.local-writer.enable {True,False}                      │
+│       Relative path to save all checkpoints. (default:         ││ --viewer.websocket-port {None}|INT                              ││       if True enables local logging, else disables (default:    │
+│       nerfstudio_models)                                       ││       The websocket port to connect to. If None, find an        ││       True)                                                     │
+│ --load-scheduler {True,False}                                  ││       available port. (default: None)                           ││ --logging.local-writer.stats-to-track [{ITER_TRAIN_TIME,        │
+│       Whether to load the scheduler state_dict to resume       ││ --viewer.websocket-port-default INT                             ││ TOTAL_TRAIN_TIME,ETA,TRAIN_RAYS_PER_SEC,TEST_RAYS_PER_SEC,      │
+│       training, if it exists. (default: True)                  ││       The default websocket port to connect to if               ││ VIS_RAYS_PER_SEC,CURR_TEST_PSNR} [...]]                         │
+│ --steps-per-save INT                                           ││       websocket_port is not specified (default: 7007)           ││       specifies which stats will be logged/printed to terminal  │
+│       Number of steps between saves. (default: 2000)           ││ --viewer.websocket-host STR                                     ││       (default: ITER_TRAIN_TIME TRAIN_RAYS_PER_SEC              │
+│ --steps-per-eval-batch INT                                     ││       The host address to bind the websocket server to.         ││       CURR_TEST_PSNR VIS_RAYS_PER_SEC TEST_RAYS_PER_SEC ETA)    │
+│       Number of steps between randomly sampled batches of      ││       (default: 0.0.0.0)                                        ││ --logging.local-writer.max-log-size INT                         │
+│       rays. (default: 0)                                       ││ --viewer.num-rays-per-chunk INT                                 ││       maximum number of rows to print before wrapping. if 0,    │
+│ --steps-per-eval-image INT                                     ││       number of rays per chunk to render with viewer (default:  ││       will print everything. (default: 10)                      │
+│       Number of steps between single eval images. (default:    ││       32768)                                                    │╰─────────────────────────────────────────────────────────────────╯
+│       100)                                                     ││ --viewer.max-num-display-images INT                             │╭─ pipeline.datamanager options ──────────────────────────────────╮
+│ --steps-per-eval-all-images INT                                ││       Maximum number of training images to display in the       ││ specifies the datamanager config                                │
+│       Number of steps between eval all images. (default: 1000) ││       viewer, to avoid lag. This does not change which images   ││ ─────────────────────────────────────────────────────────────── │
+│ --max-num-iterations INT                                       ││       are                                                       ││ --pipeline.datamanager.data {None}|PATH                         │
+│       Maximum number of iterations to run. (default: 30000)    ││       actually used in training/evaluation. If -1, display all. ││       Source of data, may not be used by all models. (default:  │
+│ --mixed-precision {True,False}                                 ││       (default: 512)                                            ││       None)                                                     │
+│       Whether or not to use mixed precision for training.      ││ --viewer.quit-on-train-completion {True,False}                  ││ --pipeline.datamanager.masks-on-gpu {True,False}                │
+│       (default: False)                                         ││       Whether to kill the training job when it has completed.   ││       Process masks on GPU for speed at the expense of memory,  │
+│ --use-grad-scaler {True,False}                                 ││       Note this will stop rendering in the viewer. (default:    ││       if True. (default: False)                                 │
+│       Use gradient scaler even if the automatic mixed          ││       False)                                                    ││ --pipeline.datamanager.images-on-gpu {True,False}               │
+│       precision is disabled. (default: False)                  ││ --viewer.image-format {jpeg,png}                                ││       Process images on GPU for speed at the expense of memory, │
+│ --save-only-latest-checkpoint {True,False}                     ││       Image format viewer should use; jpeg is lossy             ││       if True. (default: False)                                 │
+│       Whether to only save the latest checkpoint or all        ││       compression, while png is lossless. (default: jpeg)       ││ --pipeline.datamanager.camera-res-scale-factor FLOAT            │
+│       checkpoints. (default: True)                             ││ --viewer.jpeg-quality INT                                       ││       The scale factor for scaling spatial data such as images, │
+│ --load-dir {None}|PATH                                         ││       Quality tradeoff to use for jpeg compression. (default:   ││       mask, semantics                                           │
+│       Optionally specify a pre-trained model directory to load ││       75)                                                       ││       along with relevant information about camera intrinsics   │
+│       from. (default: None)                                    ││ --viewer.make-share-url {True,False}                            ││       (default: 1.0)                                            │
+│ --load-step {None}|INT                                         ││       Viewer beta feature: print a shareable URL. This flag is  ││ --pipeline.datamanager.eval-num-images-to-sample-from INT       │
+│       Optionally specify model step to load from; if none,     ││       ignored in the legacy version of the viewer. (default:    ││       Number of images to sample during eval iteration.         │
+│       will find most recent model in load_dir. (default: None) ││       False)                                                    ││       (default: -1)                                             │
+│ --load-config {None}|PATH                                      ││ --viewer.camera-frustum-scale FLOAT                             ││ --pipeline.datamanager.eval-num-times-to-repeat-images INT      │
+│       Path to config YAML file. (default: None)                ││       Scale for the camera frustums in the viewer. (default:    ││       When not evaluating on all images, number of iterations   │
+│ --load-checkpoint {None}|PATH                                  ││       0.1)                                                      ││       before picking                                            │
+│       Path to checkpoint file. (default: None)                 ││ --viewer.default-composite-depth {True,False}                   ││       new images. If -1, never pick new images. (default: -1)   │
+│ --log-gradients {True,False}                                   ││       The default value for compositing depth. Turn off if you  ││ --pipeline.datamanager.eval-image-indices {None}|{[INT [INT     │
+│       Optionally log gradients during training (default:       ││       want to see the camera frustums without occlusions.       ││ ...]]}                                                          │
+│       False)                                                   ││       (default: True)                                           ││       Specifies the image indices to use during eval; if None,  │
+│ --gradient-accumulation-steps [STR INT [STR INT ...]]          │╰─────────────────────────────────────────────────────────────────╯│       uses all. (default: 0)                                    │
+│       Number of steps to accumulate gradients over. Contains a │╭─ pipeline.model options ────────────────────────────────────────╮│ --pipeline.datamanager.cache-images {cpu,gpu}                   │
+│       mapping of {param_group:num} (default: )                 ││ specifies the model config                                      ││       Whether to cache images in memory. If "cpu", caches on    │
+│ --start-paused {True,False}                                    ││ ─────────────────────────────────────────────────────────────── ││       cpu. If "gpu", caches on device. (default: gpu)           │
+│       Whether to start the training in a paused state.         ││ --pipeline.model.enable-collider {True,False}                   ││ --pipeline.datamanager.cache-images-type {uint8,float32}        │
+│       (default: False)                                         ││       Whether to create a scene collider to filter rays.        ││       The image type returned from manager, caching images in   │
+╰────────────────────────────────────────────────────────────────╯│       (default: True)                                           ││       uint8 saves memory (default: uint8)                       │
+╭─ pipeline.model.camera-optimizer options ──────────────────────╮│ --pipeline.model.collider-params {None}|{[STR FLOAT [STR FLOAT  ││ --pipeline.datamanager.max-thread-workers {None}|INT            │
+│ Config of the camera optimizer to use                          ││ ...]]}                                                          ││       The maximum number of threads to use for caching images.  │
+│ ────────────────────────────────────────────────────────────── ││       parameters to instantiate scene collider with (default:   ││       If None, uses all available threads. (default: None)      │
+│ --pipeline.model.camera-optimizer.mode {off,SO3xR3,SE3}        ││       near_plane 2.0 far_plane 6.0)                             ││ --pipeline.datamanager.train-cameras-sampling-strategy {random, │
+│       Pose optimization strategy to use. If enabled, we        ││ --pipeline.model.eval-num-rays-per-chunk INT                    ││ fps}                                                            │
+│       recommend SO3xR3. (default: off)                         ││       specifies number of rays per chunk during eval (default:  ││       Specifies which sampling strategy is used to generate     │
+│ --pipeline.model.camera-optimizer.trans-l2-penalty FLOAT       ││       4096)                                                     ││       train cameras, 'random' means sampling                    │
+│       L2 penalty on translation parameters. (default: 0.01)    ││ --pipeline.model.prompt {None}|STR                              ││       uniformly random without replacement, 'fps' means         │
+│ --pipeline.model.camera-optimizer.rot-l2-penalty FLOAT         ││       A prompt to be used in text to NeRF models (default:      ││       farthest point sampling which is helpful to reduce the    │
+│       L2 penalty on rotation parameters. (default: 0.001)      ││       None)                                                     ││       artifacts                                                 │
+╰────────────────────────────────────────────────────────────────╯│ --pipeline.model.warmup-length INT                              ││       due to oversampling subsets of cameras that are very      │
+╭─ optimizers.means.scheduler options ───────────────────────────╮│       period of steps where refinement is turned off (default:  ││       close to each other. (default: random)                    │
+│ Config for exponential decay scheduler with warmup             ││       500)                                                      ││ --pipeline.datamanager.train-cameras-sampling-seed INT          │
+│ ────────────────────────────────────────────────────────────── ││ --pipeline.model.refine-every INT                               ││       Random seed for sampling train cameras. Fixing seed may   │
+│ --optimizers.means.scheduler.lr-pre-warmup FLOAT               ││       period of steps where gaussians are culled and densified  ││       help reduce variance of trained models across             │
+│       Learning rate before warmup. (default: 1e-08)            ││       (default: 100)                                            ││       different runs. (default: 42)                             │
+│ --optimizers.means.scheduler.lr-final {None}|FLOAT             ││ --pipeline.model.resolution-schedule INT                        ││ --pipeline.datamanager.fps-reset-every INT                      │
+│       Final learning rate. If not provided, it will be set to  ││       training starts at 1/d resolution, every n steps this is  ││       The number of iterations before one resets fps sampler    │
+│       the optimizers learning rate. (default: 1.6e-06)         ││       doubled (default: 3000)                                   ││       repeatly, which is essentially drawing fps_reset_every    │
+│ --optimizers.means.scheduler.warmup-steps INT                  ││ --pipeline.model.background-color {random,black,white}          ││       samples from the pool of all training cameras without     │
+│       Number of warmup steps. (default: 0)                     ││       Whether to randomize the background color. (default:      ││       replacement before a new round of sampling starts.        │
+│ --optimizers.means.scheduler.max-steps INT                     ││       random)                                                   ││       (default: 100)                                            │
+│       The maximum number of steps. (default: 30000)            ││ --pipeline.model.num-downscales INT                             │╰─────────────────────────────────────────────────────────────────╯
+│ --optimizers.means.scheduler.ramp {linear,cosine}              ││       at the beginning, resolution is 1/2^d, where d is this    │╭─ pipeline.model.loss-coefficients options ──────────────────────╮
+│       The ramp function to use during the warmup. (default:    ││       number (default: 2)                                       ││ parameters to instantiate density field with                    │
+│       cosine)                                                  ││ --pipeline.model.cull-alpha-thresh FLOAT                        ││ ─────────────────────────────────────────────────────────────── │
+╰────────────────────────────────────────────────────────────────╯│       threshold of opacity for culling gaussians. One can set   ││ --pipeline.model.loss-coefficients.rgb-loss-coarse FLOAT        │
+╭─ optimizers.features-rest options ─────────────────────────────╮│       it to a lower value (e.g. 0.005) for higher quality.      ││       (default: 1.0)                                            │
+│ --optimizers.features-rest.scheduler {None}                    ││       (default: 0.1)                                            ││ --pipeline.model.loss-coefficients.rgb-loss-fine FLOAT          │
+│       (default: None)                                          ││ --pipeline.model.cull-scale-thresh FLOAT                        ││       (default: 1.0)                                            │
+╰────────────────────────────────────────────────────────────────╯│       threshold of scale for culling huge gaussians (default:   │╰─────────────────────────────────────────────────────────────────╯
+╭─ optimizers.features-rest.optimizer options ───────────────────╮│       0.5)                                                      │╭─ optimizers.means.optimizer options ────────────────────────────╮
+│ Basic optimizer config with Adam                               ││ --pipeline.model.reset-alpha-every INT                          ││ Basic optimizer config with Adam                                │
+│ ────────────────────────────────────────────────────────────── ││       Every this many refinement steps, reset the alpha         ││ ─────────────────────────────────────────────────────────────── │
+│ --optimizers.features-rest.optimizer.lr FLOAT                  ││       (default: 30)                                             ││ --optimizers.means.optimizer.lr FLOAT                           │
+│       The learning rate to use. (default: 0.000125)            ││ --pipeline.model.densify-grad-thresh FLOAT                      ││       The learning rate to use. (default: 0.00016)              │
+│ --optimizers.features-rest.optimizer.eps FLOAT                 ││       threshold of positional gradient norm for densifying      ││ --optimizers.means.optimizer.eps FLOAT                          │
+│       The epsilon value to use. (default: 1e-15)               ││       gaussians (default: 0.0008)                               ││       The epsilon value to use. (default: 1e-15)                │
+│ --optimizers.features-rest.optimizer.max-norm {None}|FLOAT     ││ --pipeline.model.use-absgrad {True,False}                       ││ --optimizers.means.optimizer.max-norm {None}|FLOAT              │
+│       The max norm to use for gradient clipping. (default:     ││       Whether to use absgrad to densify gaussians, if False,    ││       The max norm to use for gradient clipping. (default:      │
+│       None)                                                    ││       will use grad rather than absgrad (default: True)         ││       None)                                                     │
+│ --optimizers.features-rest.optimizer.weight-decay FLOAT        ││ --pipeline.model.densify-size-thresh FLOAT                      ││ --optimizers.means.optimizer.weight-decay FLOAT                 │
+│       The weight decay to use. (default: 0)                    ││       below this size, gaussians are *duplicated*, otherwise    ││       The weight decay to use. (default: 0)                     │
+╰────────────────────────────────────────────────────────────────╯│       split (default: 0.01)                                     │╰─────────────────────────────────────────────────────────────────╯
+╭─ optimizers.scales options ────────────────────────────────────╮│ --pipeline.model.n-split-samples INT                            │╭─ optimizers.features-dc options ────────────────────────────────╮
+│ --optimizers.scales.scheduler {None}                           ││       number of samples to split gaussians into (default: 2)    ││ --optimizers.features-dc.scheduler {None}                       │
+│       (default: None)                                          ││ --pipeline.model.sh-degree-interval INT                         ││       (default: None)                                           │
+╰────────────────────────────────────────────────────────────────╯│       every n intervals turn on another sh degree (default:     │╰─────────────────────────────────────────────────────────────────╯
+╭─ optimizers.scales.optimizer options ──────────────────────────╮│       1000)                                                     │╭─ optimizers.features-dc.optimizer options ──────────────────────╮
+│ Basic optimizer config with Adam                               ││ --pipeline.model.cull-screen-size FLOAT                         ││ Basic optimizer config with Adam                                │
+│ ────────────────────────────────────────────────────────────── ││       if a gaussian is more than this percent of screen space,  ││ ─────────────────────────────────────────────────────────────── │
+│ --optimizers.scales.optimizer.lr FLOAT                         ││       cull it (default: 0.15)                                   ││ --optimizers.features-dc.optimizer.lr FLOAT                     │
+│       The learning rate to use. (default: 0.005)               ││ --pipeline.model.split-screen-size FLOAT                        ││       The learning rate to use. (default: 0.0025)               │
+│ --optimizers.scales.optimizer.eps FLOAT                        ││       if a gaussian is more than this percent of screen space,  ││ --optimizers.features-dc.optimizer.eps FLOAT                    │
+│       The epsilon value to use. (default: 1e-15)               ││       split it (default: 0.05)                                  ││       The epsilon value to use. (default: 1e-15)                │
+│ --optimizers.scales.optimizer.max-norm {None}|FLOAT            ││ --pipeline.model.stop-screen-size-at INT                        ││ --optimizers.features-dc.optimizer.max-norm {None}|FLOAT        │
+│       The max norm to use for gradient clipping. (default:     ││       stop culling/splitting at this step WRT screen size of    ││       The max norm to use for gradient clipping. (default:      │
+│       None)                                                    ││       gaussians (default: 4000)                                 ││       None)                                                     │
+│ --optimizers.scales.optimizer.weight-decay FLOAT               ││ --pipeline.model.random-init {True,False}                       ││ --optimizers.features-dc.optimizer.weight-decay FLOAT           │
+│       The weight decay to use. (default: 0)                    ││       whether to initialize the positions uniformly randomly    ││       The weight decay to use. (default: 0)                     │
+╰────────────────────────────────────────────────────────────────╯│       (not SFM points) (default: False)                         │╰─────────────────────────────────────────────────────────────────╯
+╭─ optimizers.camera-opt.optimizer options ──────────────────────╮│ --pipeline.model.num-random INT                                 │╭─ optimizers.opacities options ──────────────────────────────────╮
+│ Basic optimizer config with Adam                               ││       Number of gaussians to initialize if random init is used  ││ --optimizers.opacities.scheduler {None}                         │
+│ ────────────────────────────────────────────────────────────── ││       (default: 50000)                                          ││       (default: None)                                           │
+│ --optimizers.camera-opt.optimizer.lr FLOAT                     ││ --pipeline.model.random-scale FLOAT                             │╰─────────────────────────────────────────────────────────────────╯
+│       The learning rate to use. (default: 0.0001)              ││       Size of the cube to initialize random gaussians within    │╭─ optimizers.opacities.optimizer options ────────────────────────╮
+│ --optimizers.camera-opt.optimizer.eps FLOAT                    ││       (default: 10.0)                                           ││ Basic optimizer config with Adam                                │
+│       The epsilon value to use. (default: 1e-15)               ││ --pipeline.model.ssim-lambda FLOAT                              ││ ─────────────────────────────────────────────────────────────── │
+│ --optimizers.camera-opt.optimizer.max-norm {None}|FLOAT        ││       weight of ssim loss (default: 0.2)                        ││ --optimizers.opacities.optimizer.lr FLOAT                       │
+│       The max norm to use for gradient clipping. (default:     ││ --pipeline.model.stop-split-at INT                              ││       The learning rate to use. (default: 0.05)                 │
+│       None)                                                    ││       stop splitting at this step (default: 15000)              ││ --optimizers.opacities.optimizer.eps FLOAT                      │
+│ --optimizers.camera-opt.optimizer.weight-decay FLOAT           ││ --pipeline.model.sh-degree INT                                  ││       The epsilon value to use. (default: 1e-15)                │
+│       The weight decay to use. (default: 0)                    ││       maximum degree of spherical harmonics to use (default: 3) ││ --optimizers.opacities.optimizer.max-norm {None}|FLOAT          │
+╰────────────────────────────────────────────────────────────────╯│ --pipeline.model.use-scale-regularization {True,False}          ││       The max norm to use for gradient clipping. (default:      │
+╭─ optimizers.bilateral-grid.scheduler options ──────────────────╮│       If enabled, a scale regularization introduced in          ││       None)                                                     │
+│ Config for exponential decay scheduler with warmup             ││       PhysGauss (https://xpandora.github.io/PhysGaussian/) is   ││ --optimizers.opacities.optimizer.weight-decay FLOAT             │
+│ ────────────────────────────────────────────────────────────── ││       used for reducing huge spikey gaussians. (default: False) ││       The weight decay to use. (default: 0)                     │
+│ --optimizers.bilateral-grid.scheduler.lr-pre-warmup FLOAT      ││ --pipeline.model.max-gauss-ratio FLOAT                          │╰─────────────────────────────────────────────────────────────────╯
+│       Learning rate before warmup. (default: 0)                ││       threshold of ratio of gaussian max to min scale before    │╭─ optimizers.quats options ──────────────────────────────────────╮
+│ --optimizers.bilateral-grid.scheduler.lr-final {None}|FLOAT    ││       applying regularization                                   ││ --optimizers.quats.scheduler {None}                             │
+│       Final learning rate. If not provided, it will be set to  ││       loss from the PhysGaussian paper (default: 10.0)          ││       (default: None)                                           │
+│       the optimizers learning rate. (default: 0.0001)          ││ --pipeline.model.output-depth-during-training {True,False}      │╰─────────────────────────────────────────────────────────────────╯
+│ --optimizers.bilateral-grid.scheduler.warmup-steps INT         ││       If True, output depth during training. Otherwise, only    │╭─ optimizers.quats.optimizer options ────────────────────────────╮
+│       Number of warmup steps. (default: 1000)                  ││       output depth during evaluation. (default: False)          ││ Basic optimizer config with Adam                                │
+│ --optimizers.bilateral-grid.scheduler.max-steps INT            ││ --pipeline.model.rasterize-mode {classic,antialiased}           ││ ─────────────────────────────────────────────────────────────── │
+│       The maximum number of steps. (default: 30000)            ││       Classic mode of rendering will use the EWA volume         ││ --optimizers.quats.optimizer.lr FLOAT                           │
+│ --optimizers.bilateral-grid.scheduler.ramp {linear,cosine}     ││       splatting with a [0.3, 0.3] screen space blurring kernel. ││       The learning rate to use. (default: 0.001)                │
+│       The ramp function to use during the warmup. (default:    ││       This                                                      ││ --optimizers.quats.optimizer.eps FLOAT                          │
+│       cosine)                                                  ││       approach is however not suitable to render tiny gaussians ││       The epsilon value to use. (default: 1e-15)                │
+╰────────────────────────────────────────────────────────────────╯│       at higher or lower resolution than the captured, which    ││ --optimizers.quats.optimizer.max-norm {None}|FLOAT              │
+                                                                  │       results "aliasing-like" artifacts. The antialiased mode   ││       The max norm to use for gradient clipping. (default:      │
+                                                                  │       overcomes this limitation by calculating compensation     ││       None)                                                     │
+                                                                  │       factors                                                   ││ --optimizers.quats.optimizer.weight-decay FLOAT                 │
+                                                                  │       and apply them to the opacities of gaussians to preserve  ││       The weight decay to use. (default: 0)                     │
+                                                                  │       the total integrated density of splats.                   │╰─────────────────────────────────────────────────────────────────╯
+                                                                  │                                                                 │╭─ optimizers.bilateral-grid.optimizer options ───────────────────╮
+                                                                  │                                                                 ││ Basic optimizer config with Adam                                │
+                                                                  │       However, PLY exported with antialiased rasterize mode is  ││ ─────────────────────────────────────────────────────────────── │
+                                                                  │       not compatible with classic mode. Thus many web viewers   ││ --optimizers.bilateral-grid.optimizer.lr FLOAT                  │
+                                                                  │       that                                                      ││       The learning rate to use. (default: 0.002)                │
+                                                                  │       were implemented for classic mode can not render          ││ --optimizers.bilateral-grid.optimizer.eps FLOAT                 │
+                                                                  │       antialiased mode PLY properly without modifications.      ││       The epsilon value to use. (default: 1e-15)                │
+                                                                  │       (default: classic)                                        ││ --optimizers.bilateral-grid.optimizer.max-norm {None}|FLOAT     │
+                                                                  │ --pipeline.model.use-bilateral-grid {True,False}                ││       The max norm to use for gradient clipping. (default:      │
+                                                                  │       If True, use bilateral grid to handle the ISP changes in  ││       None)                                                     │
+                                                                  │       the image space. This technique was introduced in the     ││ --optimizers.bilateral-grid.optimizer.weight-decay FLOAT        │
+                                                                  │       paper 'Bilateral Guided Radiance Field Processing'        ││       The weight decay to use. (default: 0)                     │
+                                                                  │       (https://bilarfpro.github.io/). (default: False)          │╰─────────────────────────────────────────────────────────────────╯
+                                                                  │ --pipeline.model.grid-shape INT INT INT                         │                                                                   
+                                                                  │       Shape of the bilateral grid (X, Y, W) (default: 16 16 8)  │                                                                   
+                                                                  │ --pipeline.model.color-corrected-metrics {True,False}           │                                                                   
+                                                                  │       If True, apply color correction to the rendered images    │                                                                   
+                                                                  │       before computing the metrics. (default: False)            │                                                                   
+                                                                  ╰─────────────────────────────────────────────────────────────────╯                                                                   
+                                                                  ╭─ optimizers.camera-opt.scheduler options ───────────────────────╮                                                                   
+                                                                  │ Config for exponential decay scheduler with warmup              │                                                                   
+                                                                  │ ─────────────────────────────────────────────────────────────── │                                                                   
+                                                                  │ --optimizers.camera-opt.scheduler.lr-pre-warmup FLOAT           │                                                                   
+                                                                  │       Learning rate before warmup. (default: 0)                 │                                                                   
+                                                                  │ --optimizers.camera-opt.scheduler.lr-final {None}|FLOAT         │                                                                   
+                                                                  │       Final learning rate. If not provided, it will be set to   │                                                                   
+                                                                  │       the optimizers learning rate. (default: 5e-07)            │                                                                   
+                                                                  │ --optimizers.camera-opt.scheduler.warmup-steps INT              │                                                                   
+                                                                  │       Number of warmup steps. (default: 1000)                   │                                                                   
+                                                                  │ --optimizers.camera-opt.scheduler.max-steps INT                 │                                                                   
+                                                                  │       The maximum number of steps. (default: 30000)             │                                                                   
+                                                                  │ --optimizers.camera-opt.scheduler.ramp {linear,cosine}          │                                                                   
+                                                                  │       The ramp function to use during the warmup. (default:     │                                                                   
+                                                                  │       cosine)                                                   │                                                                   
+                                                                  ╰─────────────────────────────────────────────────────────────────╯                                                                   
+                                                                  ╭─ subcommands ───────────────────────────────────────────────────╮                                                                   
+                                                                  │ (default: nerfstudio-data)                                      │                                                                   
+                                                                  │   • nerfstudio-data                                             │                                                                   
+                                                                  │   • minimal-parser                                              │                                                                   
+                                                                  │   • arkit-data                                                  │                                                                   
+                                                                  │   • blender-data                                                │                                                                   
+                                                                  │   • instant-ngp-data                                            │                                                                   
+                                                                  │   • nuscenes-data                                               │                                                                   
+                                                                  │   • dnerf-data                                                  │                                                                   
+                                                                  │   • phototourism-data                                           │                                                                   
+                                                                  │   • dycheck-data                                                │                                                                   
+                                                                  │   • scannet-data                                                │                                                                   
+                                                                  │   • sdfstudio-data                                              │                                                                   
+                                                                  │   • nerfosr-data                                                │                                                                   
+                                                                  │   • sitcoms3d-data                                              │                                                                   
+                                                                  │   • scannetpp-data                                              │                                                                   
+                                                                  │   • colmap                                                      │                                                                   
+                                                                  ╰─────────────────────────────────────────────────────────────────╯                                                                   

@@ -1,0 +1,1066 @@
+{
+ "date": "20261201_021028",
+ "n_pass": 99,
+ "n_fail": 0,
+ "failed": [],
+ "negative_controls": {
+  "P01 test pose +1e-6": {
+   "exit_code": 1,
+   "target_check": "P01_test_frames_unchanged",
+   "target_value": false,
+   "failed_checks": [
+    "P01_test_frames_unchanged",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P02 train RGB path swapped": {
+   "exit_code": 1,
+   "target_check": "P02_train_frames_only_pose_changes",
+   "target_value": false,
+   "failed_checks": [
+    "P01_test_frames_unchanged",
+    "P02_train_frames_only_pose_changes",
+    "P03_noise_file_consistent",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P03 vec element changed": {
+   "exit_code": 1,
+   "target_check": "P03_noise_file_consistent",
+   "target_value": false,
+   "failed_checks": [
+    "P03_noise_file_consistent",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P04 E0 vec non-zero": {
+   "exit_code": 1,
+   "target_check": "P04_zero_level_equals_original",
+   "target_value": false,
+   "failed_checks": [
+    "P03_noise_file_consistent",
+    "P04_zero_level_equals_original",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P05 translation missing 1/sqrt3": {
+   "exit_code": 1,
+   "target_check": "P05_measured_matches_definition",
+   "target_value": false,
+   "failed_checks": [
+    "P03_noise_file_consistent",
+    "P05_measured_matches_definition",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P06 scale-factor 1.0": {
+   "exit_code": 1,
+   "target_check": "scale_bitwise_equal",
+   "target_value": false,
+   "failed_checks": [
+    "scale_bitwise_equal",
+    "test_c2w_within_1e-6"
+   ]
+  },
+  "P07 PLY one point fewer": {
+   "exit_code": 1,
+   "target_check": "P07_ply",
+   "target_value": false,
+   "failed_checks": [
+    "P07_ply",
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P08 witness copy, mtime changed": {
+   "exit_code": 1,
+   "exit_code_unchanged_copy": 0,
+   "target_check": "witness equal",
+   "target_value": false
+  },
+  "P09 manifest sha256 one digit": {
+   "exit_code": 1,
+   "target_check": "P09_manifest_complete_and_sha256",
+   "target_value": false,
+   "failed_checks": [
+    "P09_manifest_complete_and_sha256"
+   ]
+  },
+  "P10 extra --pipeline.model option": {
+   "exit_code": 1,
+   "target_check": "P10_train_cmd_within_whitelist",
+   "target_value": false,
+   "failed_checks": [
+    "P10_train_cmd_within_whitelist"
+   ]
+  },
+  "3.3 n1 scale-factor 1.0": {
+   "exit_code": 1,
+   "failed_checks": [
+    "points_xyz_within_1e-6",
+    "scale_bitwise_equal",
+    "test_c2w_within_1e-6",
+    "train_c2w_within_1e-6"
+   ],
+   "max_abs_diff": {
+    "scale": {
+     "ref": 0.3719864320820986,
+     "cond": 1.0,
+     "abs_diff": 0.6280135679179014
+    },
+    "transform": {
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "test_c2w": {
+     "max_abs_diff": 1.6367551684379578,
+     "bitwise": false
+    },
+    "train_c2w": {
+     "max_abs_diff": 1.6882701516151428,
+     "bitwise": false
+    },
+    "intrinsics": {
+     "train.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     }
+    },
+    "points_xyz": {
+     "n_ref": 300000,
+     "n_cond": 300000,
+     "max_abs_diff": 3.99442458152771,
+     "bitwise": false
+    },
+    "points_rgb": {
+     "bitwise": true
+    },
+    "depth_files": {
+     "train": {
+      "n_cond": 217,
+      "n_ref": 217
+     },
+     "test": {
+      "n_cond": 32,
+      "n_ref": 32
+     },
+     "all_equal_name_and_realpath": true
+    },
+    "depth_unit_scale_factor": {
+     "ref": 0.0002,
+     "cond": 0.0002,
+     "abs_diff": 0.0
+    }
+   }
+  },
+  "3.3 n2 test pose +1e-4 m": {
+   "exit_code": 1,
+   "failed_checks": [
+    "test_c2w_within_1e-6"
+   ],
+   "max_abs_diff": {
+    "scale": {
+     "ref": 0.3719864320820986,
+     "cond": 0.3719864320820986,
+     "abs_diff": 0.0
+    },
+    "transform": {
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "test_c2w": {
+     "max_abs_diff": 3.719888627529144e-05,
+     "bitwise": false
+    },
+    "train_c2w": {
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "intrinsics": {
+     "train.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     }
+    },
+    "points_xyz": {
+     "n_ref": 300000,
+     "n_cond": 300000,
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "points_rgb": {
+     "bitwise": true
+    },
+    "depth_files": {
+     "train": {
+      "n_cond": 217,
+      "n_ref": 217
+     },
+     "test": {
+      "n_cond": 32,
+      "n_ref": 32
+     },
+     "all_equal_name_and_realpath": true
+    },
+    "depth_unit_scale_factor": {
+     "ref": 0.0002,
+     "cond": 0.0002,
+     "abs_diff": 0.0
+    }
+   }
+  },
+  "3.3 n3 auto-scale-poses True": {
+   "exit_code": 1,
+   "failed_checks": [
+    "points_xyz_within_1e-6",
+    "scale_bitwise_equal",
+    "test_c2w_within_1e-6",
+    "train_c2w_within_1e-6"
+   ],
+   "max_abs_diff": {
+    "scale": {
+     "ref": 0.3719864320820986,
+     "cond": 0.13837390565316973,
+     "abs_diff": 0.23361252642892885
+    },
+    "transform": {
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "test_c2w": {
+     "max_abs_diff": 0.6088506877422333,
+     "bitwise": false
+    },
+    "train_c2w": {
+     "max_abs_diff": 0.6280134916305542,
+     "bitwise": false
+    },
+    "intrinsics": {
+     "train.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     }
+    },
+    "points_xyz": {
+     "n_ref": 300000,
+     "n_cond": 300000,
+     "max_abs_diff": 1.4858716130256653,
+     "bitwise": false
+    },
+    "points_rgb": {
+     "bitwise": true
+    },
+    "depth_files": {
+     "train": {
+      "n_cond": 217,
+      "n_ref": 217
+     },
+     "test": {
+      "n_cond": 32,
+      "n_ref": 32
+     },
+     "all_equal_name_and_realpath": true
+    },
+    "depth_unit_scale_factor": {
+     "ref": 0.0002,
+     "cond": 0.0002,
+     "abs_diff": 0.0
+    }
+   }
+  },
+  "3.3 n4 data not multiplied by T_B0": {
+   "exit_code": 1,
+   "failed_checks": [
+    "points_xyz_within_1e-6",
+    "test_c2w_within_1e-6",
+    "train_c2w_within_1e-6"
+   ],
+   "max_abs_diff": {
+    "scale": {
+     "ref": 0.3719864320820986,
+     "cond": 0.3719864320820986,
+     "abs_diff": 0.0
+    },
+    "transform": {
+     "max_abs_diff": 0.0,
+     "bitwise": true
+    },
+    "test_c2w": {
+     "max_abs_diff": 0.6628375053405762,
+     "bitwise": false
+    },
+    "train_c2w": {
+     "max_abs_diff": 0.6650357097387314,
+     "bitwise": false
+    },
+    "intrinsics": {
+     "train.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "train.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.fy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cx": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.cy": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.width": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.height": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.camera_type": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     },
+     "test.distortion_params": {
+      "max_abs_diff": 0.0,
+      "bitwise": true
+     }
+    },
+    "points_xyz": {
+     "n_ref": 300000,
+     "n_cond": 300000,
+     "max_abs_diff": 0.8077353537082672,
+     "bitwise": false
+    },
+    "points_rgb": {
+     "bitwise": true
+    },
+    "depth_files": {
+     "train": {
+      "n_cond": 217,
+      "n_ref": 217
+     },
+     "test": {
+      "n_cond": 32,
+      "n_ref": 32
+     },
+     "all_equal_name_and_realpath": true
+    },
+    "depth_unit_scale_factor": {
+     "ref": 0.0002,
+     "cond": 0.0002,
+     "abs_diff": 0.0
+    }
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "A01 seed formula rot d0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A02 seed formula trn d2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A03 seed rejects zero family / draw 3",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A04 z reproducible bitwise",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A05 z = default_rng(seed).standard_normal((217,3))",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A06 draws differ, families differ",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A07 zero family z = 0, vec = 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A08 Exp(0) == I exactly",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A09 Exp((0,0,pi/2)) = Rz(90)",
+   "ok": true,
+   "info": "1.1102230246251565e-16"
+  },
+  {
+   "name": "A10 Exp((0.3,0,0)) = Rx(0.3)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A11 Exp(120 deg about (1,1,1)/sqrt3) = cyclic permutation",
+   "ok": true,
+   "info": "1.1102230246251565e-16"
+  },
+  {
+   "name": "A12 random Exp: orthonormal, rot_angle(Exp(r)) = |r| (< 1e-12)",
+   "ok": true,
+   "info": "8.881784197001252e-16"
+  },
+  {
+   "name": "A13 rot_angle exact for tiny angles (1e-7 rad, rel err < 1e-9)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A14 |r| >= pi refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A15 rotation: centre bitwise unchanged, R' = R Exp(r)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A16 translation: R bitwise unchanged, C' = C + t",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A17 last row stays (0,0,0,1)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A18 zero family: exact copy",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A19 CRN: same z at every level, vec(4)/vec(1) = 4",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "name": "A20 units: rot 1 deg -> sigma pi/180/sqrt3 rad; trn 1 cm -> 0.01/sqrt3 m",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A21 nominal level = RMS magnitude (400k samples, trn 2 cm -> 2.0003 cm)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A22 run names (plan \u00a76)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A23 init prefix + E0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A24 non-canonical names refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A25 level not representable in 3 s.f. refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "A26 d_px: 1 cm sideways at 2 m -> fx*0.01/2 = 2.677 px at every pixel",
+   "ok": true,
+   "info": "{'n_points': 4800, 'n_dropped': 0, 'mean': 2.677000000000012, 'median': 2.677000000000021}"
+  },
+  {
+   "name": "A27 d_px: roll 0.01 rad -> 2 rho sin(theta/2) (hand mean 0.149949)",
+   "ok": true,
+   "info": "{'n_points': 25, 'n_dropped': 0, 'mean': 0.14994851623181435, 'median': 0.15999933333416647}"
+  },
+  {
+   "name": "A28 d_px: points at projected depth <= 0.1 m dropped and counted",
+   "ok": true,
+   "info": "{'n_points': 0, 'n_dropped': 4800, 'mean': nan, 'median': nan}"
+  },
+  {
+   "name": "A29 d_px: points projected outside the image are kept",
+   "ok": true,
+   "info": "{'n_points': 4800, 'n_dropped': 0, 'mean': 803.1, 'median': 803.1}"
+  },
+  {
+   "name": "A30 d_px: GT outside [0.1, 5] m excluded",
+   "ok": true,
+   "info": "{'n_points': 2360, 'n_dropped': 0, 'mean': 2.677000000000015, 'median': 2.677000000000021}"
+  },
+  {
+   "name": "A31 d_px over frames = mean of frame means (2.677, 5.354)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B tum_lib.py = WP1 copy + 1 header line naming source and sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B 30_render_test.py = WP1 copy + 1 header line naming source and sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B 40_depth_metrics.py = WP1 copy + 1 header line naming source and sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B ns_runpy.py = WP1 copy + 1 header line naming source and sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B pose_small_transform.json byte-identical to WP1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B collect_run.py header names WP1 source collect_run.py + its current sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B 20_run_ns.sh header names WP1 source 20_run_ns.sh + its current sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "B 12_check_dataparser_wp2.py header names WP1 source 12_check_ns_dataparser.py + its current sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C01 P10: planned E0 command vs B0 argv within whitelist",
+   "ok": true,
+   "info": "{'positional_equal': True, 'changed': [['trainer', '--experiment-name', 'B0_A', 'E0'], ['dataparser', '--data', 'data/tum_ns/fr3_long_office_household_s10', 'data/conditions/E0']], 'added': [['dataparser', '--auto-scale-poses', 'False'], ['dataparser', '--center-method', 'none'], ['dataparser', '--o"
+  },
+  {
+   "name": "C02 P10: every planned run name gives a whitelisted command",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C03 P10: extra --pipeline.model.* option detected",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C04 P10: changed dataparser value (--downscale-factor 2) detected",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C05 parse_extra: empty ok, anything else refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C06 option-A args are exactly the plan \u00a73.1 four",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C07 C06: tyro(E0) vs tyro(B0 argv) differs only in whitelisted keys",
+   "ok": true,
+   "info": "['experiment_name', 'pipeline.datamanager.dataparser.auto_scale_poses', 'pipeline.datamanager.dataparser.center_method', 'pipeline.datamanager.dataparser.data', 'pipeline.datamanager.dataparser.orientation_method', 'pipeline.datamanager.dataparser.scale_factor']"
+  },
+  {
+   "name": "C08 C06: real B0 config.yml vs tyro(E0) differs only in whitelisted keys",
+   "ok": true,
+   "info": "['experiment_name', 'pipeline.datamanager.dataparser.auto_scale_poses', 'pipeline.datamanager.dataparser.center_method', 'pipeline.datamanager.dataparser.data', 'pipeline.datamanager.dataparser.orientation_method', 'pipeline.datamanager.dataparser.scale_factor']"
+  },
+  {
+   "name": "C09 C06: extra model option outside the whitelist detected",
+   "ok": true,
+   "info": "['pipeline.model.cull_alpha_thresh']"
+  },
+  {
+   "name": "C10 C06: a data path that is not this run's condition dir is detected",
+   "ok": true,
+   "info": "['pipeline.datamanager.dataparser.data']"
+  },
+  {
+   "name": "C11 stages: E0 has the C17 stages, other runs not",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C12 20_run_ns.sh takes the ns-train argv from collect_run.py train-cmd and activates nerfstudio_wp2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C13 bash -n 20_run_ns.sh",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C13 bash -n 60_queue.sh",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C13 bash -n 05_guard_now.sh",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C13 bash -n 71_make_check_conditions.sh",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C13 bash -n 70_offline_tests.sh",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "C14 train-cmd CLI = train_cmd()",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D00 built E0, rot_1deg_d0, trn_4cm_d0, rot_0p125deg_d2, init_rot_1deg_d0 in scratch (14 s)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D01 11_check_condition E0 exit 0, all P checks true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D01 11_check_condition rot_1deg_d0 exit 0, all P checks true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D01 11_check_condition trn_4cm_d0 exit 0, all P checks true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D01 11_check_condition rot_0p125deg_d2 exit 0, all P checks true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D01 11_check_condition init_rot_1deg_d0 exit 0, all P checks true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D02 rot 1 deg: measured RMS / nominal within [0.85, 1.15], vec = (pi/180/sqrt3) z exactly",
+   "ok": true,
+   "info": "1.008074552562552"
+  },
+  {
+   "name": "D03 E0: d_px ~ 0 (< 1e-9 px)",
+   "ok": true,
+   "info": "{'d_px_mean': 1.0877576020761096e-13, 'd_px_median': 1.0817237999237464e-13, 'n_frames': 217, 'n_frames_without_points': 0, 'n_points_total': 829752, 'n_dropped_total': 0, 'stride': 8, 'depth_range_m': [0.1, 5.0], 'min_projected_depth_m': 0.1}"
+  },
+  {
+   "name": "D04 INIT: built twice identical, sources = 217 train frames",
+   "ok": true,
+   "info": "{'n_final': 300000, 'cap_applied': True, 'n_minus_wp1': 0}"
+  },
+  {
+   "name": "D05 12_check_dataparser E0 --mode full: exit 0, all \u00a73.3 rows",
+   "ok": true,
+   "info": "{'scale': {'ref': 0.3719864320820986, 'cond': 0.3719864320820986, 'abs_diff': 0.0}, 'transform': {'max_abs_diff': 0.0, 'bitwise': True}, 'test_c2w': {'max_abs_diff': 0.0, 'bitwise': True}, 'train_c2w': {'max_abs_diff': 0.0, 'bitwise': True}, 'intrinsics': {'train.fx': {'max_abs_diff': 0.0, 'bitwise'"
+  },
+  {
+   "name": "D06 12_check_dataparser rot_1deg_d0 --mode p06: exit 0",
+   "ok": true,
+   "info": "{'scale': {'ref': 0.3719864320820986, 'cond': 0.3719864320820986, 'abs_diff': 0.0}, 'transform': {'max_abs_diff': 0.0, 'bitwise': True}, 'test_c2w': {'max_abs_diff': 0.0, 'bitwise': True}}"
+  },
+  {
+   "name": "D07 full mode on a perturbed run fails exactly on train cameras (sanity of the full table)",
+   "ok": true,
+   "info": "{'train_c2w_within_1e-6': False}"
+  },
+  {
+   "name": "E P01 test pose +1e-6 -> exit 1, P01_test_frames_unchanged = False",
+   "ok": true,
+   "info": "['P01_test_frames_unchanged', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P02 train RGB path swapped -> exit 1, P02_train_frames_only_pose_changes = False",
+   "ok": true,
+   "info": "['P01_test_frames_unchanged', 'P02_train_frames_only_pose_changes', 'P03_noise_file_consistent', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P03 vec element changed -> exit 1, P03_noise_file_consistent = False",
+   "ok": true,
+   "info": "['P03_noise_file_consistent', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P04 E0 vec non-zero -> exit 1, P04_zero_level_equals_original = False",
+   "ok": true,
+   "info": "['P03_noise_file_consistent', 'P04_zero_level_equals_original', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P05 translation missing 1/sqrt3 -> exit 1, P05_measured_matches_definition = False",
+   "ok": true,
+   "info": "['P03_noise_file_consistent', 'P05_measured_matches_definition', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P06 scale-factor 1.0 -> exit 1",
+   "ok": true,
+   "info": "['scale_bitwise_equal', 'test_c2w_within_1e-6']"
+  },
+  {
+   "name": "E P07 PLY one point fewer -> exit 1, P07_ply = False",
+   "ok": true,
+   "info": "['P07_ply', 'P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P08 dir_witness() = the s00 bash command on the copy",
+   "ok": true,
+   "info": "('181a180b23ed', '181a180b23ed')"
+  },
+  {
+   "name": "E P08 positive: real WP1 directory witness == s00 value (read-only)",
+   "ok": true,
+   "info": "{'root': '/home/ryan/ws/vamr/wp1', 'sha256': '2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd', 'n_entries': 7508, 'expected': '2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd', 'equal': True}"
+  },
+  {
+   "name": "E P08 witness: unchanged copy exit 0, mtime changed -> exit 1, equal = False",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "E P09 manifest sha256 one digit -> exit 1, P09_manifest_complete_and_sha256 = False",
+   "ok": true,
+   "info": "['P09_manifest_complete_and_sha256']"
+  },
+  {
+   "name": "E P10 extra --pipeline.model option -> exit 1, P10_train_cmd_within_whitelist = False",
+   "ok": true,
+   "info": "['P10_train_cmd_within_whitelist']"
+  },
+  {
+   "name": "F n1 scale-factor 1.0 -> exit 1, failed ['points_xyz_within_1e-6', 'scale_bitwise_equal', 'test_c2w_within_1e-6', 'train_c2w_within_1e-6']",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "F n2 test pose +1e-4 m -> exit 1, failed ['test_c2w_within_1e-6']",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "F n3 auto-scale-poses True -> exit 1, failed ['points_xyz_within_1e-6', 'scale_bitwise_equal', 'test_c2w_within_1e-6', 'train_c2w_within_1e-6']",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "F n4 data not multiplied by T_B0 -> exit 1, failed ['points_xyz_within_1e-6', 'test_c2w_within_1e-6', 'train_c2w_within_1e-6']",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "F n2: detected on test cameras",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "G P07b zero-perturbation generator points == WP1 init_points_A.ply (bitwise xyz, rgb)",
+   "ok": true,
+   "info": "{'n_frames': 217, 'n_raw_points': 3305926, 'n_after_voxel': 389778, 'cap_applied': True, 'n_final': 300000}"
+  },
+  {
+   "name": "G P07b rewritten PLY sha256 == WP1 CONVERT_MANIFEST ply sha256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "G clean poses from groundtruth == WP1 transforms.json (OpenCV), max abs diff 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "H01 50_fixed_views synthetic: exit 0, 3 views, names = plan \u00a79",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "H02 depth-error map: invalid grey, valid = viridis(0.1/0.5), npy NaN at invalid, PSNR from per_view",
+   "ok": true,
+   "info": "(array([ 65,  68, 135], dtype=uint8), array([ 65,  68, 135], dtype=uint8))"
+  },
+  {
+   "name": "H03 50_fixed_views refuses to overwrite",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "H04 50_fixed_views: test order != plan views -> exit non-zero",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "H05 build_condition refuses an existing directory",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "H06 10_make_condition on the existing, passing data/conditions/E0 -> EXISTS-OK exit 0",
+   "ok": true,
+   "info": "EXISTS-OK /home/ryan/ws/vamr/wp2/data/conditions/E0: manifest matches (zero, 0, d0, init=False) and 11_check_condition.py passes; not rebuilt\n"
+  },
+  {
+   "name": "H08 60_queue.sh refuses a runlist with a bad name (exit 2, no guard, no run dir)",
+   "ok": true,
+   "info": "(2, 'Error(\"run name %r does not follow the plan \u00a76 naming\" % (name,))\\nValueError: run name \\'rot_1 deg_d0\\' does not follow the plan \u00a76 naming\\nrun name rot_1 deg_d0 is not a planned name; queue not started\\n', ['queue_20261201_021148.log', 'queue_20261201_021148.tsv'])"
+  },
+  {
+   "name": "H08 60_queue.sh refuses a runlist with a duplicate (exit 2, no guard, no run dir)",
+   "ok": true,
+   "info": "(2, 'duplicate run names in /home/ryan/ws/vamr/wp2/logs/tests/scratch_20261201_021028/runlist_duplicate.txt\\n', ['queue_20261201_021148.log'])"
+  },
+  {
+   "name": "H08 60_queue.sh refuses a runlist with a unplanned (exit 2, no guard, no run dir)",
+   "ok": true,
+   "info": "(2, '\\n    raise ValueError(\"run name %r does not follow the plan \u00a76 naming\" % (name,))\\nValueError: run name \\'B0_A\\' does not follow the plan \u00a76 naming\\nrun name B0_A is not a planned name; queue not started\\n', ['queue_20261201_021148.log', 'queue_20261201_021148.tsv'])"
+  },
+  {
+   "name": "H07 no CUDA context was created in this process",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}

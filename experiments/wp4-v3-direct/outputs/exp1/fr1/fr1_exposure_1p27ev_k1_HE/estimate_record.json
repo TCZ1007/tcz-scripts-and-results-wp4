@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.26732827812401044,
+   "A_trans_norm_cm": 1.7212922763445069,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.012341858457022545,
+    "det": 1.0,
+    "final_residual_median_m": 0.008075652243207063,
+    "final_weight_min": 0.3083204221082384,
+    "n": 215,
+    "n_downweighted": 59,
+    "r0_median_m": 0.00822790563801503,
+    "refits": 10,
+    "sv": [
+     11.780256490701614,
+     4.3542964553058265,
+     2.1407068278264476
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 1.217412769299877,
+   "A_trans_norm_cm": 6.358752571431777,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 1.9635250203542398e-08,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 1.9481065045576795,
+   "info": {
+    "converged": true,
+    "iterations": 6,
+    "last_update_m": 6.655690950461017e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_exposure_1p27ev_k1_HE/ns/fr1_exposure_1p27ev_k1_HE/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "91380564b5346b95f6cb886b7b2406c4ae58197f644c604c82844806f12a7239",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_exposure_1p27ev_k1_HE/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "a3600aa972656c567d906f8585d9484a162b12a56c588728fde0e65effa24907",
+  "first_frame": "rgb/1305031453.423683.png",
+  "n_train": 215,
+  "names_sha256": "58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_exposure_1p27ev_k1_HE/slim.ckpt",
+  "slim_ckpt_sha256": "3154ee8c056181ba5c3b72965b8124f14c65606af53cb984c41bc1e07ac38876"
+ },
+ "method": "HE",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000002865071747,
+   "det_min": 0.9999997860770997,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 4.5402824610448177e-07
+  },
+  "X": {
+   "det_max": 1.0000001834328085,
+   "det_min": 0.9999998855340472,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.560061133668466e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 1.3351371109200945,
+   "max_dist_X_to_meanP_m": 1.3445297822457671
+  }
+ }
+}

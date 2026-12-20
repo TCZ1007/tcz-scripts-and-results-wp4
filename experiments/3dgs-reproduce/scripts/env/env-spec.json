@@ -1,0 +1,88 @@
+{
+  "name": "gaussian_splatting",
+  "upstream": {
+    "repo": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "commit": "54c035f",
+    "official_env_file": "environment.yml"
+  },
+  "base": "conda: python=3.7.13 + pytorch=1.12.1 (cu116) + cudatoolkit=11.6 + user-level nvcc 11.6.124",
+  "conda_channels": [
+    "pytorch",
+    "conda-forge",
+    "defaults"
+  ],
+  "conda_deps": [
+    "cudatoolkit=11.6",
+    "plyfile",
+    "python=3.7.13",
+    "pip=22.3.1",
+    "pytorch=1.12.1",
+    "torchaudio=0.12.1",
+    "torchvision=0.13.1",
+    "tqdm",
+    "mkl=2024.0",
+    "nvidia/label/cuda-11.6.2::cuda-nvcc=11.6.124",
+    "nvidia/label/cuda-11.6.2::cuda-cudart-dev=11.6.55",
+    "nvidia/label/cuda-11.6.2::cuda-cccl=11.6.55"
+  ],
+  "system_pkgs": [],
+  "pip_phases": [
+    [
+      "submodules/diff-gaussian-rasterization",
+      "submodules/simple-knn",
+      "submodules/fused-ssim",
+      "opencv-python",
+      "joblib"
+    ],
+    [
+      "tensorboard==2.11.2",
+      "six==1.16.0"
+    ]
+  ],
+  "pip_phase_cwd": "<repo root>",
+  "pip_flags": "-U --exists-action=b",
+  "pre_pip_commands": [
+    "rm -rf submodules/{diff-gaussian-rasterization,simple-knn,fused-ssim}/{build,*.egg-info}"
+  ],
+  "env": {
+    "CUDA_HOME": "<unset; nvcc found via $CONDA_PREFIX/bin on PATH>",
+    "TORCH_CUDA_ARCH_LIST": "<unset; torch 1.12 clamps sm_89 -> 8.6+PTX>"
+  },
+  "run_commands": [],
+  "weight_dirs": {},
+  "smoke": {
+    "import_names": [
+      "torch",
+      "torchvision",
+      "torchaudio",
+      "numpy",
+      "cv2",
+      "plyfile",
+      "tqdm",
+      "joblib",
+      "diff_gaussian_rasterization",
+      "simple_knn._C",
+      "fused_ssim",
+      "tensorboard",
+      "torch.utils.tensorboard"
+    ],
+    "gpu_tests": [
+      {
+        "cmd": "python scripts/02_kernel_witness.py",
+        "expect": "^WITNESS ALL OK$"
+      }
+    ],
+    "cli_checks": [
+      "nvidia-smi",
+      "nvcc --version",
+      "python train.py --help",
+      "python render.py --help",
+      "python metrics.py --help"
+    ]
+  },
+  "rendered_files": {
+    "conda_deps": "scripts/env/environment.tool.yml",
+    "pip_phases": "scripts/env/pip_official.txt (phase 1), scripts/env/pip_extra_d1.txt (phase 2, D1=b: tensorboard logging)",
+    "note": "hand-written renderings of this spec, read (not generated) by scripts/01_setup_env.sh; keep in sync with this file"
+  }
+}

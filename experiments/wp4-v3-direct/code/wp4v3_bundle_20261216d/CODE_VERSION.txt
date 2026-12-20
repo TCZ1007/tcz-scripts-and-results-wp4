@@ -1,0 +1,17 @@
+bundle: wp4v3_bundle_20261216d (WP4 v3; built in s05 on 2026-12-16, tool wp4v3/code/; orchestrator decision O9)
+based on: wp4v3_bundle_20261216c (tool wp4v3/code/wp4v3_bundle_20261216c, MANIFEST.sha256 sha256
+  4bbedb8a641c5e8f62eea6bebb359ddf893f6446a955d040e86a10d8abfd341b); see bundle c's CODE_VERSION.txt for a, b, c
+changed against bundle c (the c -> d MANIFEST diff holds exactly these three entries; every other file, the access
+  checker check_access.py and all files of bundles a/b/c included, is byte-identical):
+  Towards_Robuster_3DGS/robust3dgs/v3/pmap_inner.py   ns-train is started without cwd= (bundle c: cwd=<run dir>, a no-op
+                       chdir inside the sandbox that made the N1 checker fail closed on every later relative path, so no
+                       P-map run could pass its access check; s05 report) + a two-line comment
+  Towards_Robuster_3DGS/tests/test_v3_pmap_cwd.py      regression test (static: no cwd= / chdir in pmap_inner.py; mock:
+                       main() calls subprocess.run without cwd)
+  CODE_VERSION.txt     this file
+  Details: wp4-v3-direct/refine-logs/CODE_CHANGES.md part B (B.5).
+read-only caches used by P-map (outside the bundle): as bundle c (wp4v3/.torch_extensions, wp4v3/.torch_hub)
+env: nerfstudio_wp2 on tool (nerfstudio 1.1.5 6b60855, gsplat 1.4.0, torch 2.1.2+cu118, numpy 1.24.4), used read-only
+use: PYTHONPATH=<bundle>/Towards_Robuster_3DGS (never installed); PYTHONDONTWRITEBYTECODE=1
+host-side scoring: TORCH_EXTENSIONS_DIR=/home/ryan/ws/vamr/wp4v3/.torch_extensions
+tests (CPU): cd Towards_Robuster_3DGS && CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_v3_*.py'

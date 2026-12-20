@@ -1,0 +1,16 @@
+# [DEFAULT] dataset. Everything here may be changed by the group.
+name: tum_fr3_office
+type: tum
+url: https://cvg.cit.tum.de/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz
+raw_dir: data/raw/tum/rgbd_dataset_freiburg3_long_office_household
+out_dir: data/processed/tum_fr3_office
+# Freiburg 3 RGB calibration, verified against
+# https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats (2026-11-16).
+# fr3 images are already undistorted, so distortion is zero.
+intrinsics: {fx: 535.4, fy: 539.2, cx: 320.1, cy: 247.6, k1: 0.0, k2: 0.0, p1: 0.0, p2: 0.0, k3: 0.0}
+depth_scale: 5000.0     # raw uint16 value / depth_scale = metres
+frame_step: 10          # keep every Nth RGB frame (~250 of 2585)
+frame_offset: 0
+max_frames: null        # optional cap after subsampling (smoke tests)
+test_every: 8           # every 8th selected frame is held out
+max_assoc_dt: 0.02      # s, max rgb<->depth and rgb<->groundtruth time gap

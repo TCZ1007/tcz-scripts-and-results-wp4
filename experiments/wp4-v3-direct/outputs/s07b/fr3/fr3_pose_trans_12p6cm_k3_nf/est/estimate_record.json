@@ -1,0 +1,117 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.3121282883157237,
+   "A_trans_cm": [
+    -0.08561431766458405,
+    -0.06998329840418038,
+    -2.528726327794506
+   ],
+   "A_trans_norm_cm": 2.5311428869832278,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.16122149099243488,
+    "det": 0.9999999999999991,
+    "final_residual_median_m": 0.10775556241000306,
+    "final_weight_min": 0.6305680524094832,
+    "n": 186,
+    "n_downweighted": 31,
+    "r0_median_m": 0.10748099399495659,
+    "refits": 10,
+    "sv": [
+     21.411487558738077,
+     19.128100220609678,
+     1.0527857024531266
+    ]
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_cm": [
+    -0.6110387058366983,
+    -0.9089933321781498,
+    -2.5642072799704767
+   ],
+   "A_trans_norm_cm": 2.7883321453206595,
+   "info": {
+    "converged": true,
+    "iterations": 9,
+    "last_update_m": 6.074370524346715e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "wp4v3/scripts/s07b_estimate_one.py",
+ "inputs": {
+  "first_frame": "rgb/1341847981.122985.png",
+  "n_train": 186,
+  "names_sha256": "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "p_key": "c2w_metric_cv",
+  "p_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "p_npz": "/data/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_nf/v2rec/cameras/step-030000.npz",
+  "p_npz_sha256": "9f0c4eb6e409ba933d1922ad9a85e8da3105bcf050a11b03f78b38f517758383",
+  "slim_ckpt": "/data/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_nf/slim.ckpt",
+  "slim_ckpt_sha256": "5066c42025aafaf42691a1575121edecb0214ccea45263666641da300ba9087b",
+  "x_key": "c2w_input_metric_cv",
+  "x_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "x_npz": "/data/vamr/wp4v3/outputs/fr3/runs/fr3_pose_trans_12p6cm_k3_frozen/v2rec/cameras/step-030000.npz",
+  "x_npz_sha256": "1126c65fa826fc8344da028ed1103da19608de6a1415b87dfa315a0aacce6151"
+ },
+ "method": "nf",
+ "own_input_equals_X_bitwise": true,
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000002041316078,
+   "det_min": 0.9999997420093626,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 3.334363083091786e-07
+  },
+  "X": {
+   "det_max": 1.0000001608631732,
+   "det_min": 0.9999998690652405,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.436101831842854e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 2.7626643520335468,
+   "max_dist_X_to_meanP_m": 2.78873317374724
+  }
+ }
+}

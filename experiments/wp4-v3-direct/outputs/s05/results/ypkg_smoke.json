@@ -1,0 +1,47 @@
+{
+ "n_jobs": 1,
+ "builds": [
+  {
+   "name": "fr1_clean_k3_robust",
+   "exit": 0,
+   "tail": "package Y fr1/fr1_clean_k3_robust (cloud from Y)"
+  }
+ ],
+ "scans": [
+  {
+   "scene": "fr1",
+   "pkg": "fr1_clean_k3_robust",
+   "kind": "Y",
+   "verify_pass": true,
+   "verify_problems": [],
+   "iso_pass": true,
+   "iso": {
+    "pkg": "fr1_clean_k3_robust",
+    "files": [
+     "PKG_MANIFEST.json",
+     "X.npz",
+     "Y.npz",
+     "norm_cell.json",
+     "sparse_pc.ply",
+     "transforms.json"
+    ],
+    "allowed_exact": true,
+    "symlinks": [],
+    "subdirs": [],
+    "grep_heldout_names_exit": 1,
+    "grep_heldout_hits": [],
+    "grep_gt_paths_hits": [],
+    "min_heldout_metric_pose_distance": 0.0029013355152347486,
+    "n_stems": 144,
+    "pass": true
+   },
+   "manifest_sha256": "66bcbf02eeb4b9bbcc90716641275754284d9bf0b9bf1ecded30a098fbc8ca9f",
+   "pass": true
+  }
+ ],
+ "n_scan_pass": 1,
+ "pass": true,
+ "step": "ypkg_smoke",
+ "bundle": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216c",
+ "time": "2026-12-16T22:52:39+0100"
+}

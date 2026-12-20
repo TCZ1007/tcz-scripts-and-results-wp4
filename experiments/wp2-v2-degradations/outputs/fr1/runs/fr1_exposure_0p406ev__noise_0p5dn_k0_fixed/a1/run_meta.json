@@ -1,0 +1,2177 @@
+{
+ "run_id": "fr1_exposure_0p406ev__noise_0p5dn_k0_fixed",
+ "attempt": 1,
+ "spec": {
+  "run_id": "fr1_exposure_0p406ev__noise_0p5dn_k0_fixed",
+  "scene": "fr1",
+  "arm": "fixed",
+  "role": "main",
+  "k": 0,
+  "comps": [
+   [
+    "exposure",
+    0.406
+   ],
+   [
+    "noise",
+    0.5
+   ]
+  ],
+  "kinds": [
+   "exposure",
+   "noise"
+  ],
+  "kind": "exposure__noise",
+  "cond_name": "fr1_exposure_0p406ev__noise_0p5dn_k0",
+  "cond_rel": "data/fr1_desk/conditions/fr1_exposure_0p406ev__noise_0p5dn_k0",
+  "seeds": {
+   "machine": 0,
+   "train_cameras_sampling": 0
+  },
+  "pose_kind": false,
+  "is_clean": false,
+  "max_iters": 30000
+ },
+ "host_key": "va",
+ "hostname": "is-ddbfr7aczqedftb7-devmachine-0",
+ "slot": "va_gpu7",
+ "cuda_visible_devices": "7",
+ "physical_gpu": 7,
+ "gpu": {
+  "rc": 0,
+  "raw": "7, GPU-3ab31be6-7d5d-7bc9-6ccf-9d9c965679d6, NVIDIA GeForce RTX 4090, 24564 MiB, 550.127.08",
+  "index": "7",
+  "uuid": "GPU-3ab31be6-7d5d-7bc9-6ccf-9d9c965679d6",
+  "name": "NVIDIA GeForce RTX 4090",
+  "compute_apps": [],
+  "apps_rc": 0
+ },
+ "torch_extensions_dir": "/mnt/public/users/va/vamr/wp2v2/.torch_extensions/va_gpu7",
+ "jit_record": {
+  "slot": "va_gpu7",
+  "physical_gpu": 7,
+  "so_sha256": "1847586fc520a2d6a9376b36dc6c11609d08f1b88bf76f580e9a570b90640a8e",
+  "so_mtime_ns": 1796254430084517885,
+  "cold_compile_wall_s": 342.3,
+  "second_import_cache_hit": true,
+  "ok": true,
+  "hostname": "is-ddbfr7aczqedftb7-devmachine-0",
+  "created": "2026-12-03T07:37:57+0800",
+  "note": "compile time is reported apart from run times (plan \u00a73.5)"
+ },
+ "condition": {
+  "dir": "data/fr1_desk/conditions/fr1_exposure_0p406ev__noise_0p5dn_k0",
+  "manifest_sha256": "3995a7dbabeb875338f22271accfe2e45989647a884a346d75790c6b6d55915c",
+  "generated_on_host": "is-ddbfr7aczqedftb7-devmachine-0",
+  "generator_sha256": {
+   "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+   "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+   "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+   "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e"
+  },
+  "check_record": "logs/data/cond_checks/va/fr1_exposure_0p406ev__noise_0p5dn_k0.json",
+  "check_record_sha256": "ffc393c6cec01bc60b6c59881511fb1a18a7323e78f764aebf87fa930c5c89bc"
+ },
+ "levels_requested": {
+  "exposure": 0.406,
+  "noise": 0.5
+ },
+ "levels_realized": {
+  "exposure": {
+   "request": 0.406,
+   "l_hat": 0.3526463232713766
+  },
+  "noise": {
+   "request": 0.5,
+   "l_hat": 0.5597144845442178
+  }
+ },
+ "pert_stats": {
+  "scene": "fr1",
+  "k": 0,
+  "n_train": 215,
+  "n_kept": 215,
+  "components": {
+   "exposure": {
+    "request": 0.406,
+    "unit": "EV (log2 gain std)",
+    "l_hat": 0.3526463232713766,
+    "g_min": -0.8004260228273722,
+    "g_max": 0.8466989513212511,
+    "new_clip_ratio": 0.07204173470927756,
+    "max_abs_g_hat_minus_g": 0.016087170611843143,
+    "n_frames_g_hat_nan": 0,
+    "stage_rms_dn_mean_over_frames": 13.365622071917345
+   },
+   "noise": {
+    "request": 0.5,
+    "unit": "DN (8-bit noise std)",
+    "l_hat": 0.5597144845442178,
+    "mean_diff_dn": -0.011786675812545845,
+    "clip_ratio": 0.011688090164307472,
+    "stage_rms_dn_mean_over_frames": 0.5596309472818414
+   }
+  },
+  "image_rms_dn_all_train": 15.98639850523088
+ },
+ "input_hash": "3852dac1864080b27ef8920622319c6841a84202a374b258d35236b553f7541c",
+ "input_hash_record": {
+  "files": [
+   [
+    "../../frames/depth/1305031453.436941.png",
+    "ba10b0a702d2c44d53b6aa792f8015ac9b28c865722663c95f0d27302a700c9f"
+   ],
+   [
+    "../../frames/depth/1305031453.505218.png",
+    "a5597cda7851c62db86a1f0f0f8f48d04e8635d0a3c4c5f70eb6c0e4d11e5939"
+   ],
+   [
+    "../../frames/depth/1305031453.574074.png",
+    "cbb800d6d14d66262e8d461fc162743e9f7c760d29616dc5b2f184eaca474451"
+   ],
+   [
+    "../../frames/depth/1305031453.705487.png",
+    "d6d7758dd1881d1286c09234cda80b4bfb45a81af7c31981c83bc3fc779ea03e"
+   ],
+   [
+    "../../frames/depth/1305031453.773786.png",
+    "f0bbca3cfd97fbbf5cc5bb09c9c63494f4ab5959f33c7f25e9f255c782873904"
+   ],
+   [
+    "../../frames/depth/1305031453.840352.png",
+    "a0113ae314ad9cdf2e739dea0736b0018cc808235a1070de98794e49ba5aa60d"
+   ],
+   [
+    "../../frames/depth/1305031453.972592.png",
+    "c7c55009d7442adf734e75bdab7abadf54eaf7a3e48fe1623935857358744a3f"
+   ],
+   [
+    "../../frames/depth/1305031454.040976.png",
+    "b4f5326602ae8257532b7da00549e4a3b04517dda7c866e227901bb280328ba0"
+   ],
+   [
+    "../../frames/depth/1305031454.104619.png",
+    "6fe0b48dd670c426fe5e7d829e21939559752bd173e7d8c822f78b21e0d9116b"
+   ],
+   [
+    "../../frames/depth/1305031454.240858.png",
+    "cd42f9c157bb23c250497dddc730035b9c31bfbb98236169077029527d18d7dc"
+   ],
+   [
+    "../../frames/depth/1305031454.304744.png",
+    "bd884f066dd4cdb2937056fb409883073597a1df259b98cfb588ab139abbc7d9"
+   ],
+   [
+    "../../frames/depth/1305031454.372652.png",
+    "6b69ba61e963a03037547820135a15a9ce90c8b08b2552f5cc86b6a2e4643346"
+   ],
+   [
+    "../../frames/depth/1305031454.503859.png",
+    "cdb3c13c180e6f32882e2c4554a533e2e8dc6b7c2ea354d333aa777dcd807488"
+   ],
+   [
+    "../../frames/depth/1305031454.570323.png",
+    "674f62a5bbb94235044c4eb2829c07e58f7b24e53a8286257703efa29cbd446f"
+   ],
+   [
+    "../../frames/depth/1305031454.639284.png",
+    "669b36d7a11200a53d3ef9356e5cd7395087db691e7f29dc94ebbd064e11a35a"
+   ],
+   [
+    "../../frames/depth/1305031454.772865.png",
+    "3c659d2af904b8b1630f20402a22a61427a092ece3ba9d04af13ceca0a4e5fbd"
+   ],
+   [
+    "../../frames/depth/1305031454.840500.png",
+    "008aede6dbc997f8fdb98c1743f38a133564fc90de8c087d13bcca617d244479"
+   ],
+   [
+    "../../frames/depth/1305031454.901065.png",
+    "6eb5365fca259bd2c1659de12a8c328079ff5b2c1ada591c62dfda55f37774d9"
+   ],
+   [
+    "../../frames/depth/1305031455.040446.png",
+    "59eec5599d039e149f813b0a0c3bfc56cfb0f13f8e7a12346a812262e11b0212"
+   ],
+   [
+    "../../frames/depth/1305031455.110340.png",
+    "ab1f2a7e94679c349d9f08ea6eab2770a4adc4347953aaeb9f739d2950d5e93e"
+   ],
+   [
+    "../../frames/depth/1305031455.172771.png",
+    "2470a0991ba94ea0b9a2d5a166e79d51431c45a1d34256568b85d93be19d04b7"
+   ],
+   [
+    "../../frames/depth/1305031455.310303.png",
+    "cec223fd03d318ad1885e45312ded9ef4f92c1083511003b831c07298012c571"
+   ],
+   [
+    "../../frames/depth/1305031455.374120.png",
+    "237ea25941f95bbb72bd729b3f4a5fc52e90d169c56ff06df6e83f7cc9650f55"
+   ],
+   [
+    "../../frames/depth/1305031455.442380.png",
+    "92518fd61edc0884aa71804f06ed1c3d0901e729de4bb1a2c137b4c5a0384e5c"
+   ],
+   [
+    "../../frames/depth/1305031455.572996.png",
+    "6e754feebfae594dac1246c08e5bd8988eeb9250a56c18a7dbb10b43dbd5c7ee"
+   ],
+   [
+    "../../frames/depth/1305031455.641333.png",
+    "25393486b56b93f8381bfcd2fd3827524070c0dcffc9b89c93bdfcb539befc43"
+   ],
+   [
+    "../../frames/depth/1305031455.707680.png",
+    "fb073cfed2653d4fe3db0004a1627b934f819683c2615fd86a053029be5b0be2"
+   ],
+   [
+    "../../frames/depth/1305031455.838364.png",
+    "2538a3e7a4a2c5f82ca7b604fae7aeb94453e7ea63e614fcc3fc617d20cd7a7e"
+   ],
+   [
+    "../../frames/depth/1305031455.908418.png",
+    "4cbe77392de50ff5dfaad4bd4fe2379c4e3d433af0de4d7ba243fdf3525a1563"
+   ],
+   [
+    "../../frames/depth/1305031455.973594.png",
+    "e0cb61249559f2644e41992cae1aac25949ad7651b9dd9ac6bc204dd80c4a795"
+   ],
+   [
+    "../../frames/depth/1305031456.108963.png",
+    "9b8c4ab42aa523da673035b790a5dd744c1b9bb0532b44a8955844eadfedc72f"
+   ],
+   [
+    "../../frames/depth/1305031456.173198.png",
+    "bdab516d85cbc85caba2365b77dcfce4cc1cf975057b11e9768f19685f91678e"
+   ],
+   [
+    "../../frames/depth/1305031456.240996.png",
+    "d53d747286ab13e05073e29cb00585db16c64fe947de830798b8ed95ce5952dc"
+   ],
+   [
+    "../../frames/depth/1305031456.440717.png",
+    "d403b1742363a7519436a12aab63322243450eae5df7aeef5695ade7101fe97e"
+   ],
+   [
+    "../../frames/depth/1305031456.541832.png",
+    "2163fb6e78e93130a156ae2676943a621838534668d387d59ff53c7e7ae2d102"
+   ],
+   [
+    "../../frames/depth/1305031456.640699.png",
+    "0ad02510c459b502c4b89e5e855d38aaa23f7b42def7a46e1fbd42c9967a17cc"
+   ],
+   [
+    "../../frames/depth/1305031456.841050.png",
+    "495c7af395221cb0b943b1c5e48bcaf7f02e02a99e625eedffe39241ce08c750"
+   ],
+   [
+    "../../frames/depth/1305031456.942298.png",
+    "d6121fec3eb1ba21a62af10abb03e0d15bbc487a4960e7c7ecb48a5ddaadfef9"
+   ],
+   [
+    "../../frames/depth/1305031457.006193.png",
+    "8e977e8e8390b82f686c755c5e72080157f3dbe72f6489da6c09cd2b49648861"
+   ],
+   [
+    "../../frames/depth/1305031457.177463.png",
+    "5bb9ad77ee06fb58895c6af7ca00742d600c038309fc28e990b62d13b29a441a"
+   ],
+   [
+    "../../frames/depth/1305031457.277247.png",
+    "d06ea300f8e35ade1474b4751d0ef671b0ccf754f844019c784954cc9b06eb63"
+   ],
+   [
+    "../../frames/depth/1305031457.376037.png",
+    "7d30ce1bb6c363415bdb7a6b144a941938111a1958e3bde9c4c9fb9896cb0104"
+   ],
+   [
+    "../../frames/depth/1305031457.543946.png",
+    "a8d26dd16e3cc2cf8c12a833647eb7320ec2c18fcbc50ba252d601fafc6610c9"
+   ],
+   [
+    "../../frames/depth/1305031457.643534.png",
+    "196709c3065bc6510dadc2fb6ac95192102e0b7d5fcef380c7549a3de79548b6"
+   ],
+   [
+    "../../frames/depth/1305031457.707739.png",
+    "1a23e06d0a73dcdf01f68907d1faf105e35300975735e2064451a99d668c3544"
+   ],
+   [
+    "../../frames/depth/1305031457.842853.png",
+    "2ed7b92c2e04557f995aceaf7edbf14fc75581bc6429723fd4ddd81fef4eb76d"
+   ],
+   [
+    "../../frames/depth/1305031457.906126.png",
+    "99ab66dd1dff9004383342a15a2790f7d2dafc4b91d2843691c9fe6e3c1293fc"
+   ],
+   [
+    "../../frames/depth/1305031457.976744.png",
+    "af0a26fd7ba0a4197253591c9f4894866809a6fcaa009dd34541007db4b50c3e"
+   ],
+   [
+    "../../frames/depth/1305031458.108896.png",
+    "bf6a47f99bf8194a9f5b2601e713bd16e16735120d8df2d4d768f772d52e5b3d"
+   ],
+   [
+    "../../frames/depth/1305031458.178039.png",
+    "ad62488b8147500c66e9d2902439f99fdb6556a5fb2b5e5ad750bafb8814e634"
+   ],
+   [
+    "../../frames/depth/1305031458.245729.png",
+    "6a87618eb8d5c9e6af9a6a0eb0f40b3615c31ec4f96ba647ca76d0810283fde7"
+   ],
+   [
+    "../../frames/depth/1305031458.376213.png",
+    "889ae76b14b383c59ac5468988d71e52b286cc47de1eb9cedb2bd15d127e3171"
+   ],
+   [
+    "../../frames/depth/1305031458.443957.png",
+    "b8e7b6c4b4b0423c5b30f099f43e594bc0975b3895a63d65bff0c3776f8bb77a"
+   ],
+   [
+    "../../frames/depth/1305031458.508869.png",
+    "931aa6fe8fb09a8917835eb2219ff98a2b6fa17627c55d2d6379f7540c95a18a"
+   ],
+   [
+    "../../frames/depth/1305031458.643659.png",
+    "3db740a159817e707ac6faf53d53336dec4213b078ac16e32d1df8519076b595"
+   ],
+   [
+    "../../frames/depth/1305031458.744924.png",
+    "ea23ade692a9c0597d3d64d4fa0f6d8cc0b09d4e37a0d7c00327b48a7abc5ae0"
+   ],
+   [
+    "../../frames/depth/1305031458.810621.png",
+    "4d45e30f4dc48be5b8c06f9c034df90874f9871acf98743cf8678393cf614ee3"
+   ],
+   [
+    "../../frames/depth/1305031458.943997.png",
+    "6de27da6760901682d702d1a528d615996f04522f81c6745984df35d9941e35c"
+   ],
+   [
+    "../../frames/depth/1305031459.012560.png",
+    "a9f72f754c5846e2f27de531bf3776efed0e43a79a7715c0fc596081a6a324a6"
+   ],
+   [
+    "../../frames/depth/1305031459.112711.png",
+    "88f67bb842473c7b65b4390fb5657ddff6545d77ac50cf7b34cd73546bc09d51"
+   ],
+   [
+    "../../frames/depth/1305031459.274941.png",
+    "313e054774d4a7c39fbb8222b113a1cbdb006491b7014caef43e39cef9b2f64d"
+   ],
+   [
+    "../../frames/depth/1305031459.374084.png",
+    "2316ab2577ae7ca6e2a867a99d23e9b4ed4f7913fa5f4a50fd5c206cbc83345a"
+   ],
+   [
+    "../../frames/depth/1305031459.443181.png",
+    "c25d23e1efe13cd278bb55ad7317f0772f7529f6ff09a79372b82325064a95a7"
+   ],
+   [
+    "../../frames/depth/1305031459.576817.png",
+    "c6054407278db4b4c7bb110eafd5085b2a077a0ccc7d87648417e73aa22d9492"
+   ],
+   [
+    "../../frames/depth/1305031459.643453.png",
+    "301aacc97fd8adfbae32de6e93a4a128dabe460af8d456b6424b17349382404b"
+   ],
+   [
+    "../../frames/depth/1305031459.743425.png",
+    "21f0ee5c8f481115d68977a38ff5f16376780b7db71510b4a7906f3458baa65c"
+   ],
+   [
+    "../../frames/depth/1305031459.877006.png",
+    "53e3cda86504948bc46818572bb5ea3622c321e02770a5e29094e8595b29fdb2"
+   ],
+   [
+    "../../frames/depth/1305031459.979430.png",
+    "acdf0777d89576f1b56c29f3dfff36cdcc382cddb46d08a1638a5e0451aaf614"
+   ],
+   [
+    "../../frames/depth/1305031460.043717.png",
+    "a0f5920575c70070f5cdb1bfc4b7b57fc83b1ae8260c79478d7ac6477d88408a"
+   ],
+   [
+    "../../frames/depth/1305031460.178730.png",
+    "7cc168f9e71a7aa873d30d992362540d543b241a3110ed1347306926c856dbcb"
+   ],
+   [
+    "../../frames/depth/1305031460.279164.png",
+    "8f8fb12fc6de4f4756e5e3a582d4701d7c2968a816397468747fa7ada8eeb55b"
+   ],
+   [
+    "../../frames/depth/1305031460.377806.png",
+    "310e9542daf835762c69e68593e47d2b2c9dd8586ba47452f796997eec26df54"
+   ],
+   [
+    "../../frames/depth/1305031460.508966.png",
+    "6f3e5100ca615833ce91e56747457e52365edd20f0b9f3ae6849ee99cd05c113"
+   ],
+   [
+    "../../frames/depth/1305031460.579561.png",
+    "8808f5a83b7971592381243aae538c0ceb42ed1a67cdf90c3f25ea745c07ae0d"
+   ],
+   [
+    "../../frames/depth/1305031460.644011.png",
+    "e21d24ad5d1857e2c1ee88bda88658bc6a6affacf272b8aa67d586d2042c7a41"
+   ],
+   [
+    "../../frames/depth/1305031460.779201.png",
+    "799bd2acc18baaeb246afd83de9569d411211100ddfccf64aeb0979caa477a37"
+   ],
+   [
+    "../../frames/depth/1305031460.843836.png",
+    "6be2c20e2121b47a948406a0af931f5c41869f3b77f738ed3c3343a1fee5dd04"
+   ],
+   [
+    "../../frames/depth/1305031460.943375.png",
+    "8d70c08f1eac6a2514d195770820841b759c504e0d592cdd408f39fabea12338"
+   ],
+   [
+    "../../frames/depth/1305031461.111961.png",
+    "8bec9303fc9d92feab02eec60a66c7a89034c7e21c265eb2ef4f0d4a36ecf8bb"
+   ],
+   [
+    "../../frames/depth/1305031461.179883.png",
+    "7fc114836c73aef355368e3c129341adefa2a286555d9172728b3c72ea8d05f4"
+   ],
+   [
+    "../../frames/depth/1305031461.246864.png",
+    "7a05ea54d44f5425e67705d02c72d997b03e1ebb4aa83d61c980f4ced1242723"
+   ],
+   [
+    "../../frames/depth/1305031461.378850.png",
+    "96aeec9fb996b2553b1406c28a7c7f3e72b69c62f821a734da399ba548760efc"
+   ],
+   [
+    "../../frames/depth/1305031461.447015.png",
+    "dbd8eb8c20698461b9a1b3e75e598a43ee627924bd74174ebe7f00de714fb67d"
+   ],
+   [
+    "../../frames/depth/1305031461.512120.png",
+    "c3f43636ce718e850b63159b6320c24c39db23e2a55ac99519d4ed4c65399961"
+   ],
+   [
+    "../../frames/depth/1305031461.646970.png",
+    "e1041ca2406d0eee88b0199c51ff7d80d64ffc2145ca013d763bdf3a57fe5bd5"
+   ],
+   [
+    "../../frames/depth/1305031461.711212.png",
+    "909186ad6948c2f2049ad4237a30ac8e611e7c63d533589ea10f78a37a2ac875"
+   ],
+   [
+    "../../frames/depth/1305031461.778616.png",
+    "9f4e3abba81ca9c43a5be6432e072e148f65cd966b6c9160a6208126dc4cd2fe"
+   ],
+   [
+    "../../frames/depth/1305031461.911121.png",
+    "597ca1d38a32fbf1b40be4d2124acee45ac1fcbae61dd4aa6322998b22ae0c0c"
+   ],
+   [
+    "../../frames/depth/1305031461.979223.png",
+    "8f302bcfaae798938efc3592847dc45943b5e2c804350849b0ab13683c97e27b"
+   ],
+   [
+    "../../frames/depth/1305031462.047463.png",
+    "726387c5a3dc88437cc592a8ff61100a097e2c06a8dfad6be45976835faea733"
+   ],
+   [
+    "../../frames/depth/1305031462.179358.png",
+    "8d664372e26bd67dae857c266e99bad44695ca967027c98cb4780f0e2dc10082"
+   ],
+   [
+    "../../frames/depth/1305031462.248986.png",
+    "f41f9514535280aa15139358d77c95dd7903ffc96d083c8fce47bb8e1a0be626"
+   ],
+   [
+    "../../frames/depth/1305031462.311931.png",
+    "d0abea8ac690ba2909e9ae38b71a3f6033e34c354d5d6e476ffefb6495e36ac6"
+   ],
+   [
+    "../../frames/depth/1305031462.448295.png",
+    "86135bc71eac48440a873a9cc88b3a3d51f35272179f3ab7860d7bc25cf40350"
+   ],
+   [
+    "../../frames/depth/1305031462.517041.png",
+    "ea5b6b0f6e97a4b1b7a1772ee5e761a0c3a2c6c6388967bfb49060625544c698"
+   ],
+   [
+    "../../frames/depth/1305031462.581088.png",
+    "3200494ad701b8765b86a79979766835230b75c9877bff5632cf4efd53957997"
+   ],
+   [
+    "../../frames/depth/1305031462.716812.png",
+    "36efc74421c54ca4f9713a5a890224219d3ad37dd9d899f4ba0155e200a6079f"
+   ],
+   [
+    "../../frames/depth/1305031462.780885.png",
+    "28852d83444b490d4e78b8f577c4320474ae17d87cd732dd57c9bda82f84cccf"
+   ],
+   [
+    "../../frames/depth/1305031462.848525.png",
+    "ab9f9ba4f9a4e7bfad416a6255114c1db24c0b80d9e3d22c2ab2bed82646c468"
+   ],
+   [
+    "../../frames/depth/1305031462.979943.png",
+    "c5d894ea0dcecc9d729e504d91f2486f893581c1d58dfc1e03b3a3443dfc429e"
+   ],
+   [
+    "../../frames/depth/1305031463.050783.png",
+    "79d8b87a7773f7093352e17a7d4dd5910e61fee4f7065c996335efd0b5749533"
+   ],
+   [
+    "../../frames/depth/1305031463.116806.png",
+    "e80235ffefcad713aa49a1f83907761cf95af54cd344852b396633b0dd9f390f"
+   ],
+   [
+    "../../frames/depth/1305031463.248719.png",
+    "6abc14cdf88df0c6b83e67165f11f2f32003b8f1ad550eebe8a3579a0feff3df"
+   ],
+   [
+    "../../frames/depth/1305031463.317110.png",
+    "b5dd812d2a49ba3b2a8f57f5ba76fc1742306b6e867c795b0db736d11f00fc16"
+   ],
+   [
+    "../../frames/depth/1305031463.380514.png",
+    "d64d6ac257c52a23634225f495b44d4a7e29cbd6bf5775b313d971e4223def67"
+   ],
+   [
+    "../../frames/depth/1305031463.516994.png",
+    "c7be51aee3f5766a580701ab165e15cbf595f54be1cc7753b2b12cbfbe6e0c09"
+   ],
+   [
+    "../../frames/depth/1305031463.580684.png",
+    "cb6dc7b94f3864330114fbe617200be97fd4d8be1b2b968b439beef39dd89f21"
+   ],
+   [
+    "../../frames/depth/1305031463.646147.png",
+    "50dab37dc337355c5371fc8851f0d29ef4bee402492177a56832c3fd373958bc"
+   ],
+   [
+    "../../frames/depth/1305031463.783912.png",
+    "9e46e82c5cea31bed7fed69aa4d2fe092a45c2d67d2dfa02d8a85c7db25658bf"
+   ],
+   [
+    "../../frames/depth/1305031463.848094.png",
+    "598de40070f93cf71f4248855891ddbaf2636904009a06589ae16a80ca7489cf"
+   ],
+   [
+    "../../frames/depth/1305031463.917433.png",
+    "71f86444924a128c159f2c1cb90dba96cc96629e0c94ae14d962b6d48df7e302"
+   ],
+   [
+    "../../frames/depth/1305031464.047778.png",
+    "b76fadd17b623014277726017d010a74574ff3c4dbfb9fa6f1a2782ba513a0e2"
+   ],
+   [
+    "../../frames/depth/1305031464.115837.png",
+    "e664b373706f87eebbe2f3818519fe1121d091b2194c275d4ab5b7209a01c68a"
+   ],
+   [
+    "../../frames/depth/1305031464.183566.png",
+    "f38a858fed375fa9a5bf14b83d0da9d4562f0747676ab408ae812501a8f87364"
+   ],
+   [
+    "../../frames/depth/1305031464.315699.png",
+    "b82b26fa67ad2cfdd3ad358a617851a5dfedce398ed62e296d3690f0fb7f2afd"
+   ],
+   [
+    "../../frames/depth/1305031464.383465.png",
+    "34e5148d060966694426bb14afcc89b5016938d087bfc72ca8cbbf73ea03f0a8"
+   ],
+   [
+    "../../frames/depth/1305031464.444269.png",
+    "beede77b64bd74c6ae9e188d6455611c5cec7a43ab5a2e288479cf813ad483de"
+   ],
+   [
+    "../../frames/depth/1305031464.584260.png",
+    "dd20cdd39a281bbee9a092915cf9f5be37f044c61597e9f6ee679234055947eb"
+   ],
+   [
+    "../../frames/depth/1305031464.648851.png",
+    "48fc1efd67a215dc134eb5106d912e858d9000cd7ec2d3c19f06c3b2f75c7f5b"
+   ],
+   [
+    "../../frames/depth/1305031464.716305.png",
+    "7a34d14cb058368c33ff472b4a964615945d642edd6c9c37e9bf20a53f8a0b18"
+   ],
+   [
+    "../../frames/depth/1305031464.848283.png",
+    "cef442ec8336102324173fd109e191db8cf380905b58f4a4aa4b5f53d3726f6a"
+   ],
+   [
+    "../../frames/depth/1305031464.916391.png",
+    "ef22759fb305526d8c5c846b997d39f85f8b7959ef2314d72faed9116123100d"
+   ],
+   [
+    "../../frames/depth/1305031464.984257.png",
+    "9892ee6fc46c4b59ea8f3d23c6677986568a091a0cefa5289e68d1e5ec22eaca"
+   ],
+   [
+    "../../frames/depth/1305031465.115475.png",
+    "626abeb2c32d2e28a9526a4a48ddd1f45a5ab54652927a058d2fd1c12546adca"
+   ],
+   [
+    "../../frames/depth/1305031465.183558.png",
+    "e2ff397131341d1e50ec2c4d69877215e3baff09414aa699f459e9f0063b3f55"
+   ],
+   [
+    "../../frames/depth/1305031465.251788.png",
+    "3db5961984e931db501702abea392d51858780b877b29b6f6cdca305b4f5e298"
+   ],
+   [
+    "../../frames/depth/1305031465.383701.png",
+    "03d7ad892c8c57bc73621983a74249859d2484b803ab9aa762916cd0d98b1f0c"
+   ],
+   [
+    "../../frames/depth/1305031465.452401.png",
+    "06858bf4b586cc4e4ca6136d9c3212a08c1db76c5e14aa908002600a10ddceda"
+   ],
+   [
+    "../../frames/depth/1305031465.516043.png",
+    "953ea7b73c2a6815a358c43c0b1e3375789b6371529d38afbd046eff6065db08"
+   ],
+   [
+    "../../frames/depth/1305031465.651645.png",
+    "59d7f70be59a5f5532129067726bd96a9836a5db0ca7803a9f168187fd4bbae8"
+   ],
+   [
+    "../../frames/depth/1305031465.716279.png",
+    "6fb581b7a6eeb21b9822dd2ca0d4eeb2c35e4a07a2ff3257a379f9e40e396b46"
+   ],
+   [
+    "../../frames/depth/1305031465.784387.png",
+    "9ccf74fc51cddd429a7fd9dceec1317e235245d7f02839c8490ccaabfe28b1ec"
+   ],
+   [
+    "../../frames/depth/1305031465.912828.png",
+    "359572622512105e10c4406b054ed208ac0179db0109f7b87409fbee41ce2986"
+   ],
+   [
+    "../../frames/depth/1305031465.984183.png",
+    "b6ab40e100651883824ab8641df71d5d2db06cd9daff07d47b06667a78479838"
+   ],
+   [
+    "../../frames/depth/1305031466.052655.png",
+    "6c0fa5d8a2492e96a263211587652a39edf89c4b692f9f75f8a40808b50b1e88"
+   ],
+   [
+    "../../frames/depth/1305031466.184186.png",
+    "fe60c40ff99cf8e73ebd5e3dd4c22deaa4319a9d411939f2f8569e628ca26bfe"
+   ],
+   [
+    "../../frames/depth/1305031466.252491.png",
+    "0b0a42873e6e64135b03b83e0f2a256b0628c111afcc354b32bae4822ea601f3"
+   ],
+   [
+    "../../frames/depth/1305031466.320055.png",
+    "d654fbbea4bea5b3bddc4d7c932c117c62d53e1f4942a6f9d1e3fb4b7b3837ce"
+   ],
+   [
+    "../../frames/depth/1305031466.452369.png",
+    "2445b036b8206731edecc4d7f4c90ee76f039a0cfc4a2f54e9d98c33c27e9677"
+   ],
+   [
+    "../../frames/depth/1305031466.519548.png",
+    "a2fd4a42a7bcd986b0aa8720622bf505ad0a9a6511bdfde781d3109df361b621"
+   ],
+   [
+    "../../frames/depth/1305031466.584438.png",
+    "008347f90319f6ee3d00316bd93c50ea8c6f69b2cf4bf00cf15ca723fcbcad6a"
+   ],
+   [
+    "../../frames/depth/1305031466.719744.png",
+    "1a39cfaef40798a20c79fd24f2f1d53ff54c68e875c4dd42eab9ac8e6890156a"
+   ],
+   [
+    "../../frames/depth/1305031466.784300.png",
+    "24c8f8ea31db0c3c1a3ccaf0d1f2a7a881de7b1f067e0ac0d4abb173dcb04173"
+   ],
+   [
+    "../../frames/depth/1305031466.851527.png",
+    "64b0e184ba27c1ba7d8a65e1d02d5844a5db7b8e05e8d55af34c1ad0a406d704"
+   ],
+   [
+    "../../frames/depth/1305031466.984027.png",
+    "fa562ee9a45072fdfeb72be14e0e63fb69c8b5eff89b82b2373e4822b5df05e5"
+   ],
+   [
+    "../../frames/depth/1305031467.052391.png",
+    "97df716bb5e74b0bb3fd21002cdfce73c202bfa01e6d305805e2d1d35723b849"
+   ],
+   [
+    "../../frames/depth/1305031467.120528.png",
+    "fae9007351e300b593d909b8ba8c59c76b9c4d5a216110a26a7e549e8103e30f"
+   ],
+   [
+    "../../frames/depth/1305031467.252275.png",
+    "88338aad0f2c42dea3fd170001d1697880224fd0cd5510a267cd2d684713fa4f"
+   ],
+   [
+    "../../frames/depth/1305031467.318028.png",
+    "2469adf2d4c2ce529f0e6bcd880dbaef4020382ffef581f24843da0e6192aef2"
+   ],
+   [
+    "../../frames/depth/1305031467.383844.png",
+    "cd77f378d33535d2f35ee7c82fe612bbf3ffb41e76c0c8b2683e322bed3390cc"
+   ],
+   [
+    "../../frames/depth/1305031467.520535.png",
+    "2e0ac882774f71d65dc2789401c5a7c550642fd81c6b554baa2bc93b778856f5"
+   ],
+   [
+    "../../frames/depth/1305031467.584354.png",
+    "00cc86e51e5556e0a6d2559eb4ce74768c957f944866fc0285916e9ab759ccc3"
+   ],
+   [
+    "../../frames/depth/1305031467.651977.png",
+    "f4f7bd2c2bd551bba63037fb2bb541ed81fc80934965841a0ee71a6c526b7845"
+   ],
+   [
+    "../../frames/depth/1305031467.788562.png",
+    "1d0f4f38d32d3c09d12ca0d75a5d7032266543043161a8aefde88891334c4824"
+   ],
+   [
+    "../../frames/depth/1305031467.852678.png",
+    "f3030c1ccd17c6f9c8d7a9198ff64cea757122e0fa3b08711fc1687d264deb64"
+   ],
+   [
+    "../../frames/depth/1305031467.920800.png",
+    "c9244a94ebad72fa1c2a93e888daa89a3f98bab019441eea083f796908bddb38"
+   ],
+   [
+    "../../frames/depth/1305031468.052668.png",
+    "bd04e4b297e91c68a2e14885fa95f034ae3870a69bd40a7bc68c68ca22616365"
+   ],
+   [
+    "../../frames/depth/1305031468.120522.png",
+    "20bd117e59a5324c800f535d704026355314cbe1dc212cda558a37601b03912b"
+   ],
+   [
+    "../../frames/depth/1305031468.188327.png",
+    "146b89c4e27f2f7a3bba50cedda5e80d6456cc42a7160cb71c5eefb2488f73d1"
+   ],
+   [
+    "../../frames/depth/1305031468.320522.png",
+    "3ec1b52036ae05f34edfd6551b37c956a285e79ae1bc9aae0983e567c8254087"
+   ],
+   [
+    "../../frames/depth/1305031468.384700.png",
+    "2283f2965f7940e51069e57ee309c6b3a043a436e4d8805af8f8652d704b7da5"
+   ],
+   [
+    "../../frames/depth/1305031468.452605.png",
+    "acc6fd5453e337cfecfd6031cb55d69577b28a4c7fd4b05e9d33bbf6dd917df0"
+   ],
+   [
+    "../../frames/depth/1305031468.588614.png",
+    "bbac4711602a3ee290a9435a9fdcac44a9d18e083c585e367c3631299435e6be"
+   ],
+   [
+    "../../frames/depth/1305031468.656644.png",
+    "583c96a01277ce97fb180be84a6da546cfac8818b41b2391dbe26408ec3b1d6a"
+   ],
+   [
+    "../../frames/depth/1305031468.720560.png",
+    "ada7cd1d2d865126fc633d22d00c80aeb9916d4afd0d5a8f8075ce6c91665ed7"
+   ],
+   [
+    "../../frames/depth/1305031468.854887.png",
+    "94b3a8060755abf362d159e118244f9036af3a239d593c66c085ec257a423756"
+   ],
+   [
+    "../../frames/depth/1305031468.920539.png",
+    "0f8fc88c7606497794b11819848427be8d3255ed82066f3693b1260f03d1cd2f"
+   ],
+   [
+    "../../frames/depth/1305031468.986011.png",
+    "38b84578e63dcd46779a5739c63980177a1e332e4bcd71329c1563073cf51a34"
+   ],
+   [
+    "../../frames/depth/1305031469.119984.png",
+    "bf92c2954f0f757c0ca7083639cb70652d9d88ef56963b220677f8c6fc5b7ce0"
+   ],
+   [
+    "../../frames/depth/1305031469.184648.png",
+    "f394e01a702e374e78ea573cab5ecc0451545b43c78c05a77983c88976eb5286"
+   ],
+   [
+    "../../frames/depth/1305031469.256002.png",
+    "9651039f0395df26fe1f1ce1661b4a49aaba600874d0f67e5070e398416976d6"
+   ],
+   [
+    "../../frames/depth/1305031469.388556.png",
+    "a863f124de5a0f51e08aba386ef4212150c99c026935d1ddec9ff0e571712e26"
+   ],
+   [
+    "../../frames/depth/1305031469.456563.png",
+    "9418f5ef59d076ada85bde246bc7acc630e8b92b7e0bb338cb0fdb63d3373705"
+   ],
+   [
+    "../../frames/depth/1305031469.520417.png",
+    "5e3541b2bd678e7a43dc67ceb4e6dc68841692594a42a5e40e40e7f25bd56066"
+   ],
+   [
+    "../../frames/depth/1305031469.656279.png",
+    "1562d772fc24528c0a706bedd14b9d933c3f93a37123385ead3a4cece0bc9fab"
+   ],
+   [
+    "../../frames/depth/1305031469.718943.png",
+    "7d8067f08b31cab20e7d75c81b98d33ddd96fe9243f5eebc12a1c478e19107b9"
+   ],
+   [
+    "../../frames/depth/1305031469.784733.png",
+    "05230bb182b606b2182b11f2992f2f92a74eaa8c647c4592c5146be916374071"
+   ],
+   [
+    "../../frames/depth/1305031469.921773.png",
+    "2d6e2a6168f9d3c313ab8d5181f3b72d640d101624babc387c57300e98a2308c"
+   ],
+   [
+    "../../frames/depth/1305031469.985327.png",
+    "32dfd0b7c3fa5651866697ea3749ae70f506cac140931d4837dbb6170d9cd07d"
+   ],
+   [
+    "../../frames/depth/1305031470.057400.png",
+    "4fddb7ad6344db1834046c8baccc8f980e34956c6e0ccd347530ed9a00cd1b5b"
+   ],
+   [
+    "../../frames/depth/1305031470.188876.png",
+    "a405b20a335788172fb4eec67b9ae564579f0df55173c369d82d944d5f80e735"
+   ],
+   [
+    "../../frames/depth/1305031470.253015.png",
+    "7f0b1312d2ccdeee0ce91bae7ee8877daa7d26c55e38b4c15940d1282aebe8c8"
+   ],
+   [
+    "../../frames/depth/1305031470.324266.png",
+    "f7c0ca7ad7d7bf61c241fd9d3b45a60fc3ec87a7b5c7e26e2b2ff51d7ea455b2"
+   ],
+   [
+    "../../frames/depth/1305031470.455875.png",
+    "b8b2e83c4d362706fec8363bf77b467f5693b15d2f85f9b4c0d09ad208bc58a0"
+   ],
+   [
+    "../../frames/depth/1305031470.524431.png",
+    "578417c204ea4e41eb2bf6cf63be79f008daf2ab7e4705f1f1fa52d37de596e8"
+   ],
+   [
+    "../../frames/depth/1305031470.588797.png",
+    "9dd58998bd54195e374f713343ccf13ae381ac104d2e215da42a1e5c495b050d"
+   ],
+   [
+    "../../frames/depth/1305031470.724461.png",
+    "d183536efd57f0545403329a5494816f4a97f47d348531d8ed37c6cfe68fe3f1"
+   ],
+   [
+    "../../frames/depth/1305031470.788407.png",
+    "5dc9674fd32690f808571d220f9c07c38ece617cf09991972b454f02b3e47d82"
+   ],
+   [
+    "../../frames/depth/1305031470.855509.png",
+    "bf480a4fa6653805e06f8d1fe4d16eee7755ce195bd0a0d59e4f8dfe7e94dd67"
+   ],
+   [
+    "../../frames/depth/1305031470.988276.png",
+    "20bae286fdd5aa5f6f2ff146f9fb5c07e95ae27f735a00bfea914f7fa19833ea"
+   ],
+   [
+    "../../frames/depth/1305031471.056616.png",
+    "e60684e6f13160bdcf5004ebb0d2958d1181c9369063db4e356b574979f11a4d"
+   ],
+   [
+    "../../frames/depth/1305031471.123837.png",
+    "bef05cac5e9114aa8e03249d95d36449f95435680859a9a3f4896229d91cc48a"
+   ],
+   [
+    "../../frames/depth/1305031471.256397.png",
+    "69e54fc87687e2a7d7834800bf0efcd40754ff4c2e8ee575172cbdf846c3b130"
+   ],
+   [
+    "../../frames/depth/1305031471.324440.png",
+    "3c813d460b8dc6a96e11827e9d73e4b0c4d91668cbf86f56cdeacdbfc8dc3f83"
+   ],
+   [
+    "../../frames/depth/1305031471.392751.png",
+    "b82d1da82f39fed687e882f45782683f61e991d90658dda6cd1f798a8cff7ca2"
+   ],
+   [
+    "../../frames/depth/1305031471.524343.png",
+    "8b94f29e7ca6a6e3ea918bd0719592c961e81d51b4fcdd730cc090d4d639cf59"
+   ],
+   [
+    "../../frames/depth/1305031471.592606.png",
+    "b55cf2444b20fb62ab559e079a6e4e17888a7e8a960bf699e6a96e4f575e83f0"
+   ],
+   [
+    "../../frames/depth/1305031471.656831.png",
+    "f3f0192a9849a62df677685111fe1efa2f633e6367cc60e3e732147aea8ac7c9"
+   ],
+   [
+    "../../frames/depth/1305031471.792706.png",
+    "58feca031d19031a92cbb4ac018c84574c1ee3709583294d2b0f2f50f1842a45"
+   ],
+   [
+    "../../frames/depth/1305031471.855793.png",
+    "f4d506a9b60ff1b3a8d29aba8d4a785aad9e85c85cc2cd0537090853cd5ee3ac"
+   ],
+   [
+    "../../frames/depth/1305031471.924928.png",
+    "7dbf3ef7f177b753db34adfa8fe9781ba1c6abd1dd838652fc464d172ec65283"
+   ],
+   [
+    "../../frames/depth/1305031472.058063.png",
+    "e26825613952bfd3d787979a01bb6ffc674ddeaffeecd1afbbb19d9a08f224bc"
+   ],
+   [
+    "../../frames/depth/1305031472.124760.png",
+    "db6a6bf1c9e352900b223b5d150350031903c2e8007affe268c4f4d16a8e58cc"
+   ],
+   [
+    "../../frames/depth/1305031472.192890.png",
+    "de0f283413fe6b2ed9ce41e2813e6f03879ecf18599d08c32768013c59ff6211"
+   ],
+   [
+    "../../frames/depth/1305031472.324844.png",
+    "88943b14cdc7d4c9b35fbc5eb9c1d2675b7145908a1e5497f30cf1b64fb85846"
+   ],
+   [
+    "../../frames/depth/1305031472.392956.png",
+    "084ce5c3680d463622b84da63b371cee573b57fc073ba79933e1bc321eb7596d"
+   ],
+   [
+    "../../frames/depth/1305031472.460919.png",
+    "8c4f09efaedcd236499215e9a6e1b8e97c7d9b31b5283a3bd1d80e8cd0056639"
+   ],
+   [
+    "../../frames/depth/1305031472.592968.png",
+    "1542cb39facb1df1dcebb319497bc0b7141559ca7cbddaeb43d6e1160f3033a5"
+   ],
+   [
+    "../../frames/depth/1305031472.660836.png",
+    "0613f437b2ec3251525c45c4bd17e7a29c461a5313a867a145b10388c1bbb1d8"
+   ],
+   [
+    "../../frames/depth/1305031472.724752.png",
+    "4268df1ab52e671c15282291751366e6c9903fb1326f919cff84d71baa333417"
+   ],
+   [
+    "../../frames/depth/1305031472.860936.png",
+    "5fafc2521ccc93afac89a7439b7b5180ad65aeec5b06ce20c07b2345959a8553"
+   ],
+   [
+    "../../frames/depth/1305031472.924814.png",
+    "0bda503d0787fb6f9bb2e73bd410d4f7dfb150aadfbc4246892990293d4553b5"
+   ],
+   [
+    "../../frames/depth/1305031472.992815.png",
+    "22ef3bcfc6b5c8badb6ac2321d410bef73255ba85538e256ce89a9d957d79b9a"
+   ],
+   [
+    "../../frames/depth/1305031473.124072.png",
+    "26bfd7d371f12320ec736b2e391fb9531e19da072ae73e19f05e95213dfb426e"
+   ],
+   [
+    "../../frames/depth/1305031473.190828.png",
+    "634c400e881d4a2f9ffd6f54a389300001b4a5bc2b30c46325e84458ddc27722"
+   ],
+   [
+    "rgb/1305031453.423683.png",
+    "c18b99dec6ca2333a86d1ac8885e21eb9bd00e0885ee43aaf91556a066a60043"
+   ],
+   [
+    "rgb/1305031453.491698.png",
+    "25c28ee67a2c1b4e71c4d24209e733872659f022edb02b9faeac755ca601ea04"
+   ],
+   [
+    "rgb/1305031453.559753.png",
+    "76911ed79265d3d7ff4dbc9c05a06cb194efab3525b251efd516ebc138878db6"
+   ],
+   [
+    "rgb/1305031453.691678.png",
+    "e4fe7377b657d9b975f0b2d297ecc8a9868d8f259070ebd8811a4255fa0960a8"
+   ],
+   [
+    "rgb/1305031453.759694.png",
+    "eb28b32017723f389f23cc908c2515f880ee46cd99e7a2bfbdca0203897966b8"
+   ],
+   [
+    "rgb/1305031453.827773.png",
+    "9493e41abaa7eeb67262943177560d39cb5f0d12c8d9243e7eb7637d8fc47055"
+   ],
+   [
+    "rgb/1305031453.959641.png",
+    "09ecc17ef0e0f11c7b8723e83a162cf5e79f57d49be3346b46895f85257d7f19"
+   ],
+   [
+    "rgb/1305031454.027662.png",
+    "53950ba8936894ddd8fd985a8b370c11666c54aef7cad56bb228ed38b5afcd11"
+   ],
+   [
+    "rgb/1305031454.091651.png",
+    "f0e8fc04ca3e13f252f62197781088b8f009f70240556ae7ff3907ff5435f363"
+   ],
+   [
+    "rgb/1305031454.227671.png",
+    "f502c984878cb4168c736a73859cccb3787113d1dc86c4af3645997bb7da0843"
+   ],
+   [
+    "rgb/1305031454.291639.png",
+    "ce960ec779192681c381e311798990001e29b5a5407c02f05edca265d97e5726"
+   ],
+   [
+    "rgb/1305031454.359636.png",
+    "47e6bc95fa7b8d3fdeb898d235e61ab7494a769742c0cf2564e8ba25325d13ae"
+   ],
+   [
+    "rgb/1305031454.491617.png",
+    "3d339f68c0397c795e1ecc3d0ad667957b8b7cdde9f9d3b939575a526ae11e69"
+   ],
+   [
+    "rgb/1305031454.559575.png",
+    "7a2944fdb3f352afc420042ed7a11a59c8713b134f82b46b92b402d553135895"
+   ],
+   [
+    "rgb/1305031454.627580.png",
+    "6dab3d7875dc3920703c4473fec6d392af07e3acb36677ae10e3e8bd4efc1cf1"
+   ],
+   [
+    "rgb/1305031454.759732.png",
+    "47339dc53a950418a5a22fe254b61e46d44a4ab728cf3afd68152979aebc77d6"
+   ],
+   [
+    "rgb/1305031454.827570.png",
+    "f6a716cb4252687071283b1d0d9038dadb5ecedf4e757fb3c9275bca180ab62a"
+   ],
+   [
+    "rgb/1305031454.891764.png",
+    "f8790ec3838b3bac8420c24975c60f3e1d294f0d73cf5cad84cc230942ebda30"
+   ],
+   [
+    "rgb/1305031455.027799.png",
+    "090c5b5ccf295bc2aeb80791d892c746e4770f1d27692cccef45c51608e004b2"
+   ],
+   [
+    "rgb/1305031455.091700.png",
+    "a574eaa19f0d8a3f6c578d35b0ee7dfd9a90a5ece5a985cc5ec8270c3807d96e"
+   ],
+   [
+    "rgb/1305031455.159720.png",
+    "d1108210e68011cfacc4dbf909f604bf6144c5120bd0ab693fd715f46bb1094a"
+   ],
+   [
+    "rgb/1305031455.291831.png",
+    "0bdd60f9e613deb4c78862c8d4f2d156fce9ac94ace175b2946d6efd91c4ac6e"
+   ],
+   [
+    "rgb/1305031455.359630.png",
+    "137d5484b5352906a8020698d54e60d348b2a7a387cc59a2778a67a95b2de450"
+   ],
+   [
+    "rgb/1305031455.427642.png",
+    "e8eacc18fdf95950024ccc2bd12bb975b9f44f33bcd0b164805cb4b67c52faca"
+   ],
+   [
+    "rgb/1305031455.559669.png",
+    "54c36db1bb689a33df2a380252ec575db5b6f0eaf3eade330aec6aa795aed112"
+   ],
+   [
+    "rgb/1305031455.627617.png",
+    "441950ca2ff091eeacbd0a61e92c9dbb7f3603f8c1fbd8c0c8cce92807706830"
+   ],
+   [
+    "rgb/1305031455.691605.png",
+    "17f48ff0b83ae7d9a85ca263d00cd8bbc403fcd6050f38c4f4e44af4bb756de5"
+   ],
+   [
+    "rgb/1305031455.827590.png",
+    "51bf16a8be9ef48436998b20b7f2382d0363eea753fb22d81db6fe7c8ed53f51"
+   ],
+   [
+    "rgb/1305031455.891657.png",
+    "4fc1f650006038d021d6986ac3b3e4c8320a3eb1bbfcf8569b56ea774c43ea5f"
+   ],
+   [
+    "rgb/1305031455.959716.png",
+    "95f85aa4e5c651ccd4263ef4bae6ffd3bcc52bf835aa24f4f0dcf870d1617b1a"
+   ],
+   [
+    "rgb/1305031456.091707.png",
+    "24352bd75bff3608bc4a16d79e634c062646e09266113a1687601b3a5bf15dc3"
+   ],
+   [
+    "rgb/1305031456.159731.png",
+    "cf849310f4020d6b120704766aaaf6a690bf56f9b1383f7c2344a919e9517ae0"
+   ],
+   [
+    "rgb/1305031456.227678.png",
+    "734a0458a51016a797cdd780eda012970ba66e6479efe8a5409f35a5b6e40687"
+   ],
+   [
+    "rgb/1305031456.427662.png",
+    "790fcbf0d8f923b09e1d1279197f7b87ed86ccc742968f2162f5ebc4c6afa66a"
+   ],
+   [
+    "rgb/1305031456.527641.png",
+    "451e877530dc047c5b09550d2887404850e6231024af8a4c999962042319b043"
+   ],
+   [
+    "rgb/1305031456.627612.png",
+    "51d544199b30efbcb1d4ea58fd4968dbf32f142ae6f81943760cab13a3b99719"
+   ],
+   [
+    "rgb/1305031456.827603.png",
+    "435e595696b7d680f360e2c505493cacad60e6193e0dfa692102247ddd45a4d5"
+   ],
+   [
+    "rgb/1305031456.927690.png",
+    "ef7d8dcccc59678baba64e54918502e8554e07175b87b082142d55de64874141"
+   ],
+   [
+    "rgb/1305031456.991709.png",
+    "e3fd44b0471362bdea7fe3c9f8f412cd41e69a5b7804e199f19d1f964e88af56"
+   ],
+   [
+    "rgb/1305031457.191735.png",
+    "e71c251789b36d2b8c38b59c445b0aec6088ec175b9d953dad84d7149b45fbd4"
+   ],
+   [
+    "rgb/1305031457.291656.png",
+    "0de07b2a95b2bd40e6d9c0c447e246650ef7a27fbb47c86dbcae479da484aade"
+   ],
+   [
+    "rgb/1305031457.391684.png",
+    "91a3a8a00d68598860531bdfa91b58f0eefb4e1de9a44b956f86bb57ad3c2dc3"
+   ],
+   [
+    "rgb/1305031457.559685.png",
+    "92df74e7dc7250ac2f8f35aad6c85b23340615db37b4ca5e4ce1845b460f4a60"
+   ],
+   [
+    "rgb/1305031457.627526.png",
+    "9fc0040fe8f04a2c1449abae45a3b4a1020e3d3768ec451a560739ef863c5add"
+   ],
+   [
+    "rgb/1305031457.691570.png",
+    "aff5d4e3b1c14eab9003dad9e152d7e95be8d2d9be41d10bcfc10a1e6e9af097"
+   ],
+   [
+    "rgb/1305031457.827699.png",
+    "eda13154a6c98d85e3f50f14026ea9deba58566d953abaaa6452eafffd3a65e9"
+   ],
+   [
+    "rgb/1305031457.891593.png",
+    "00586ae058500e9acc2784023e91e517078f7b6d940b4a986e1db88585a54036"
+   ],
+   [
+    "rgb/1305031457.991644.png",
+    "25b7d0e831cf0fc4694b67e098981e9a9df8155bd05bee2abdde77c689881a57"
+   ],
+   [
+    "rgb/1305031458.127605.png",
+    "577002290eb76e97f2b84e6a20e88bf65faf83487120b1cf7b46ce196e6f9d3d"
+   ],
+   [
+    "rgb/1305031458.191646.png",
+    "a09eab89615b8cc58d30eb4981e9a02d7ddf34e6b7000747a5bed95544fa09e8"
+   ],
+   [
+    "rgb/1305031458.259934.png",
+    "59a8930736f26a7c03ef915299984a63665b20d6c2a331fc52309f0fc085a427"
+   ],
+   [
+    "rgb/1305031458.391626.png",
+    "53c44f2f810d0cb265360ed4f10bcef5e56065574a3d36fe909c4a716154ad11"
+   ],
+   [
+    "rgb/1305031458.459637.png",
+    "6e27582e56f3413ecbe4913479a1830867d731949d8de0f151a78777cfabead0"
+   ],
+   [
+    "rgb/1305031458.527737.png",
+    "2f59cd04926f6af91d808ae82b9c0c51996bd7212d6411031da9bc6f4d774e1b"
+   ],
+   [
+    "rgb/1305031458.659623.png",
+    "5e232d59f0db291facb17146cad276c2ff357aa29707ef0fae70cee6c60064b4"
+   ],
+   [
+    "rgb/1305031458.727650.png",
+    "926ea5f0ee9666353eeb49ced4c88b09750efbadc3f13baa5b5fa50466e1abcc"
+   ],
+   [
+    "rgb/1305031458.791632.png",
+    "2aca47351be6dcb3e52a33fba1df09cd46865d5967b34c1beaa66f65f6b9ab07"
+   ],
+   [
+    "rgb/1305031458.959617.png",
+    "d2c2bc75f70d0b5e4343875510e69d09c8d9dd7b29dfbfd5ae360427a94b5608"
+   ],
+   [
+    "rgb/1305031459.027665.png",
+    "be7ebdd430625db7126894295ddbb25c2e1e91661f8b6c6a8b3ef7b429335325"
+   ],
+   [
+    "rgb/1305031459.127618.png",
+    "eaa4820119e059f1d56514be7247d5517bff1b575402f81f2c7915db02c4dd38"
+   ],
+   [
+    "rgb/1305031459.259760.png",
+    "0f12a249c5e906e8a607eb808ba8a1805eb65eb78d61f347a6f8925a933160a7"
+   ],
+   [
+    "rgb/1305031459.359651.png",
+    "cd92daba9e023d828da79192b48f02e7145d48cd50937eefccfaf19611dbacba"
+   ],
+   [
+    "rgb/1305031459.427646.png",
+    "e30a51d3057253e4d83e3232366cea708edb87d6dfafd9827dd0af33e9fb766b"
+   ],
+   [
+    "rgb/1305031459.591695.png",
+    "183174b7ed80ee08d27216cfcd0968a0d2373b26e6c3a269c1b2fa79b733db15"
+   ],
+   [
+    "rgb/1305031459.659641.png",
+    "350eaf4d999ffcbd1c63552ba8201770f32ed50fc377835bba296ffca853cca0"
+   ],
+   [
+    "rgb/1305031459.727551.png",
+    "c98aee1093af440cf9299653c20f09448d4e6e76275fa4864d1897c50d578c4a"
+   ],
+   [
+    "rgb/1305031459.891596.png",
+    "c3691d326ba66254d36b9508b002a7c1c54a49ae5359d03fb83fe44500dfbc55"
+   ],
+   [
+    "rgb/1305031459.991725.png",
+    "6a3b86f513572908ae6e69219e2b2fa52cee5df426079fede41c04c2c39806c8"
+   ],
+   [
+    "rgb/1305031460.059659.png",
+    "527b02051b9dd06303b96696068dc187fc0580d51e9b2abf4186cb1d706c93e8"
+   ],
+   [
+    "rgb/1305031460.191559.png",
+    "261bae0dfdec4abc3e0ebe55ed38a6a0a58078bc0eb693315539c9e8772f33ae"
+   ],
+   [
+    "rgb/1305031460.291689.png",
+    "f5bd06a1bb7b665775d566d669ca408ae7b077fcf6cd39b8c1ba75967d40d2cf"
+   ],
+   [
+    "rgb/1305031460.391611.png",
+    "eebbf954238f7d2081b4ca6d396d6172cbe5721702c3d7f5fc2ca3d8eab8fc30"
+   ],
+   [
+    "rgb/1305031460.527570.png",
+    "0d2049549c1d53a4f1b59a7bfa6de22dd914c5f9ae48674de8c39dc145270f76"
+   ],
+   [
+    "rgb/1305031460.591855.png",
+    "5f7e1aa1283a393eb5196b642a8516fc03a2bbce37fa5fa49229c2016a94a83b"
+   ],
+   [
+    "rgb/1305031460.659764.png",
+    "b3631a7882d4d52466099f24cb618ba0de590334c4758e7ce7dd7a9c91e24f74"
+   ],
+   [
+    "rgb/1305031460.791660.png",
+    "a489bfdb50b22f96dd3383c065afef4efa7861b576bd309680ab15e6dd236c6d"
+   ],
+   [
+    "rgb/1305031460.859714.png",
+    "968c0b9ee6d689d40422d4601df3be96301dcf82bd3c1c78238b1c10dbd65f4b"
+   ],
+   [
+    "rgb/1305031460.927562.png",
+    "f1293e83a08983e6650bf1d624e7c0d164861de1b238d6f2ba7e1126ac81f616"
+   ],
+   [
+    "rgb/1305031461.127586.png",
+    "3d3ff095fe834be799f42911badf42c024e94100abac4ce1a3bf5103be538038"
+   ],
+   [
+    "rgb/1305031461.192013.png",
+    "40da49ba0eccfb429515f37fb647df80d048f15bf99d05cc98fe202873fb7798"
+   ],
+   [
+    "rgb/1305031461.259642.png",
+    "a2123360c9b367f667cbc58ed2fc51fdfdf151ec1239d130c7c40c59f688d9fd"
+   ],
+   [
+    "rgb/1305031461.391708.png",
+    "14f56dfa4a192c123e8d1dcf090344a6dbcf6c18acc4db9d68b4a4af352c11af"
+   ],
+   [
+    "rgb/1305031461.459781.png",
+    "8d8d73f139bdb4968af64859373c9573bc266bef162faf2cca3543904027de00"
+   ],
+   [
+    "rgb/1305031461.527705.png",
+    "09ff774efbe9d9fba9ce63ada1232659a785cdc06c0329b9bfa5d1e498d735dc"
+   ],
+   [
+    "rgb/1305031461.659622.png",
+    "22d470e0fc8372000abadaafcd162a39755076f5e5b9882fbc55b39704cb196f"
+   ],
+   [
+    "rgb/1305031461.727602.png",
+    "650c48accc856d4f990a2ea85931133c3e86328564689b6141cb24c2b60de943"
+   ],
+   [
+    "rgb/1305031461.791612.png",
+    "8713843791084d7a18852082527658468dcbcba5d1f729b246c88c490cee966a"
+   ],
+   [
+    "rgb/1305031461.927758.png",
+    "402b95d5ba721e354f9944dc3e6c761987121617637c00ee96d3c9b870d7c41d"
+   ],
+   [
+    "rgb/1305031461.991590.png",
+    "6a083b976eb15d68b950814a986ed6bbc16a95dce8f72210a5a2f7ff1d964604"
+   ],
+   [
+    "rgb/1305031462.059837.png",
+    "a67f390b2b2f766696cee9a455a77cea78c38ffb1bd3c8709876ff90d3f9d5b5"
+   ],
+   [
+    "rgb/1305031462.191641.png",
+    "577da89ec8c9a69d3dac1c4db4a7a87fb7c216dc3c8feedbe127c83e51b80432"
+   ],
+   [
+    "rgb/1305031462.259765.png",
+    "345858448615149348eaf3188ab48d5d49d4235bccb46ac3451c7b66ea5b7e72"
+   ],
+   [
+    "rgb/1305031462.327540.png",
+    "e16255cba6af4a8c04e312d50f5356e63d1b0d998aec31bedc3674ff8c5bf235"
+   ],
+   [
+    "rgb/1305031462.459897.png",
+    "dfa76ac9403e47dcba3091328738cb8d9d17a81e3f7bae1015b806033e5e552b"
+   ],
+   [
+    "rgb/1305031462.527670.png",
+    "84b2e18c7e14ec74b801e983cace2513627087c05c29b01a216a43e924a4d65f"
+   ],
+   [
+    "rgb/1305031462.591862.png",
+    "033e1390bc5b273ffb321931bf56e3cdf6ee21c7ef17f5b1a5add0b5eebad583"
+   ],
+   [
+    "rgb/1305031462.727652.png",
+    "052c16fe2462220693860512f32d490e96051282aed8fcb083206ad4cc9f44ea"
+   ],
+   [
+    "rgb/1305031462.791943.png",
+    "31647db7e77b7e7992132212891deebad55fca34c36fe2f57e7ced6e87036a3e"
+   ],
+   [
+    "rgb/1305031462.859782.png",
+    "69441931d05e81216144fa81e3ea11b9e6313e37212ab998187a0a6f8887cdd7"
+   ],
+   [
+    "rgb/1305031462.995550.png",
+    "f3461aabaf00f53a98f89b6f959982d719afc9935ebea9a03e7e3ce56a34a9c6"
+   ],
+   [
+    "rgb/1305031463.059810.png",
+    "95f4f019116aadf075706ba62a7be11973c9de12742ec955fe7253d08f163385"
+   ],
+   [
+    "rgb/1305031463.127550.png",
+    "9194d4b364df14a566d5840fed45bf8f349cdeb2da5ba473f098000c4ca643ab"
+   ],
+   [
+    "rgb/1305031463.260034.png",
+    "73f69ea0cdd843e46151a01d16394123724f891033a44e2d8aaabe9cbc3acc77"
+   ],
+   [
+    "rgb/1305031463.327739.png",
+    "c8a08d2368a06cf50d338f3d23d3b746b6f3ae3eb9c30f09f38364ca3e6ded3d"
+   ],
+   [
+    "rgb/1305031463.395630.png",
+    "6cb7d2c9f7acda350fa4bbda4e923d11964a75b3116744a8b6d8badb512d9ea1"
+   ],
+   [
+    "rgb/1305031463.527670.png",
+    "cd75368f6a9db02618c5a4f55d421b31356cc09323714584eda837f9dbbdba61"
+   ],
+   [
+    "rgb/1305031463.595600.png",
+    "4d30aee4157620bbaa1822005b564f77eb0e05d451b21aec37204db95697c827"
+   ],
+   [
+    "rgb/1305031463.659766.png",
+    "5b7dc09e22306d6268bf54a190063ae1f39e776a61477994138c821af39f25f1"
+   ],
+   [
+    "rgb/1305031463.795647.png",
+    "038f09df6a78d68ce18fca50b3e64e196c6393770a9537861232e42d40e12813"
+   ],
+   [
+    "rgb/1305031463.859910.png",
+    "e9ff934f4d700558da16df6b26f792411c149bde13bab5e45c92c876a7df772b"
+   ],
+   [
+    "rgb/1305031463.927664.png",
+    "07613caab3e4ba29bdad28bbf907cb31d40846386fd29331d99fb8adc21f9493"
+   ],
+   [
+    "rgb/1305031464.059652.png",
+    "816e2d5de173038db49e96f0b8848971cb080b6dfff1944d3f5293b9e3cd800e"
+   ],
+   [
+    "rgb/1305031464.127681.png",
+    "8a2145dad1ade8e256657d598ac09689651a951e61c4edcd88f6d45dd0b38d20"
+   ],
+   [
+    "rgb/1305031464.195585.png",
+    "cd86e369964b8c970d937e99b39fc8e2a7bbf56a049bf86c273447670ec3e2c0"
+   ],
+   [
+    "rgb/1305031464.327866.png",
+    "7232959847d3128c1f8570839eedf68724c66396568ed47388f439a63c210786"
+   ],
+   [
+    "rgb/1305031464.395611.png",
+    "9d67c8d18c138062c39675e627bcbadfa7df50ae291c3623693ec08245857f72"
+   ],
+   [
+    "rgb/1305031464.459689.png",
+    "407c7d33ca2143d977720d9465d161079878c23a3292976970bd21e7904856c4"
+   ],
+   [
+    "rgb/1305031464.595698.png",
+    "542b0c74db3be88eac853026f4b53ed5740bf91c01f09f370d14bbff7a039630"
+   ],
+   [
+    "rgb/1305031464.659749.png",
+    "0c4896b74f2b75f4e169475f005a2b09c5ecd44780177aaa49d98442309404df"
+   ],
+   [
+    "rgb/1305031464.727652.png",
+    "4bb048d5207165345d1062f7124ce00c59ab0b922f0273580d85091f3ab24379"
+   ],
+   [
+    "rgb/1305031464.859654.png",
+    "9a701e29ac21ac0ba76aa9eaf62238fcaeda8cc58eb073646fe03a7e60241d58"
+   ],
+   [
+    "rgb/1305031464.927799.png",
+    "26c138ad37d0491d60947c3639048176c1189ef468caafacb8c7ba8ea5b20216"
+   ],
+   [
+    "rgb/1305031464.995687.png",
+    "2292f5bc964a6145b8eabd0d9491bb2bae5edbd3aff20e411376de299795a6f2"
+   ],
+   [
+    "rgb/1305031465.127664.png",
+    "2689620d6aa8fe5ea7346f896b10a29c165a35d2ea8edc1e22bb2865753c80d3"
+   ],
+   [
+    "rgb/1305031465.195564.png",
+    "890f7eb733b6f12221b3ca93c6db875b24d5ecd495556497e1be8dfbb4ae314a"
+   ],
+   [
+    "rgb/1305031465.259807.png",
+    "d3e920000bbcbece0e466d611270746c56495c3696a84b2c6243869b01b1e3f9"
+   ],
+   [
+    "rgb/1305031465.395586.png",
+    "d12f0d5bed754b793afd9199ace0d5216f7b18adc683a5a17d7ceed38d39b76a"
+   ],
+   [
+    "rgb/1305031465.460125.png",
+    "e2540e0d7d7e0ab4a996008251d63b860d3fc9f3a2030ec51ced351541d9efe3"
+   ],
+   [
+    "rgb/1305031465.527622.png",
+    "6c5c48e8dc7ec5cc9ebc30d1f7d029cf7d6d47748068e974bce394456fc80852"
+   ],
+   [
+    "rgb/1305031465.660060.png",
+    "fd73c07da8fce5e2fcf1c4469288e290ce02ba56d42198cfeed043e5e31ff7dd"
+   ],
+   [
+    "rgb/1305031465.727682.png",
+    "19448a162e1271e3887c8d48052e30d5ee341416c15f574e684b3df071ee5daf"
+   ],
+   [
+    "rgb/1305031465.795937.png",
+    "8a86e3f2318d7a87b6a9ca4c18295f57ee93026ee5b5d28937dbad507b561a24"
+   ],
+   [
+    "rgb/1305031465.927495.png",
+    "6e887e118f23cbad1f2b4677f4d28333138e0fcacc142562bd318ef7da09c4e1"
+   ],
+   [
+    "rgb/1305031465.995753.png",
+    "74cd59362f8775201b03362da65b5340aa1742295f1953cf889bad2ef6698d34"
+   ],
+   [
+    "rgb/1305031466.059757.png",
+    "77321b10088372686c1fca3363f02175168b1a5a0aff95fdaa3b36f2bb188c4c"
+   ],
+   [
+    "rgb/1305031466.195833.png",
+    "d3ec6a1541873174d1ba05e28e50da4c2daf5c2cdb0276001be31e19f2c0f72b"
+   ],
+   [
+    "rgb/1305031466.259815.png",
+    "b348c6e372884b59315edf005596dec8749b5edf4b8ae4273fef858c928aebc0"
+   ],
+   [
+    "rgb/1305031466.327702.png",
+    "453ada46dae27a600015453ead713112e2bed20f349d05fdab1ffdd2018764ac"
+   ],
+   [
+    "rgb/1305031466.459790.png",
+    "d1776569e7325e78137b536362131697dfd07309e2ba70ddff9993998d9c4492"
+   ],
+   [
+    "rgb/1305031466.527538.png",
+    "4e15dace6ad3ac5dff8d8abc74f5e43200d1a0703fd5ff5bdffe900d3a498e01"
+   ],
+   [
+    "rgb/1305031466.595936.png",
+    "fd54db4e999dd384c16f25d08883b049497d133e740b94535efccd08cfa10001"
+   ],
+   [
+    "rgb/1305031466.728074.png",
+    "f9853592043761c554982530ef51f6204c1b067cc1563afdafa9ef34e8e23e72"
+   ],
+   [
+    "rgb/1305031466.795604.png",
+    "c81411600589d7a781fed6808234de90ec799442b94c001d618a9dd0353eac17"
+   ],
+   [
+    "rgb/1305031466.859665.png",
+    "a04b151c86da58d82798c9e268ff96906b2bcd7534e4e8f3407aac26e80d90f1"
+   ],
+   [
+    "rgb/1305031466.995712.png",
+    "39bad7c2caf4906cd4915f66af7f7947f4623fdb42be0fa6e70cfc85b69f9771"
+   ],
+   [
+    "rgb/1305031467.059700.png",
+    "4d6fc5a6e039fbfeca6af45db3ed1cdf2b46d5b1f5787d948fe7d7a8a912bc8e"
+   ],
+   [
+    "rgb/1305031467.128974.png",
+    "48b8285ef4ceea9c0f39e70a3b310f5b1885089050018dfdb7ee5b9755b82975"
+   ],
+   [
+    "rgb/1305031467.259694.png",
+    "acba0136761bf178b8d8bc4efed14d3839d28743241d47be4eb28c60b63fe7fd"
+   ],
+   [
+    "rgb/1305031467.328008.png",
+    "87e37893a8b94eaebc962baf514699cdc031bf6cc38a81fbd8baab2b7114ce9e"
+   ],
+   [
+    "rgb/1305031467.395756.png",
+    "5a829290b06c0886ca3adb13fecdc71f408507259ae02550fc142db9b1d19777"
+   ],
+   [
+    "rgb/1305031467.527663.png",
+    "005d009ef1cf85fcca00d1029be108131d0642784778f776913f1a2476a49683"
+   ],
+   [
+    "rgb/1305031467.595989.png",
+    "5dc95310ff1400d95bf51a3d06084d65039f1c4592d0008d67d2694d1fcde215"
+   ],
+   [
+    "rgb/1305031467.659626.png",
+    "93a7add57024bbc628f3246eddb34012b50b3b4cc4612b78195eece1dbc72f2f"
+   ],
+   [
+    "rgb/1305031467.796075.png",
+    "b9d28651e70c88ab199c8b31b8af9111634c4ee47d9896d90073b706926b4514"
+   ],
+   [
+    "rgb/1305031467.859729.png",
+    "6a704fcdebdb27dacbcafdd2b3eb62df09443a391a3116cf96d17e3b3d6c533c"
+   ],
+   [
+    "rgb/1305031467.927754.png",
+    "0d03c769ece642541b30869524f8856463e156169a387b185dd2d27a1627a789"
+   ],
+   [
+    "rgb/1305031468.059850.png",
+    "aadf6d48c826471c7c99043f604c74770ef114e0cf70bea053d992c3ad789f2b"
+   ],
+   [
+    "rgb/1305031468.127816.png",
+    "f6ac9181ef3479702f0c7014f02e83ef9db888a566581433bce03be27b9b3359"
+   ],
+   [
+    "rgb/1305031468.195985.png",
+    "aeb6378d1de153cc8db69563c721495240e4f26a3d41bd4583c074ca1228866a"
+   ],
+   [
+    "rgb/1305031468.327847.png",
+    "f7a56f33dc1da305df7b56e4a6f48bfe3eae3b556ce83d577d88e6edaf2e5d69"
+   ],
+   [
+    "rgb/1305031468.395860.png",
+    "df60821ba5136759b2727d244486ff8499b60d8cb032ef5820ff3e04e7e67bdd"
+   ],
+   [
+    "rgb/1305031468.459759.png",
+    "e0bde6a692bf4ac050c0f38a27649a95a3dd6df2b853704d3f34cb41a65f3f5e"
+   ],
+   [
+    "rgb/1305031468.595768.png",
+    "317938618fd02e1589eada108e0275776d46528427a21e27f8196194125a7f58"
+   ],
+   [
+    "rgb/1305031468.659579.png",
+    "b6bbde53688666bfba1ed6a61300aa40f451cdb96350e7cec18bf9989956914f"
+   ],
+   [
+    "rgb/1305031468.727785.png",
+    "f3a039cb0913b418e997537c0f633b77c5e4004d24b7a886be2c7c8a792ec18c"
+   ],
+   [
+    "rgb/1305031468.859659.png",
+    "58d7754163b47b9aecb914e2578f1ef77d328c42d587b9c2b0041ab1116a0c57"
+   ],
+   [
+    "rgb/1305031468.928141.png",
+    "a4bfa124f5efffcc77a0ce93ce0fca9f4a5792be647979f899863a3a3060fe60"
+   ],
+   [
+    "rgb/1305031468.995711.png",
+    "61455f2fc1f9e115139778f2ccade789ad6aa210076c80a341de6e20ea372167"
+   ],
+   [
+    "rgb/1305031469.127679.png",
+    "15997cabe1efca2a4500f3ac7f1e5750e807d0e57ed253d28dca61a74db7ba2c"
+   ],
+   [
+    "rgb/1305031469.195540.png",
+    "7c8b5e1b5ce1bd24dd9b24d1a7c356e4ec56f900697b12277a2bc1640ff047da"
+   ],
+   [
+    "rgb/1305031469.259586.png",
+    "8e14a57451501beef73fed1f8f94e13eb35471695962111ca5bb908102c30350"
+   ],
+   [
+    "rgb/1305031469.395695.png",
+    "dd56cdfba600abc170b14c39aeae006ca6051575984ecbc429c4d31361709418"
+   ],
+   [
+    "rgb/1305031469.459668.png",
+    "9bcfcce8a3eb293cd31007b4c7870538d9a651e355bf699bda028b5193eb3108"
+   ],
+   [
+    "rgb/1305031469.527622.png",
+    "da17453a73552b0848e96fe84d609b315f2e00470c0c37f6a3ec7b1ec5743710"
+   ],
+   [
+    "rgb/1305031469.659590.png",
+    "6bd239fe67a9ecd98dbdc2461f5edcd79be87f2e7c1aa0fe78261daac2bdee55"
+   ],
+   [
+    "rgb/1305031469.727679.png",
+    "8a3a70c3af397b76faf07f634da51574dd683ddbcd91b6ddb844e3d64e00397c"
+   ],
+   [
+    "rgb/1305031469.795621.png",
+    "61350ba811d2fd6c0e0e711f2d0f876da82dacaafe1110e5a0dde3132bf5ac85"
+   ],
+   [
+    "rgb/1305031469.927854.png",
+    "c8f82173696ea05e79fbe46df4f7bb62dcf26bd0d8c60e78656c0efc9429838d"
+   ],
+   [
+    "rgb/1305031469.995551.png",
+    "560745d474c21c5497f8ac47ac3e2f5054c09cc4f35d77a76360d184583aadf2"
+   ],
+   [
+    "rgb/1305031470.059638.png",
+    "aa9c8749998ace6762725bae20ef0423b4fe2d5ce4f3c188113a7095b2dbdc44"
+   ],
+   [
+    "rgb/1305031470.196092.png",
+    "41cc233b7fa3e163ad944971415fab35b9e43025c0b93f6096c721682e4b5b2a"
+   ],
+   [
+    "rgb/1305031470.259965.png",
+    "741fbb7efba437d657bc73c41aa81a0e876cc18e064b5a34956611953d282d02"
+   ],
+   [
+    "rgb/1305031470.327644.png",
+    "9c78080add43b6d37afda99437b43f64c9b1e6bd73c0714131f29f73821335e4"
+   ],
+   [
+    "rgb/1305031470.459721.png",
+    "14b5572d4580f2a5bfd8520df19e93e477c28e4949023e51ec3ed2eb1bc003bd"
+   ],
+   [
+    "rgb/1305031470.527689.png",
+    "88cad0e9e6a0c80cbb5f39bcdad07a64679e7f6a82eaccb2ce5c9944f8395350"
+   ],
+   [
+    "rgb/1305031470.595760.png",
+    "8456d9a1d2a4f20eb128d17be19f68e475c2c59c50e9690605e6d473b36af565"
+   ],
+   [
+    "rgb/1305031470.727654.png",
+    "430b226611294f6f2d5d54a3bff082970354a4ea41d85c17ce1af725ace674c8"
+   ],
+   [
+    "rgb/1305031470.795615.png",
+    "8898c7e968fe4275979a8545c5a6d097a1e7f50092ef3797691dccbcda42369f"
+   ],
+   [
+    "rgb/1305031470.859645.png",
+    "2d8a67b74f88045f85cd5322da049033b0708272a2435404deb1c6bbd4ed72c6"
+   ],
+   [
+    "rgb/1305031470.995996.png",
+    "7ac982595b70d14588ade8d3bd4a7ee2f7d75eebefd65f201f5025e7c28c9b32"
+   ],
+   [
+    "rgb/1305031471.059636.png",
+    "ae20214c5a385db4d19dfc4d60f30a49ebf3b21effe0c0d1869f540e92cd5547"
+   ],
+   [
+    "rgb/1305031471.127663.png",
+    "f2f05adce355a99a20500c37cf17d7f85c281d7bbc746fba9cf90676caec83c0"
+   ],
+   [
+    "rgb/1305031471.259722.png",
+    "3a4b180c3c4ad52a3416cc3fe3842b7e83716b5c0795220e6579e96a99ba22d0"
+   ],
+   [
+    "rgb/1305031471.327642.png",
+    "324a16390cf4d0383af60e2fad0813b1e3b7ec70637119a61e9f0d5e3764c4a7"
+   ],
+   [
+    "rgb/1305031471.395730.png",
+    "cf178f416919d792061ff0487a333a999c0b6888b3394aab27b84fa2fdfbecc5"
+   ],
+   [
+    "rgb/1305031471.527624.png",
+    "5dd38167750c7fe763271ab5a050534177e8a646ea2877116b188799afdfbfb3"
+   ],
+   [
+    "rgb/1305031471.595702.png",
+    "cf72d350c153daa820b7e4557e32b7c9a178cb66d9f8da4cc64e1a911034b9ef"
+   ],
+   [
+    "rgb/1305031471.659642.png",
+    "f2626f970ab2cf403b9fc43ce101f7061c89e0394804f21e85f4cb5761dde8b9"
+   ],
+   [
+    "rgb/1305031471.795801.png",
+    "878a695c1df6c198ee789a6c56e5ea3623e57a8c86ec7aaba710479f3c6e03b8"
+   ],
+   [
+    "rgb/1305031471.859665.png",
+    "a7e1a6477e627b4feb567f21413a3769ef17a6f10bc9dbf589714a99c64178f0"
+   ],
+   [
+    "rgb/1305031471.927651.png",
+    "4986e4629ca6b832dc0354d72016ef2a730834e1ace0eb47aa32e2e822581447"
+   ],
+   [
+    "rgb/1305031472.059668.png",
+    "cf0c7ec09bcb44d70f2433cb4f61be633640d37be8116e891e910e4c1aad3324"
+   ],
+   [
+    "rgb/1305031472.127594.png",
+    "aa865718448278cbaa29b51b135eea63c7b0781961577e5a2f5ceae626864a2d"
+   ],
+   [
+    "rgb/1305031472.195682.png",
+    "80cb840e9c099fcce63280999fdd4cdddc45e357a67c66dd9e8b52afaef75a19"
+   ],
+   [
+    "rgb/1305031472.327678.png",
+    "f0f69823354a298051c6e4db7daec77c58ef7afbe957a91a98884f8e3fad31c8"
+   ],
+   [
+    "rgb/1305031472.395599.png",
+    "b218b3c5ac9a13f463e23369e2712725c62d3bfccae2ecc9006ef5ee13d35413"
+   ],
+   [
+    "rgb/1305031472.463603.png",
+    "b427e795e3e44e2aed0bd2ecab6e082022d33188aeead6d8f57a7d1a0a5a908a"
+   ],
+   [
+    "rgb/1305031472.595675.png",
+    "23077e5ee764a1f874a63180e56d2c7889f7f9a7937e3ec2dabcddff33f4daae"
+   ],
+   [
+    "rgb/1305031472.663575.png",
+    "e9a53f6eccaf234be2e974f8428a3c107a41f84a87efc0e89125ba4debb1298b"
+   ],
+   [
+    "rgb/1305031472.727628.png",
+    "7b974b6d743cac53c7aaf1446b35dcd46787c1c3821004760475d3f05ea4a980"
+   ],
+   [
+    "rgb/1305031472.863598.png",
+    "a77fb48b27a0fe6d169bd5f0e254a8a379a07172397c3639094fd33f3df66c61"
+   ],
+   [
+    "rgb/1305031472.927685.png",
+    "c39b5c67248c38fa1a38d0c43d12709acbce87db5efbe76dab895a106cf71003"
+   ],
+   [
+    "rgb/1305031472.995704.png",
+    "817b936a6657aab9e06e41523756b14dc876a472887ea76ba94a77df7d761baf"
+   ],
+   [
+    "rgb/1305031473.127744.png",
+    "bc6e0e748387e292ee59c79391f27a2d84fc783ccf184960cabbddd93e4db380"
+   ],
+   [
+    "rgb/1305031473.196069.png",
+    "af795dae9474ced9f5d5224c5aef0e11ed35b64e1d376f2e5ce4b12e43d2d5df"
+   ],
+   [
+    "sparse_pc.ply",
+    "40b29f29b31bc2eb55b062ca2ce8790965b7955b0f688abd0428e03e6952b9e4"
+   ],
+   [
+    "transforms.json",
+    "d643acead834278c93b55314ed3726b4bb622a42b5c09327fe7b952a9df824ed"
+   ]
+  ],
+  "arm": "fixed",
+  "seeds": [
+   0,
+   0
+  ]
+ },
+ "seeds": {
+  "machine": 0,
+  "train_cameras_sampling": 0
+ },
+ "argv": [
+  "ns-train",
+  "splatfacto",
+  "--vis",
+  "tensorboard",
+  "--output-dir",
+  "outputs/fr1/runs/fr1_exposure_0p406ev__noise_0p5dn_k0_fixed/a1/ns",
+  "--experiment-name",
+  "fr1_exposure_0p406ev__noise_0p5dn_k0_fixed",
+  "--timestamp",
+  "run",
+  "--machine.seed",
+  "0",
+  "--pipeline.datamanager.train-cameras-sampling-seed",
+  "0",
+  "--pipeline.model.camera-optimizer.mode",
+  "off",
+  "nerfstudio-data",
+  "--data",
+  "data/fr1_desk/conditions/fr1_exposure_0p406ev__noise_0p5dn_k0",
+  "--orientation-method",
+  "none",
+  "--center-method",
+  "none",
+  "--auto-scale-poses",
+  "False",
+  "--scale-factor",
+  "0.7716238155816608"
+ ],
+ "scale": 0.7716238155816608,
+ "norm_json_sha256": "e494038c8f9bc8a887248002ccb13b9d7145199f5afd3e76cfa96181a843e01d",
+ "split_lock_sha256": "8c2b3a8b7ff1ca339d096091dd4772e3cc98dde4be564cad070dafd06281c60c",
+ "scripts_sha256": {
+  "lock_manifest.py": "f5e76846cfbe8226b043acf48c34dceaf1fdc132832fbe7a0c20dc1c2f29df11",
+  "open_test.py": "8a37c3e5dbcdb920e41ac0edb97638bd84752156200357e2c6ae3a36d518828f",
+  "plan_densify.py": "2cb22a3ce280a3ea52bf511d7298b684a5f24ba7faf2ba4cb86c8d883345d9fb",
+  "plan_joint.py": "20ef07021e076afc30156bfa514fc3c84f1531a8cbf5aa1d6a5e296779daf111",
+  "run_cpu.sh": "5f6a23fc7cc7967a90ae7bcf8fd36b2954019fe65733e18a0a1008e25c602526",
+  "s00_env_facts.sh": "fd89b0d2643f81d71a82c92346d0bfb339f85cf0b0de0377dc2a844032b859bf",
+  "s00_move_attempt1.sh": "1f5d05895d2d45a6f1f51b0c69c6201476316085424a0258ab6da1c5f1fd78ce",
+  "s03_01_tum_calib.py": "c70c00c96f06f60fe68a2cbe0c5d83bea35ad1868fc45f213f0fc03edaba2df5",
+  "s03_02_fr1_archive.py": "5a6f905e9bb87085cb0b9e9d4822f6b29935064730a8428f938f66e4225ea11f",
+  "s03_10_prepare_scene.py": "09e240c8ccd646e43e030f559234f4425020c080182709a8762fcba3c2d14bce",
+  "s03_20_norm.py": "64ba55d641802872224e97873a581103ba5bf1120da4d2a04a757ef3fd536ef4",
+  "s03_30_check_data.py": "257d39fd2aeca91f47f513a1f9f11a1872c927d92249508aa2414b2b0d50167c",
+  "s03_50_levels.py": "52b69e49154dd43b3dfd1f9ebce02cdedc66959572739c3b4e1585f8c2de0d5f",
+  "s03_60_make_condition.py": "04d16fc1ba0a1458e2bf91c4421a706e4e19b61da0c8a69920dc757bbb95b1c3",
+  "s03_70_check_condition.py": "cb2cfa50711dabd2006ab8d29f32e1f70b35dabef0578be4a4059ef35aec7ece",
+  "s03_80_fixtures.py": "633ab91d45157074f0c75557b15c49cc1fe2d9d8c27c96c475dc3d4ef237cb4c",
+  "s03_90_negctl.py": "aebba54ef7a84341097fba60785a0781be04dee4baac2e64d20978d62277b06e",
+  "s03_91_selftest_checks.py": "884d40f05ff93bdd97653424bd17f963d45cac8bef9486b9e1664f1e168ba73a",
+  "s03_95_final_pipeline.sh": "ea2b60dccadf35fdce3a3001a23d31066f3cfe7c913987270d07cedc5ddbe25c",
+  "s04_05_guard.sh": "5582c1f67cb512b175de129e4c6dcabe45ddc9514b5819c06a8e9dfc8eb9181e",
+  "s04_10_run.sh": "6a2c5ff38d7d7c5f29240cf110fc46f68a343573a8db9a854501310e7db43609",
+  "s04_11_ns_local.sh": "39b28266a3021fbb71434608ff9268b627f7d9726a9304da3af71f906d246fe3",
+  "s04_15_jit_warm.sh": "c11c854312dc4816579cb6cc27545fa19058becbe1904495106e94cfd76f8eca",
+  "s04_20_collect.py": "cf36b6959df1cfea29a0a2dd5ac170066093a8d1de0ea4b8bba604f9468ad3fc",
+  "s04_30_evaluate.py": "811e07bc27de5feaa589cf1176b385dfa7c0d76cdf8494f97f1bccddf3e8a017",
+  "s04_50_calibrate.py": "e6e81af3696db75e878d62945518eb62eb5abac80483b54b6f40bd818114fa73",
+  "s04_60_report.py": "673139cb9ce5609eac01bc9cee9bc9c509d7b58c9ab9113ecbae0a020ece2c13",
+  "s04_62_verify.py": "cd33a147dcc98d1ee0c2a1f782329a92c856856dc416b2d79b398c401d4cc73f",
+  "s04_70_queue.py": "e02b94341bf989b22e2274238632314820c5f9c133cb0203d3775345fbbcb321",
+  "s04_71_campaign.py": "52be954330faaa11ece504364e04e87eb34acab5dbd2b0a4b49b922080d3ae47",
+  "s04_72_push_results.sh": "a40d3f2d21b3ebcc5833c8010c53c9be5004cd45667014f0bc58a119fe1cd421",
+  "s04_74_determinism.py": "c88a414b5e591412c6aa868f12ae7283489c6f0a736fcd8f18ef02df755a629f",
+  "s04_76_timing.py": "de62fcbffef48141915252f1c7c8766166d94ee6eed30bad855a195fc9dd4bee",
+  "s04_78_copy_code_to_va.sh": "e89739444259a37360d04df3896e83475a1e0c0d4cdd6db52e1635fdd7a717a4",
+  "s04_79_drained_check.sh": "f0494284fcacd22311c3239d3c1bb913a8784ddf19018f17e002f26ac74b84e6",
+  "s04_80_scan_sealed.py": "89154681176391cfe1342a2822e318d1a274506c8b09c8f4e367dbd6a7da218b",
+  "tum_lib.py": "34ceb63099a657db250d19c87671e48e9fe0fee6929f2fa491ec5a20ca098c0e",
+  "v2_campaign.py": "da870f692cc2848f75b5de357c2a4af313d0622a002769916cc4d810016ddf05",
+  "v2_common.py": "f2956571241cf8b9e91c77b5224039fc9d080899e12ea14983d8f06b42416155",
+  "v2_cond.py": "4f03c72118849043e0f367420bc4e253374ce7c1147d488c60035308491cec5c",
+  "v2_evlib.py": "4e92c0af0dabb9d1b7b1f6346d6029361658ca3980712abd96eecc2d7a5aa15c",
+  "v2_pert.py": "3de15c2fda16f9d09b34023735198c87a60b2fb53cc2fde4465e396da0a27ed2",
+  "v2_queue.py": "69eb3f1a9bea39da37dba061d2844d35f9cef28e0545cc94b4079d772671a0d6",
+  "v2_results.py": "9aef44f3aeeb423c06773e6a4bd4f8ab8b29819d0c80d80eca82e8e907b95508",
+  "v2_runpy.py": "c0843c748668ca1ef0ba7dea190b6bf7666d55c405692fcd102f84e72210dc3e",
+  "v2_runs.py": "1f411b4b0e864e192f15130387099d9e720d7765fc65e9261c496553c06c3007",
+  "v2_score.py": "5d1f04ad3f3f9e49df0dd9702fa15f170c8868ac68941aa363a0fa613cc7ecd4",
+  "tests/campaign_sim.py": "b6cf76f9b0a3a0646064fd37d7147f4a24013c1963410f653feb4c8cb64ec954",
+  "tests/negctl_b.py": "1475e20800d5f84d3031e19a3f50b53a113e8f13df69a42735bd3ed4e5edbc34",
+  "tests/test_offline.py": "c33c491a383b079754395d1dbfcbe9935f634bee3b9b45f27085fa6da332759c",
+  "tests/test_offline_b.py": "d1f9356b840481d06f386a71ff2544152e089810d82f1ee96578c5f0398c09f6"
+ },
+ "nerfstudio_git_before": {
+  "head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+  "porcelain_lines": 0,
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "env_lock_sha256": {
+  "s00_lock_nerfstudio_wp2_conda_explicit_va.txt": "70542b75085e82d9286bebb62990a8a1b15d17d35657222224ec3b14c4e05a29",
+  "s00_lock_nerfstudio_wp2_conda_list_va.txt": "3fa74386ed6151430f9c6759afd1bbc8345b554cff1023531f3151b8480e302f",
+  "s00_lock_nerfstudio_wp2_pip_freeze_va.txt": "e4b73a31d7bc331a2c0ab49f5f3a5ad1779b03b75786c4a6d3fe1346afb74d58"
+ },
+ "pip_freeze_live_sha256": "e4b73a31d7bc331a2c0ab49f5f3a5ad1779b03b75786c4a6d3fe1346afb74d58",
+ "env": {
+  "CONDA_DEFAULT_ENV": "nerfstudio_wp2",
+  "python": "/mnt/public/users/va/miniforge3/envs/nerfstudio_wp2/bin/python",
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "V2_THREAD_LIMIT": "8",
+  "V2_LOCAL_NS_DIR": "/tmp/wp2v2_ns"
+ },
+ "free_disk_gb_before": 836.3,
+ "partner": null,
+ "pre_errors": [],
+ "pre_time": "2026-12-04T19:34:33+0800",
+ "post": {
+  "stages": {
+   "pre": {
+    "start": 1796384063.5829837,
+    "end": 1796384073.5344598,
+    "exit": 0,
+    "wall_s": 10.0
+   },
+   "train": {
+    "start": 1796384076.6271515,
+    "end": 1796384554.0499053,
+    "exit": 0,
+    "wall_s": 477.4
+   },
+   "ns_restore": {
+    "start": 1796384554.3099594,
+    "end": 1796384558.023579,
+    "exit": 0,
+    "wall_s": 3.7
+   },
+   "slim": {
+    "start": 1796384558.0434124,
+    "end": 1796384597.025772,
+    "exit": 0,
+    "wall_s": 39.0
+   },
+   "eval": {
+    "start": 1796384597.0604866,
+    "end": 1796384764.2054787,
+    "exit": 0,
+    "wall_s": 167.1
+   },
+   "drop_full": {
+    "start": 1796384764.236043,
+    "end": 1796384767.6872015,
+    "exit": 0,
+    "wall_s": 3.5
+   }
+  },
+  "train_torch": {
+   "entry": "ns-train",
+   "module": "nerfstudio.scripts.train",
+   "argv": [
+    "ns-train",
+    "splatfacto",
+    "--vis",
+    "tensorboard",
+    "--output-dir",
+    "outputs/fr1/runs/fr1_exposure_0p406ev__noise_0p5dn_k0_fixed/a1/ns",
+    "--experiment-name",
+    "fr1_exposure_0p406ev__noise_0p5dn_k0_fixed",
+    "--timestamp",
+    "run",
+    "--machine.seed",
+    "0",
+    "--pipeline.datamanager.train-cameras-sampling-seed",
+    "0",
+    "--pipeline.model.camera-optimizer.mode",
+    "off",
+    "nerfstudio-data",
+    "--data",
+    "data/fr1_desk/conditions/fr1_exposure_0p406ev__noise_0p5dn_k0",
+    "--orientation-method",
+    "none",
+    "--center-method",
+    "none",
+    "--auto-scale-poses",
+    "False",
+    "--scale-factor",
+    "0.7716238155816608"
+   ],
+   "cwd": "/mnt/public/users/va/vamr/wp2v2",
+   "start_epoch": 1796384078.3779192,
+   "end_epoch": 1796384551.0997505,
+   "status": "ok",
+   "exit_code": 0,
+   "exception": null,
+   "torch": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "max_memory_allocated_bytes": 936763392,
+    "max_memory_reserved_bytes": 1243611136,
+    "memory_allocated_at_exit_bytes": 127428608,
+    "memory_reserved_at_exit_bytes": 1132462080,
+    "num_alloc_retries": 0,
+    "num_ooms": 0,
+    "max_memory_allocated_MiB": 893.4,
+    "max_memory_reserved_MiB": 1186.0
+   }
+  },
+  "jit": {
+   "so_sha256": "1847586fc520a2d6a9376b36dc6c11609d08f1b88bf76f580e9a570b90640a8e",
+   "record_sha256": "1847586fc520a2d6a9376b36dc6c11609d08f1b88bf76f580e9a570b90640a8e",
+   "so_mtime_ns": 1796254430084517885,
+   "record_mtime_ns": 1796254430084517885,
+   "compile_message_in_log": false
+  },
+  "config": {
+   "sha256": "2ef19ecf85f9b81c81b9525a659d000c2e6fd49d487031c774837585f5f0e4fd",
+   "violations": [],
+   "diff_vs_reference": [
+    "experiment_name",
+    "output_dir",
+    "pipeline.datamanager.dataparser.data"
+   ],
+   "reference_sha256": "2defdb442491b831e0a2bc25853b56b710b05de696291860e66676ac741d811d"
+  },
+  "dataparser_transforms_sha256": "0d8a6a18741a5e4d8aabcbc23a7c1726491a092fca48e0a2ee7d86feb48208b1",
+  "nerfstudio_git_after": {
+   "head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+   "porcelain_lines": 0,
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "vram": {
+   "n_samples": 1387,
+   "peak_MiB": 1707,
+   "indices_seen": [
+    "7"
+   ],
+   "only_physical_index": true,
+   "n_unparsed": 0
+  },
+  "tb_train_total_s": 397.1853942871094,
+  "tb_last_gaussian_count": 220122.0,
+  "tb_camera_opt_last": {},
+  "tb_loss_finite": true,
+  "tb_eval_tags": [
+   "Eval Images Metrics Dict (all images)/fps",
+   "Eval Images Metrics Dict (all images)/lpips",
+   "Eval Images Metrics Dict (all images)/num_rays_per_sec",
+   "Eval Images Metrics Dict (all images)/psnr",
+   "Eval Images Metrics Dict (all images)/ssim",
+   "Eval Images Metrics/lpips",
+   "Eval Images Metrics/num_rays",
+   "Eval Images Metrics/psnr",
+   "Eval Images Metrics/ssim"
+  ],
+  "checkpoints": {
+   "full": [
+    {
+     "path": "outputs/fr1/runs/fr1_exposure_0p406ev__noise_0p5dn_k0_fixed/a1/ns/fr1_exposure_0p406ev__noise_0p5dn_k0_fixed/splatfacto/run/nerfstudio_models/step-000029999.ckpt",
+     "sha256": "494f6246b889179639fd160df2023843e14833018f21a619ab10a55982d344f4",
+     "bytes": 165747346
+    }
+   ],
+   "slim": {
+    "path": "outputs/fr1/runs/fr1_exposure_0p406ev__noise_0p5dn_k0_fixed/a1/slim.ckpt",
+    "sha256": "c45f1b51ae5370cd27ffed24aa74af16f83355e203edb6ee833026c236269737",
+    "bytes": 61841862
+   },
+   "step": 29999,
+   "n_gaussians": 220122,
+   "nonfinite_param_keys": [],
+   "created": "2026-12-04T19:43:16+0800",
+   "full_deleted": "2026-12-04T19:46:07+0800"
+  },
+  "n_gaussians": 220122,
+  "trajectory": {
+   "before": {
+    "ate_trans_cm": 0.0,
+    "ate_rot_deg": 0.0,
+    "rpe_trans_cm": 5.900100414293889e-16,
+    "rpe_rot_deg": 3.3589151263494737e-16,
+    "align_branch": "identity"
+   },
+   "after": {
+    "ate_trans_cm": 0.0,
+    "ate_rot_deg": 0.0,
+    "rpe_trans_cm": 5.900100414293889e-16,
+    "rpe_rot_deg": 3.3589151263494737e-16,
+    "align_branch": "identity"
+   },
+   "after_is_before": true,
+   "n_train_kept": 215
+  },
+  "free_disk_gb_after": 835.7
+ },
+ "post_checks": {
+  "training_finished_banner": true,
+  "jit_cache_hit": true,
+  "config_whitelist_and_seeds": true,
+  "dataparser_transforms_present": true,
+  "input_hash_unchanged": true,
+  "condition_manifest_unchanged": true,
+  "nerfstudio_clean_after": true,
+  "vram_sampled_physical_gpu": true,
+  "tb_present_and_loss_finite": true,
+  "tb_train_total_present": true,
+  "slim_present_full_deleted": true,
+  "eval_ok": true,
+  "sealed_files_exist": true
+ },
+ "status": {
+  "run_id": "fr1_exposure_0p406ev__noise_0p5dn_k0_fixed",
+  "attempt": 1,
+  "ok": true,
+  "failure_category": null,
+  "failed_checks": [],
+  "pipeline_exit": 0,
+  "host_key": "va",
+  "slot": "va_gpu7",
+  "train_wall_s": 477.4,
+  "time": "2026-12-04T19:47:14+0800"
+ }
+}

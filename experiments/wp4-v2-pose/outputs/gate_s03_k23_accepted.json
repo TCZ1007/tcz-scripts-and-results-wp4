@@ -1,0 +1,86 @@
+{
+ "decision": {
+  "accepted": true,
+  "user_words": "A吧",
+  "date": "2026-12-15",
+  "relayed_by": "orchestrator session local_2d9f6ac4 (WP4 v2 实验计划), message received 2026-12-15 ~00:53 CET",
+  "question": "s03 K2/K3 gate: attempt c K3 FAIL (2.489e-3 > 2.401e-3), rerun of T003-T005 (user: '重跑 3 个 smoke 再判') K2 FAIL (1.296e-3 > 3.943e-4) with K3 PASS; options A = accept K2/K3 as noise-limited GPU non-determinism (plan revision after the data, acceptance file bound to the input sha256), B = revise the K2/K3 rule, C = other",
+  "meaning": "plan revision V1 made AFTER seeing the K2/K3 results; evidence: 11 H-configuration smokes in 3 noise clusters, every configuration in more than one cluster (checks/K23_pairwise_diag_c2.json)",
+  "plan": "refine-logs/EXPERIMENT_PLAN.md §4.1 'Revision V1 (after data)'; refine-logs/DECISIONS.md row V1"
+ },
+ "k2": {
+  "accepted_values": {
+   "d": 0.0012961984612047672,
+   "tolerance": 0.0003942756447941065,
+   "pass": false
+  },
+  "rerun": {
+   "d": 0.0012961984612047672,
+   "tolerance": 0.0003942756447941065,
+   "pass": false,
+   "d_a_rerun": 0.00013142521493136883,
+   "lr_trace_max_rel": 0.0,
+   "lr_trace_complete": true,
+   "adam_pose_equal": true,
+   "source": "/data/vamr/wp4v2/outputs/checks/K2.json"
+  },
+  "attempt_c": {
+   "d": 0.001473908341722563,
+   "tolerance": 0.005064310360467061,
+   "pass": true,
+   "d_a_rerun": 0.0016881034534890205,
+   "lr_trace_max_rel": 0.0,
+   "lr_trace_complete": true,
+   "adam_pose_equal": true,
+   "source": "/data/vamr/wp4v2/outputs/_s03_attempt_c_T003-T005/checks/K2.json"
+  }
+ },
+ "k3": {
+  "accepted_values": {
+   "d": 0.0024648327962495387,
+   "tolerance": 0.0070002227439545095,
+   "pass": true
+  },
+  "rerun": {
+   "d": 0.0024648327962495387,
+   "tolerance": 0.0070002227439545095,
+   "pass": true,
+   "d_a_rerun": 0.00233340758131817,
+   "lr_trace_max_rel": 0.0,
+   "lr_trace_complete": true,
+   "adam_pose_equal": true,
+   "source": "/data/vamr/wp4v2/outputs/checks/K3_after_K2_fail.json"
+  },
+  "attempt_c": {
+   "d": 0.002488598955096677,
+   "tolerance": 0.0024014865048229694,
+   "pass": false,
+   "d_a_rerun": 0.0008004955016076565,
+   "lr_trace_max_rel": 0.0,
+   "lr_trace_complete": true,
+   "adam_pose_equal": true,
+   "source": "/data/vamr/wp4v2/outputs/_s03_attempt_c_T003-T005/checks/K3.json"
+  }
+ },
+ "evidence": [
+  "checks/K23_pairwise_diag.json",
+  "checks/K23_pairwise_diag_c2.json",
+  "checks/K3_diag_attempt_b.json",
+  "checks/K2_diag_attempt_b.json"
+ ],
+ "inputs": {
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/ns/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/robust-splatfacto/run/events.out.tfevents.1797292117.forge.33314.0": "479392bd34e76e97d1c2c2a1a186575eb05cc8584f5f086dac36e69859a674ad",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/ns/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/robust-splatfacto/run/nerfstudio_models/step-000000199.ckpt": "62215a998a9bd7526ff6989556638f18efe3899557ab0d9c88ab6462cc156466",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_HE_smoke_lambda0/run_meta.json": "bbc0e2fd306b6315585645a704843b9e5a7c72d318a1a594a942394779fb94ed",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/ns/fr1_pose_rot_7p34deg_k0_H_smoke/robust-splatfacto/run/events.out.tfevents.1797291947.forge.31993.0": "b365a8f82d9b958ad2804a41e4e48f1be64bcc9655ed9455de405e8bf23d6b1e",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/ns/fr1_pose_rot_7p34deg_k0_H_smoke/robust-splatfacto/run/nerfstudio_models/step-000000199.ckpt": "b691c5165b33c16a503a16c2ccd089dcd869ed652c9f51e96d12c0a11e5d8c78",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke/run_meta.json": "718a629c79c79c76c03afeb58348fe0da44e0b7593f810dee2909c116d631f5c",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/ns/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/robust-splatfacto/run/events.out.tfevents.1797292032.forge.32672.0": "9dfa31f1d0765df652b90445d439508b37eea204a39fdfe6817790665d857599",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/ns/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/robust-splatfacto/run/nerfstudio_models/step-000000199.ckpt": "d9ead7976ebba3a2c6e156f7526ea3f12702a796a28a3860a71f29737d8d8721",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_H_smoke_rerun/run_meta.json": "b72b0f9eaf417a21866a80d2878b3d39ad6478e84dffbd614914a08413386e71",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/ns/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/robust-splatfacto/run/events.out.tfevents.1797290052.forge.22008.0": "1c3c8a3227119f61cb51fffba652c9cc125925ce8947266854aa7c22e51b3e9c",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/ns/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/robust-splatfacto/run/nerfstudio_models/step-000000199.ckpt": "df0bc6d361e0202877b2dfc7d7e43d6c9dbea0abee03a0637531af1ac32666db",
+  "smoke/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear_smoke_r1ref/run_meta.json": "47dcbd56b113078744a16b75ed4328521b80e7fedb212bdf8ca563021e1ecefe"
+ },
+ "written": "2026-12-15 01:01:27 +0100"
+}

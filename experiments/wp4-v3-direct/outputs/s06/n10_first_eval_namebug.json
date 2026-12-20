@@ -1,0 +1,436 @@
+{
+ "rule": "DECISIONS N10 (data flow and pairing only; no condition on which method scores higher)",
+ "items": {
+  "1_exit_step_record": true,
+  "2_access": true,
+  "3_pairing": false,
+  "4_cameras": true,
+  "5_scores_finite": true,
+  "6_robust_convergence": true
+ },
+ "pass": false,
+ "runs": [
+  {
+   "run_id": "fr1_pose_rot_2deg__pose_trans_3cm_k3_frozen",
+   "scene": "fr1",
+   "cond": "mixed",
+   "k": 3,
+   "method": "frozen",
+   "problems": [],
+   "package": "fr1_pose_rot_2deg__pose_trans_3cm_k3",
+   "package_kind": "N",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true
+   },
+   "ids": {
+    "X_sha256": "0daa5cf01d487215701d474e2ee338e0fd48ccf3c53f28c6776d9e07ae3153a0",
+    "norm_cell_sha256": "7598bb29b03f193f0a952d6827aec6eea57b86e2cc9b584f9d29ed14919bc1cf",
+    "names_sha256": "36eb0dc0e1cbe90c751edbef3b7ded8964e5b4ea2a2c1ed283f27d5431489bd7",
+    "cloud_sha256": "2b107bfb48229a54d30d7d8e17716202db921925b71af0520fac3367cc26c308",
+    "cloud_poses": "X",
+    "cloud_manifest_sha256": "2b107bfb48229a54d30d7d8e17716202db921925b71af0520fac3367cc26c308"
+   },
+   "cameras": {
+    "rule": "exports = X",
+    "max_centre_diff_m": 2.2688241687956765e-07,
+    "max_rot_diff_rad": 1.4142637797359304e-07,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true
+    },
+    "n_views": 36,
+    "query_hash": {
+     "G_metric_sha256": "02d4ad44329038faa4859fbb4356fa200daa25d86c6616cb7132a4df8e918cdd",
+     "n": 36,
+     "scene_U_sha256": "29dea18614e071f3d44653604c8ed5666e39dd9cec91c15273e78a76a0615aba"
+    }
+   },
+   "pass": true
+  },
+  {
+   "run_id": "fr1_pose_rot_2deg__pose_trans_3cm_k3_nf",
+   "scene": "fr1",
+   "cond": "mixed",
+   "k": 3,
+   "method": "nf",
+   "problems": [],
+   "package": "fr1_pose_rot_2deg__pose_trans_3cm_k3",
+   "package_kind": "N",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true
+   },
+   "ids": {
+    "X_sha256": "0daa5cf01d487215701d474e2ee338e0fd48ccf3c53f28c6776d9e07ae3153a0",
+    "norm_cell_sha256": "7598bb29b03f193f0a952d6827aec6eea57b86e2cc9b584f9d29ed14919bc1cf",
+    "names_sha256": "36eb0dc0e1cbe90c751edbef3b7ded8964e5b4ea2a2c1ed283f27d5431489bd7",
+    "cloud_sha256": "2b107bfb48229a54d30d7d8e17716202db921925b71af0520fac3367cc26c308",
+    "cloud_poses": "X",
+    "cloud_manifest_sha256": "2b107bfb48229a54d30d7d8e17716202db921925b71af0520fac3367cc26c308"
+   },
+   "cameras": {
+    "rule": "max centre change export 0 -> 30000 >= 1e-4 m",
+    "max_centre_change_m": 0.0690084026349632,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true,
+     "S": true
+    },
+    "n_views": 36,
+    "query_hash": {
+     "G_metric_sha256": "02d4ad44329038faa4859fbb4356fa200daa25d86c6616cb7132a4df8e918cdd",
+     "n": 36,
+     "scene_U_sha256": "29dea18614e071f3d44653604c8ed5666e39dd9cec91c15273e78a76a0615aba",
+     "scene_S_sha256": "08f486bee422fbed8a5d8bda3c7cdb9fac4ae742e68b96c32a9194f39741a1b9"
+    }
+   },
+   "pass": true
+  },
+  {
+   "run_id": "fr1_pose_rot_2deg__pose_trans_3cm_k3_robust",
+   "scene": "fr1",
+   "cond": "mixed",
+   "k": 3,
+   "method": "robust",
+   "problems": [],
+   "package": "fr1_pose_rot_2deg__pose_trans_3cm_k3_robust",
+   "package_kind": "Y",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "solve_end_state": "converged",
+   "solve_record_sha256_ok": true,
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true,
+    "psolve_access_pass": true,
+    "solve_end_state_recorded": true
+   },
+   "ids": {
+    "X_sha256": "0daa5cf01d487215701d474e2ee338e0fd48ccf3c53f28c6776d9e07ae3153a0",
+    "norm_cell_sha256": "7598bb29b03f193f0a952d6827aec6eea57b86e2cc9b584f9d29ed14919bc1cf",
+    "names_sha256": "8d4d98582818d6e548a3748c0a8eec8c978dfb143a96b6c298205d709cb04707",
+    "cloud_sha256": "0f841747c84056f368324efe9015fd718f255ce4dfc88197b60cd09632d8688a",
+    "cloud_poses": "Y",
+    "cloud_manifest_sha256": "0f841747c84056f368324efe9015fd718f255ce4dfc88197b60cd09632d8688a"
+   },
+   "cameras": {
+    "rule": "exports = Y",
+    "max_centre_diff_m": 3.2304873002378333e-07,
+    "max_rot_diff_rad": 1.5889763843707618e-07,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true
+    },
+    "n_views": 36,
+    "query_hash": {
+     "G_metric_sha256": "02d4ad44329038faa4859fbb4356fa200daa25d86c6616cb7132a4df8e918cdd",
+     "n": 36,
+     "scene_U_sha256": "29dea18614e071f3d44653604c8ed5666e39dd9cec91c15273e78a76a0615aba"
+    }
+   },
+   "pass": true
+  },
+  {
+   "run_id": "fr3_pose_rot_2deg__pose_trans_3cm_k3_frozen",
+   "scene": "fr3",
+   "cond": "mixed",
+   "k": 3,
+   "method": "frozen",
+   "problems": [],
+   "package": "fr3_pose_rot_2deg__pose_trans_3cm_k3",
+   "package_kind": "N",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true
+   },
+   "ids": {
+    "X_sha256": "652259553e51e2d6e6137265ab06dd61052937d26be398253574d2e53f003def",
+    "norm_cell_sha256": "424f894c4164d7583bd01f0ed59219d1639c5d1887ded19d30267af5ef586d90",
+    "names_sha256": "9dde42195b9f5dcf80cf22980dc9425099c119385f663cf2688260c6f2d44cf1",
+    "cloud_sha256": "24dfbe31875f9f7ef2860cd2ed04b325f27184a1f45c7842b33b0521c96ede19",
+    "cloud_poses": "X",
+    "cloud_manifest_sha256": "24dfbe31875f9f7ef2860cd2ed04b325f27184a1f45c7842b33b0521c96ede19"
+   },
+   "cameras": {
+    "rule": "exports = X",
+    "max_centre_diff_m": 5.04887261090451e-07,
+    "max_rot_diff_rad": 1.385339594316993e-07,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true
+    },
+    "n_views": 31,
+    "query_hash": {
+     "G_metric_sha256": "d0687fd5176a4ca3b225e359f29c00e2972a5e2722f86b86785c422ec13e0ae3",
+     "n": 31,
+     "scene_U_sha256": "bc61aa25606ba447beda90f8804ed0015a9be0666638731d413f41b734d3e490"
+    }
+   },
+   "pass": true
+  },
+  {
+   "run_id": "fr3_pose_rot_2deg__pose_trans_3cm_k3_nf",
+   "scene": "fr3",
+   "cond": "mixed",
+   "k": 3,
+   "method": "nf",
+   "problems": [],
+   "package": "fr3_pose_rot_2deg__pose_trans_3cm_k3",
+   "package_kind": "N",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true
+   },
+   "ids": {
+    "X_sha256": "652259553e51e2d6e6137265ab06dd61052937d26be398253574d2e53f003def",
+    "norm_cell_sha256": "424f894c4164d7583bd01f0ed59219d1639c5d1887ded19d30267af5ef586d90",
+    "names_sha256": "9dde42195b9f5dcf80cf22980dc9425099c119385f663cf2688260c6f2d44cf1",
+    "cloud_sha256": "24dfbe31875f9f7ef2860cd2ed04b325f27184a1f45c7842b33b0521c96ede19",
+    "cloud_poses": "X",
+    "cloud_manifest_sha256": "24dfbe31875f9f7ef2860cd2ed04b325f27184a1f45c7842b33b0521c96ede19"
+   },
+   "cameras": {
+    "rule": "max centre change export 0 -> 30000 >= 1e-4 m",
+    "max_centre_change_m": 0.09076392586424355,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true,
+     "S": true
+    },
+    "n_views": 31,
+    "query_hash": {
+     "G_metric_sha256": "d0687fd5176a4ca3b225e359f29c00e2972a5e2722f86b86785c422ec13e0ae3",
+     "n": 31,
+     "scene_U_sha256": "bc61aa25606ba447beda90f8804ed0015a9be0666638731d413f41b734d3e490",
+     "scene_S_sha256": "853366be2dea1607c75ced90639555873398ad671d420b57fd610370a6565f2f"
+    }
+   },
+   "pass": true
+  },
+  {
+   "run_id": "fr3_pose_rot_2deg__pose_trans_3cm_k3_robust",
+   "scene": "fr3",
+   "cond": "mixed",
+   "k": 3,
+   "method": "robust",
+   "problems": [],
+   "package": "fr3_pose_rot_2deg__pose_trans_3cm_k3_robust",
+   "package_kind": "Y",
+   "record": {
+    "exit0": true,
+    "ok": true,
+    "max_iters_30000": true,
+    "exports_6": true,
+    "record_check_pass": true,
+    "delivery": true,
+    "cost": true,
+    "config_yml": true,
+    "command": true,
+    "code_version": true,
+    "input_hashes": true,
+    "norm_cell": true,
+    "slim_ckpt": true,
+    "seeds_k": true,
+    "method": true
+   },
+   "solve_end_state": "converged",
+   "solve_record_sha256_ok": true,
+   "access": {
+    "pmap_access_pass": true,
+    "torch_ext_unchanged": true,
+    "psolve_access_pass": true,
+    "solve_end_state_recorded": true
+   },
+   "ids": {
+    "X_sha256": "652259553e51e2d6e6137265ab06dd61052937d26be398253574d2e53f003def",
+    "norm_cell_sha256": "424f894c4164d7583bd01f0ed59219d1639c5d1887ded19d30267af5ef586d90",
+    "names_sha256": "9875413e52d66fb84bc590b351519085213db83c58db05731537436b2827dd4e",
+    "cloud_sha256": "f9d314d09c677b9ad84ab70529cca72a9622e4b4b5a11b2a7b32d56245a3515f",
+    "cloud_poses": "Y",
+    "cloud_manifest_sha256": "f9d314d09c677b9ad84ab70529cca72a9622e4b4b5a11b2a7b32d56245a3515f"
+   },
+   "cameras": {
+    "rule": "exports = Y",
+    "max_centre_diff_m": 4.917956213233984e-07,
+    "max_rot_diff_rad": 1.307365075213548e-07,
+    "pass": true,
+    "delivery_equals_export_30000": true
+   },
+   "score": {
+    "checks_pass": true,
+    "branches_finite": {
+     "U": true
+    },
+    "n_views": 31,
+    "query_hash": {
+     "G_metric_sha256": "d0687fd5176a4ca3b225e359f29c00e2972a5e2722f86b86785c422ec13e0ae3",
+     "n": 31,
+     "scene_U_sha256": "bc61aa25606ba447beda90f8804ed0015a9be0666638731d413f41b734d3e490"
+    }
+   },
+   "pass": true
+  }
+ ],
+ "groups": {
+  "per_scene_G": {
+   "fr1": {
+    "values": [
+     "02d4ad44329038faa4859fbb4356fa200daa25d86c6616cb7132a4df8e918cdd"
+    ],
+    "pass": true
+   },
+   "fr3": {
+    "values": [
+     "d0687fd5176a4ca3b225e359f29c00e2972a5e2722f86b86785c422ec13e0ae3"
+    ],
+    "pass": true
+   }
+  },
+  "cells": {
+   "fr1|mixed|k3": {
+    "methods": [
+     "frozen",
+     "nf",
+     "robust"
+    ],
+    "checks": {
+     "X_sha256": true,
+     "norm_cell_sha256": true,
+     "names_sha256": false,
+     "scene_U_query": true,
+     "X_cloud_shared": true,
+     "Y_cloud_used": true
+    },
+    "pass": false,
+    "scene_U_sha256": [
+     "29dea18614e071f3d44653604c8ed5666e39dd9cec91c15273e78a76a0615aba"
+    ]
+   },
+   "fr3|mixed|k3": {
+    "methods": [
+     "frozen",
+     "nf",
+     "robust"
+    ],
+    "checks": {
+     "X_sha256": true,
+     "norm_cell_sha256": true,
+     "names_sha256": false,
+     "scene_U_query": true,
+     "X_cloud_shared": true,
+     "Y_cloud_used": true
+    },
+    "pass": false,
+    "scene_U_sha256": [
+     "bc61aa25606ba447beda90f8804ed0015a9be0666638731d413f41b734d3e490"
+    ]
+   }
+  },
+  "pass": false
+ },
+ "time": "2026-12-17T01:25:35+0100"
+}

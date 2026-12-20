@@ -1,0 +1,17 @@
+# Smoke test of the external-method adapters (each in its own conda environment).
+name: smoke_external
+results_dir: results/smoke_external
+datasets: [configs/datasets/tum_fr3_office_tiny.yaml]
+seeds: [0]
+train: {max_iterations: 300}
+degradations:
+  - {name: clean, ops: []}
+methods:
+  - {name: splatfacto_w, adapter: splatfacto_w}
+  - {name: dn_splatter, adapter: dn_splatter}
+  - {name: bad_gaussians, adapter: bad_gaussians}
+groups:
+  # BAD-Gaussians plus our exposure term, on blurred images with exposure changes
+  - degradations: [{name: blur_s2+exposure_s3, ops: [{type: motion_blur, severity: 2}, {type: exposure, severity: 3}]}]
+    methods:
+      - {name: bad_gaussians+exposure, adapter: bad_gaussians, flags: {exposure: scalar, exposure_reg: 1.0}}

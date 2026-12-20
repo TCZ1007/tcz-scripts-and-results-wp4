@@ -1,0 +1,22 @@
+--- tools_s15/s15a_driver_va.sh	2026-12-08 04:27:15.518795805 +0800
++++ tools_s15b/stage/s15a_driver_va.sh	2026-12-08 18:15:05.565593897 +0800
+@@ -21,6 +21,12 @@
+ LIST=91ccf9d6c17dafc85a0404f52ca1a824363011b9a8f5d96f3b0f9c39a3bf1ae7
+ CAL=a44663905f00706c64a89340e1c2926a5a5da685c52d91086611d39020892675
+ FROM="${S15A_FROM:-}"; started=1; [ -n "$FROM" ] && started=0      # resume: S15A_FROM=<step> (earlier steps skipped)
++# s15b (audit V-C2): a resume point must be a known step up to and including 'chain', so the seal-order / sha256 chain
++# check always runs after a resume; an unknown or later step is refused (before s15b any name was accepted and an
++# unknown one skipped every step)
++RESUME_OK=" precheck_scripts precheck_calibration coarse_before coarse_before_vs_s14 guard_before val_room0 val_office0 val_hashes sealed_scan_prelock freeze_val cmp_val lock open_v2 extract_v2 test_room0 test_office0 chain "
++if [ -n "$FROM" ] && [[ "$RESUME_OK" != *" $FROM "* ]]; then
++  echo "S15A_FROM=$FROM refused: not a step up to 'chain'" >&2; exit 2; fi
+ step() { local tag=$1; shift
+   [ $started -eq 0 ] && [ "$tag" = "$FROM" ] && started=1
+   if [ $started -eq 0 ]; then echo "$(date '+%Y-%m-%dT%H:%M:%S%z') $tag SKIP(resume from $FROM)" >> "$ST"; return 0; fi
+@@ -56,5 +62,6 @@
+ step coarse_after snap after_s15a
+ step coarse_after_vs_s13 cmp_s logs/env/s13/coarse_after.json after_s15a s13after
+ step coarse_after_vs_s14 cmp_s logs/env/s14/coarse_after_s14.json after_s15a s14after
++[ $started -eq 1 ] || { echo "EXIT=1 FAILED resume step $FROM never reached" > "$DONE"; exit 1; }
+ echo "EXIT=0 ALL OK" > "$DONE"
+ echo "driver done: $ST"

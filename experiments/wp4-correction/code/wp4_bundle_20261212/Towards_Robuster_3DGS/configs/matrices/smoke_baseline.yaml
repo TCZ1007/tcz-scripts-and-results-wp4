@@ -1,0 +1,11 @@
+# Smoke test of the whole pipeline with the uncorrected baseline only.
+name: smoke_baseline
+results_dir: results/smoke_baseline
+datasets: [configs/datasets/tum_fr3_office_tiny.yaml]
+degradations:
+  - {name: clean, ops: []}
+methods:
+  - {name: baseline, adapter: splatfacto, flags: {pose_opt: "off", bilateral_grid: false}}
+seeds: [0]
+train: {max_iterations: 300}
+eval: {alignment: sim3, align_test_poses: auto}

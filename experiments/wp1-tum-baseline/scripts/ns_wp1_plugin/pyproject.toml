@@ -1,0 +1,19 @@
+# WP1 plugin (EXPERIMENT_PLAN §7): adds ONE method, "splatfacto-depth-wp1" = splatfacto + one sensor-depth L1 loss term.
+# Install only after B0 and B0b (plan §7):  pip install -e scripts/ns_wp1_plugin --no-deps --no-build-isolation
+# (into nerfstudio_wp1 only). Nothing in nerfstudio / gsplat is modified.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ns-wp1-plugin"
+version = "0.1.0"
+description = "WP1: splatfacto + sensor depth L1 (baseline B1)"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.entry-points."nerfstudio.method_configs"]
+splatfacto-depth-wp1 = "ns_wp1_plugin.config:splatfacto_depth_wp1_spec"
+
+[tool.setuptools.packages.find]
+include = ["ns_wp1_plugin*"]

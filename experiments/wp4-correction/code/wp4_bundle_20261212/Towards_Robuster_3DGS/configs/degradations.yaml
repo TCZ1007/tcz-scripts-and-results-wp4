@@ -1,0 +1,53 @@
+# [DEFAULT] degradation settings.  Every number here is a placeholder the group may change.
+# An op in a matrix is written as {type: <name>, severity: 1..4} and may override
+# any parameter inline, e.g. {type: pose_jitter, severity: 2, trans_sigma_cm: 3}.
+# Parameters are resolved as: defaults < severity table < inline values.
+
+# Order in which ops are applied when several are combined, whatever order they are
+# listed in.  Images: blur happens while the shutter is open, the gain afterwards.
+# Poses: slow drift first, independent per-frame jitter on top.
+order: [motion_blur, exposure, pose_drift, pose_jitter, pose_offset]
+
+pose_jitter:            # independent per-frame perturbation sampled on se(3)
+  defaults:
+    sigma_mode: per_axis   # per_axis: sigma of each of the 3 components; magnitude: RMS length of the 3-vector
+    frame: camera          # camera: T' = T * exp(xi) (perturbation in the camera frame); world: T' = exp(xi) * T
+  severity:
+    1: {rot_sigma_deg: 0.25, trans_sigma_cm: 0.5}
+    2: {rot_sigma_deg: 0.5,  trans_sigma_cm: 1.0}
+    3: {rot_sigma_deg: 1.0,  trans_sigma_cm: 2.0}
+    4: {rot_sigma_deg: 2.0,  trans_sigma_cm: 4.0}
+
+pose_drift:             # random walk scaled to hit a chosen end-of-sequence error
+  defaults:
+    frame: camera
+  severity:
+    1: {end_trans_cm: 2.0,  end_rot_deg: 1.0}
+    2: {end_trans_cm: 5.0,  end_rot_deg: 2.5}
+    3: {end_trans_cm: 10.0, end_rot_deg: 5.0}
+    4: {end_trans_cm: 20.0, end_rot_deg: 10.0}
+
+exposure:               # per-image gain of 2^d EV, d ~ U[-max_ev, max_ev], in linear intensity
+  defaults:
+    gamma: srgb            # srgb (piecewise sRGB curve) or a number such as 2.2
+  severity:
+    1: {max_ev: 0.5}
+    2: {max_ev: 1.0}
+    3: {max_ev: 1.5}
+    4: {max_ev: 2.0}
+
+motion_blur:
+  defaults:
+    mode: frames           # frames: average neighbouring frames of the full-rate stream; kernel: linear blur kernel
+    linear: true           # average in linear intensity
+    gamma: srgb
+    kernel_px_per_frame: 1.5   # kernel mode only: kernel length = n_frames * this (pixels)
+    fraction: 1.0          # share of training frames that are blurred (chosen at random)
+  severity:
+    1: {n_frames: 3}
+    2: {n_frames: 5}
+    3: {n_frames: 9}
+    4: {n_frames: 13}
+
+pose_offset:            # diagnostic: one common rigid transform for all training poses
+  defaults: {}          # give trans_cm and rot_deg inline; used to test the test-pose alignment

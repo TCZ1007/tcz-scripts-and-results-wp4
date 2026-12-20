@@ -1,0 +1,97 @@
+# WP4 methods run under the WP2 v2 protocol (robust3dgs/wp2).
+#
+# Every method is robust-splatfacto with a set of flags (robust3dgs/methods/cli.py).
+# `targets`: the WP2 degradation kinds the method is run on ("clean" = the clean
+# references; "all" = every kind WP2 has).  The plan pairs each method with exactly
+# the (condition, repeat k) pairs that WP2 itself ran, using WP2's seeds.
+#
+# `fixed` and `so3` reproduce WP2's two arms with the WP4 code (control: they must
+# match WP2's numbers within run-to-run noise before any other method is read).
+# Values marked [DEFAULT] are first guesses, not tuned.
+
+pose_kinds: &pose [clean, pose_rot, pose_trans, drift_scale, drift_yaw]
+drift_kinds: &drift [clean, drift_scale, drift_yaw]
+
+methods:
+  # ---------------------------------------------------------------- controls (= WP2 arms)
+  fixed:
+    flags: {}
+    targets: [all]
+  so3:
+    flags: {pose_opt: SO3xR3}
+    targets: *pose
+
+  # ------------------------------------------------------------ per-frame pose variants
+  so3_prior:
+    flags: {pose_opt: SO3xR3, pose_prior: 1.0}           # [DEFAULT] weight; sigmas 5 cm / 2 deg
+    targets: *pose
+  so3_precond:
+    flags: {pose_opt: SO3xR3, pose_precond: true}
+    targets: *pose
+
+  # ------------------------------------------- shared (low-dimensional) pose corrections
+  time:                                                  # one time offset for all frames
+    flags: {pose_time_offset: true}
+    targets: *pose
+  so3_time:
+    flags: {pose_opt: SO3xR3, pose_time_offset: true}
+    targets: *pose
+  spline:                                                # smooth correction, 8 knots over the sequence
+    flags: {pose_spline_knots: 8}                        # [DEFAULT] knots
+    targets: *drift
+  spline_time:
+    flags: {pose_spline_knots: 8, pose_time_offset: true}
+    targets: *pose
+  so3_spline_time:
+    flags: {pose_opt: SO3xR3, pose_spline_knots: 8, pose_time_offset: true}
+    targets: *pose
+
+  # ------------------------------------------------------------------------- depth
+  depth:                                                 # sensor-depth L1 loss (WP2 is RGB-only)
+    flags: {depth_loss: 0.2, depth_loss_warmup: 1000}    # [DEFAULT] weight
+    targets: *pose
+  so3_depth:
+    flags: {pose_opt: SO3xR3, depth_loss: 0.2, depth_loss_warmup: 1000}
+    targets: *pose
+
+  # ---------------------------------------------------------------------- exposure
+  exp_scalar:
+    flags: {exposure: scalar, exposure_reg: 1.0}         # [DEFAULT] reg weight
+    targets: [clean, exposure]
+  exp_affine:
+    flags: {exposure: affine, exposure_reg: 1.0}
+    targets: [clean, exposure]
+  exp_linear:                                            # gain in linear light (sRGB decode/encode)
+    flags: {exposure: linear, exposure_reg: 1.0}
+    targets: [clean, exposure]
+  exp_bilgrid:                                           # Nerfstudio's bilateral grid
+    flags: {exposure: bilateral_grid, exposure_reg: 1.0}
+    targets: [clean, exposure]
+
+  exp_oracle:                                            # DIAGNOSTIC, not a method: injected gains, frozen
+    flags: {exposure: linear, exposure_oracle: "~/wp4_runs/oracle/{cond}_exposure_gains.json"}
+    targets: [exposure]
+
+  # ------------------------------------------------------------------- combinations
+  so3_exp_linear:                                        # candidate "one light correction": pose + exposure
+    flags: {pose_opt: SO3xR3, exposure: linear, exposure_reg: 1.0}
+    targets: [all]
+  # the same with a 10 x larger pose learning rate: Nerfstudio's 1e-4 lets a pose move by at most ~5 cm / 2 deg in the
+  # whole training (dense Adam, one image per step), so larger pose errors are out of reach (see HANDOFF, 2026-12-11)
+  so3hi:
+    flags: {pose_opt: SO3xR3, pose_lr: 1.0e-3}
+    targets: *pose
+  so3hi_exp_linear:
+    flags: {pose_opt: SO3xR3, pose_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}
+    targets: [all]
+  so3_depth_exp_linear:                                  # do the depth and exposure gains add up?
+    flags: {pose_opt: SO3xR3, depth_loss: 0.2, depth_loss_warmup: 1000, exposure: linear, exposure_reg: 1.0}
+    targets: [all]
+
+  # -------------------------------------------------------------------------- blur
+  so3hi_exp_blur:                                        # so3hi_exp_linear plus the motion-blur model (robust3dgs/methods/blur.py)
+    flags: {pose_opt: SO3xR3, pose_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, blur_model: frame}
+    targets: [clean, blur]
+  blur_w:                                                # WP2 saw no loss from blur <= one frame interval
+    flags: {blur_weight: 0.5}                            # [DEFAULT]
+    targets: [clean, blur]

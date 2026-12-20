@@ -1,0 +1,62 @@
+{
+ "log": "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/j_io_uring/access/strace.log",
+ "pass": false,
+ "violations": [
+  {
+   "line": 528,
+   "call": "io_uring_setup",
+   "reason": "forbidden call io_uring_setup"
+  }
+ ],
+ "n_violations": 1,
+ "log_sha256": "75537a26fc9b040f4474969536b1ceeeed18cfc92b72e8c88c009e5a6d8d4092",
+ "n_lines": 529,
+ "n_events": 528,
+ "n_paths": 758,
+ "deny_patterns": [
+  "split.json",
+  "norm.json",
+  "pert.npz",
+  "pert_stats.json",
+  "CONDITION_MANIFEST.json",
+  "groundtruth",
+  "/score/",
+  "sealed",
+  "eval_v2",
+  "eval_v3",
+  "wp2v2",
+  "wp4v2/outputs"
+ ],
+ "n_deny_names": 144,
+ "allowed_prefixes": [
+  "/bin",
+  "/dev",
+  "/etc",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/ns/fr1_pose_rot_7p34deg_k1_H/robust-splatfacto/run/config.yml",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/slim.ckpt",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/v2rec/cameras",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216a",
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/j_io_uring",
+  "/lib",
+  "/lib64",
+  "/proc",
+  "/sbin",
+  "/sys",
+  "/tmp",
+  "/usr"
+ ],
+ "input_binds": [
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/v2rec/cameras",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/ns/fr1_pose_rot_7p34deg_k1_H/robust-splatfacto/run/config.yml",
+  "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_H/slim.ckpt"
+ ],
+ "masked": [
+  "/home/ryan/ws/vamr/wp4v3/outputs/s02_tests/negctl/j_io_uring/access"
+ ],
+ "symlinks_in_inputs": [],
+ "expected_exe_seen": true,
+ "first_pid_exit": "0",
+ "expected_exit": 0,
+ "command_exit": 0
+}

@@ -1,0 +1,180 @@
+{
+  "run": "B1_A",
+  "method": "splatfacto-depth-wp1",
+  "all_checks_pass": true,
+  "plan_checks": {
+    "C04_data_unchanged_pre_post_manifest": true,
+    "C05_git_clean_pre_post_and_versions": true,
+    "C06_config_copied_depth_unit_ply": true,
+    "C09_tb_fields_readable": true,
+    "C07_final_ckpt_valid_and_gaussians_equal_tb_last": true,
+    "C08_vram_sampled_timestamps_ok": true,
+    "C10_ns_eval_json_valid": true,
+    "C02_cameras_640x480_intrinsics_no_distortion": true,
+    "C03_train_test_names_equal_split_file": true,
+    "C11_render_export_ok": true,
+    "C12_official_results_json_valid": true,
+    "C13_psnr_unified_vs_ns_eval_within_0.05dB": true,
+    "C15_depth_metrics_test_only_valid_frac": true,
+    "C16_depth_unit_median_ratio_in_[0.5,2]": true,
+    "C17_identity_transform_and_interface_effective": true,
+    "C18_ply_sources_equal_train_disjoint_test": true,
+    "C01_no_forbidden_log_strings": true,
+    "C14_gsplat_jit_cache_hit": true,
+    "C19_b1_depth_loss_config_g1": true,
+    "C20_no_oom_no_nan_all_stages_exit_zero": true
+  },
+  "failed_checks": [],
+  "collector_errors": [],
+  "iterations": 30000,
+  "extra_train_args": [],
+  "unified_PSNR": 23.31597137451172,
+  "unified_SSIM": 0.7998549342155457,
+  "unified_LPIPS_VGG": 0.24043594300746918,
+  "ns_eval": {
+    "psnr": 23.31721305847168,
+    "ssim": 0.800237238407135,
+    "lpips": 0.18996819853782654,
+    "fps": 131.9340362548828
+  },
+  "psnr_unified_minus_ns_eval_dB": -0.0012416839599609375,
+  "depth": {
+    "frame_mean_L1": 0.044085981597208654,
+    "frame_mean_AbsRel": 0.025848980814570075,
+    "frame_mean_RMSE": 0.14109251832146755,
+    "frame_mean_delta125": 0.9861987451191997,
+    "valid_frac_mean": 0.7968853759765625,
+    "valid_frac_min": 0.6355598958333334,
+    "median_gt_valid_m_over_frames": 1.6795,
+    "median_pred_valid_m_over_frames": 1.6956651210784912,
+    "n_frames_all_invalid": 0
+  },
+  "depth_median_ratio_pooled": 1.002039833396089,
+  "depth_note": "rendered depth = expected z-depth (sum w z / sum w), metres; consistency with sensor depth, not geometric error",
+  "identity_check": {
+    "renders_identical": true,
+    "depth_m_identical": true,
+    "alpha_identical": true,
+    "results_numbers": {
+      "PSNR": [
+        23.31597137451172,
+        23.31597137451172
+      ],
+      "SSIM": [
+        0.7998549342155457,
+        0.7998549342155457
+      ],
+      "LPIPS": [
+        0.24043594300746918,
+        0.24043594300746918
+      ]
+    },
+    "results_exactly_equal": true,
+    "identity_export_ok": true,
+    "small_export_ok": true,
+    "small_transform_psnr_vs_none": {
+      "n": 32,
+      "mean": 14.763666285179038,
+      "max": 16.88195645469473,
+      "min": 12.274278266644439
+    },
+    "small_transform_changes_render": true
+  },
+  "stage_wall_s": {
+    "train": 568.41,
+    "ns_eval": 10.82,
+    "render": 13.36,
+    "metrics": 36.78,
+    "depth_metrics": 0.68,
+    "render_identity": 13.43,
+    "metrics_identity": 36.8,
+    "render_small": 13.34
+  },
+  "iter_time_recovered_sum_s": 458.796395752579,
+  "train_total_time_tb_s": 561.2975463867188,
+  "vram_peak_nvidia_smi_MiB": {
+    "train": 1579,
+    "ns_eval": 577,
+    "render": 563,
+    "metrics": 2363,
+    "depth_metrics": 89,
+    "render_identity": 563,
+    "metrics_identity": 2363,
+    "render_small": 563
+  },
+  "vram_train_peak_near_step": 6707,
+  "vram_idle_baseline_MiB": 91,
+  "torch_max_allocated_MiB": {
+    "train": 981.9,
+    "ns_eval": 251.8
+  },
+  "torch_max_reserved_MiB": {
+    "train": 1274.0,
+    "ns_eval": 288.0
+  },
+  "render_export_torch": {
+    "max_memory_allocated_MiB": 248.6,
+    "max_memory_reserved_MiB": 286.0,
+    "note": "peaks reset after eval_setup (rendering loop only)"
+  },
+  "final_gaussians_checkpoint": 242019,
+  "tb_last_gaussian_count": [
+    29990,
+    242019
+  ],
+  "n_test_views": 32,
+  "dataparser_scale": 0.3719864320820986,
+  "b1_checks": {
+    "n_points": 3000,
+    "steps_complete": true,
+    "finite_positive": true,
+    "first_point_record_only": [
+      0,
+      0.004204328637570143
+    ],
+    "last_point_near_1000_record_only": [
+      1000,
+      0.004175426904112101
+    ],
+    "window_means": {
+      "window_steps": 100,
+      "early_steps": [
+        0,
+        100
+      ],
+      "late_steps": [
+        29900,
+        30000
+      ],
+      "n_early": 10,
+      "n_late": 10,
+      "early_mean": 0.01194893680512905,
+      "late_mean": 0.0034647702937945723,
+      "ok": true
+    },
+    "decreases_window_means": true,
+    "reference_run": "B0_A",
+    "config_diff_keys": [
+      "experiment_name",
+      "method_name",
+      "pipeline.datamanager._target",
+      "pipeline.model._target",
+      "pipeline.model.depth_lambda",
+      "pipeline.model.output_depth_during_training"
+    ],
+    "config_diff_ok": true,
+    "g1": {
+      "mine": [
+        0,
+        0.2297825962305069
+      ],
+      "reference": [
+        0,
+        0.2297826
+      ],
+      "abs_diff": 3.769493106542399e-09,
+      "ok": true
+    }
+  },
+  "failure": null
+}

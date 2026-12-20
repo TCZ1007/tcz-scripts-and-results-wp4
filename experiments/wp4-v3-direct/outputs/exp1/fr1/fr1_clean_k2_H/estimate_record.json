@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.2861248902512745,
+   "A_trans_norm_cm": 1.501211650075742,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.012303589870746265,
+    "det": 1.0000000000000009,
+    "final_residual_median_m": 0.008219481716372812,
+    "final_weight_min": 0.301426471403177,
+    "n": 215,
+    "n_downweighted": 52,
+    "r0_median_m": 0.008202393247164177,
+    "refits": 10,
+    "sv": [
+     11.785921611380303,
+     4.3588585329146055,
+     2.137538203739452
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 1.3197335412895062,
+   "A_trans_norm_cm": 6.065192458634013,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 1.420538620067191e-08,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 1.6175636255285404,
+   "info": {
+    "converged": true,
+    "iterations": 8,
+    "last_update_m": 4.777360068832335e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_clean_k2_H/ns/fr1_clean_k2_H/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "c27539390dea8491f3db3a742292d6ee851a5e8d57bce41b4f0b76d766c4f714",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_clean_k2_H/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "74b23a59a7624ffa4f89ce8d81d18d2abb5d5c87baf20f6a0a1095fd03f47d03",
+  "first_frame": "rgb/1305031453.423683.png",
+  "n_train": 215,
+  "names_sha256": "58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_clean_k2_H/slim.ckpt",
+  "slim_ckpt_sha256": "6dfca8968e91db2016a57b1cfbbdf468bfc246fab2f4965c452dd9b1ec4181ce"
+ },
+ "method": "H",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000002547151654,
+   "det_min": 0.9999997873087774,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 4.830157569830519e-07
+  },
+  "X": {
+   "det_max": 1.0000001834328085,
+   "det_min": 0.9999998855340472,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.560061133668466e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 1.3373446529283397,
+   "max_dist_X_to_meanP_m": 1.3418195754492477
+  }
+ }
+}

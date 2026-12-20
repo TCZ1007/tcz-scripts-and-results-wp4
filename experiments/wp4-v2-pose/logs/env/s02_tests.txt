@@ -1,0 +1,686 @@
+=== 2026-12-14 23:44:48 CET s02 offline tests on forge
+--- nvidia-smi before
+index, name, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 4060 Ti, 89 MiB, 0 %
+pid, process_name, used_gpu_memory [MiB]
+python 3.8.20 torch 2.1.2+cu118 cuda available False cv2 5.1.0
+v2 bundle MANIFEST OK
+round-1 copy MANIFEST OK
+--- unittest (tests/test_v2_*.py)
+test_dof (test_v2_camera.DofLayout) ... /home/ryan/miniforge3/envs/nerfstudio_wp2/lib/python3.8/site-packages/websockets/connection.py:8: DeprecationWarning: websockets.connection was renamed to websockets.protocol and Connection was renamed to Protocol
+  warnings.warn(  # deprecated in 11.0 - 2023-04-02
+ok
+test_rejects (test_v2_camera.DofLayout) ... ok
+test_round1_checkpoint_layout_loads_unchanged (test_v2_camera.DofLayout)
+With split off the module is round 1's: the state_dict key is pose_adjustment [N,6]. ... ok
+test_adam_updates_equal (test_v2_camera.EqualsRoundOneGroup)
+Same loss, same lr schedule (H: 1e-3, warm-up 1000 from 0, lr_final 5e-7): 300 Adam steps of the split ... ok
+test_forward_apply_regulariser_metrics (test_v2_camera.EqualsRoundOneGroup) ... ok
+test_pure_rotation (test_v2_camera.KnownTransforms) ... ok
+test_pure_translation_metric (test_v2_camera.KnownTransforms) ... ok
+test_rotation_below_clamp (test_v2_camera.KnownTransforms) ... ok
+test_round_trips_float64 (test_v2_camera.KnownTransforms) ... ok
+test_zero (test_v2_camera.KnownTransforms) ... ok
+test_switches_off_equal_round1 (test_v2_config_equiv.ConfigEquivalence)
+round-1 so3hi_exp_linear (and fixed) under the v2 bundle = under the round-1 bundle, item by item. ... ok
+test_v2_H_vs_round1_H (test_v2_config_equiv.ConfigEquivalence)
+v2 H = round-1 H except: split_groups True, and camera_opt -> camera_opt_rot + camera_opt_trans with round 1's ... ok
+test_scale_negative_control (test_v2_epipolar.Fundamental)
+E3-13: centres scaled about frame 0 by 0.98 / 1.00 / 1.02 -> every r unchanged within 1e-9 (1 + |r|) px. ... ok
+test_skips (test_v2_epipolar.Fundamental) ... ok
+test_true_poses_zero_residual (test_v2_epipolar.Fundamental) ... ok
+test_wrong_pose_nonzero (test_v2_epipolar.Fundamental) ... ok
+test_filters (test_v2_epipolar.PairFilters) ... ok
+test_key_and_candidates (test_v2_epipolar.PairFilters) ... ok
+test_camera_order_and_swap (test_v2_epipolar.Term) ... ok
+test_finite_difference (test_v2_epipolar.Term)
+E3-10: float64 finite-difference check of d r / d (6 pose parameters of i and j) through the exp map. ... ok
+test_gradient_routing (test_v2_epipolar.Term)
+E3-10: through the model's own hook (RobustSplatfactoModel._epipolar_term / epipolar_pose) with the real ... ok
+test_rng_isolated (test_v2_epipolar.Term) ... ok
+test_rng_reproducible_and_seeded (test_v2_epipolar.Term) ... ok
+test_stratified (test_v2_epipolar.Term) ... ok
+test_common_support (test_v2_epipolar.Trajectory) ... ok
+test_identity_and_rigid (test_v2_epipolar.Trajectory) ... ok
+test_rpe_and_perturbation (test_v2_epipolar.Trajectory) ... ok
+test_scale_diagnostic (test_v2_epipolar.Trajectory) ... ok
+test_rule (test_v2_queue.MakeK2) ... ok
+test_path_guard (test_v2_queue.Queue) ... /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/plan.py:38: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/formal_v2/EXPERIMENT_TRACKER.md' mode='r' encoding='utf-8'>
+  for line in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rows_commands (test_v2_queue.Queue) ... /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_queue.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4xprq9v_/out/e1/fr1/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear/eval_v2/val_summary.json' mode='w' encoding='UTF-8'>
+  json.dump({"checks_pass": True}, open(os.path.join(d, "val_summary.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_test_summary_ok (test_v2_queue.Queue) ... /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_queue.py:96: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpe8h1xlfj/test_summary.json' mode='w' encoding='UTF-8'>
+  json.dump({"checks_pass": True}, open(os.path.join(d, "test_summary.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_queue.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpe8h1xlfj/test_metrics.json' mode='w' encoding='UTF-8'>
+  json.dump({"split": "test", "views": ["v1", "v2"], "cells": cells}, open(os.path.join(d, "test_metrics.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_queue.py:100: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpe8h1xlfj/test_metrics.json' mode='w' encoding='UTF-8'>
+  json.dump({"split": "test", "views": ["v1", "v2"], "cells": cells}, open(os.path.join(d, "test_metrics.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_queue.py:103: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpe8h1xlfj/test_metrics.json' mode='w' encoding='UTF-8'>
+  json.dump({"split": "test", "views": ["v1", "v2"], "cells": cells}, open(os.path.join(d, "test_metrics.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cost_and_claims (test_v2_rules.Confirmation) ... ok
+test_pass_and_fail (test_v2_rules.Confirmation) ... ok
+test_full_trace_required (test_v2_rules.K2Trace) ... ok
+test_lrlog (test_v2_rules.LrLogCheck) ... /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/checks.py:50: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq2uy1rc3/run_meta.json' mode='r' encoding='UTF-8'>
+  meta = json.load(open(os.path.join(run_dir, "run_meta.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_controls (test_v2_rules.NegativeControls) ... ok
+test_counts (test_v2_rules.PlanVsTracker) ... ok
+test_best_and_ties (test_v2_rules.Selection) ... ok
+test_keep_h (test_v2_rules.Selection) ... ok
+test_rule1_limits (test_v2_rules.Selection) ... ok
+test_main (test_v2_rules.SelectionScript) ... /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_clean_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_rot_7p34deg_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_pose_trans_7p46cm_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_scale_1p62pct_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/fr1/runs/fr1_drift_yaw_0p165degpm_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/index.json' mode='r' encoding='UTF-8'>
+  idx = json.load(open(cache_index))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/tests/test_v2_rules.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp02qge4cd/candidate.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_clean_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_clean_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_rot_7p34deg_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_rot_7p34deg_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_trans_7p46cm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_trans_7p46cm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_scale_1p62pct_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_scale_1p62pct_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_clean_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_clean_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_rot_7p34deg_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_rot_7p34deg_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_trans_7p46cm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_pose_trans_7p46cm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_scale_1p62pct_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_scale_1p62pct_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_1mzaows/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_H/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_L/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_S/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_S/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_D/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_D/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_HE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_HE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_LE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_LE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_SE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_SE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_clean_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_rot_7p34deg_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_pose_trans_7p46cm_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_scale_1p62pct_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_DE/eval_v2/val_summary.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/fr1/runs/fr1_drift_yaw_0p165degpm_k0_DE/run_meta.json' mode='r' encoding='UTF-8'>
+  s, meta = json.load(open(sp)), json.load(open(mp))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/Towards_Robuster_3DGS/robust3dgs/v2/selection.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9ct90_cw/index.json' mode='r' encoding='UTF-8'>
+  idx = json.load(open(cache_index))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_damp_multiplier (test_v2_schedule_lr.ClosedForm) ... ok
+test_epi_weight_and_points (test_v2_schedule_lr.ClosedForm) ... ok
+test_lr_final_ratio (test_v2_schedule_lr.ClosedForm) ... ok
+test_pose_curve_shape (test_v2_schedule_lr.ClosedForm) ... ok
+test_strategies (test_v2_schedule_lr.ClosedForm) ... ok
+test_damp_multiplier (test_v2_schedule_lr.ExplicitValues) ... ok
+test_pose_lr_h (test_v2_schedule_lr.ExplicitValues) ... ok
+test_d_progress_of_smoke (test_v2_schedule_lr.OptimizersFromConfig) ... decision: candidate S
+Info: Loading method robust-splatfacto from environment variable
+/home/ryan/miniforge3/envs/nerfstudio_wp2/lib/python3.8/site-packages/torch/optim/lr_scheduler.py:136: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+ok
+test_strategies_and_dof (test_v2_schedule_lr.OptimizersFromConfig) ... ok
+test_damp_on (test_v2_schedule_lr.SchedulerClass) ... ok
+test_off_equals_stock (test_v2_schedule_lr.SchedulerClass) ... ok
+test_check_frames (test_v2_score_cells.Cells) ... ok
+test_definitions (test_v2_score_cells.Cells) ... ok
+test_exposure_identities (test_v2_score_cells.Cells) ... ok
+test_gain_interp_record (test_v2_score_cells.Cells)
+the gain the scorer applies to a held-out view = the recorded two neighbours and weight ... ok
+test_global_offset_local_equals_global (test_v2_score_cells.Cells) ... ok
+test_localw_weights (test_v2_score_cells.Cells) ... ok
+test_median_view (test_v2_score_cells.Cells)
+E1-10: the view whose P11 - P01 is the median (lower middle for an even count); ties -> lower index ... ok
+test_neighbours_match_interp (test_v2_score_cells.Cells) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 24.074s
+
+OK
+unittest exit 0
+--- queue dry-run (counts vs tracker)
+tracker: /home/ryan/ws/vamr/wp4v2/code/wp4v2_bundle_20261214/formal_v2/EXPERIMENT_TRACKER.md (217 rows)
+segment s03  plan {'prep': 1, 'smoke': 14, 'lambda': 1, 'rescore': 1, 'train': 1}  tracker {'prep': 1, 'smoke': 14, 'lambda': 1, 'rescore': 1, 'train': 1}  MATCH
+segment s04  plan {'train': 8}  tracker {'train': 8}  MATCH
+segment s05  plan {'train': 35, 'rescore': 55}  tracker {'train': 35, 'rescore': 55}  MATCH
+segment s06  plan {'prep': 4, 'train': 96}  tracker {'prep': 4, 'train': 96}  MATCH
+segment test plan {'test': 1}  tracker {'test': 1}  MATCH
+s06 trainings: 72 unconditional + 24 pairing (only if needed) = max 96
+test models (max): 196
+curve runs (snapshots): 12
+COUNTS MATCH THE TRACKER
+dry-run exit 0
+s03-s06 commands -> logs/env/s02_dryrun_commands.txt (exit 0)
+--- read-only check: files changed after /home/ryan/ws/vamr/wp4v2/logs/env/s02_marker (2026-12-14 23:21:21.028532196 +0100)
+/home/ryan/ws/vamr/wp4: 0 changed
+/home/ryan/ws/vamr/wp2v2: 0 changed
+/data/vamr/wp4: 0 changed
+/data/vamr/wp2v2: 0 changed
+/data/vamr-va: 0 changed
+/home/ryan/miniforge3/envs/nerfstudio_wp2: 0 changed
+--- nvidia-smi after
+index, name, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 4060 Ti, 89 MiB, 0 %
+pid, process_name, used_gpu_memory [MiB]
+=== 2026-12-14 23:45:15 CET done: unittest exit 0, dry-run exit 0

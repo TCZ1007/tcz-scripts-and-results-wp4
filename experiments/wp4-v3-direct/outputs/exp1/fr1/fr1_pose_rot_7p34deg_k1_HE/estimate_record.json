@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.32881543892028664,
+   "A_trans_norm_cm": 3.079244498704138,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.06331252395985262,
+    "det": 1.0,
+    "final_residual_median_m": 0.04196972336249853,
+    "final_weight_min": 0.485601153963931,
+    "n": 215,
+    "n_downweighted": 50,
+    "r0_median_m": 0.042208349306568416,
+    "refits": 10,
+    "sv": [
+     11.895618193591215,
+     4.335237025733183,
+     2.1148486955095263
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 3.1644464818269458,
+   "A_trans_norm_cm": 20.878768313455332,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 3.0142655926823636e-08,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 3.409436204592067,
+   "info": {
+    "converged": true,
+    "iterations": 9,
+    "last_update_m": 6.882333620572022e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_HE/ns/fr1_pose_rot_7p34deg_k1_HE/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "f2271bde4f1d957091cab2be87a6b49f845fdc653848962607cb12518eb2b4a0",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_HE/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "35240ae8b7bd0c68cbf5034caec37a664c29096b75c41e777114dc51adf94761",
+  "first_frame": "rgb/1305031453.423683.png",
+  "n_train": 215,
+  "names_sha256": "58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_pose_rot_7p34deg_k1_HE/slim.ckpt",
+  "slim_ckpt_sha256": "f1994d7aa2b7ca089fe5d9be2c92c3b073b6d3dbda02bd8a9158543af01a18e2"
+ },
+ "method": "HE",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000002892570488,
+   "det_min": 0.9999997737321891,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.9638517769333166e-07
+  },
+  "X": {
+   "det_max": 1.0000001659615283,
+   "det_min": 0.9999998717687479,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.256111451041454e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 1.3517993080472461,
+   "max_dist_X_to_meanP_m": 1.3538137965604427
+  }
+ }
+}

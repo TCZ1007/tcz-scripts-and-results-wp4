@@ -1,0 +1,80 @@
+{
+ "split_file": "/home/ryan/ws/vamr/3dgs/outputs/SPLIT_truck_llffhold8.txt",
+ "split_sha256": "bede9218fd3291b7fedf622429bbb8fd0324d6868866c897ef4b1bd14c4a631e",
+ "dirs": {
+  "E0_official": "/home/ryan/ws/vamr/3dgs/outputs/E0_truck_default/test/ours_30000",
+  "E0_gt_sensitivity/e0_gt": "/home/ryan/ws/vamr/nerfstudio/outputs/E0_gt_sensitivity/e0_gt/test/ours_30000",
+  "E0_gt_sensitivity/turbo_gt": "/home/ryan/ws/vamr/nerfstudio/outputs/E0_gt_sensitivity/turbo_gt/test/ours_30000",
+  "N0_truck_default/unified": "/home/ryan/ws/vamr/nerfstudio/outputs/N0_truck_default/unified/test/ours_29999",
+  "N0_truck_default/unified_gt_turbo": "/home/ryan/ws/vamr/nerfstudio/outputs/N0_truck_default/unified_gt_turbo/test/ours_29999",
+  "N0b_truck_rerun/unified": "/home/ryan/ws/vamr/nerfstudio/outputs/N0b_truck_rerun/unified/test/ours_29999",
+  "N0b_truck_rerun/unified_gt_turbo": "/home/ryan/ws/vamr/nerfstudio/outputs/N0b_truck_rerun/unified_gt_turbo/test/ours_29999",
+  "N2_truck_camopt/unified": "/home/ryan/ws/vamr/nerfstudio/outputs/N2_truck_camopt/unified/test/ours_29999",
+  "N2_truck_camopt/unified_gt_turbo": "/home/ryan/ws/vamr/nerfstudio/outputs/N2_truck_camopt/unified_gt_turbo/test/ours_29999"
+ },
+ "checks": [
+  {
+   "check": "N0_truck_default main GT == E0 official GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N0_truck_default renders identical in both eval dirs",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N0_truck_default turbo GT == E0_gt_sensitivity turbo GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N0b_truck_rerun main GT == E0 official GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N0b_truck_rerun renders identical in both eval dirs",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N0b_truck_rerun turbo GT == E0_gt_sensitivity turbo GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N2_truck_camopt main GT == E0 official GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N2_truck_camopt renders identical in both eval dirs",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "N2_truck_camopt turbo GT == E0_gt_sensitivity turbo GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "E0_gt_sensitivity e0_gt GT == E0 official GT",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "E0_gt_sensitivity renders == E0 official renders",
+   "equal_views": 32,
+   "of": 32
+  },
+  {
+   "check": "E0_gt_sensitivity turbo renders == E0 official renders",
+   "equal_views": 32,
+   "of": 32
+  }
+ ],
+ "failures": [],
+ "all_ok": true,
+ "n_rows": 576
+}

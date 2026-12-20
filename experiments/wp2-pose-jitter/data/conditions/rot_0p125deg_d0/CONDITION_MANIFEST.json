@@ -1,0 +1,73 @@
+{
+ "run": "rot_0p125deg_d0",
+ "family": "rot",
+ "level": 0.125,
+ "unit": "deg",
+ "draw": 0,
+ "seed": 20361201,
+ "seed_rule": "20261201 + 100000*f + draw, f = 1 rot / 2 trn; zero family: no generator (-1)",
+ "sigma_per_axis": 0.07216878364870323,
+ "sigma_per_axis_unit": "deg",
+ "init_from_perturbed": false,
+ "noise_definition": "plan \u00a72: rot R'=R Exp(r) (OpenCV camera frame), C'=C; trn C'=C+t (world, m), R'=R; vec = (level_SI/sqrt3) z, z = default_rng(seed).standard_normal((217,3))",
+ "noise_override": null,
+ "normalization": {
+  "T_B0": [
+   [
+    0.9911213517189026,
+    -0.0056785764172673225,
+    0.1328391432762146,
+    0.38151514530181885
+   ],
+   [
+    -0.0056785764172673225,
+    0.9963681101799011,
+    0.08496072888374329,
+    -0.5188150405883789
+   ],
+   [
+    -0.1328391432762146,
+    -0.08496072888374329,
+    0.9874894618988037,
+    -1.485184907913208
+   ]
+  ],
+  "scale": 0.3719864320820986,
+  "source": "/home/ryan/ws/vamr/wp1/logs/train/B0_A/dataparser_transforms.json",
+  "dp_options": [
+   "--orientation-method",
+   "none",
+   "--center-method",
+   "none",
+   "--auto-scale-poses",
+   "False",
+   "--scale-factor",
+   "0.3719864320820986"
+  ]
+ },
+ "sha256": {
+  "transforms.json": "60222a697a37f716ac686ef28fbcb6d11ce93d4648acba4bbb018ed5fd0caafd",
+  "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+  "noise.npz": "5ade85eedd26d39b290d943c2a579bdc73dd9645e06a3ab1a1c016ad480f67a9",
+  "noise_stats.json": "19f1edc7e2725c89dfd169abf6bced0e33a7f453caf1ed744ee232e10303ef87"
+ },
+ "generator_sha256": {
+  "10_make_condition.py": "5ad270c86902de452fabfc8ac6f48352f803d60d45bd3ee410a2c32f78a96d92",
+  "wp2_noise.py": "be19d9af1880a0e381beefa1ca053a9b9f6e06e4269a91fa6a3d7024a5d57fb6",
+  "tum_lib.py": "b50adf5cc8cc94817b0339aabcb38feba9e7fa40ea69e8f4201d13ccdbf56209"
+ },
+ "inputs_sha256": {
+  "wp1_transforms": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+  "wp1_ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+  "b0_dataparser_transforms": "719cca06437798b1a64afbd3684604f6fe2049fd12171fffed895ed389214158",
+  "convert_manifest": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186"
+ },
+ "symlinks": {
+  "rgb": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+  "depth": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth"
+ },
+ "pointcloud": null,
+ "n_points": 300000,
+ "created": "2026-12-01T02:34:09+0100",
+ "wall_s": 1.75
+}

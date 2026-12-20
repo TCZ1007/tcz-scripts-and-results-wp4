@@ -1,0 +1,80 @@
+--- scripts/v2_common.py	2026-12-05 21:50:07.601715818 +0800
++++ /mnt/public/users/va/vamr/wp2replica/tools_s13/.stage_1xbk/v2_common.py	2026-12-07 19:54:56.000000000 +0800
+@@ -3,6 +3,10 @@
+ table (room0/office0, ids 10/11), raw_dir -> data/<scene>/raw_tum, new src_dir/src_meta_files, removal of the fr1/fr3/WP1/
+ attempt-1 constants, and added Replica constants (REPLICA_* paths/sha256/counts/scale/fps/timestamp format, replica_ts(),
+ DEPTH_REENC_TOL_M, REPLICA_KINDS, SO3_KINDS, FR3_LEVELS_SRC/FR3_LEVELS_SHA256). No reviewed function below changed.
++s13 (2026-12-07, plan revision V2, refine-logs/EXPERIMENT_PLAN_V2.md §8): added REPLICA_LEVELS_V2 (the 15 fine levels of
++V2 §3.3), the V2 control-run constants (CTL_V2_*), the V2 file names (LEVELS_V2_*, *_V2 outputs), load_levels_v2() and
++write_json_new() (exclusive read-only creation);
++REPLICA_LEVELS and every other constant/function above are unchanged.
+ Original docstring:
+ WP2 v2 (wp2-v2-degradations) shared helpers: frozen constants, workspace paths, hashing/locks, random streams, rounding,
+ rotations, sRGB, alignment (align_se3 / Umeyama), ATE/RPE, input hash, scene loading. CPU only; no nerfstudio/gsplat import.
+@@ -92,6 +96,26 @@
+ REPLICA_K_PERT = (0, 1)                                                # D1: 2 repeats per level
+ REPLICA_K_CLEAN = (0, 1, 2, 3, 4)                                      # D1: 5 clean references per arm
+ 
++# plan revision V2 (refine-logs/EXPERIMENT_PLAN_V2.md, O16/O17): fine levels on small strengths, fixed arm only, k 0/1.
++# = V2 §3.3 table; bounds the executable V2 run specs (v2_runs.planned_or_raise, C5). data/<scene>/levels_v2.json (+ lock)
++# is written by s13_10_levels_v2.py, which gates that the V2 §3.2 rule recomputed from levels.json and the frozen val (b)
++# results gives exactly this table. Disjoint from REPLICA_LEVELS (checked by s13_10, v2_queue.v2_fine_runs, tests/test_v2.py).
++REPLICA_LEVELS_V2 = {"pose_rot": (0.00308, 0.00638, 0.0273),
++                     "pose_trans": (0.00868, 0.018, 0.0769),
++                     "blur": (0.000741, 0.00101, 0.0019, 0.00355, 0.00666),
++                     "exposure": (0.00276, 0.00507, 0.017, 0.0572)}
++V2_ARM = "fixed"                                                       # V2 §2: fixed arm only
++LEVELS_V2_JSON, LEVELS_V2_LOCK = "levels_v2.json", "levels_v2.lock.json"
++CTL_V2_ROLE = "ctl_v2"                                                 # V2 §4.3: clean k0 fixed control, not in results
++CTL_V2_PSNR_TOL_MIN_DB = 0.10                                          # V2 §4.3: max(0.10 dB, range of the 5 refs)
++CTL_V2_SSIM_TOL_MIN = 0.0005                                           # V2 §4.3: max(0.0005, range of the 5 refs)
++CTL_CHECK_V2 = "ctl_check_v2.json"                                     # outputs/ (s14 gate record, V2 §4.3)
++VAL_FROZEN_V2 = "val_frozen_v2.json"                                   # outputs/ (V2 §6 step 2)
++MANIFEST_V2_LOCK = "manifest_v2.lock.json"                             # outputs/ (V2 §6 step 3)
++TEST_OPENED_V2 = "test_opened_v2.json"                                 # outputs/ (V2 §6 step 4)
++TEST_OPENED_V2_DIR = "test_opened_v2"                                  # outputs/ (V2 §6 step 4, opened copies)
++REPORT_V2_SUBDIR = "report_%s_v2"                                      # outputs/<scene>/ (V2 §5), % split
++
+ 
+ def replica_ts(n):
+     """plan §2.2 (P1-2): the one timestamp string of raw frame n"""
+@@ -172,6 +196,18 @@
+     return sha256_file(path)
+ 
+ 
++def write_json_new(path, obj):
++    """plan revision V2 (s13): read-only JSON created exclusively (tmp file + hard link: fails if path exists, so two
++    concurrent writers cannot both succeed) -> sha256"""
++    tmp = path + ".tmp_new_%d" % os.getpid()
++    write_json(tmp, obj, readonly=True)
++    try:
++        os.link(tmp, path)
++    finally:
++        os.remove(tmp)
++    return sha256_file(path)
++
++
+ def read_json(path):
+     with open(path) as f:
+         return json.load(f)
+@@ -547,6 +583,20 @@
+     return L
+ 
+ 
++def load_levels_v2(scene):
++    """plan revision V2: data/<scene>/levels_v2.json verified against levels_v2.lock.json and against REPLICA_LEVELS_V2"""
++    L = read_json(P(scene, LEVELS_V2_JSON))
++    lk = read_json(P(scene, LEVELS_V2_LOCK))
++    if lk["files"].get(LEVELS_V2_JSON) != sha256_file(P(scene, LEVELS_V2_JSON)):
++        raise RuntimeError("levels_v2.json does not match levels_v2.lock.json")
++    if sorted(L.get("kinds", {})) != sorted(REPLICA_KINDS):
++        raise RuntimeError("levels_v2.json kinds %s != %s" % (sorted(L.get("kinds", {})), sorted(REPLICA_KINDS)))
++    for kind in REPLICA_KINDS:
++        if [float(x) for x in L["kinds"][kind]["levels"]] != [float(x) for x in REPLICA_LEVELS_V2[kind]]:
++            raise RuntimeError("levels_v2.json %s levels differ from REPLICA_LEVELS_V2" % kind)
++    return L
++
++
+ def frame_path(scene, rel):
+     """absolute path of a clean frame file ('rgb/x.png' or 'depth/x.png') in data/<scene>/frames/"""
+     return os.path.join(scene_dir(scene), "frames", rel)

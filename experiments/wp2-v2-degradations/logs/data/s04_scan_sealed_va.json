@@ -1,0 +1,535 @@
+{
+ "scripts_dir": "/mnt/public/users/va/vamr/wp2v2/scripts",
+ "findings": [],
+ "allowed": [
+  {
+   "file": "lock_manifest.py",
+   "line": 93,
+   "text": "files = {f: V.sha256_file(os.path.join(d, f)) for f in sorted(os.listdir(d))}",
+   "why": "traversal: outputs/<scene>/report_val (report tables written by this script)"
+  },
+  {
+   "file": "open_test.py",
+   "line": 67,
+   "text": "b = R.read_sealed_bytes(rdir, name, ws)",
+   "why": "allowed file"
+  },
+  {
+   "file": "open_test.py",
+   "line": 68,
+   "text": "want = (r.get(\"sealed_sha256\") or {}).get(os.path.join(R.SEALED, name))",
+   "why": "allowed file"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 41,
+   "text": "NF=$(find . -type f | wc -l); ND=$(find . -mindepth 1 -type d | wc -l); NL=$(find . -type l | wc -l)",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 42,
+   "text": "BYTES=$(find . -type f -printf '%s\\n' | awk '{s+=$1} END {print s+0}')",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 46,
+   "text": "echo \"# section 1: every entry: type mode size mtime path (find -printf '%y %m %s %TY-%Tm-%TdT%TH:%TM:%TS %P'), sorted by path\"",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 47,
+   "text": "find . -mindepth 1 -printf '%y %m %s %TY-%Tm-%TdT%TH:%TM:%TS %P\\n' | sort -k5",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 49,
+   "text": "find . -type f -print0 | sort -z | xargs -0 -r sha256sum",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s00_move_attempt1.sh",
+   "line": 63,
+   "text": "find \"$NEW\" -type d | sort",
+   "why": "traversal: s00: old attempt folder inventory"
+  },
+  {
+   "file": "s03_70_check_condition.py",
+   "line": 60,
+   "text": "for dp, _, fns in os.walk(cdir):",
+   "why": "traversal: part A: one condition directory"
+  },
+  {
+   "file": "s03_70_check_condition.py",
+   "line": 67,
+   "text": "ro = all(not (os.lstat(os.path.join(dp, fn)).st_mode & 0o222) for dp, _, fns in os.walk(cdir) for fn in fns)",
+   "why": "traversal: part A: one condition directory"
+  },
+  {
+   "file": "s03_70_check_condition.py",
+   "line": 68,
+   "text": "rod = all(not (os.lstat(dp).st_mode & 0o222) for dp, _, _ in os.walk(cdir))",
+   "why": "traversal: part A: one condition directory"
+  },
+  {
+   "file": "s03_70_check_condition.py",
+   "line": 69,
+   "text": "links = [os.path.join(dp, n) for dp, dns, fns in os.walk(cdir) for n in dns + fns if os.path.islink(os.path.join(dp, n))]",
+   "why": "traversal: part A: one condition directory"
+  },
+  {
+   "file": "s03_90_negctl.py",
+   "line": 103,
+   "text": "names = sorted(d for d in os.listdir(g) if d.startswith(\"%s_%s_\" % (scene, kind)))",
+   "why": "traversal: part A: data/<scene>/selftest_* directories"
+  },
+  {
+   "file": "s03_90_negctl.py",
+   "line": 177,
+   "text": "for d in os.listdir(gdir):",
+   "why": "traversal: part A: data/<scene>/selftest_* directories"
+  },
+  {
+   "file": "s03_91_selftest_checks.py",
+   "line": 47,
+   "text": "dirs += [os.path.join(g, d) for d in sorted(os.listdir(g)) if not d.startswith(\".\")]",
+   "why": "traversal: part A: data/<scene>/selftest_* directories"
+  },
+  {
+   "file": "s03_95_final_pipeline.sh",
+   "line": 27,
+   "text": "chmod u+w \"$d\" 2>/dev/null; find \"$d\" -maxdepth 2 -type d -exec chmod u+w {} + 2>/dev/null",
+   "why": "traversal: part A: data/ directories"
+  },
+  {
+   "file": "s04_05_guard.sh",
+   "line": 30,
+   "text": "[ -d \"$d/conditions\" ] && echo \"conditions_tree $d $(find \"$d/conditions\" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1) n=$(find \"$d/conditions\" -type f | wc -l)",
+   "why": "traversal: data/ only (hash snapshot of part-A products)"
+  },
+  {
+   "file": "s04_05_guard.sh",
+   "line": 34,
+   "text": "find data -type f -print0 | LC_ALL=C sort -z | grep -zv '/selftest_xhost/' \\",
+   "why": "traversal: data/ only (hash snapshot of part-A products)"
+  },
+  {
+   "file": "s04_05_guard.sh",
+   "line": 36,
+   "text": "find data -type f -path '*/conditions/*_clean/*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum \\",
+   "why": "traversal: data/ only (hash snapshot of part-A products)"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 153,
+   "text": "locks = sorted(glob.glob(os.path.join(V.WS, \"logs\", \"env\", \"s00_lock_nerfstudio_wp2_*_%s.txt\" % host)))",
+   "why": "traversal: env lock files in logs/env, checkpoints and TB files inside the nerfstudio output dir ns/"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 184,
+   "text": "return sorted(glob.glob(os.path.join(R.ns_run_dir(spec, att), \"nerfstudio_models\", \"step-*.ckpt\")))",
+   "why": "traversal: env lock files in logs/env, checkpoints and TB files inside the nerfstudio output dir ns/"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 231,
+   "text": "files = sorted(glob.glob(os.path.join(run_dir, \"events.out.tfevents.*\")))",
+   "why": "traversal: env lock files in logs/env, checkpoints and TB files inside the nerfstudio output dir ns/"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 391,
+   "text": "sealed_names = [os.path.relpath(p, R.SEALED) for p in (er.get(\"sealed_sha256\") or {})]",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 392,
+   "text": "ex = R.sealed_exists(rdir, sealed_names) if sealed_names else {}",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_20_collect.py",
+   "line": 393,
+   "text": "checks[\"sealed_files_exist\"] = bool(ex) and all(ex.values()) and len(ex) == 11",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 51,
+   "text": "for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:",
+   "why": "traversal: torchmetrics package directory (LPIPS weights)"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 207,
+   "text": "sealed = Writer(R.sealed_dir(rdir), rdir)",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 309,
+   "text": "\"note\": \"snapshot before the test split (later values are sealed)\"}",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 318,
+   "text": "res_test = run_split(\"test\", sealed, test_checks, test_diag)",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 319,
+   "text": "sealed.put_json(\"test_metrics.json\", res_test)",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 327,
+   "text": "sealed.put_json(\"test_eval_record.json\", {\"checks\": test_checks, \"diagnostics\": test_diag, \"ok\": test_ok})",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 328,
+   "text": "chk[\"test_split_ok (details sealed)\"] = test_ok",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 329,
+   "text": "rec[\"sealed_sha256\"] = sealed.sha",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_30_evaluate.py",
+   "line": 331,
+   "text": "chk[\"sealed_written\"] = \"sealed/test_metrics.json\" in sealed.sha and len(sealed.sha) == 11",
+   "why": "write-only user, no read pattern"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 19,
+   "text": "[[ -d \"outputs/$sc/runs\" ]] && find \"outputs/$sc/runs\" \\( -name sealed -o -name ns \\) -prune -o -type f ! -name '*.ckpt' -print",
+   "why": "traversal: prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 19,
+   "text": "[[ -d \"outputs/$sc/runs\" ]] && find \"outputs/$sc/runs\" \\( -name sealed -o -name ns \\) -prune -o -type f ! -name '*.ckpt' -print",
+   "why": "exclusion of sealed/ from a copy"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 21,
+   "text": "find logs/train -type f -print 2>/dev/null",
+   "why": "traversal: prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 22,
+   "text": "find logs/data/cond_checks/tool -type f -print 2>/dev/null",
+   "why": "traversal: prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 25,
+   "text": "find outputs/test_opened -type f -print 2>/dev/null",
+   "why": "traversal: prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 27,
+   "text": "} | grep -v '/sealed/' | LC_ALL=C sort > \"$LIST\"",
+   "why": "exclusion of sealed/ from a copy"
+  },
+  {
+   "file": "s04_72_push_results.sh",
+   "line": 33,
+   "text": "{ find outputs/queue -maxdepth 1 -type f -name 'retry_va_*.json' -print 2>/dev/null",
+   "why": "traversal: prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only"
+  },
+  {
+   "file": "s04_74_determinism.py",
+   "line": 48,
+   "text": "for dp, dns, fns in os.walk(g):",
+   "why": "traversal: data/<scene>/selftest_xhost only"
+  },
+  {
+   "file": "s04_76_timing.py",
+   "line": 62,
+   "text": "conds = a.condition_sample or sorted(glob.glob(os.path.join(V.scene_dir(\"fr1\"), \"selftest_xhost\", \"fr1_blur_0p032s\")) +",
+   "why": "traversal: data/ condition samples (glob); run dirs only through walk_unsealed"
+  },
+  {
+   "file": "s04_76_timing.py",
+   "line": 63,
+   "text": "glob.glob(os.path.join(V.scene_dir(\"fr1\"), \"selftest_xhost\", \"fr1_noise_127dn_k0\")))",
+   "why": "traversal: data/ condition samples (glob); run dirs only through walk_unsealed"
+  },
+  {
+   "file": "s04_78_copy_code_to_va.sh",
+   "line": 13,
+   "text": "find scripts -type d -name __pycache__ -prune -o -type f \\( -name '*.py' -o -name '*.sh' -o -name '*.yml' \\) -print | LC_ALL=C sort > \"$P.list\"",
+   "why": "traversal: scripts/ directory only"
+  },
+  {
+   "file": "s04_78_copy_code_to_va.sh",
+   "line": 17,
+   "text": "ssh -o BatchMode=yes va \"cd $VAWS && find scripts -type d -name __pycache__ -prune -o -type f \\( -name '*.py' -o -name '*.sh' -o -name '*.yml' \\) -print | LC_ALL=C sort\" > \"$P.va_files\"",
+   "why": "traversal: scripts/ directory only"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 32,
+   "text": "ALLOW_ANY = {\"v2_runs.py\", \"open_test.py\", \"s04_80_scan_sealed.py\"}",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 36,
+   "text": "TOKEN = re.compile(r\"(?<!un)sealed(?!_sha256)\", re.I)",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 51,
+   "text": "\"s04_72_push_results.sh\": \"prunes sealed/ and ns/ (-prune), queue/log/test_opened copies only\",",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 54,
+   "text": "\"s04_80_scan_sealed.py\": \"scripts/ directory\",",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 123,
+   "text": "\"why\": \"generic directory traversal outside the allow list (could enter sealed/)\"})",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 125,
+   "text": "if \"read_sealed_bytes\" in t and fn not in ALLOW_ANY and not is_test:",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 126,
+   "text": "findings.append({\"file\": rel, \"line\": i, \"text\": t.strip()[:200], \"why\": \"read_sealed_bytes call\"})",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 138,
+   "text": "allowed.append(dict(rec, why=\"exclusion of sealed/ from a copy\"))",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 140,
+   "text": "findings.append(dict(rec, why=\"mentions sealed outside the allowed write/open paths\"))",
+   "why": "allowed file"
+  },
+  {
+   "file": "s04_80_scan_sealed.py",
+   "line": 156,
+   "text": "print(\"sealed scan: %d finding(s), %d allowed mention(s)\" % (len(findings), len(allowed)))",
+   "why": "allowed file"
+  },
+  {
+   "file": "tum_lib.py",
+   "line": 77,
+   "text": "for dp, dns, fns in os.walk(root, followlinks=False):",
+   "why": "traversal: part A (WP1 helper): tree digest of raw TUM data"
+  },
+  {
+   "file": "tum_lib.py",
+   "line": 91,
+   "text": "for dp, dns, fns in os.walk(root, followlinks=False):",
+   "why": "traversal: part A (WP1 helper): tree digest of raw TUM data"
+  },
+  {
+   "file": "v2_common.py",
+   "line": 157,
+   "text": "for dp, dns, fns in os.walk(root):",
+   "why": "traversal: part A: tree permissions of condition dirs, scripts listing"
+  },
+  {
+   "file": "v2_common.py",
+   "line": 162,
+   "text": "for dp, dns, fns in os.walk(root, topdown=False):",
+   "why": "traversal: part A: tree permissions of condition dirs, scripts listing"
+  },
+  {
+   "file": "v2_common.py",
+   "line": 167,
+   "text": "for dp, dns, fns in os.walk(root):",
+   "why": "traversal: part A: tree permissions of condition dirs, scripts listing"
+  },
+  {
+   "file": "v2_common.py",
+   "line": 189,
+   "text": "for fn in sorted(os.listdir(root)):",
+   "why": "traversal: part A: tree permissions of condition dirs, scripts listing"
+  },
+  {
+   "file": "v2_cond.py",
+   "line": 388,
+   "text": "for dp, _, fns in os.walk(out):",
+   "why": "traversal: part A: condition directory being built"
+  },
+  {
+   "file": "v2_results.py",
+   "line": 56,
+   "text": "out += sorted(x for x in os.listdir(d) if not x.startswith(\".\"))",
+   "why": "traversal: names of run directories (outputs/<scene>/runs listing, no file contents)"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 405,
+   "text": "SEALED = \"sealed\"",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 406,
+   "text": "TEST_METRICS_KEY = os.path.join(SEALED, \"test_metrics.json\")",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 409,
+   "text": "def sealed_dir(rdir):",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 411,
+   "text": "return os.path.join(rdir, SEALED)",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 441,
+   "text": "def read_sealed_bytes(rdir, name, ws=None):",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 444,
+   "text": "raise PermissionError(\"sealed test files may not be read before manifest.lock.json + test_opened.json (plan \u00a76.8)\")",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 445,
+   "text": "with open(os.path.join(sealed_dir(rdir), name), \"rb\") as f:",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 449,
+   "text": "def sealed_exists(rdir, names):",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 451,
+   "text": "return {n: os.path.isfile(os.path.join(sealed_dir(rdir), n)) for n in names}",
+   "why": "allowed file"
+  },
+  {
+   "file": "v2_runs.py",
+   "line": 457,
+   "text": "dns[:] = [d for d in dns if d != SEALED]",
+   "why": "allowed file"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 153,
+   "text": "f.write(\"import json, os\\nd = json.load(open(os.path.join('outputs', 'fr3', 'runs', 'r', 'a1', 'sealed', \"",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 156,
+   "text": "f.write(\"#!/usr/bin/env bash\\ncat outputs/*/runs/*/a1/sealed/test_metrics.json\\n\")",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 159,
+   "text": "scan = [PY, os.path.join(SCRIPTS, \"s04_80_scan_sealed.py\"), \"--scripts\"]",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 162,
+   "text": "R.read_sealed_bytes(td, \"test_metrics.json\", ws=td)",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 166,
+   "text": "rec(\"N6_sealed_reader_scan\", b6 if (\"peek_test_metrics.py\" in b6[1] and \"peek.sh\" in b6[1] and \"walk_outputs.py\" in b6[1]) else (0, b6[1]),",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/negctl_b.py",
+   "line": 169,
+   "text": "res[\"N6_sealed_reader_scan\"][\"as_expected\"] = False",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 866,
+   "text": "def t26_sealed_scan():",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 867,
+   "text": "r = subprocess.run([PY, os.path.join(SCRIPTS, \"s04_80_scan_sealed.py\")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 874,
+   "text": "f.write(\"import json, os\\nd = json.load(open(os.path.join('outputs', 'x', 'sealed', 'test_metrics.json')))\\n\")",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 875,
+   "text": "r2 = subprocess.run([PY, os.path.join(SCRIPTS, \"s04_80_scan_sealed.py\"), \"--scripts\", sd], stdout=subprocess.PIPE,",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 879,
+   "text": "R.read_sealed_bytes(\"/nonexistent\", \"test_metrics.json\", ws=tempfile.gettempdir())",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 880,
+   "text": "raise AssertionError(\"sealed read allowed before test_opened\")",
+   "why": "offline test / negative-control fixture"
+  },
+  {
+   "file": "tests/test_offline_b.py",
+   "line": 911,
+   "text": "V.write_json(os.path.join(d, \"eval\", \"eval_record.json\"), {\"ok\": True, \"sealed_sha256\": {\"sealed/test_metrics.json\": \"x\"}})",
+   "why": "offline test / negative-control fixture"
+  }
+ ],
+ "ok": true
+}

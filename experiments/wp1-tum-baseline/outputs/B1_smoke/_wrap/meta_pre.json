@@ -1,0 +1,116 @@
+{
+  "run": "B1_smoke",
+  "method": "splatfacto-depth-wp1",
+  "host": "forge",
+  "cwd": "/home/ryan/ws/vamr/wp1",
+  "extra_train_args": [
+    "--max-num-iterations",
+    "1000"
+  ],
+  "start_epoch": 1795877337.205759,
+  "start_iso": "2026-11-28T15:48:57+0100",
+  "nvidia_smi_sample_ms": 500,
+  "extra_parsed": {
+    "max-num-iterations": 1000
+  },
+  "profile": [
+    "splatfacto-depth-wp1",
+    {
+      "max-num-iterations": 1000
+    }
+  ],
+  "env": {
+    "conda_env": "nerfstudio_wp1",
+    "conda_prefix": "/home/ryan/miniforge3/envs/nerfstudio_wp1",
+    "torch_extensions_dir": "/home/ryan/ws/vamr/wp1/.torch_extensions",
+    "pip_freeze_md5": "5f1b5f7e2c2e558103ee6a23b1561132",
+    "pip_freeze_sha256": "e2da5b253a2131e42169d4c507ddc9c3fb44d1fdd2b68621df8b03bd5740f3af",
+    "conda_explicit_sha256": "c3723b153c24931e630dc18590aac9b427c0e52a507c4608f67b5d3440beff34",
+    "plugin_installed": true,
+    "plugin_state": {
+      "installed": true,
+      "version": "0.1.0",
+      "direct_url": "file:///home/ryan/ws/vamr/wp1/scripts/ns_wp1_plugin",
+      "editable": true,
+      "entry_points": [
+        [
+          "splatfacto-depth-wp1",
+          "ns_wp1_plugin.config:splatfacto_depth_wp1_spec"
+        ]
+      ],
+      "ok": true
+    },
+    "pip_extra_lines_vs_lock": [
+      "# Editable install with no version control (ns-wp1-plugin==0.1.0)",
+      "-e /home/ryan/ws/vamr/wp1/scripts/ns_wp1_plugin"
+    ],
+    "pip_missing_lines_vs_lock": [],
+    "pip_ok_for_method": true,
+    "conda_matches_lock": true
+  },
+  "versions": {
+    "nerfstudio": "1.1.5",
+    "gsplat": "1.4.0",
+    "torch": "2.1.2+cu118",
+    "numpy": "1.24.4",
+    "opencv-python": "5.1.0.95",
+    "Pillow": "10.4.0"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "uuid": "GPU-cd1ab901-326b-5862-38b4-2dcc87746dc1",
+    "total_MiB": 16380,
+    "idle_used_MiB": 91,
+    "driver": "580.178.04",
+    "n_gpus": 1,
+    "compute_apps": ""
+  },
+  "data_manifest_summary": {
+    "files_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "n_files": 5098,
+    "download_date": "2026-11-24"
+  },
+  "snapshot_pre": {
+    "epoch": 1795877338.4390275,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp1/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "de28c07f6867b3ebd441a1b041a5cc7894a7aca3595160195ec9ca37c083f050",
+      "mtime_ns": 1795513316971888541
+    }
+  },
+  "preflight_errors": [],
+  "preflight_ok": true
+}

@@ -1,0 +1,120 @@
+PASS extra empty
+PASS extra M0
+PASS extra rejects ['--pipeline.model.depth-lambda', '0.5'] | ValueError("ns-train option '--pipeline.model.depth-lambda' not allowed (whitelist ['--max-num-iterations'])")
+PASS extra rejects ['--max-num-iterations'] | ValueError('--max-num-iterations needs a value')
+PASS extra rejects ['--max-num-iterations', '10', '--max-num-iterations', '20'] | ValueError('--max-num-iterations given twice')
+PASS extra rejects ['--max-num-iterations', '-5'] | ValueError('--max-num-iterations must be > 0')
+PASS extra rejects ['--pipeline.model.camera-optimizer.mode', 'SO3xR3'] | ValueError("ns-train option '--pipeline.model.camera-optimizer.mode' not allowed (whitelist ['--max-num-iterations'])")
+PASS extra rejects ['nerfstudio-data'] | ValueError("ns-train option 'nerfstudio-data' not allowed (whitelist ['--max-num-iterations'])")
+PASS profile M0_smoke parses, method known
+PASS profile B0_A parses, method known
+PASS profile B0b_A parses, method known
+PASS profile B1_smoke parses, method known
+PASS profile B1_A parses, method known
+PASS 20_run_ns.sh DP_ARGS == collect_run.DP_ARGS | nerfstudio-data --data data/tum_ns/fr3_long_office_household_s10 --depth-unit-scale-factor 0.0002 --downscale-factor 1
+PASS DP_ARGS frozen values (plan §3)
+PASS 12_check uses collect_run.DP_ARGS
+PASS D03 identity quaternion -> identity matrix
+PASS D03 identity cv pose -> diag(1,-1,-1,1)
+PASS D03 OpenCV forward +z -> OpenGL viewing direction -z
+PASS D03 90 deg about z quaternion -> known matrix (err < 1e-9) | 2.22e-16
+PASS D03 non-unit quaternion normalised
+PASS D03 quaternion<->matrix and cv<->gl round trips | max err 8.88e-16
+PASS D03 rotation matrices orthonormal (max |RtR-I| < 1e-6, det = 1)
+PASS D03 frozen GL flip
+PASS association == associate.py reference (trial 0, 158 pairs)
+PASS association == associate.py reference (trial 1, 159 pairs)
+PASS association == associate.py reference (trial 2, 165 pairs)
+PASS association == associate.py reference (trial 3, 163 pairs)
+PASS association == associate.py reference (trial 4, 169 pairs)
+PASS association one-to-one: conflicting pair resolved by |dt| then index | [(0, 0, 0.004999999999999893)]
+PASS association strict < max_dt
+PASS association dt sign = b - a
+PASS select step 10
+PASS split A: test = i % 8 == 0, count ceil(249/8)=32
+PASS split B contiguous [round(.45N), round(.55N)) | (112, 137)
+PASS voxel: keys floor(x/0.02), np.unique order, mean xyz, round-half-up colour | ([1, 2, 1], [[255, 255, 255], [1, 1, 1], [10, 20, 30]])
+PASS voxel colour 0.5 rounds up | [[1, 2, 3]]
+PASS cap: rng(0) without replacement, index-sorted, reproducible
+PASS cap not applied when small
+PASS PLY write/read round trip, byte-identical rewrite
+PASS open3d reads our PLY (as nerfstudio does): points equal, colours within 1 level | max colour diff 0
+PASS synthetic look_at poses are rotations
+PASS D04 pair search finds 3 ordered pairs on the synthetic scene | [(0, 3, 2.83, 42.1, 0.59), (3, 0, 2.83, 42.1, 0.57), (1, 4, 2.68, 39.3, 0.63)]
+PASS D04 ties broken by smaller i then j (ordered pairs, plan §4)
+PASS D04 pairs sorted by distance, all within geometric limits
+PASS D04 record: executed_ok on the synthetic scene (3 pairs, non-empty positives)
+PASS D04 occlusion-aware measurement is the not-occluded subset of the in-view points
+PASS D04 correct pipeline within 2 cm / 5 cm on the occlusion-aware measurement (synthetic) | [(33239, 0.008, 0.0178), (20210, 0.0061, 0.0143), (31146, 0.0068, 0.0153)]
+PASS D04 room pairs: n1/n2 have no correspondence (empty), reported as such
+PASS D04 (documents R1) occlusion-aware draft rule does NOT detect n3 on all pairs | [(22640, 0.0157, 0.0373), (17101, 0.0269, 0.1829), (18500, 0.0152, 0.0296)]
+PASS D04 (documents R1) plan-v0 rule fails on correct synthetic data (empty n1/n2 not detected)
+PASS D04 option-2 record: 5 deg control would fail the positive gate on >= 1 pair | [False, True, False]
+PASS D04 option-2 record is False when the 'control' is the correct pipeline
+PASS D04 parallel pair (outside plan limits): n1/n2 not detectable (small finite median) | {'n1_gl_as_cv': (49200, 0.0007, 0.0007), 'n2_depth_unit_1000': (71280, 0.0007, 0.0007), 'n3_rot5deg': (41141, 0.0122, 0.0284)}
+PASS D04 empty overlap -> median None + flag (no Infinity/NaN)
+PASS D04 executed_ok is False with an empty positive
+PASS D04 executed_ok is False with fewer than 3 pairs
+PASS D04 n3 with empty overlap does not count as rejected
+PASS build_init_points deterministic | (73839, 53888)
+PASS init points lie on scene surfaces (voxel mean within 2 cm)
+PASS p = 1.1 g -> AbsRel 0.1, delta 1.0 | 0.10000000000000009
+PASS p = g + 0.5 -> L1 = RMSE = 0.5
+PASS p = 2 g -> AbsRel 1.0, delta 0
+PASS masks: GT 0 / 0.05,5.01 out of range / alpha 0.49 + NaN masked, 0.5 kept / non-finite pred, exact fractions | {'n_pixels': 10, 'frac_gt_invalid': 0.1, 'frac_out_of_range': 0.2, 'frac_alpha_masked': 0.2, 'frac_nonfinite_pred': 0.1, 'frac_valid': 0.4, 'n_valid': 4, 'all_invalid': False, 'L1': 0.0, 'AbsRel': 0.0, 'RMSE': 0.0, 'delta125': 1.0, 'sum_abs': 0.0, 'sum_absrel': 0.0, 'sum_sq': 0.0, 'n_delta_ok': 4, 'median_gt_valid_m': 1.0, 'median_pred_valid_m': 1.0}
+PASS all-invalid frame -> NaN + flagged, not 0
+PASS negative prediction counts as delta failure
+PASS aggregate: frame mean (0.25) vs pooled (0.125), all-invalid frame excluded and counted | {'n_frames': 3, 'n_frames_all_invalid': 1, 'frame_mean_L1': 0.25, 'frame_mean_AbsRel': 0.25, 'frame_mean_RMSE': 0.25, 'frame_mean_delta125': 0.5, 'pooled_L1': 0.125, 'pooled_AbsRel': 0.125, 'pooled_RMSE': 0.25, 'pooled_delta125': 0.75, 'valid_frac_mean': 0.6666666666666666, 'valid_frac_min': 0.0, 'frac_gt_invalid_mean': 0.3333333333333333, 'frac_out_of_range_mean': 0.0, 'frac_alpha_masked_mean': 0.0, 'frac_nonfinite_pred_mean': 0.0, 'median_gt_valid_m_over_frames': 1.5, 'median_pred_valid_m_over_frames': 1.75}
+PASS medians recorded next to depth numbers
+PASS c2w' = T @ c2w (4x4, err < 1e-6)
+PASS c2w' = T @ c2w (3x4 input)
+PASS identity transform leaves float32 pose bit-identical
+PASS pose_small_transform.json = Rz(2 deg) + 0.02 x
+PASS tree digest changes with content, lists all files
+PASS writable entries listed (root, dirs, files)
+PASS read-only tree has no writable entries
+PASS tree digest refuses symlinked directories
+PASS tree digest refuses symlinks in the raw tree
+PASS iter time recovery (3000 steps, float32) | max|err|=9.39e-07
+PASS tyro splatfacto ['--max-num-iterations', '1000'] + DP_ARGS
+PASS tyro splatfacto [] + DP_ARGS
+PASS splatfacto preset literals (plan §3 训练参数)
+PASS eval background literal in splatfacto source
+PASS T1 config neutrality: diff keys == whitelist exactly | ['method_name', 'pipeline.datamanager._target', 'pipeline.model._target', 'pipeline.model.depth_lambda', 'pipeline.model.output_depth_during_training']
+PASS T1 depth_lambda 0.2, depth output on, method name
+PASS T1 preset not mutated
+PASS T1 optimizers / iterations identical
+PASS T2 loss keys: B1 = B0 + depth_loss | (['main_loss', 'scale_reg'], ['depth_loss', 'main_loss', 'scale_reg'])
+PASS T2 shared loss values torch.equal
+PASS T2 total = B0 total + depth_loss
+PASS T2 depth_loss value = 0.2 * masked L1 at render size
+PASS T3 lambda=0: depth_loss exactly 0, total == B0 total
+PASS T2 eval mode: no depth_loss term (logging unchanged)
+PASS T4 mask: valid = {0.1, 1, 5} m of {0, 0.05, 0.1, 1, 5, 5.01} | [0.0, 0.0, 0.013700000010430813, 0.13699999451637268, 0.6850000023841858, 0.0, 0.0, 0.0, 0.013700000010430813, 0.13699999451637268, 0.6850000023841858, 0.0]
+PASS T4 pred = gt + 0.1 -> depth_loss = 0.2 * 0.1 (rel err < 1e-6) | 0.019999993965029716
+PASS T5 fail fast: depth_filenames None -> RuntimeError | RuntimeError('WP1: dataparser gave no depth_filenames; refusing to fall back to pseudo-depth (ZoeDepth)')
+PASS T5 fail fast: count mismatch -> RuntimeError | RuntimeError('WP1: 1 depth files for 2 images')
+PASS T5 fail fast: file missing -> RuntimeError | RuntimeError('WP1: 1 depth files do not exist, first: /tmp/wp1_offline_hb3dfnkn/tmpczwg1_r8/depth1.png')
+PASS T5 torch.hub.load (ZoeDepth) never called
+PASS T6 units: PNG 5000 -> 1.0*s, 25000 valid, 25005/499 -> 0, 500 valid (s=1) | [1.0, 5.0, 0.0, 0.0, 0.09999999403953552]
+PASS T6 units: PNG 5000 -> 1.0*s, 25000 valid, 25005/499 -> 0, 500 valid (s=0.0731) | [0.0731000006198883, 0.36550000309944153, 0.0, 0.0, 0.007309999782592058]
+PASS T6 units: PNG 5000 -> 1.0*s, 25000 valid, 25005/499 -> 0, 500 valid (s=3.3) | [3.3000001907348633, 16.5, 0.0, 0.0, 0.33000001311302185]
+PASS T6 mask_depth_range at the ends
+PASS T7 nearest resize: size, values subset, no new values
+PASS T7 zeros stay zero (no interpolation leak)
+PASS T7 masked_depth_l1 with no valid pixel -> 0, not NaN
+PASS T4 NaN prediction at an invalid-GT pixel does not poison the loss
+PASS guard refuses piped stdin | REFUSED: stdin is not /dev/null (run with </dev/null)
+PASS guard accepts /dev/null | ran
+PASS ns_runpy refuses piped stdin | REFUSED: stdin is not /dev/null (run with </dev/null)
+PASS guard refuses wrong cwd | REFUSED: cwd /tmp != workspace root /home/ryan/ws/vamr/wp1
+INFO plugin installed: True (plan §7: installed only after B0/B0b; preflight enforces it per method)
+PASS C19 R2: decreasing loss -> ok; 10 points per window; window means exact | {'window_steps': 100, 'early_steps': [0, 100], 'late_steps': [900, 1000], 'n_early': 10, 'n_late': 10, 'early_mean': 0.9775, 'late_mean': 0.5275, 'ok': True}
+PASS C19 R2: flat loss -> not ok
+PASS C19 R2: increasing loss -> not ok
+PASS C19 R2: too few points -> not ok
+PASS C19 R2: NaN in a window -> not ok
+PASS C19 R2: one noisy early point does not decide alone
+PENDING T8 registration/isolation (ns-train --help lists splatfacto-depth-wp1; splatfacto --help unchanged): runs after the plugin is installed, i.e. after B0/B0b (plan §7)
+
+ALL PASS (1 pending, see above)

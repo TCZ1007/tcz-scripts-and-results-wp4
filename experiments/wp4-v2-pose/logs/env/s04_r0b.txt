@@ -1,0 +1,41 @@
+=== 2026-12-15 02:33:20 CET s04 R0b (bundle wp4v2_bundle_20261214d, MANIFEST 7a0e2c5a3281f5b950288e83a2a5157ab59e7eaa699da850542c1a616abc3729)
+--- T019 fr1_pose_rot_7p34deg_k0: score round-1 H /home/ryan/ws/vamr/wp4/outputs/fr1/runs/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear -> /home/ryan/ws/vamr/wp4v2/outputs/s04_r0b/fr1_pose_rot_7p34deg_k0_so3hi_exp_linear/eval_v2
+score exit 0 (13 s); checks_pass: True
+/home/ryan/miniforge3/envs/nerfstudio_wp2/lib/python3.8/site-packages/pytorch_msssim/ssim.py:48: UserWarning: Applied workaround for CuDNN issue, install nvrtc.so (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:80.)
+  out = conv(out, weight=win.transpose(2 + i, -1), stride=1, padding=0, groups=C)
+fr1_pose_rot_7p34deg_k0_so3hi_exp_linear [slim.ckpt]  P00 13.14  P01 13.55  P10 18.43  P11 19.61 dB  ATE 5.38 cm  checks PASS
+FAIL r0
+--- T023 fr1_pose_trans_7p46cm_k0: score round-1 H /home/ryan/ws/vamr/wp4/outputs/fr1/runs/fr1_pose_trans_7p46cm_k0_so3hi_exp_linear -> /home/ryan/ws/vamr/wp4v2/outputs/s04_r0b/fr1_pose_trans_7p46cm_k0_so3hi_exp_linear/eval_v2
+score exit 0 (13 s); checks_pass: True
+/home/ryan/miniforge3/envs/nerfstudio_wp2/lib/python3.8/site-packages/pytorch_msssim/ssim.py:48: UserWarning: Applied workaround for CuDNN issue, install nvrtc.so (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:80.)
+  out = conv(out, weight=win.transpose(2 + i, -1), stride=1, padding=0, groups=C)
+fr1_pose_trans_7p46cm_k0_so3hi_exp_linear [slim.ckpt]  P00 18.36  P01 19.49  P10 21.38  P11 23.46 dB  ATE 1.70 cm  checks PASS
+PASS r0
+--- per-run record check (plan §6) -> outputs/checks/s04_records.json
+T019 fr1_pose_rot_7p34deg_k0_H      OK 
+T020 fr1_pose_rot_7p34deg_k0_HE     OK 
+T021 fr1_pose_rot_7p34deg_k0_S      OK 
+T022 fr1_pose_rot_7p34deg_k0_SE     OK 
+T023 fr1_pose_trans_7p46cm_k0_H     OK 
+T024 fr1_pose_trans_7p46cm_k0_HE    OK 
+T025 fr1_pose_trans_7p46cm_k0_S     OK 
+T026 fr1_pose_trans_7p46cm_k0_SE    OK 
+ALL_OK
+--- read-only check: files newer than logs/env/s02_marker (start of GPU work) in round-1/WP2/va/env
+/home/ryan/ws/vamr/wp4: 0
+/data/vamr/wp4: 0
+/home/ryan/ws/vamr/wp2v2: 0
+/data/vamr/wp2v2: 0
+/data/vamr-va: 0
+/home/ryan/miniforge3/envs/nerfstudio_wp2: 0
+--- formal_log s04 rows
+2026-12-15 01:17	s04	T019	ok	10.9 min	fr1_pose_rot_7p34deg_k0_H	
+2026-12-15 01:28	s04	T020	ok	10.5 min	fr1_pose_rot_7p34deg_k0_HE	
+2026-12-15 01:39	s04	T021	ok	11.1 min	fr1_pose_rot_7p34deg_k0_S	
+2026-12-15 01:51	s04	T022	ok	12.3 min	fr1_pose_rot_7p34deg_k0_SE	
+2026-12-15 02:02	s04	T023	ok	10.4 min	fr1_pose_trans_7p46cm_k0_H	
+2026-12-15 02:12	s04	T024	ok	10.1 min	fr1_pose_trans_7p46cm_k0_HE	
+2026-12-15 02:22	s04	T025	ok	10.4 min	fr1_pose_trans_7p46cm_k0_S	
+2026-12-15 02:32	s04	T026	ok	10.2 min	fr1_pose_trans_7p46cm_k0_SE	
+--- gate_s04_approved.json present: no
+--- s05 rows in formal_log: 0

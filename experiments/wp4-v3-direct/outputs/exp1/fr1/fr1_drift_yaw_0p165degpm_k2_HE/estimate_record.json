@@ -1,0 +1,97 @@
+{
+ "E6": null,
+ "P_equals_X_bitwise": false,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 0.16484634871158996,
+   "A_trans_norm_cm": 1.5361323106370657,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.013887239027027794,
+    "det": 1.0000000000000002,
+    "final_residual_median_m": 0.009238162679348032,
+    "final_weight_min": 0.32791987078967083,
+    "n": 215,
+    "n_downweighted": 51,
+    "r0_median_m": 0.009258159351351863,
+    "refits": 10,
+    "sv": [
+     11.794503649069972,
+     4.349206125114863,
+     2.143793396996244
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 1.395599416607273,
+   "A_trans_norm_cm": 6.903587742048292,
+   "info": {
+    "branch": "rigid",
+    "dev_from_X0_invP0_max": 3.530248626759658e-08,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 1.5925463947293157,
+   "info": {
+    "converged": true,
+    "iterations": 8,
+    "last_update_m": 6.274167037314506e-07
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_drift_yaw_0p165degpm_k2_HE/ns/fr1_drift_yaw_0p165degpm_k2_HE/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "2ed9628df8984b91acf2f343ecf37cbaf1e8731305e07311255154dccd8e0e95",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_drift_yaw_0p165degpm_k2_HE/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "a6110c41721a3dc9d653815be106cc18c7dc69702c80f3b148d77adf82348ae4",
+  "first_frame": "rgb/1305031453.423683.png",
+  "n_train": 215,
+  "names_sha256": "58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr1/runs/fr1_drift_yaw_0p165degpm_k2_HE/slim.ckpt",
+  "slim_ckpt_sha256": "93f1165dbf5d7bc5fbade22126d66d45805b7b07d4962082ed6f460f84f5547a"
+ },
+ "method": "HE",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.00000024876694,
+   "det_min": 0.9999998414415784,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.9967923099032334e-07
+  },
+  "X": {
+   "det_max": 1.0000001926617612,
+   "det_min": 0.9999998562276377,
+   "last_row_exact": true,
+   "n": 215,
+   "orth_fro_max": 3.328523576171792e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 1.336150495083531,
+   "max_dist_X_to_meanP_m": 1.342256529434421
+  }
+ }
+}

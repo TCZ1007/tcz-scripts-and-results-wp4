@@ -1,0 +1,105 @@
+{
+ "E6": {
+  "A_R_rot_maxdev": 5.551115123125783e-16,
+  "A_R_trans_maxdev_m": 4.440892098500626e-16,
+  "A_S_bitwise_identity": true,
+  "A_T_bitwise_identity": true,
+  "A_U_bitwise_identity": true,
+  "pass": true,
+  "tolerance": 1e-09
+ },
+ "P_equals_X_bitwise": true,
+ "R_fallback_T": false,
+ "branches": {
+  "R": {
+   "A_rot_angle_deg": 1.1106204157537517e-14,
+   "A_trans_norm_cm": 5.0876810486276013e-14,
+   "info": {
+    "R_fallback_T": false,
+    "delta_m": 0.01,
+    "det": 0.9999999999999994,
+    "final_residual_median_m": 1.0999914421957084e-15,
+    "final_weight_min": 1.0,
+    "n": 186,
+    "n_downweighted": 0,
+    "r0_median_m": 1.0999914421957084e-15,
+    "refits": 10,
+    "sv": [
+     21.11573362127433,
+     18.875353559089106,
+     1.04598220245237
+    ]
+   }
+  },
+  "S": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity",
+    "dev_from_X0_invP0_max": 0.0,
+    "frame_index": 0
+   }
+  },
+  "T": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "converged": true,
+    "iterations": 1,
+    "last_update_m": 0.0
+   }
+  },
+  "U": {
+   "A_rot_angle_deg": 0.0,
+   "A_trans_norm_cm": 0.0,
+   "info": {
+    "branch": "identity"
+   }
+  }
+ },
+ "code": "robust3dgs.v3.exp1_estimate",
+ "inputs": {
+  "config_yml": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/ns/fr3_drift_yaw_0p0981degpm_k1_fixed/robust-splatfacto/run/config.yml",
+  "config_yml_sha256": "8b1fe2969ae222ed7bf701f1adf762496738789c0d505f2d9e9d196d04314b74",
+  "export_keys": [
+   "c2w_input_metric_cv",
+   "c2w_input_scene_gl",
+   "c2w_metric_cv",
+   "c2w_scene_gl",
+   "names",
+   "pose_rot",
+   "pose_trans",
+   "refined",
+   "step"
+  ],
+  "export_npz": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/v2rec/cameras/step-030000.npz",
+  "export_npz_sha256": "56e7b20f8a137cf9d06921706fa366101def529b83722f93dc4c7fd1b6b1393c",
+  "first_frame": "rgb/1341847981.122985.png",
+  "n_train": 186,
+  "names_sha256": "5c9199c824187969ce53ddeabea6ca39a7543bbd34ab172fa484be25f3ea87cd",
+  "slim_ckpt": "/home/ryan/ws/vamr/wp4v2/outputs/fr3/runs/fr3_drift_yaw_0p0981degpm_k1_fixed/slim.ckpt",
+  "slim_ckpt_sha256": "998990bb119b5640742c879bea7c2f75a5127dfdc95b98d36c9c575bf54b3c43"
+ },
+ "method": "fixed",
+ "unit_checks": {
+  "P": {
+   "det_max": 1.0000001288358904,
+   "det_min": 0.9999998723771937,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.5648999396387534e-07
+  },
+  "X": {
+   "det_max": 1.0000001288358904,
+   "det_min": 0.9999998723771937,
+   "last_row_exact": true,
+   "n": 186,
+   "orth_fro_max": 2.5648999396387534e-07
+  },
+  "metric": {
+   "limit_m": 10.0,
+   "max_dist_P_to_meanX_m": 2.7067502873217415,
+   "max_dist_X_to_meanP_m": 2.7067502873217415
+  }
+ }
+}

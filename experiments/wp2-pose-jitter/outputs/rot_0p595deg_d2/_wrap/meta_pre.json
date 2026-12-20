@@ -1,0 +1,224 @@
+{
+  "run": "rot_0p595deg_d2",
+  "method": "splatfacto",
+  "host": "forge",
+  "cwd": "/home/ryan/ws/vamr/wp2",
+  "extra_train_args": [],
+  "start_epoch": 1796117608.7548873,
+  "start_iso": "2026-12-01T10:33:28+0100",
+  "nvidia_smi_sample_ms": 500,
+  "extra_parsed": {},
+  "condition_info": {
+    "family": "rot",
+    "level": 0.595,
+    "draw": 2,
+    "init": false,
+    "unit": "deg"
+  },
+  "planned_train_cmd": [
+    "ns-train",
+    "splatfacto",
+    "--vis",
+    "tensorboard",
+    "--output-dir",
+    "outputs",
+    "--experiment-name",
+    "rot_0p595deg_d2",
+    "--timestamp",
+    "run",
+    "nerfstudio-data",
+    "--data",
+    "data/conditions/rot_0p595deg_d2",
+    "--depth-unit-scale-factor",
+    "0.0002",
+    "--downscale-factor",
+    "1",
+    "--orientation-method",
+    "none",
+    "--center-method",
+    "none",
+    "--auto-scale-poses",
+    "False",
+    "--scale-factor",
+    "0.3719864320820986"
+  ],
+  "env": {
+    "conda_env": "nerfstudio_wp2",
+    "conda_prefix": "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+    "torch_extensions_dir": "/home/ryan/ws/vamr/wp2/.torch_extensions",
+    "pip_freeze_md5": "a69304e782dbe152ad55f2bcf5656014",
+    "pip_freeze_sha256": "e4b73a31d7bc331a2c0ab49f5f3a5ad1779b03b75786c4a6d3fe1346afb74d58",
+    "conda_explicit_sha256": "c3723b153c24931e630dc18590aac9b427c0e52a507c4608f67b5d3440beff34",
+    "plugin_installed": false,
+    "pip_extra_lines_vs_lock": [],
+    "pip_missing_lines_vs_lock": [],
+    "pip_ok_for_method": true,
+    "conda_matches_lock": true
+  },
+  "versions": {
+    "nerfstudio": "1.1.5",
+    "gsplat": "1.4.0",
+    "torch": "2.1.2+cu118",
+    "numpy": "1.24.4",
+    "opencv-python": "5.1.0.95",
+    "Pillow": "10.4.0"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "uuid": "GPU-cd1ab901-326b-5862-38b4-2dcc87746dc1",
+    "total_MiB": 16380,
+    "idle_used_MiB": 81,
+    "driver": "580.178.04",
+    "n_gpus": 1,
+    "compute_apps": ""
+  },
+  "data_manifest_summary": {
+    "files_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "n_files": 5098,
+    "download_date": "2026-11-24"
+  },
+  "condition_manifest": {
+    "run": "rot_0p595deg_d2",
+    "family": "rot",
+    "level": 0.595,
+    "unit": "deg",
+    "draw": 2,
+    "seed": 20361203,
+    "seed_rule": "20261201 + 100000*f + draw, f = 1 rot / 2 trn; zero family: no generator (-1)",
+    "sigma_per_axis": 0.34352341016782734,
+    "sigma_per_axis_unit": "deg",
+    "init_from_perturbed": false,
+    "noise_definition": "plan \u00a72: rot R'=R Exp(r) (OpenCV camera frame), C'=C; trn C'=C+t (world, m), R'=R; vec = (level_SI/sqrt3) z, z = default_rng(seed).standard_normal((217,3))",
+    "noise_override": null,
+    "normalization": {
+      "T_B0": [
+        [
+          0.9911213517189026,
+          -0.0056785764172673225,
+          0.1328391432762146,
+          0.38151514530181885
+        ],
+        [
+          -0.0056785764172673225,
+          0.9963681101799011,
+          0.08496072888374329,
+          -0.5188150405883789
+        ],
+        [
+          -0.1328391432762146,
+          -0.08496072888374329,
+          0.9874894618988037,
+          -1.485184907913208
+        ]
+      ],
+      "scale": 0.3719864320820986,
+      "source": "/home/ryan/ws/vamr/wp1/logs/train/B0_A/dataparser_transforms.json",
+      "dp_options": [
+        "--orientation-method",
+        "none",
+        "--center-method",
+        "none",
+        "--auto-scale-poses",
+        "False",
+        "--scale-factor",
+        "0.3719864320820986"
+      ]
+    },
+    "sha256": {
+      "transforms.json": "13c4f5c8a007e867b3d2459a913fdacecd0adfc504b9f1d9ad38c0edddf6349e",
+      "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+      "noise.npz": "0c1b28a7607b7bc3d3262017f5b61af5a3c470ed1cf70c850b5e27e9f3326128",
+      "noise_stats.json": "8ffdfa0608311b0105500ee028c27758e6713fb3e75f4d37f58543d67a4c161e"
+    },
+    "generator_sha256": {
+      "10_make_condition.py": "5ad270c86902de452fabfc8ac6f48352f803d60d45bd3ee410a2c32f78a96d92",
+      "wp2_noise.py": "be19d9af1880a0e381beefa1ca053a9b9f6e06e4269a91fa6a3d7024a5d57fb6",
+      "tum_lib.py": "b50adf5cc8cc94817b0339aabcb38feba9e7fa40ea69e8f4201d13ccdbf56209"
+    },
+    "inputs_sha256": {
+      "wp1_transforms": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+      "wp1_ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+      "b0_dataparser_transforms": "719cca06437798b1a64afbd3684604f6fe2049fd12171fffed895ed389214158",
+      "convert_manifest": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186"
+    },
+    "symlinks": {
+      "rgb": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+      "depth": "/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth"
+    },
+    "pointcloud": null,
+    "n_points": 300000,
+    "created": "2026-12-01T10:33:22+0100",
+    "wall_s": 1.76
+  },
+  "snapshot_pre": {
+    "epoch": 1796117609.9844582,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status": "",
+      "gs_status_full_record_only": " M submodules/simple-knn\n"
+    },
+    "raw_digest_sha256": "bd0f1de4b9a4ec00a71959bd84a69fc6faa382decef6bba3464f41c45a49a1b8",
+    "raw_n_files": 5098,
+    "raw_stat": {
+      "n_files": 5098,
+      "stat_sha256": "c04c9ca7674ae603326ea9a89b0e9d8191693ec53ac034c69d54899054097930"
+    },
+    "manifest_sha256": "1de47b5d9cbc721da374fec83d78cd2b1a6e1b8162cb70a787a4b4f4a47dbbf0",
+    "wp1_derived": {
+      "entries": {
+        "CONVERT_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "frames_index.csv": "file",
+        "init_points_A.ply": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONVERT_MANIFEST.json": "80fdf2287978be00be9b6e3c1d924976d8147b766c45152f18426fe83d65c186",
+        "frames_index.csv": "0beb445ef44aeda1944ddbe89ebada96ed9def672becbd49ec2e7f5767fef89f",
+        "init_points_A.ply": "e9cc4756347b38edf68f5c1a1e50bfa1eeddc6364c49b00949c4a4ce2e42a831",
+        "transforms.json": "eee058437dd56e041985241eeeadb479d0f1e0aa5d84956abd247e4a2944259a",
+        "__split_A__": "8355617a52b41f31b956ef0bc0784e02541cc74117fbcd70cdcf703d97ae8d1d"
+      }
+    },
+    "condition": {
+      "entries": {
+        "CONDITION_MANIFEST.json": "file",
+        "depth": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/depth",
+        "init_points.ply": "file",
+        "noise.npz": "file",
+        "noise_stats.json": "file",
+        "rgb": "link:/home/ryan/ws/vamr/wp1/data/tum/rgbd_dataset_freiburg3_long_office_household/rgb",
+        "transforms.json": "file"
+      },
+      "ok": true,
+      "sha256": {
+        "CONDITION_MANIFEST.json": "562d8387b7987d9cf2981d618c590cf30a54ed9ca0a977648aa7128dda7ed4d3",
+        "init_points.ply": "1b8d8e7827c0af60c39b938053c2782d6f11d030e6ab4c34dc2e666e927dbadc",
+        "noise.npz": "0c1b28a7607b7bc3d3262017f5b61af5a3c470ed1cf70c850b5e27e9f3326128",
+        "noise_stats.json": "8ffdfa0608311b0105500ee028c27758e6713fb3e75f4d37f58543d67a4c161e",
+        "transforms.json": "13c4f5c8a007e867b3d2459a913fdacecd0adfc504b9f1d9ad38c0edddf6349e"
+      }
+    },
+    "wp1_witness": {
+      "root": "/home/ryan/ws/vamr/wp1",
+      "sha256": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "n_entries": 7508,
+      "expected": "2770f2f77282a63c0e96ad7f0438f38d76c1dba7111d2e7db717dd54a6ab7fdd",
+      "equal": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/ws/vamr/wp2/.torch_extensions/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "e56bf488cc52fe20f468ccd1e94d11c81d125764edf0a0bd4b4bdf2ac39b4522",
+      "mtime_ns": 1796083380066226010
+    }
+  },
+  "p_condition_ok": true,
+  "p_dataparser_ok": true,
+  "preflight_errors": [],
+  "preflight_ok": true
+}

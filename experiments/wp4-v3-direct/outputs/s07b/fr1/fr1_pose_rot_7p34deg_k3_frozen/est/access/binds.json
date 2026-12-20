@@ -1,0 +1,245 @@
+{
+ "role": "P-est (s07b)",
+ "binds": [
+  {
+   "path": "/usr",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/etc",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/sys",
+   "kind": "ro-bind",
+   "role": "system"
+  },
+  {
+   "path": "/bin",
+   "kind": "symlink",
+   "target": "usr/bin",
+   "role": "system"
+  },
+  {
+   "path": "/sbin",
+   "kind": "symlink",
+   "target": "usr/sbin",
+   "role": "system"
+  },
+  {
+   "path": "/lib",
+   "kind": "symlink",
+   "target": "usr/lib",
+   "role": "system"
+  },
+  {
+   "path": "/lib64",
+   "kind": "symlink",
+   "target": "usr/lib64",
+   "role": "system"
+  },
+  {
+   "path": "/dev",
+   "kind": "dev-bind",
+   "role": "system"
+  },
+  {
+   "path": "/proc",
+   "kind": "proc",
+   "role": "system"
+  },
+  {
+   "path": "/tmp",
+   "kind": "tmpfs",
+   "role": "system"
+  },
+  {
+   "path": "/home/ryan",
+   "kind": "tmpfs",
+   "role": "home"
+  },
+  {
+   "path": "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+   "kind": "ro-bind",
+   "role": "env"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+   "kind": "ro-bind",
+   "role": "code"
+  },
+  {
+   "path": "/home/ryan/ws/vamr/wp4v3/scripts",
+   "kind": "ro-bind",
+   "role": "code"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/slim.ckpt",
+   "kind": "ro-bind",
+   "role": "input"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+   "kind": "bind",
+   "role": "output"
+  },
+  {
+   "path": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/access",
+   "kind": "tmpfs-ro",
+   "role": "masked"
+  }
+ ],
+ "cwd": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+ "env": {
+  "PATH": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin",
+  "HOME": "/home/ryan",
+  "PYTHONPATH": "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d/Towards_Robuster_3DGS",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "XDG_CACHE_HOME": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache",
+  "TORCH_HOME": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache/torch",
+  "MPLCONFIGDIR": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache/mpl",
+  "CUDA_VISIBLE_DEVICES": "",
+  "LANG": "C.UTF-8"
+ },
+ "command": [
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+  "/home/ryan/ws/vamr/wp4v3/scripts/s07b_estimate_one.py",
+  "--p-npz",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz",
+  "--x-npz",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz",
+  "--ckpt",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/slim.ckpt",
+  "--out-dir",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+  "--method",
+  "frozen",
+  "--expect-names-sha256",
+  "58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209"
+ ],
+ "argv": [
+  "/usr/bin/bwrap",
+  "--unshare-all",
+  "--die-with-parent",
+  "--new-session",
+  "--ro-bind",
+  "/usr",
+  "/usr",
+  "--ro-bind",
+  "/etc",
+  "/etc",
+  "--ro-bind",
+  "/sys",
+  "/sys",
+  "--symlink",
+  "usr/bin",
+  "/bin",
+  "--symlink",
+  "usr/sbin",
+  "/sbin",
+  "--symlink",
+  "usr/lib",
+  "/lib",
+  "--symlink",
+  "usr/lib64",
+  "/lib64",
+  "--dev-bind",
+  "/dev",
+  "/dev",
+  "--proc",
+  "/proc",
+  "--tmpfs",
+  "/tmp",
+  "--tmpfs",
+  "/home/ryan",
+  "--ro-bind",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d",
+  "--ro-bind",
+  "/home/ryan/ws/vamr/wp4v3/scripts",
+  "/home/ryan/ws/vamr/wp4v3/scripts",
+  "--ro-bind",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz",
+  "--ro-bind",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/slim.ckpt",
+  "/data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/slim.ckpt",
+  "--bind",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+  "--tmpfs",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/access",
+  "--remount-ro",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/access",
+  "--chdir",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est",
+  "--clearenv",
+  "--setenv",
+  "PATH",
+  "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin:/usr/bin:/bin",
+  "--setenv",
+  "HOME",
+  "/home/ryan",
+  "--setenv",
+  "PYTHONPATH",
+  "/home/ryan/ws/vamr/wp4v3/code/wp4v3_bundle_20261216d/Towards_Robuster_3DGS",
+  "--setenv",
+  "PYTHONNOUSERSITE",
+  "1",
+  "--setenv",
+  "PYTHONDONTWRITEBYTECODE",
+  "1",
+  "--setenv",
+  "XDG_CACHE_HOME",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache",
+  "--setenv",
+  "TORCH_HOME",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache/torch",
+  "--setenv",
+  "MPLCONFIGDIR",
+  "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/.cache/mpl",
+  "--setenv",
+  "CUDA_VISIBLE_DEVICES",
+  "",
+  "--setenv",
+  "LANG",
+  "C.UTF-8",
+  "/usr/bin/strace",
+  "-f",
+  "-y",
+  "-s",
+  "4096",
+  "--seccomp-bpf",
+  "-e",
+  "trace=%file,io_uring_setup,io_uring_enter,io_uring_register,open_by_handle_at,recvmsg,recvmmsg",
+  "-o",
+  "/proc/self/fd/4",
+  "--",
+  "/usr/bin/sh",
+  "-c",
+  "exec 4>&- && exec /home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python /home/ryan/ws/vamr/wp4v3/scripts/s07b_estimate_one.py --p-npz /data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz --x-npz /data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/v2rec/cameras/step-030000.npz --ckpt /data/vamr/wp4v3/outputs/fr1/runs/fr1_pose_rot_7p34deg_k3_frozen/slim.ckpt --out-dir /data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est --method frozen --expect-names-sha256 58d4ce1c383c83c73baee02b7bb59c0ac381c5cdfeb3a8cfcf18c58f29a72209"
+ ],
+ "strace_log": "/data/vamr/wp4v3/outputs/s07b/fr1/fr1_pose_rot_7p34deg_k3_frozen/est/access/strace.log",
+ "strace_log_fd": 4,
+ "launcher": "/usr/bin/sh",
+ "expected_exe": "/home/ryan/miniforge3/envs/nerfstudio_wp2/bin/python",
+ "forbidden_calls": [
+  "io_uring_setup",
+  "io_uring_enter",
+  "io_uring_register",
+  "open_by_handle_at",
+  "recvmsg",
+  "recvmmsg"
+ ]
+}

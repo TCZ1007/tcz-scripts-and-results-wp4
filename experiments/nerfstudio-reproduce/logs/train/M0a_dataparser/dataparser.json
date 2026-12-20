@@ -1,0 +1,3737 @@
+{
+  "run": "M0a_dataparser",
+  "argv": [
+    "splatfacto",
+    "--vis",
+    "tensorboard",
+    "--output-dir",
+    "outputs",
+    "--experiment-name",
+    "M0a_dataparser",
+    "--timestamp",
+    "run",
+    "colmap",
+    "--data",
+    "data/truck_ns",
+    "--colmap-path",
+    "sparse/0",
+    "--downscale-factor",
+    "2",
+    "--downscale-rounding-mode",
+    "ceil"
+  ],
+  "cwd": "/home/ryan/ws/vamr/nerfstudio",
+  "stdin_isatty": false,
+  "start_iso": "2026-11-18T17:15:13+0100",
+  "checks": {
+    "cwd_is_workspace_root": true,
+    "stdin_is_devnull": true,
+    "train_219_test_32": true,
+    "test_names_equal_split_ref": true,
+    "train_test_disjoint_cover_all": true,
+    "images_read_via_images_2": true,
+    "all_cameras_979x546": true,
+    "file_size_equals_camera_size": true,
+    "no_distortion": true,
+    "single_intrinsics_set": true,
+    "no_prompt_text": true,
+    "preflight_clean": true,
+    "nothing_written_pre_post_identical": true
+  },
+  "errors": [],
+  "snapshot_pre_errors": [],
+  "dataparser_config": {
+    "type": "ColmapDataParserConfig",
+    "data": "data/truck_ns",
+    "colmap_path": "sparse/0",
+    "images_path": "images",
+    "downscale_factor": 2,
+    "downscale_rounding_mode": "ceil",
+    "eval_mode": "interval",
+    "eval_interval": 8,
+    "load_3D_points": true,
+    "auto_scale_poses": true,
+    "orientation_method": "up",
+    "center_method": "poses"
+  },
+  "dataparser_wall_s": 3.29,
+  "dataparser_stdout": "",
+  "downscale_factor_used": 2,
+  "train_image_dirs": [
+    "data/truck_ns/images_2"
+  ],
+  "test_image_dirs": [
+    "data/truck_ns/images_2"
+  ],
+  "n_train": 219,
+  "n_test": 32,
+  "test_names": [
+    "000001.jpg",
+    "000009.jpg",
+    "000017.jpg",
+    "000025.jpg",
+    "000033.jpg",
+    "000041.jpg",
+    "000049.jpg",
+    "000057.jpg",
+    "000065.jpg",
+    "000073.jpg",
+    "000081.jpg",
+    "000089.jpg",
+    "000097.jpg",
+    "000105.jpg",
+    "000113.jpg",
+    "000121.jpg",
+    "000129.jpg",
+    "000137.jpg",
+    "000145.jpg",
+    "000153.jpg",
+    "000161.jpg",
+    "000169.jpg",
+    "000177.jpg",
+    "000185.jpg",
+    "000193.jpg",
+    "000201.jpg",
+    "000209.jpg",
+    "000217.jpg",
+    "000225.jpg",
+    "000233.jpg",
+    "000241.jpg",
+    "000249.jpg"
+  ],
+  "cameras": {
+    "train": [
+      {
+        "name": "000002.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000003.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000004.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000005.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000006.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000007.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000008.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000010.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000011.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000012.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000013.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000014.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000015.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000016.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000018.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000019.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000020.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000021.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000022.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000023.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000024.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000026.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000027.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000028.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000029.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000030.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000031.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000032.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000034.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000035.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000036.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000037.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000038.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000039.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000040.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000042.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000043.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000044.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000045.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000046.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000047.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000048.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000050.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000051.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000052.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000053.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000054.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000055.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000056.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000058.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000059.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000060.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000061.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000062.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000063.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000064.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000066.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000067.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000068.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000069.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000070.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000071.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000072.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000074.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000075.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000076.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000077.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000078.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000079.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000080.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000082.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000083.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000084.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000085.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000086.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000087.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000088.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000090.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000091.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000092.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000093.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000094.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000095.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000096.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000098.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000099.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000100.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000101.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000102.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000103.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000104.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000106.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000107.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000108.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000109.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000110.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000111.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000112.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000114.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000115.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000116.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000117.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000118.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000119.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000120.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000122.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000123.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000124.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000125.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000126.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000127.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000128.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000130.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000131.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000132.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000133.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000134.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000135.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000136.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000138.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000139.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000140.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000141.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000142.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000143.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000144.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000146.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000147.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000148.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000149.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000150.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000151.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000152.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000154.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000155.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000156.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000157.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000158.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000159.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000160.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000162.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000163.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000164.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000165.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000166.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000167.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000168.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000170.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000171.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000172.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000173.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000174.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000175.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000176.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000178.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000179.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000180.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000181.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000182.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000183.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000184.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000186.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000187.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000188.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000189.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000190.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000191.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000192.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000194.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000195.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000196.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000197.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000198.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000199.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000200.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000202.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000203.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000204.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000205.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000206.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000207.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000208.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000210.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000211.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000212.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000213.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000214.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000215.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000216.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000218.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000219.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000220.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000221.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000222.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000223.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000224.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000226.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000227.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000228.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000229.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000230.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000231.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000232.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000234.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000235.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000236.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000237.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000238.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000239.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000240.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000242.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000243.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000244.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000245.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000246.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000247.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000248.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000250.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000251.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      }
+    ],
+    "test": [
+      {
+        "name": "000001.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000009.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000017.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000025.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000033.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000041.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000049.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000057.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000065.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000073.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000081.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000089.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000097.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000105.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000113.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000121.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000129.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000137.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000145.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000153.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000161.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000169.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000177.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000185.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000193.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000201.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000209.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000217.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000225.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000233.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000241.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      },
+      {
+        "name": "000249.jpg",
+        "width": 979,
+        "height": 546,
+        "fx": 581.6273803710938,
+        "fy": 578.1401977539062,
+        "cx": 489.25,
+        "cy": 272.75,
+        "distortion_all_zero": true,
+        "file_size": [
+          979,
+          546
+        ]
+      }
+    ]
+  },
+  "distinct_intrinsics": [
+    [
+      581.6273803710938,
+      578.1401977539062,
+      489.25,
+      272.75
+    ]
+  ],
+  "colmap_camera": {
+    "model": "PINHOLE",
+    "width": 1957,
+    "height": 1091,
+    "params": [
+      1163.2547280302354,
+      1156.280404988286,
+      978.5,
+      545.5
+    ]
+  },
+  "intrinsics_table": [
+    {
+      "param": "fx",
+      "nerfstudio": 581.6273803710938,
+      "official_equiv": 581.9245675736332,
+      "diff": "-0.051%"
+    },
+    {
+      "param": "fy",
+      "nerfstudio": 578.1401977539062,
+      "official_equiv": 578.6701201866216,
+      "diff": "-0.092%"
+    },
+    {
+      "param": "cx",
+      "nerfstudio": 489.25,
+      "official_equiv": 489.5,
+      "diff": "-0.250 px"
+    },
+    {
+      "param": "cy",
+      "nerfstudio": 272.75,
+      "official_equiv": 273.0,
+      "diff": "-0.250 px"
+    }
+  ],
+  "snapshot_pre": {
+    "epoch": 1795018513.3480217,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status_tracked": ""
+    },
+    "data_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "data_n_files": 255,
+    "images_stat": {
+      "n_files": 251,
+      "stat_sha256": "de6ec8e39893cca9432152843fec5fe8af5b50b79fda0fc39c8e01c0f47e8bc9"
+    },
+    "sparse_stat": {
+      "n_files": 5,
+      "stat_sha256": "8b54138fb86cfe14dfcfa38b5ac35ca17152b2a69dd48fe3e704f1043a49102e"
+    },
+    "truck_ns": {
+      "entries": {
+        "images": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "images_2": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "sparse": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/sparse"
+      },
+      "ok": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    }
+  },
+  "snapshot_post": {
+    "epoch": 1795018519.9576023,
+    "git": {
+      "ns_head": "6b60855003011b2ca23c2fe3f8e2ca6314c69924",
+      "ns_status_porcelain": "",
+      "gs_head": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "gs_status_tracked": ""
+    },
+    "data_digest_sha256": "2a4b69404447089405185a6f3ded714e940416e2004f0d1e1418d78ea2424c90",
+    "data_n_files": 255,
+    "images_stat": {
+      "n_files": 251,
+      "stat_sha256": "de6ec8e39893cca9432152843fec5fe8af5b50b79fda0fc39c8e01c0f47e8bc9"
+    },
+    "sparse_stat": {
+      "n_files": 5,
+      "stat_sha256": "8b54138fb86cfe14dfcfa38b5ac35ca17152b2a69dd48fe3e704f1043a49102e"
+    },
+    "truck_ns": {
+      "entries": {
+        "images": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "images_2": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/images",
+        "sparse": "link:/home/ryan/ws/vamr/3dgs/data/tandt_db/tandt/truck/sparse"
+      },
+      "ok": true
+    },
+    "gsplat_so": {
+      "path": "/home/ryan/.cache/torch_extensions/py38_cu118/gsplat_cuda/gsplat_cuda.so",
+      "exists": true,
+      "sha256": "b12764ef082653bd07993da959db46eb9770f643dfac7a812a1eb0939d08a10a",
+      "mtime_ns": 1794996168513980165
+    }
+  },
+  "snapshot_post_errors": [],
+  "snapshot_pre_post_diff": [],
+  "ok": true,
+  "end_iso": "2026-11-18T17:15:20+0100"
+}

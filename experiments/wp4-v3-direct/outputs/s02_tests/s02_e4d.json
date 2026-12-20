@@ -1,0 +1,82 @@
+{
+ "rule": "DECISIONS E4 (d), CPU part: sandboxed estimator byte-identical to the normal run with the same ckpt sha256; scorer with a swapped GT file leaves A files and ckpt sha256 unchanged (only scores change)",
+ "models": {
+  "fr1_pose_rot_7p34deg_k1_H": {
+   "scene": "fr1",
+   "estimator_sandbox_vs_normal": {
+    "normal_exit": 0,
+    "sandbox_exit": 0,
+    "byte_identical": {
+     "A_U.json": true,
+     "A_U.npy": true,
+     "A_T.json": true,
+     "A_T.npy": true,
+     "A_R.json": true,
+     "A_R.npy": true,
+     "A_S.json": true,
+     "A_S.npy": true,
+     "A_index.json": true,
+     "estimate_record.json": true
+    },
+    "ckpt_sha256_normal": "ee1fccfdc773d3422aced417997969ce2a2729a336000a102c5ecc2f5bdd2ee5",
+    "ckpt_sha256_sandbox": "ee1fccfdc773d3422aced417997969ce2a2729a336000a102c5ecc2f5bdd2ee5",
+    "sandbox_access_check_pass": true,
+    "sandbox_access_violations": 0,
+    "pass": true
+   },
+   "scorer_gt_swap": {
+    "exit_true": 0,
+    "exit_swap": 0,
+    "A_files_unchanged": true,
+    "ckpt_sha256_true": "ee1fccfdc773d3422aced417997969ce2a2729a336000a102c5ecc2f5bdd2ee5",
+    "ckpt_sha256_swap": "ee1fccfdc773d3422aced417997969ce2a2729a336000a102c5ecc2f5bdd2ee5",
+    "A_in_records_equal": true,
+    "query_hash_true": "02d4ad44329038faa4859fbb4356fa200daa25d86c6616cb7132a4df8e918cdd",
+    "query_hash_swap": "403ab52bd693ba7e29505f9ba16b9dc88150ceb812618dde960e33604e2974ed",
+    "scene_query_R_changed": true,
+    "swap_recorded": true,
+    "pass": true
+   },
+   "pass": true
+  },
+  "fr3_pose_rot_4p44deg_k1_H": {
+   "scene": "fr3",
+   "estimator_sandbox_vs_normal": {
+    "normal_exit": 0,
+    "sandbox_exit": 0,
+    "byte_identical": {
+     "A_U.json": true,
+     "A_U.npy": true,
+     "A_T.json": true,
+     "A_T.npy": true,
+     "A_R.json": true,
+     "A_R.npy": true,
+     "A_S.json": true,
+     "A_S.npy": true,
+     "A_index.json": true,
+     "estimate_record.json": true
+    },
+    "ckpt_sha256_normal": "af13dd16a99b21fd1ad7745bb4a5c75e5bda03e2bb77a6284ec5d9446477dffc",
+    "ckpt_sha256_sandbox": "af13dd16a99b21fd1ad7745bb4a5c75e5bda03e2bb77a6284ec5d9446477dffc",
+    "sandbox_access_check_pass": true,
+    "sandbox_access_violations": 0,
+    "pass": true
+   },
+   "scorer_gt_swap": {
+    "exit_true": 0,
+    "exit_swap": 0,
+    "A_files_unchanged": true,
+    "ckpt_sha256_true": "af13dd16a99b21fd1ad7745bb4a5c75e5bda03e2bb77a6284ec5d9446477dffc",
+    "ckpt_sha256_swap": "af13dd16a99b21fd1ad7745bb4a5c75e5bda03e2bb77a6284ec5d9446477dffc",
+    "A_in_records_equal": true,
+    "query_hash_true": "d0687fd5176a4ca3b225e359f29c00e2972a5e2722f86b86785c422ec13e0ae3",
+    "query_hash_swap": "e34afc08a396189caafb157624d42cc0bd61178c606e658471913558f1fedb70",
+    "scene_query_R_changed": true,
+    "swap_recorded": true,
+    "pass": true
+   },
+   "pass": true
+  }
+ },
+ "pass": true
+}
