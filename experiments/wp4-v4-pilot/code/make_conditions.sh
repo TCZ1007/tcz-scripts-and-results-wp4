@@ -37,6 +37,11 @@ make() {   # scene, name, args...
   (cd "$WS" && "$PY" "$GEN/s03_60_make_condition.py" "$scene" "$@" --group v4p) || { echo "FAIL: make $name" >&2; exit 3; }
   [ -d "$WS/data/$sdir/v4p/$name" ] || { echo "FAIL: $name was not written where expected" >&2; exit 3; }
 }
+# Clean: regenerated here, because WP2's local conditions/<scene>_clean are copies from host forge (file hashes = WP2's
+# manifest, poses regenerate exactly) that fail the checker's read-only and cross-host point-cloud items (P03 rebuilds
+# the cloud on this CPU); the packages rebuild their own cloud anyway (round 3, N8).
+make fr1 fr1_clean                            --clean
+make fr3 fr3_clean                            --clean
 make fr1 fr1_exposure_1p27ev_k3               --comp exposure=1.27 --k 3
 make fr3 fr3_exposure_1p19ev_k3               --comp exposure=1.19 --k 3
 make fr3 fr3_drift_yaw_0p0981degpm            --comp drift_yaw=0.0981
@@ -45,9 +50,9 @@ make fr1 fr1_pose_rot_2deg__pose_trans_3cm_k3 --comp pose_rot=2 --comp pose_tran
 make fr3 fr3_pose_rot_2deg__pose_trans_3cm_k3 --comp pose_rot=2 --comp pose_trans=3 --k 3
 
 rc=0
-for d in fr1_desk/conditions/fr1_clean fr1_desk/conditions/fr1_drift_yaw_0p165degpm fr1_desk/conditions/fr1_blur_0p032s \
+for d in fr1_desk/v4p/fr1_clean fr1_desk/conditions/fr1_drift_yaw_0p165degpm fr1_desk/conditions/fr1_blur_0p032s \
          fr1_desk/v4p/fr1_exposure_1p27ev_k3 fr1_desk/v4p/fr1_pose_rot_2deg__pose_trans_3cm_k3 \
-         fr3_long_office_household/conditions/fr3_clean fr3_long_office_household/v4p/fr3_drift_yaw_0p0981degpm \
+         fr3_long_office_household/v4p/fr3_clean fr3_long_office_household/v4p/fr3_drift_yaw_0p0981degpm \
          fr3_long_office_household/v4p/fr3_blur_0p0321s fr3_long_office_household/v4p/fr3_exposure_1p19ev_k3 \
          fr3_long_office_household/v4p/fr3_pose_rot_2deg__pose_trans_3cm_k3; do
   n=$(basename "$d")

@@ -29,10 +29,10 @@ import numpy as np
 SCENES = ("fr1", "fr3")
 SCENE_DIR = {"fr1": "fr1_desk", "fr3": "fr3_long_office_household"}
 K = 3
-COND = {"fr1": {"clean": ("conditions", "fr1_clean"), "mixed": ("v4p", "fr1_pose_rot_2deg__pose_trans_3cm_k3"),
+COND = {"fr1": {"clean": ("v4p", "fr1_clean"), "mixed": ("v4p", "fr1_pose_rot_2deg__pose_trans_3cm_k3"),
                 "yaw": ("conditions", "fr1_drift_yaw_0p165degpm"), "exposure": ("v4p", "fr1_exposure_1p27ev_k3"),
                 "blur": ("conditions", "fr1_blur_0p032s")},
-        "fr3": {"clean": ("conditions", "fr3_clean"), "mixed": ("v4p", "fr3_pose_rot_2deg__pose_trans_3cm_k3"),
+        "fr3": {"clean": ("v4p", "fr3_clean"), "mixed": ("v4p", "fr3_pose_rot_2deg__pose_trans_3cm_k3"),
                 "yaw": ("v4p", "fr3_drift_yaw_0p0981degpm"), "exposure": ("v4p", "fr3_exposure_1p19ev_k3"),
                 "blur": ("v4p", "fr3_blur_0p0321s")}}
 # solves: (role, mode); the CPU check uses exposure / blur / clean, P2 mixed, P3 clean and yaw
@@ -91,6 +91,7 @@ def rj(p: Path):
 
 # ------------------------------------------------------------------------------------------------ data
 def cmd_packages() -> None:
+    (PILOT / "pkg_verify").mkdir(parents=True, exist_ok=True)
     for s in SCENES:
         if not (PKG / s / "frames_train").exists():
             sh([PY, "-m", "robust3dgs.v3.package", "pool", "--scene", s, "--wp2-scene-dir", sd(s), "--pkg-root", PKG],

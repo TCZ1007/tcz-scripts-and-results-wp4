@@ -54,6 +54,9 @@ TORCH_EXT_MANIFEST = "TORCH_EXT_MANIFEST.json"                  # written next t
 TORCH_HUB_V3 = os.environ.get("WP4V4P_TORCH_HUB", "/home/ryan/ws/vamr/wp4v3/.torch_hub")  # AlexNet hub checkpoint (LPIPS)
 TORCH_HUB_MANIFEST = "TORCH_HUB_MANIFEST.json"
 METHOD_ENV = "robust-splatfacto=robust3dgs.methods.config:robust_splatfacto"
+# Round-4 pilot (local env r3dgs-sfw): code directories of editable installs outside the env (nerfstudio imports every
+# registered plugin at start-up), bound read-only as code; colon-separated, empty on tool.
+EXTRA_CODE = [p for p in os.environ.get("WP4V4P_EXTRA_CODE", "").split(":") if p]
 
 
 def out_allowed(out: Path) -> bool:
@@ -128,7 +131,10 @@ def base_env(out: Path, gpu: bool) -> Dict[str, str]:
            "XDG_CONFIG_HOME": str(out / ".home" / ".config"), "XDG_DATA_HOME": str(out / ".home" / ".local" / "share"),
            "PYTHONPATH": str(PR.bundle_root() / "Towards_Robuster_3DGS"), "PYTHONNOUSERSITE": "1",
            "PYTHONDONTWRITEBYTECODE": "1", "XDG_CACHE_HOME": str(cache), "TORCH_HOME": str(cache / "torch"),
-           "MPLCONFIGDIR": str(cache / "mpl"), "CUDA_CACHE_PATH": str(cache / "nv"), "LANG": "C.UTF-8"}
+           "MPLCONFIGDIR": str(cache / "mpl"), "CUDA_CACHE_PATH": str(cache / "nv"), "LANG": "C.UTF-8",
+           # round-4 pilot: Python 3.11 with a shared libpython searches parent folders of the env for python311.zip when
+           # PYTHONHOME is unset (accesses outside the binds); PYTHONHOME = the env gives the same sys.prefix / sys.path
+           "PYTHONHOME": str(env_dir)}
     if gpu:
         env["TORCH_EXTENSIONS_DIR"] = TORCH_EXT_V3
         env["NERFSTUDIO_METHOD_CONFIGS"] = METHOD_ENV
@@ -141,6 +147,7 @@ def base_env(out: Path, gpu: bool) -> Dict[str, str]:
 
 def profile_binds(profile: str, pkg_train: Path, pool: Path, cache_ro: Optional[Path] = None) -> List[Tuple[Path, str]]:
     ro = [(Path(sys.prefix), "env"), (PR.bundle_root(), "code"), (Path(pkg_train), "input"), (Path(pool), "input")]
+    ro += [(Path(p), "code") for p in EXTRA_CODE]
     if profile == "pmap":
         ro += [(Path(NERFSTUDIO_TREE), "code"), (Path(TORCH_EXT_V3), "cache")]
     elif profile == "psolve":
