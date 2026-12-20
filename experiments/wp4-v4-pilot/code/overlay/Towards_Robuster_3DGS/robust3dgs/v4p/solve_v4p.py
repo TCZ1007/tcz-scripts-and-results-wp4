@@ -1,0 +1,190 @@
+"""P-solve inside the sandbox for the round-4 pilot back ends B3 and E1 (FROZEN_RULES_v4_pose.md sections 3, 8 and 9).
+
+    python -m robust3dgs.v4p.solve_v4p loopmatch --scene fr1 --pkg <pkg>/train --pool <pool> --out <loop cache root>/<key>
+    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1 --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
+        --cache <match cache root>/<key> [--loop-cache <loop cache root>/<key>] --out <traj dir>
+
+Reads only the training package (X.npz, transforms.json, norm_cell.json, PKG_MANIFEST.json), its frame pool and the
+caches; writes only into --out (the host wrapper robust3dgs.v3.psolve runs it in the N1 sandbox and checks the access log).
+
+B3: jitter test on the gap edges (`reproj_all`); jitter -> B1 (gap edges + prior to X); otherwise Y = X exactly.
+E1: as B3, but without jitter and with >= 10 accepted loop edges Y = D_(0, w)(X), the rotation-only drift fit to gap edges
+    and loops; with fewer loops Y = X.
+Writes Y.npz, sparse_pc_Y.ply (cloud from Y, as round 3's Robust), edges_v4p.npz, solve_record.json, cost.json.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from robust3dgs.v3 import match_v3 as MV
+from robust3dgs.v3 import proto as PR
+from robust3dgs.v4p import backend as BE
+from robust3dgs.v4p import edges as ED
+
+MODES = ("b3", "e1")
+LOOP_CACHE_KIND = "v4p_loop_matches"
+
+
+# ------------------------------------------------------------------------------------------------ loop cache
+def loop_cache_inputs(pkg_train: Path, pool: Path, scene: str) -> dict:
+    """key inputs of the loop-match cache: round 3's match-cache inputs (ordered frames with rgb / depth sha256,
+    intrinsics, matching parameters) plus this cache's kind and parameters."""
+    inp = MV.cache_inputs(pkg_train, pool, scene)
+    return dict(inp, loop_cache={"kind": LOOP_CACHE_KIND, "min_gap": ED.MIN_GAP, "min_valid": ED.MIN_VALID,
+                                 "sampling_stream": "SeedSequence([%d, scene_id, i, j])" % PR.ENTROPY_V3})
+
+
+def _check_pool_files(pool: Path, names, dnames) -> None:
+    pm = {r["rgb"]: r for r in PR.read_json(Path(pool) / "POOL_MANIFEST.json")["frames"]}
+    for n, dn in zip(names, dnames):
+        r = pm[n]
+        if r["depth"] != dn:
+            raise RuntimeError("pool depth name of %s differs" % n)
+        for rel, sha in ((n, r["rgb_sha256"]), (dn, r["depth_sha256"])):
+            if PR.sha256_file(Path(pool) / rel) != sha:
+                raise RuntimeError("pool file %s: sha256 differs from POOL_MANIFEST" % rel)
+
+
+def _package(pkg: Path, pool: Path):
+    from robust3dgs.v3 import package as PK
+
+    nx = np.load(str(pkg / "X.npz"), allow_pickle=False)
+    X = np.asarray(nx["X"], dtype=np.float64)
+    names = [str(x) for x in nx["names"]]
+    tf = PR.read_json(pkg / "transforms.json")
+    intr = PK.intrinsics_of(tf)
+    K = np.array([[intr["fx"], 0.0, intr["cx"]], [0.0, intr["fy"], intr["cy"]], [0.0, 0.0, 1.0]])
+    return X, names, PK.depth_names(pool, names), intr, K
+
+
+def cmd_loopmatch(a) -> int:
+    t0, c0 = time.time(), time.process_time()
+    pkg, pool, out = Path(a.pkg), Path(a.pool), Path(a.out)
+    X, names, dnames, intr, K = _package(pkg, pool)
+    _check_pool_files(pool, names, dnames)
+    inp = loop_cache_inputs(pkg, pool, a.scene)
+    arrays = ED.loop_match(names, pool, dnames, K, intr["w"], intr["h"], PR.SCENE_ID[a.scene], log=print)
+    np.savez(str(out / "loop_matches.npz"), **arrays)
+    meta = {"key": MV.cache_key(inp), "inputs": inp, "n_frames": len(names), "n_pairs_kept": int(len(arrays["pairs"])),
+            "npz_sha256": PR.sha256_file(out / "loop_matches.npz"), "build_time_s": round(time.time() - t0, 2),
+            "build_cpu_s": round(time.process_time() - c0, 2),
+            "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in ("solve_v4p.py", "edges.py", "geom.py")}}
+    PR.write_json(out / "meta.json", meta)
+    print("loop match cache %s: %d frames, %d pairs kept, %.1f s" % (meta["key"][:12], len(names), meta["n_pairs_kept"],
+                                                                     meta["build_time_s"]))
+    return 0
+
+
+def load_loop_cache(cache: Path, pkg: Path, pool: Path, scene: str):
+    meta = PR.read_json(Path(cache) / "meta.json")
+    if meta["key"] != MV.cache_key(loop_cache_inputs(pkg, pool, scene)):
+        raise RuntimeError("loop cache key differs from this package's inputs")
+    if PR.sha256_file(Path(cache) / "loop_matches.npz") != meta["npz_sha256"]:
+        raise RuntimeError("loop cache npz sha256 differs from meta.json")
+    return meta, np.load(str(Path(cache) / "loop_matches.npz"), allow_pickle=False)
+
+
+# ------------------------------------------------------------------------------------------------ solve
+def cmd_solve(a) -> int:
+    from robust3dgs.v3 import package as PK
+
+    t_all = time.time()
+    pkg, pool, out = Path(a.pkg), Path(a.pool), Path(a.out)
+    man = PR.read_json(pkg / "PKG_MANIFEST.json")
+    if man["kind"] != "N":
+        raise SystemExit("b3 / e1 solve from an N package")
+    X, names, dnames, intr, K = _package(pkg, pool)
+    sid = PR.SCENE_ID[a.scene]
+    meta, _ = MV.load(Path(a.cache), pkg, pool, a.scene)          # key, pool files and npz sha256 checked here
+    z = np.load(str(Path(a.cache) / "matches.npz"), allow_pickle=False)
+    t0 = time.time()
+    kab, rep, info = ED.gap_edges(z, K, sid, a.k)
+    Er = ED.as_list(rep)
+    t_edges = time.time() - t0
+    jt = BE.jitter_test(X, Er)
+    rec = {"mode": a.mode, "scene": a.scene, "k": a.k, "jitter_test": jt, "n_gap_candidates": len(info),
+           "n_gap_edges": len(Er), "gap_edges_by_gap": {str(g): sum(1 for i, j, _ in Er if j - i == g) for g in (1, 3, 10)}}
+    loops, loop_summary, loop_meta, w = {}, None, None, None
+    t1 = time.time()
+    if jt["jitter"]:
+        Y, prec = BE.b1(X, Er)
+        branch = "jitter: B1 (gap edges + prior to X)"
+        rec["pose_graph"] = {k: v for k, v in prec.items() if k != "edge_residuals"}
+        end_state = prec["end_state"]
+    elif a.mode == "b3":
+        Y, branch, end_state = X.copy(), "no jitter: Y = X", "input"
+    else:
+        if not a.loop_cache:
+            raise SystemExit("e1 needs --loop-cache")
+        loop_meta, zl = load_loop_cache(Path(a.loop_cache), pkg, pool, a.scene)
+        loops, loop_summary = ED.loop_edges(zl, rep, K, sid, a.k, len(X))
+        if len(loops) >= BE.MIN_LOOPS:
+            w, Y = BE.fit_rot_drift(X, Er + ED.as_list(loops))
+            branch, end_state = "no jitter, %d loops: Y = D_(0, w)(X)" % len(loops), "drift_fit"
+        else:
+            Y, branch, end_state = X.copy(), "no jitter, %d loops < %d: Y = X" % (len(loops), BE.MIN_LOOPS), "input"
+    t_backend = time.time() - t1
+    np.savez(str(out / "Y.npz"), Y=Y, names=np.array(names))
+    gp = ED.edge_order(rep)
+    lp = sorted(loops)
+    np.savez(str(out / "edges_v4p.npz"), gap_pairs=np.array(gp, dtype=np.int64).reshape(-1, 2),
+             gap_Z=np.array([rep[p] for p in gp]).reshape(-1, 4, 4),
+             loop_pairs=np.array(lp, dtype=np.int64).reshape(-1, 2), loop_Z=np.array([loops[p] for p in lp]).reshape(-1, 4, 4))
+    T, s = PK.load_norm_cell(pkg / "norm_cell.json")
+    t2 = time.time()
+    b, crec = PK.cloud_bytes(T, pool, names, Y, intr)
+    t_cloud = time.time() - t2
+    with open(out / "sparse_pc_Y.ply", "wb") as fh:
+        fh.write(b)
+    rec.update({"branch": branch, "end_state": end_state, "Y_equals_X": bool(np.array_equal(Y, X)),
+                "n_loops_accepted": len(loops), "loops": loop_summary,
+                "omega_deg": None if w is None else [float(x) for x in np.degrees(w)], "kappa": 0.0 if a.mode == "e1" else None,
+                "n_package_sha256": PR.sha256_file(pkg / "PKG_MANIFEST.json"), "package_kind": man["kind"],
+                "package_cell": man["cell"], "X_sha256": PR.arr_sha(X), "Y_sha256": PR.arr_sha(Y),
+                "cache_key": meta["key"], "cache_npz_sha256": meta["npz_sha256"],
+                "loop_cache_key": None if loop_meta is None else loop_meta["key"],
+                "loop_cache_npz_sha256": None if loop_meta is None else loop_meta["npz_sha256"],
+                "params": {"jitter_threshold": BE.JIT_THR, "min_loops": BE.MIN_LOOPS, "gap_reproj_px": ED.GAP_REPROJ_PX,
+                           "edge_sigma": [float(x) for x in BE.F.EDGE_SIGMA], "prior_sigma": [float(x) for x in BE.F.PRIOR_SIGMA],
+                           "huber_delta": BE.F.HUBER_DELTA, "lm_max_iters": BE.F.MAX_ITERS,
+                           "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)]},
+                "seeds": {"ransac": "SeedSequence([%d, %d, k=%d, i, j])" % (PR.ENTROPY_V3, sid, a.k)},
+                "cloud": dict(crec, poses="Y (%s)" % a.mode),
+                "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in
+                                ("solve_v4p.py", "edges.py", "backend.py", "geom.py", "fastpg.py")}})
+    PR.write_json(out / "solve_record.json", rec)
+    cost = {"match_cache_first_build_s": meta.get("build_time_s"), "match_cache_first_build_cpu_s": meta.get("build_cpu_s"),
+            "loop_cache_first_build_s": None if loop_meta is None else loop_meta.get("build_time_s"),
+            "gap_edges_wall_s": round(t_edges, 3), "backend_wall_s": round(t_backend, 3), "cloud_build_s": round(t_cloud, 2),
+            "solve_total_wall_s": round(time.time() - t_all, 2)}
+    PR.write_json(out / "cost.json", cost)
+    print("solve %s %s k%d: %s (jitter ratios %.2f / %.2f), %d gap edges, %d loops, %.1f s" % (
+        a.mode, man["cell"], a.k, branch, jt["ratio_trans"], jt["ratio_rot"], len(Er), len(loops), cost["solve_total_wall_s"]))
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("loopmatch")
+    s = sub.add_parser("solve")
+    for p in (m, s):
+        p.add_argument("--scene", required=True, choices=sorted(PR.SCENE_ID))
+        p.add_argument("--pkg", required=True)
+        p.add_argument("--pool", required=True)
+        p.add_argument("--out", required=True)
+    s.add_argument("--mode", required=True, choices=MODES)
+    s.add_argument("--k", type=int, required=True)
+    s.add_argument("--cache", required=True)
+    s.add_argument("--loop-cache", default=None)
+    a = ap.parse_args(argv)
+    return cmd_loopmatch(a) if a.cmd == "loopmatch" else cmd_solve(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
