@@ -1,0 +1,47 @@
+fr3: 186 frames, features 8 s (median 1112 keypoints), cv2 5.1.0
+  gap-1 match counts equal to the round-3 cache: 20 / 20
+  row 0 / 186, 93 pairs kept, 0 s
+fr1: 215 frames, features 9 s (median 972 keypoints), cv2 5.1.0
+  gap-1 match counts equal to the round-3 cache: 20 / 20
+  row 0 / 215, 8 pairs kept, 0 s
+  row 40 / 186, 1541 pairs kept, 22 s
+  row 40 / 215, 3161 pairs kept, 25 s
+  row 80 / 186, 2191 pairs kept, 40 s
+  row 80 / 215, 4953 pairs kept, 48 s
+  row 120 / 186, 2771 pairs kept, 52 s
+  row 160 / 186, 3347 pairs kept, 56 s
+fr3: 3452 pairs with >= 30 depth-valid matches, 65 s
+  row 120 / 215, 5172 pairs kept, 59 s
+  row 160 / 215, 6371 pairs kept, 65 s
+  row 200 / 215, 6757 pairs kept, 68 s
+fr1: 6763 pairs with >= 30 depth-valid matches, 78 s
+fr3 k3: gap edges 38 s
+fr3 k5: gap edges 38 s
+fr3 k4: gap edges 39 s
+fr1 k5: gap edges 41 s
+fr1 k4: gap edges 41 s
+fr1 k3: gap edges 41 s
+fr3 k3: 3452 pairs, RANSAC accepted 1484, L1 1119, L1+L2 1119, 157 s
+fr3 k5: 3452 pairs, RANSAC accepted 1487, L1 1117, L1+L2 1116, 157 s
+fr3 k4: 3452 pairs, RANSAC accepted 1483, L1 1120, L1+L2 1119, 158 s
+fr3 k3: L3 1102, accepted after L4 979 (frames with a loop: 79), 160 s
+done fr3 3
+fr3 k5: L3 1104, accepted after L4 978 (frames with a loop: 79), 160 s
+done fr3 5
+fr3 k4: L3 1106, accepted after L4 985 (frames with a loop: 80), 161 s
+done fr3 4
+fr1 k5: 6763 pairs, RANSAC accepted 4415, L1 3096, L1+L2 2973, 264 s
+fr1 k4: 6763 pairs, RANSAC accepted 4413, L1 3095, L1+L2 2973, 265 s
+fr1 k3: 6763 pairs, RANSAC accepted 4414, L1 3093, L1+L2 2971, 266 s
+fr1 k5: L3 2964, accepted after L4 2740 (frames with a loop: 208), 266 s
+done fr1 5
+fr1 k4: L3 2964, accepted after L4 2752 (frames with a loop: 208), 267 s
+done fr1 4
+fr1 k3: L3 2962, accepted after L4 2737 (frames with a loop: 208), 268 s
+done fr1 3
+gate1 fr1 k3: {"scene": "fr1", "k": 3, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.9176708310618646, 1.1588490292735634], "n_loops": 2737, "loop_median_cm_deg": [1.6289674115781083, 0.9900089989693157], "loop_p90_cm_deg": [3.1139085367919757, 1.9112978020110556], "gross_fraction": 0.0, "n_gross": 0, "pass": true}
+gate1 fr1 k4: {"scene": "fr1", "k": 4, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.9070796005543904, 1.1500764413046016], "n_loops": 2752, "loop_median_cm_deg": [1.6337638074659453, 0.991620869414712], "loop_p90_cm_deg": [3.134901929362002, 1.9149534148777565], "gross_fraction": 0.0, "n_gross": 0, "pass": true}
+gate1 fr1 k5: {"scene": "fr1", "k": 5, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.9134793166447006, 1.1588490292735634], "n_loops": 2740, "loop_median_cm_deg": [1.6337638074659453, 0.989716275554138], "loop_p90_cm_deg": [3.129441736713031, 1.9164469058637232], "gross_fraction": 0.0, "n_gross": 0, "pass": true}
+gate1 fr3 k3: {"scene": "fr3", "k": 3, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.6619465092971513, 0.693024829595681], "n_loops": 979, "loop_median_cm_deg": [1.5600653035748888, 0.5655438270310175], "loop_p90_cm_deg": [3.8102215748531543, 1.0675893317707874], "gross_fraction": 0.0010214504596527069, "n_gross": 1, "pass": true}
+gate1 fr3 k4: {"scene": "fr3", "k": 4, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.6817951582084425, 0.7100786438676984], "n_loops": 985, "loop_median_cm_deg": [1.5655781908776363, 0.5654537087956416], "loop_p90_cm_deg": [3.857732779009961, 1.0711862269874954], "gross_fraction": 0.0020304568527918783, "n_gross": 2, "pass": true}
+gate1 fr3 k5: {"scene": "fr3", "k": 5, "note": "scorer side: reads the reference poses", "gap10_median_cm_deg": [1.7503984238458292, 0.7235423853605636], "n_loops": 978, "loop_median_cm_deg": [1.5673070122074684, 0.5652102911751469], "loop_p90_cm_deg": [3.8649391135766895, 1.0712652377827465], "gross_fraction": 0.0010224948875255625, "n_gross": 1, "pass": true}
