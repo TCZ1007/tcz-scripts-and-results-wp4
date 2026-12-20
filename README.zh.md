@@ -37,6 +37,7 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 第一轮：一种轻量校正能否减小 WP2 的损失、有没有副作用、代价多大 | WP2 v2 环境 + WP4 代码包 | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 第二轮：第一轮的图像增益从哪来；更好的位姿优化（旋转/平移分开的学习率、极线损失）对建图有没有用 | WP2 v2 环境 + WP4 v2 代码包 | 116 次训练 + 56 次重新打分 |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 第三轮：在给定测试位姿上直接渲染、不做对齐时，建图前的几何纠偏（`Robust`）是否好于光度联合优化 | WP2 v2 环境 + WP4 v3 代码包 | 84 + 48 次训练，72 个模型重新打分 |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | 第三轮之后的诊断（准备中，只用 CPU）：旋转为什么没修好；trust region 值不值得试。计划见 `PLAN.md`；第三轮的输入已拉到本地，诊断脚本还没写 | WP4 v3 代码（位姿图） | 0 |
 
 主要数字和每个结果的局限见英文 README 的 [Results at a glance](README.md#results-at-a-glance) 和各实验的 `docs/results.md`、`docs/discussion.md`。
 

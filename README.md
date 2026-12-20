@@ -43,6 +43,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | After WP4 round 3 (in preparation, CPU only): why the rotation is not corrected, and is a trust region worth trying? Plan in Chinese (`PLAN.md`); the round-3 inputs are pulled, the diagnosis script is not written yet | WP4 v3 code (pose graph) | 0 |
 
 ## Results at a glance
 

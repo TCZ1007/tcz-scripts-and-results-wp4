@@ -1,0 +1,30 @@
+# rsync filter for scripts/fetch_from_tool.sh, relative to the host root /data/vamr/wp4v3/ (pull only).
+# Rules are read top to bottom; the first match decides. "+ */" lets rsync descend; -m drops empty folders.
+- access/
+- *.ply
++ */
+# ---- required (PLAN.md §3) ----
++ /outputs/match_cache_v3/c2692fe9aeec9c24ead207a474dad963a8fc678105611262d0ad8cbebd2ff5f3/*
++ /outputs/match_cache_v3/ed8506754cbaf13152364f0993f09092a25f7feba33aab3d90e86c6a54c69a97/*
++ /data/pkg/fr[13]/fr[13]_clean/train/*
++ /data/pkg/fr[13]/fr[13]_clean/score/*
++ /data/pkg/fr[13]/frames_train/POOL_MANIFEST.json
++ /data/pkg/fr[13]/frames_train/depth/*.png
++ /outputs/fr[13]/traj/fr[13]_clean_k[345]_robust/*
++ /outputs/fr[13]/traj/fr[13]_clean_k[345]_robust/eval_v3/*
+# ---- optional: NF cameras at the end of training, Clean ----
++ /outputs/fr[13]/runs/fr[13]_clean_k[345]_nf/delivery/cameras_final.npz
+# ---- optional: perturbed inputs (Rotation L5, Translation L5, Mixed) and their Robust trajectories ----
++ /data/pkg/fr1/fr1_pose_rot_7p34deg_k[345]/**
++ /data/pkg/fr1/fr1_pose_trans_7p46cm_k[345]/**
++ /data/pkg/fr1/fr1_pose_rot_2deg__pose_trans_3cm_k[345]/**
++ /data/pkg/fr3/fr3_pose_rot_4p44deg_k[345]/**
++ /data/pkg/fr3/fr3_pose_trans_12p6cm_k[345]/**
++ /data/pkg/fr3/fr3_pose_rot_2deg__pose_trans_3cm_k[345]/**
++ /outputs/fr1/traj/fr1_pose_rot_7p34deg_k[345]_robust/**
++ /outputs/fr1/traj/fr1_pose_trans_7p46cm_k[345]_robust/**
++ /outputs/fr1/traj/fr1_pose_rot_2deg__pose_trans_3cm_k[345]_robust/**
++ /outputs/fr3/traj/fr3_pose_rot_4p44deg_k[345]_robust/**
++ /outputs/fr3/traj/fr3_pose_trans_12p6cm_k[345]_robust/**
++ /outputs/fr3/traj/fr3_pose_rot_2deg__pose_trans_3cm_k[345]_robust/**
+- *
