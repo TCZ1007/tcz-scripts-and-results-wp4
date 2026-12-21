@@ -1,6 +1,6 @@
 """P-solve host wrapper: run robust3dgs.v3.solve inside the N1 sandbox (CPU) and check its access log.
 
-Round-4 pilot additions: `loopmatch` (all-pairs loop-match cache, robust3dgs.v4p.solve_v4p) and the solve modes b3 / e1 / b3s
+Round-4 pilot additions: `loopmatch` (all-pairs loop-match cache, robust3dgs.v4p.solve_v4p) and the solve modes b3 / e1 / b3s / b3h
 (robust3dgs.v4p.solve_v4p; e1 also binds the package's loop cache read-only, --loop-cache-root); the package's own frame
 pool is bound (image-kind cells have one).
 
@@ -100,7 +100,7 @@ def cmd_solve(a) -> int:
     if not scan["pass"]:
         raise SystemExit("refused: package scan %s" % scan["problems"][:5])
     man = PR.read_json(train / "PKG_MANIFEST.json")
-    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",)}[a.mode]
+    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",), "b3h": ("N",)}[a.mode]
     if man["kind"] not in want:
         raise SystemExit("refused: mode %s needs a package of kind %s, not %s" % (a.mode, want, man["kind"]))
     if a.mode == "robust_ks" and man["kind"] == "N" and TV.c_sibling(a.pkg_root, a.scene, man, a.k).exists():
@@ -112,7 +112,7 @@ def cmd_solve(a) -> int:
     out = (a.out / a.scene / "traj" / (traj_name(a) + a.suffix)).resolve()
     py = str(Path(sys.prefix) / "bin" / "python")
     ro = SV.profile_binds("psolve", train, pool, cache_ro=cache)
-    if a.mode in ("b3", "e1", "b3s"):                # round-4 pilot back ends (robust3dgs.v4p)
+    if a.mode in ("b3", "e1", "b3s", "b3h"):         # round-4 pilot back ends (robust3dgs.v4p)
         from robust3dgs.v4p import solve_v4p as V4
 
         cmd = [py, "-m", "robust3dgs.v4p.solve_v4p", "solve", "--mode", a.mode, "--scene", a.scene, "--k", str(a.k),
@@ -154,7 +154,7 @@ def main(argv=None) -> int:
         p.add_argument("--cache-root", required=True, type=Path)
         p.add_argument("--wp2-scene-dir", required=True, type=Path)
     s.add_argument("--k", type=int, required=True)
-    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s"])
+    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h"])
     s.add_argument("--out", required=True, type=Path)
     s.add_argument("--loop-cache-root", type=Path, default=None, help="e1: root of the loop-match caches")
     s.add_argument("--suffix", default="", help="scratch / test runs only")
