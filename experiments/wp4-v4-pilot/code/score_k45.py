@@ -5,7 +5,8 @@ was seen).  Validation views only (test is never rendered here).  Run through co
     python score_k45.py score     score every trained, not yet scored k4/k5 run (val, N + extra exposure scores), serial
     python score_k45.py table     interim tables (2 seeds, no verdicts) -> outputs/formal/interim_k45.{json,md}
 
-Arms: X (plain), B3 (b3_plain where B3's Y differs from X; elsewhere B3 = X), Robust (robust_plain), Frozen (frozen),
+Arms: X (plain), B3 (b3_plain where B3's Y differs from X; elsewhere B3 = X), Robust (robust_plain; on Clean per
+section 12), Frozen (frozen),
 E1 (e1_plain where trained), E1-dz (post-hoc variant: X's run where E1's |omega| < 0.5 deg, else E1's run; no training).
 """
 from __future__ import annotations
@@ -81,9 +82,9 @@ def runs():
                 out[("X", s, role, k)] = x
                 b3 = traj(s, role, k, "b3")
                 out[("B3", s, role, k)] = x if y_equals_x(b3) else run_dir(s, b3.name, k, "b3_plain")
-                if role in JITTER:
+                if role in JITTER or role == "clean":   # Robust on Clean: section 12 (post-hoc)
                     out[("Robust", s, role, k)] = run_dir(s, traj(s, role, k, "robust").name, k, "robust_plain")
-                else:
+                if role not in JITTER:
                     e1 = traj(s, role, k, "e1")
                     if (e1 / "solve_record.json").exists():
                         rec = rj(e1 / "solve_record.json")
@@ -148,6 +149,8 @@ COMPARISONS = [  # (name, arm, reference arm, roles); reference "X@clean" = X on
     ("X - X@clean (degradation loss)", "X", "X@clean", ("rot", "trans", "mixed", "exposure", "scale", "yaw", "blur")),
     ("E1 - X", "E1", "X", OTHER),
     ("E1-dz - X", "E1-dz", "X", OTHER),
+    ("Robust - X on Clean (section 12)", "Robust", "X", ("clean",)),
+    ("B3 - Robust on Clean (section 12; B3 = X there)", "B3", "Robust", ("clean",)),
 ]
 
 
