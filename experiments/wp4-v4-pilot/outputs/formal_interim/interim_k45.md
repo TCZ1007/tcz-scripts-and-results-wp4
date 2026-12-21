@@ -117,6 +117,30 @@ Validation views, N score (neutral exposure, given reference poses). Δ = arm �
 | trans | +3.21 | +3.30 | **+3.26** | +4.00 | +4.16 | **+4.08** |
 | mixed | +2.34 | +2.42 | **+2.38** | +2.78 | +2.94 | **+2.86** |
 
+## X - X@clean on drift_trans (degradation loss, section 18.5)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| dtrans | -5.68 | -5.79 | **-5.74** | -6.21 | -6.66 | **-6.43** |
+
+## E1-dz - X on drift_trans (current pipeline, section 18.5)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| dtrans | +0.42 | +0.77 | **+0.60** | +0.00 | -0.36 | **-0.18** |
+
+## E1t - X on drift_trans (C1g, section 18.5, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| dtrans | +0.54 | +0.88 | **+0.71** | +0.55 | +2.53 | **+1.54** |
+
+## E1t - E1-dz on drift_trans (section 18.5, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| dtrans | +0.12 | +0.11 | **+0.12** | +0.55 | +2.89 | **+1.72** |
+
 ## Frozen: extra exposure scores (reported only; never decide)
 
 | run | N | I | S | I−inj |
