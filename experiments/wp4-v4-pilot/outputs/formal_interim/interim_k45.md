@@ -69,13 +69,13 @@ Validation views, N score (neutral exposure, given reference poses). Î” = arm âˆ
 
 | condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
 |---|---|---|---|---|---|---|
-| clean | pending | pending | pending | pending | pending | pending |
+| clean | -3.99 | -4.01 | **-4.00** | -3.12 | -3.06 | **-3.09** |
 
 ## B3 - Robust on Clean (section 12; B3 = X there)
 
 | condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
 |---|---|---|---|---|---|---|
-| clean | pending | pending | pending | pending | pending | pending |
+| clean | +3.99 | +4.01 | **+4.00** | +3.12 | +3.06 | **+3.09** |
 
 ## Frozen: extra exposure scores (reported only; never decide)
 
