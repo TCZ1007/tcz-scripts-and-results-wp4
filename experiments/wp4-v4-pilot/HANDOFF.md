@@ -1,5 +1,5 @@
 # Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 上午（GPU 试点已完成；正式实验 k4/k5 的 64 次已训练、未打分）
-仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`（只在本地，没有推送）**，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
+仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`**：2026-12-21 起推送到用户自己的公开仓库 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`，本地分支跟踪它；用户确认公开）。组织仓库 `origin`（`Towards-Robuster-3DGS/scripts-and-results`）没有写权限、fork 也失败，没有推送，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
 
 ## Goal
 VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:59（苏黎世时间）发邮件提交给 Rong Zou 和 Roberto Pellerito。任务书要求的退化：位姿 jitter、drift、曝光变化、运动模糊。WP4 要求"一种轻量校正，评估效果和计算代价"。
