@@ -302,3 +302,13 @@ B3 对 Robust，在 Mixed 上：
 - X 48 次（8 条件 × 2 场景 × 3 种子），B3 18 次（抖动条件），Robust 18 次，Frozen 12 次，E1 30 次（5 条件 × 2 场景 × 3 种子）：共 126 次。E1-dz 不需要新训练。档位细扫暂不做。
 - k4、k5 已训练：X、B3、Robust、Frozen 64 次，E1 20 次（训练中）。最后补 k6 共 42 次，串行约 5 小时。
 - 这些 k4、k5 的 run 都在冻结前训练（X 2026-12-21 05:04 完成，`code/formal_train_baseline.sh`；B3、Robust、Frozen 09:20 完成，`code/formal_prep_k45.sh`；E1 `code/formal_prep_e1_k45.sh`），冻结前没有任何一次打分。
+
+## 12. 新增比较：Robust 在 Clean 上（2026-12-21 下午写，看过 k4、k5 中期分数之后，事后）
+
+**原因**：中期结果里，B3 对 Robust 在抖动条件上只差 −0.01 到 +0.32 dB（两个种子），比试点 k3 的 +0.58 / +0.54 dB 小。B3 相对 Robust 的另一项优势是"无抖动时不改输入"，第三轮在 Clean 上测到 Robust 比不改位姿低 3.14 / 2.59 dB，但那是第三轮的设置（带曝光模型）。本轮还没有 Robust 在 Clean 上的数据。
+
+**新增的 run**：Robust 在 Clean 上的解算和训练（plain 建图），k4、k5，之后和 k6 一起补；串行训练，共 4 次（k6 再加 2 次）。
+
+**比较和规则**（用语同 11.3）：Robust − X 在 Clean 上（B3 在 Clean 上就是 X，所以 B3 − Robust = X − Robust）。只有 k4、k5 时按中期报告；补上 k6 后，若 X − Robust 在 Clean 上"成立"（两个场景各 3 个种子全正、每个场景中位数 ≥ 0.3 dB），报告里写"B3 在无抖动输入上优于 Robust"。预期（来自第三轮，不作判定）：Robust 在 Clean 上低约 2.6–3.1 dB。
+
+**写的时候已经看过的结果**：第 11 节所列的全部，加上 k4、k5 的中期分数（`outputs/formal_interim/interim_k45.md`）。
