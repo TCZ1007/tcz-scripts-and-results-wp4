@@ -1,0 +1,44 @@
+=== Part A: input X and B3 output Y vs the reference poses of the training frames (cm RMS / deg RMS)
+fr1 heldout.npz keys: ['names_train', 'G_train', 'names_val', 'G_val', 'names_test', 'G_test'] -> reference from ['G_train'] names from ['names_train']
+fr1 Clean X vs reference: 0.000000 cm / 0.000001 deg; bit-identical: True
+  k4 rot      X:   0.00 cm  7.04 deg | B3 Y:   2.01 cm  1.61 deg | Y==X False | X==Clean X False
+  k4 trans    X:   7.18 cm  0.00 deg | B3 Y:   1.98 cm  1.19 deg | Y==X False | X==Clean X False
+  k4 mixed    X:   2.89 cm  1.92 deg | B3 Y:   1.91 cm  1.25 deg | Y==X False | X==Clean X False
+  k4 clean    X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k4 exposure X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k4 scale    X:   2.25 cm  0.00 deg | B3 Y:   2.25 cm  0.00 deg | Y==X True  | X==Clean X False
+  k4 yaw      X:   1.39 cm  0.95 deg | B3 Y:   1.39 cm  0.95 deg | Y==X True  | X==Clean X False
+  k4 blur     X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 rot      X:   0.00 cm  7.50 deg | B3 Y:   1.97 cm  1.55 deg | Y==X False | X==Clean X False
+  k5 trans    X:   7.45 cm  0.00 deg | B3 Y:   2.16 cm  1.18 deg | Y==X False | X==Clean X False
+  k5 mixed    X:   3.00 cm  2.04 deg | B3 Y:   1.97 cm  1.25 deg | Y==X False | X==Clean X False
+  k5 clean    X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 exposure X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 scale    X:   2.25 cm  0.00 deg | B3 Y:   2.25 cm  0.00 deg | Y==X True  | X==Clean X False
+  k5 yaw      X:   1.39 cm  0.95 deg | B3 Y:   1.39 cm  0.95 deg | Y==X True  | X==Clean X False
+  k5 blur     X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+fr3 heldout.npz keys: ['names_train', 'G_train', 'names_val', 'G_val', 'names_test', 'G_test'] -> reference from ['G_train'] names from ['names_train']
+fr3 Clean X vs reference: 0.000000 cm / 0.000001 deg; bit-identical: True
+  k4 rot      X:   0.00 cm  4.52 deg | B3 Y:   1.50 cm  0.79 deg | Y==X False | X==Clean X False
+  k4 trans    X:  11.69 cm  0.00 deg | B3 Y:   2.19 cm  0.69 deg | Y==X False | X==Clean X False
+  k4 mixed    X:   2.78 cm  2.04 deg | B3 Y:   1.48 cm  0.68 deg | Y==X False | X==Clean X False
+  k4 clean    X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k4 exposure X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k4 scale    X:   3.58 cm  0.00 deg | B3 Y:   3.58 cm  0.00 deg | Y==X True  | X==Clean X False
+  k4 yaw      X:   4.82 cm  1.27 deg | B3 Y:   4.82 cm  1.27 deg | Y==X True  | X==Clean X False
+  k4 blur     X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 rot      X:   0.00 cm  4.47 deg | B3 Y:   1.44 cm  0.78 deg | Y==X False | X==Clean X False
+  k5 trans    X:  12.56 cm  0.00 deg | B3 Y:   2.61 cm  0.71 deg | Y==X False | X==Clean X False
+  k5 mixed    X:   2.99 cm  2.01 deg | B3 Y:   1.51 cm  0.67 deg | Y==X False | X==Clean X False
+  k5 clean    X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 exposure X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+  k5 scale    X:   3.58 cm  0.00 deg | B3 Y:   3.58 cm  0.00 deg | Y==X True  | X==Clean X False
+  k5 yaw      X:   4.82 cm  1.27 deg | B3 Y:   4.82 cm  1.27 deg | Y==X True  | X==Clean X False
+  k5 blur     X:   0.00 cm  0.00 deg | B3 Y:   0.00 cm  0.00 deg | Y==X True  | X==Clean X True
+
+=== Part B: counterfactual swaps (B3, k=4, same code as the sandboxed solves)
+T1_fr1  label clean, poses Mixed k4                  jitter=True  ratios 10.66 / 12.32  Y==X False | equals the sandboxed solve of the pose source: True
+T2_fr1  label Mixed k4, poses Clean                  jitter=False ratios 2.04 / 2.61  Y==X True  | equals the sandboxed solve of the pose source: True
+T3_fr1  Clean poses, manifest says pose_rot L5 k4    jitter=False ratios 2.04 / 2.61  Y==X True  | equals the sandboxed solve of the pose source: True
+T1_fr3  label clean, poses Mixed k4                  jitter=True  ratios 9.22 / 17.16  Y==X False | equals the sandboxed solve of the pose source: True
+T2_fr3  label Mixed k4, poses Clean                  jitter=False ratios 1.50 / 1.88  Y==X True  | equals the sandboxed solve of the pose source: True
