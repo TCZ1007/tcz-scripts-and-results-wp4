@@ -9,7 +9,8 @@ Arms: X (plain), B3 (b3_plain where B3's Y differs from X; elsewhere B3 = X), Ro
 section 12), Frozen (frozen),
 E1 (e1_plain where trained), E1-dz (post-hoc variant: X's run where E1's |omega| < 0.5 deg, else E1's run; no training),
 B3s (section 16, post-hoc: b3s_plain where B3s's Y differs from X; elsewhere B3s = X),
-B3h (section 17, post-hoc: B3's run where B3s's jitter test found jitter in rotation only, else B3s's run; no training).
+B3h (section 17, post-hoc: B3's run where B3s's jitter test found jitter in rotation only, else B3s's run; no training);
+role dtrans = drift_trans (section 18.5, post-hoc): X, E1 / E1-dz (e1 solve) and E1t (e1t solve, C1g) where packaged.
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ OTHER = ("clean", "exposure", "scale", "yaw", "blur")
 LEVEL = {"fr1": {"rot": "7p34deg", "trans": "7p46cm", "ex": "1p27ev", "sc": "1p62pct"},
          "fr3": {"rot": "4p44deg", "trans": "12p6cm", "ex": "1p19ev", "sc": "1p15pct"}}
 DZ_DEG = 0.5                                   # E1-dz threshold (section 11.1)
+DTRANS_LV = {"fr1": "1p98cm", "fr3": "3p25cm"}  # section 18.1 calibration
 
 PY = os.environ.get("PY", sys.executable)
 PKG = Path(os.environ["PKG"])
@@ -44,7 +46,8 @@ def cond(s: str, role: str, k: int) -> str:
             "mixed": "%s_pose_rot_2deg__pose_trans_3cm_k%d" % (s, k), "clean": "%s_clean" % s,
             "exposure": "%s_exposure_%s_k%d" % (s, L["ex"], k), "scale": "%s_drift_scale_%s" % (s, L["sc"]),
             "yaw": "fr1_drift_yaw_0p165degpm" if s == "fr1" else "fr3_drift_yaw_0p0981degpm",
-            "blur": "fr1_blur_0p032s" if s == "fr1" else "fr3_blur_0p0321s"}[role]
+            "blur": "fr1_blur_0p032s" if s == "fr1" else "fr3_blur_0p0321s",
+            "dtrans": "%s_drift_trans_%s_k%d" % (s, DTRANS_LV[s], k)}[role]
 
 
 def sd(s: str) -> Path:
@@ -113,6 +116,22 @@ def runs():
                         out[("E1-dz", s, role, k)] = x if mag < DZ_DEG else e1_run
                 if role in ("clean", "exposure"):
                     out[("Frozen", s, role, k)] = run_dir(s, cond(s, role, k), k, "frozen")
+            if has_pkg(s, cond(s, "dtrans", k)):                      # section 18.5 (post-hoc)
+                x = run_dir(s, cond(s, "dtrans", k), k, "plain")
+                out[("X", s, "dtrans", k)] = x
+                for mode, arm in (("e1", "E1"), ("e1t", "E1t")):
+                    d = traj(s, "dtrans", k, mode)
+                    if not (d / "solve_record.json").exists():
+                        continue
+                    rec = rj(d / "solve_record.json")
+                    if rec["Y_equals_X"] or has_pkg(s, d.name):
+                        run = x if rec["Y_equals_X"] else run_dir(s, d.name, k, "%s_plain" % mode)
+                        if mode == "e1":
+                            w = rec.get("omega_deg")
+                            mag = 0.0 if w is None else math.sqrt(sum(float(v) ** 2 for v in w))
+                            out[("E1-dz", s, "dtrans", k)] = x if mag < DZ_DEG else run
+                        else:
+                            out[(arm, s, "dtrans", k)] = run
     return out
 
 
@@ -174,6 +193,10 @@ COMPARISONS = [  # (name, arm, reference arm, roles); reference "X@clean" = X on
     ("B3s - Robust (section 16, post-hoc)", "B3s", "Robust", JITTER),
     ("B3h - B3 (section 17, post-hoc)", "B3h", "B3", JITTER),
     ("B3h - X (section 17, post-hoc)", "B3h", "X", JITTER),
+    ("X - X@clean on drift_trans (degradation loss, section 18.5)", "X", "X@clean", ("dtrans",)),
+    ("E1-dz - X on drift_trans (current pipeline, section 18.5)", "E1-dz", "X", ("dtrans",)),
+    ("E1t - X on drift_trans (C1g, section 18.5, post-hoc)", "E1t", "X", ("dtrans",)),
+    ("E1t - E1-dz on drift_trans (section 18.5, post-hoc)", "E1t", "E1-dz", ("dtrans",)),
 ]
 
 

@@ -215,5 +215,29 @@ class TestSplitPrior(unittest.TestCase):
         self.assertTrue(0.0 < s["tr_c"] <= 3 * len(X))
 
 
+class TestDriftT(unittest.TestCase):
+    """robust3dgs.v4p.drift_t (E1t / C1g, FROZEN_RULES_v4_pose.md 18.5), synthetic data."""
+
+    def test_zero_drift_is_identity(self):
+        from robust3dgs.v4p import drift_t as DT
+        X = trajectory()
+        self.assertTrue(np.allclose(DT.apply_wv(X, np.zeros(3), np.zeros(3), BE.path_s(X)), X, atol=1e-14))
+
+    def test_translation_drift_is_found_and_removed(self):
+        from robust3dgs.v4p import drift_t as DT
+        G = trajectory(60)
+        X = DT.apply_wv(G, np.zeros(3), np.array([0.05, -0.03, 0.02]), BE.path_s(G))
+        Y, rec = DT.c1g(X, edges_from(G, gaps=(1, 3, 10, 20, 30, 45)))
+        self.assertEqual(rec["branch"], "joint (w, v)")
+        self.assertLess(F.metrics(Y, G)[0], 0.2 * F.metrics(X, G)[0])
+
+    def test_consistent_input_is_kept(self):
+        from robust3dgs.v4p import drift_t as DT
+        X = trajectory(60)
+        Y, rec = DT.c1g(X, edges_from(X, gaps=(1, 3, 10, 20, 30, 45)))
+        self.assertEqual(rec["branch"], "input")
+        self.assertTrue(np.array_equal(Y, X))
+
+
 if __name__ == "__main__":
     unittest.main()
