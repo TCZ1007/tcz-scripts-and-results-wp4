@@ -84,6 +84,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 ## Key files
 - `FROZEN_RULES_v4_pose.md`：规则（1–6、8、9 节）和结果（7、10 节）。
 - `EXPERIMENTS.md`：每一步的记录（只追加）。
+- `README_METHODS.md`：B3、E1、E1-dz 和对照方法的实现说明（算法、代码路径、数据路径、怎么跑、中期结果），给组员看。
 - `outputs/gpu_pilot/`：试点的判定（`decision_P1/P2/P3a.{json,md}`）、`cpu_check.json`、`repro_check.json`、每次运行的小结果文件。
 - `outputs/formal_baseline/`：k4、k5 基线 32 次训练的记录（`run_meta`、`cost`、`record_check`、`access_check`）和队列日志；没有打分文件。
 - `outputs/formal_prep_k45/`：k4、k5 的 B3、Robust、Frozen 32 次训练和 44 次解算的记录、`cpu_check_k45.json`（抖动判断逐格结果）、日志；没有打分文件。
