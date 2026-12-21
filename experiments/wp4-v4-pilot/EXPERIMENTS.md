@@ -28,3 +28,10 @@
 | P3a | 2026-12-21 | 8f797bd6 | GPU 试点 P3a：Clean 上 E1（建图 plain），对照 P1 的 plain Clean（= B3 Clean），种子 k3，两场景共 2 次 | `gpu_queue.sh`（`run P3a`、`decide P3a`） | 验证集 PSNR（N，dB）：fr1 B3 22.34 / E1 22.04，fr3 23.25 / 22.49；E1 − B3：−0.29 / −0.77（9.9 预计 −0.46 / −0.76） | `outputs/pilot/decision_P3a.{json,md}` | **E1 不采用**（fr3 不保持）；P3b 不跑（9.6），省 4 次 |
 
 试点结论（按第 9 节冻结规则，2026-12-21 约 01:30 得出，共 14 次 GPU 训练，全部训练、访问检查、打分通过）：位姿修正用 B3（取代 Robust）；不修 drift（E1 不进正式实验）；不修曝光（Frozen 作为负结果报告）；建图方式 plain。
+
+以下是正式实验的准备。正式计划（`FROZEN_RULES_v4_pose.md` 第 11 节）还是草稿、未冻结，所以这里只生成数据、只训练，**不打分**。
+
+| Run | Date | Commit | Change vs previous | Command / config | Result | Checkpoint | Verdict |
+|---|---|---|---|---|---|---|---|
+| formal-conditions | 2026-12-21 | 83f59d52 | k4、k5 的 Rotation L5、Translation L5、Mixed、Exposure L5，以及两场景的 Scale L4 | `code/make_conditions_formal.sh` | 18 个条件全部生成，WP2 检查全部通过 | `~/wp2_local/data/<scene>/v4p/` | — |
+| formal-baseline | 2026-12-21 | 83f59d52 | 基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上训练，共 32 次；冻结前不打分 | `code/formal_train_baseline.sh wp4v4p_bundle_20261220e` | 01:30 开始，预计约 4 小时 | `~/wp4v4p/outputs/<scene>/runs/*_k{4,5}_plain` | 待正式计划冻结后打分 |
