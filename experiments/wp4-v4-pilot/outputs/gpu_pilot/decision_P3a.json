@@ -1,0 +1,79 @@
+{
+ "group": "P3a",
+ "rule": "FROZEN_RULES_v4_pose.md 9.3-9.6 (N only)",
+ "k": 3,
+ "thresholds_db": [
+  0.5,
+  -0.3
+ ],
+ "E_star": "plain",
+ "delta_clean_e1_minus_b3": {
+  "fr1": -0.29424746831258375,
+  "fr3": -0.7683602609942035
+ },
+ "clean_keeps": false,
+ "run_P3b": false,
+ "verdict": "E1 rejected (Clean not kept); P3b not run",
+ "runs": {
+  "fr1|clean b3": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_clean_k3_plain",
+   "psnr_N": 22.33874813715617,
+   "extra": {
+    "run_id": "fr1_clean_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 22.33874813715617,
+     "ssim": 0.7842372374402152,
+     "lpips": 0.19568986093832386
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr1|clean e1": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_clean_k3_e1_plain",
+   "psnr_N": 22.044500668843586,
+   "extra": {
+    "run_id": "fr1_clean_k3_e1_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 22.044500668843586,
+     "ssim": 0.7747602893246545,
+     "lpips": 0.19720765182541478
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|clean b3": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_clean_k3_plain",
+   "psnr_N": 23.253753415999874,
+   "extra": {
+    "run_id": "fr3_clean_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 23.253753415999874,
+     "ssim": 0.7957711142878379,
+     "lpips": 0.19438238033363897
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|clean e1": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_clean_k3_e1_plain",
+   "psnr_N": 22.48539315500567,
+   "extra": {
+    "run_id": "fr3_clean_k3_e1_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 22.48539315500567,
+     "ssim": 0.7718831627599655,
+     "lpips": 0.19353464942786
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  }
+ }
+}

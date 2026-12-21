@@ -1,178 +1,78 @@
-# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-20 晚
-仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 `main`，提交 `781c14fa`（队友 Yiwei Wang 推送的 pilot 数据）。
-未提交：`experiments/wp4-v4-pilot/` 下的 `FROZEN_RULES_v4_pose.md`、`HANDOFF.md`、`EXPERIMENTS.md`、`outputs/`、`scripts/s00–s06*.py`、`sim_line_translation/`、`sim_loop_drift/`，以及仓库根目录的 `reports/`、`research_notes/`。用户还没同意提交。
+# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 凌晨（GPU 试点已完成）
+仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`（只在本地，没有推送）**，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
 
 ## Goal
-VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:59（苏黎世时间）发邮件提交给 Rong Zou 和 Roberto Pellerito。任务书要求的退化只有四种：位姿 jitter、drift、曝光变化、运动模糊（噪声和丢帧是 WP2 自己加的，不算必做）。WP4 要求"一种轻量校正，评估效果和计算代价"。
-当前阶段是**试点**：用最少的训练定下最终的 WP4 方案。试点数据不写进报告；方案定下后，再做 3 个种子、多档位的正式实验，然后写报告。
+VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:59（苏黎世时间）发邮件提交给 Rong Zou 和 Roberto Pellerito。任务书要求的退化：位姿 jitter、drift、曝光变化、运动模糊。WP4 要求"一种轻量校正，评估效果和计算代价"。
+试点用最少的训练定下最终的 WP4 方案；试点数据不写进报告。之后做 3 个种子、多档位的正式实验，再写报告。
 
 ## State
-- 本会话完成：
-  - 总结了第三轮的问题（12 条）；
-  - 写了三份调研报告：trust region、3D 线对齐修平移、回环与漂移；
-  - 用真实数据跑了诊断 `s00` 到 `s06`；
-  - 写了 `FROZEN_RULES_v4_pose.md`：第 1–6 节是看数据前定的规则，第 7 节记结果，第 8 节是修订 1；
-  - 写了 `C:\Users\TCZ\Downloads\WP4_诊断_README.md`（早期版本，部分已过时）。
-- 卡在：我提出了 18 次训练的试点方案（见 Next steps），**用户还没确认**，接着就要求写 handoff。新的代码还没写，GPU 一次也没跑。
+- **GPU 试点已经按冻结规则做完**（`FROZEN_RULES_v4_pose.md` 第 9 节，冻结于 `e6ebb227`；结果写在第 10 节和 `EXPERIMENTS.md`）。14 次训练，全部训练、访问检查、打分通过。
+- 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
+- 下一步是写正式实验的冻结计划，等用户确认后再跑。还没开始写。
 
-## 已有的结论（全部是 CPU 上的轨迹结果；读参考位姿的部分只作诊断）
-- **重投影精修有效。** 把 Robust 的 Kabsch（3D 对 3D）换成对称重投影精修（`reproj_all`）：
-  - 抖动输入的不对齐中心误差：fr1 Rotation L5 / Translation L5 / Mixed 从 2.48 / 2.47 / 2.41 降到 2.00 / 2.09 / 1.96 cm；fr3 从 1.88 / 2.59 / 1.91 降到 1.45 / 2.19 / 1.48 cm。
-  - Clean 上：2.41 → 1.90 cm（fr1），1.81 → 1.39–1.50 cm（fr3）。
-- **抖动判断 48 个输入全对。** 统计量是间隔 1 边残差的比值：无抖动 1.8–2.7，有抖动 12.3–45.6。其中新数据（k5 和组合输入）24 个全对。
-- **真实回环边质量好**，在本地生成：
-  - fr1 每个种子约 2,740 条，中位误差 1.63 cm / 0.99°，无粗差；
-  - fr3 约 980 条，1.56 cm / 0.57°，粗差 0.1–0.2 %，只分布在序列首尾约 80 帧。
-  - 本地 SIFT 与第三轮缓存一致（20/20）。
-- **按冻结规则第 5 节，没有可接受的设置。** 原因之一是规则本身的缺陷（见 Pitfalls）。修订 1 之后，轨迹层面只做初筛，最终按画质判定。
-- **逐相机先验相当于低通加均值锚。**
-  - 周期长于约 264 帧的误差原样从输入传到输出，而序列只有 186–215 帧；
-  - 输出的质心永远等于输入的质心；
-  - 削弱先验在任何情况下都更差。
-- **图像加深度的尺度和动捕对不上。** 三种边与参考相对位移的长度比：fr1 为 0.983–0.986，fr3 为 0.996–1.004。所以 drift 模型在 fr1 Clean 上会拟合出 κ = −1.66 %，误差从 0 变成 2.32 cm。fr1 的尺度 drift（1.62 %）和这个尺度差一样大，对着这个参考分不开。
-- **E1（κ 固定为 0，只修旋转漂移）是事后探索的结果：**
-  - Yaw L4：fr1 1.39 → 0.18 cm，fr3 4.82 → 0.66 cm；
-  - 代价是 Clean 上 fr1 0 → 0.17 cm，fr3 0 → 0.69 cm（fr3 拟合出约 0.3° 的旋转漂移）。
-  - 两组变量（κ=0）在 Mixed + Yaw L4 上：fr3 5.60 → 1.74 cm，fr1 3.29 → 2.13 cm；但在纯抖动输入上比 B1 差 0.1–0.4 cm。
-- **合成的 drift 落在模型的表示范围内。** 直接拿参考位姿拟合，残差只有 0.03–0.09 cm，所以 drift 修正的数字是上限。
-- **新发现，最重要：曝光增益加中性渲染在 Clean 上可能低约 1.7 dB。** 第三轮同一个打分器下：不修曝光（WP2 普通地图，种子 k1/k2）为 22.35 / 23.46 dB，Frozen（线性曝光增益、渲染时中性曝光，种子 k3–k5）为 20.70 / 21.65 dB（来源：`wp4-v3-direct/refine-logs/s03_tables.md` 第 56、62 行，`docs/results.md` 第 217、229 行）。原因未证实。推测：TUM 有真实的自动曝光，增益把训练图的亮度归一化了，测试帧却保留自己的曝光。第一轮的曝光收益是在"按时间插值测试帧的增益"打分下得到的。
-- **评测协议的一个事实：** 在所有条件下（包括两种 drift），留出帧用的都是干净的参考位姿（`wp2-v2-degradations/docs/data.md` 第 94 行）。所以直接渲染会奖励修正 drift。另外，drift 的生成以第 0 帧为准、第 0 帧完全准确。
+## 试点结果（种子 k3，验证集，判定只用 N = 与 WP2 一致的打分）
+| 组 | 比较 | fr1 | fr3 | 判定 |
+|---|---|---|---|---|
+| P1 | Frozen − plain，Exposure L5 | +0.10 dB | +1.90 dB | 不下结论 |
+| P1 | Frozen − plain，Clean | −1.61 dB | −1.59 dB | 不保持 → **Frozen 不采用，E\* = plain** |
+| P2 | B3 − Robust，Mixed（plain 建图） | +0.58 dB | +0.54 dB | **采用 B3** |
+| P3a | E1 − B3，Clean（plain 建图） | −0.29 dB | −0.77 dB | **E1 不采用**，P3b 不跑 |
 
-## User's ideas（尽量用原话）
-- "给每一个图片…规定一个 trust region，只用 trust region 里面的东西来 update 3DG"；"修正过后…选取较远的 pixel 来 update"。**已否决**：Robust 在训练图上的损失和 Frozen 一样，没有不一致可剔除；旋转误差约 10 px，和深度无关，远处像素在 fr1 反而更差。
-- "用 epipolar matching…可以轻松推断出真实 rotation"。由此找到瓶颈在 3D 对 3D 的 Kabsch，方案是重投影精修，**已采用**。
-- "先修正旋转，再对比 3DG 里最精细的一条 3D 线…修正 translation"。**字面版本已否决**：一条线只约束平移的一个分量，旋转误差会按深度变成平移误差，地图线还继承建图位姿的误差。线只适合作为联合代价里的附加项，**暂缓**。
-- "零均值 translation 修正是不是反而会阻挠 drift"。是的，见上面的"低通加均值锚"。
-- "两个 optimiser，一个针对 jitter 可以零均值，另一个修复 drift 可以非零均值"。已实现为 B5/B7（两组变量联合求解），κ 必须固定为 0。只在组合输入上有用，纯抖动输入上吃亏；**作为候选保留**。
-- "我们现在不是在做写进 report 的数据，而是先通过 pilot 确定最终完整 wp4 方案"；"先测一个挡位，等找到好方法再做细致的有挡位的分析"。
-- 想在自己的电脑上本地跑（WSL）。
+- 绝对值（N，dB）：fr1 Clean plain 22.34 / Frozen 20.73，Exposure plain 20.48 / Frozen 20.59，Mixed Robust 18.17 / B3 18.75，Clean E1 22.04；fr3 依次 23.25 / 21.66，19.71 / 21.61，19.80 / 20.33，22.49。
+- 额外打分（不参与判定）：Clean 上 Frozen 用按时间插值（I）或平滑（S）的增益，比 plain 高 0.2–0.4 dB，说明 Clean 上的 1.6 dB 损失来自中性渲染，不是地图本身。Exposure L5 上 I 只有 17.0 / 18.3 dB（注入的逐帧增益被带到干净的留出帧上），S 与 N 相当（20.40 / 21.61），只有用评测端真值的 I−inj 到 22.43 / 23.40 dB。
+- 第 9.9 节写规则时的预测全部应验：Frozen 在 Clean 上不保持；B3 约 +0.6 dB；E1 在 fr3 Clean 上约 −0.76 dB。
+- **带进正式实验**：主方法 B3（抖动判断，有抖动用重投影精修的位姿图，否则原样输入），plain 建图；不设 drift 修正、不设曝光修正；Frozen 作为负结果报告。
+- 9.7 CPU 检查：抖动判断在 Exposure L5、Blur 上都判"无抖动"；记了一笔：fr1 Blur 上 E1 输出与它的 Clean 输出差 0.110 cm（> 0.1 cm，E1 已不进正式实验，只作记录）。
+- 本地复现第三轮：Clean 输入位姿逐位相同；Mixed k3 差 1.1·10⁻¹⁶；匹配缓存只有像素坐标差 ≤ 0.0011 px（OpenCV 版本）；Mixed 上 Robust 轨迹与第三轮差 ≤ 5·10⁻⁸ m。
+- 代价（本机 RTX 5070 Ti Laptop）：训练每次 402–467 s，打分约 12 s；B3 解算约 35 s（CPU，含匹配缓存复用），E1 82–260 s。
 
-## Decisions
-- 退化范围：jitter、drift、曝光、模糊。
-- 规则先定、后看数据。改规则要另写一节，写明时间、原因，以及当时已看过哪些结果。
-- 修订 1：最终按画质判定，用第三轮的规则（DECISIONS S3）：
-  - "成立"：两个场景、各 3 个种子的配对差全部同号，每个场景中位数 ≥ 0.3 dB；
-  - "保持"：PSNR 下降 ≤ 0.2 dB、深度 MAE 增加 ≤ 5 mm、覆盖率下降 ≤ 1 个百分点。
-- 候选方法：
-  - **B3**：抖动判断；有抖动用 `reproj_all` 边加逐相机先验；无抖动原样返回输入；然后冻结相机建图。
-  - **E1**：同 B3，但无抖动且接受的回环 ≥ 10 条时，用 κ=0 的 drift 模型修正输入。
-- 本地运行：WSL 环境 `r3dgs-sfw`。它和第三轮的 torch/CUDA/GPU 不同，所以要比较的每一组都在本地训练，不复用第三轮的 run。
-- 不做：trust region、字面版本的线对齐、削弱先验、把 NF 当主方法、网络阶段 3b、带尺度参数的 drift 模型（κ 自由）。
-
-## Key constants and settings
-- 位姿图（第三轮 v3）：
-  - 边 σ = 5 cm / 3°；每个相机拉向输入的先验 σ = 20 cm / 10°；
-  - Huber δ = 1，作用在归一化 6 维残差的范数上；LM 最多 30 次迭代；
-  - 边的间隔 1 / 3 / 10 帧。
-- 匹配和 RANSAC：SIFT 默认参数，比值 0.8 加互为最近邻；深度取最近像素，0.1–5 m，深度 PNG 值除以 5000；4×4 网格抽样最多 128 个；RANSAC 512 次、内点 5 cm、至少 16 个内点；随机流 `SeedSequence([20261216, scene_id, k, i, j])`。
-- `reproj_all`：先在 RANSAC 内点上做对称重投影 Huber 精修（尺度 2 px），再用 3 px 门限从全部匹配里取内点，再精修一次（`s00_diag.refine_reproj`）。
-- 抖动判断：先解只用边、固定第 0 帧的轨迹（最多 100 次迭代）；分别算 X 和该轨迹在间隔 1 边上的残差中位数（平移、旋转各一个）；平移或旋转的比值 > 4 即判为有抖动。
-- 回环：
-  - 候选：间隔 > 10 的帧对，深度有效的匹配 ≥ 30；
-  - L1：在全部匹配上数 5 cm 内的刚体内点，≥ 30；
-  - L2：4σ₁σ₂ ≥ 0.032 m²；
-  - L3：±2 帧内至少一个支持帧对，用间隔 1 边换算后旋转差 ≤ 3°、平移差 ≤ 5 cm；
-  - L4：在不带先验、固定第 0 帧的图上，剔除 r > median + 3·1.4826·MAD 的回环边，重复两轮。
-- drift 模型 D_θ，θ = (κ, ω)，s_i 为输入轨迹的归一化累计路径长度：
-  - R'_i = Exp(s_i ω) R_i；C'_0 = C_0；C'_{i+1} = C'_i + (1+κ) Exp(s_i ω)(C_{i+1} − C_i)；
-  - 收缩先验：κ ~ N(0, 5 %²)，ω 每个分量 ~ N(0, 10°²)；
-  - 用 IRLS Huber 拟合到边和回环上；E1 中 κ 固定为 0。
-- B5（两组变量）：在"先验拉向 D_θ(X) 的位姿图"和"把 θ 拟合到 Y"之间交替，共 8 轮。
-- 曝光（Frozen = `exp_linear`）：每张图一个线性光照增益，`exposure_reg` = 1.0，惩罚所有图对数增益的平均值；测试时用中性增益。
-- 档位：
-
-  | 退化 | fr1 | fr3 |
-  |---|---|---|
-  | Rotation L5 | 7.34° | 4.44° |
-  | Translation L5 | 7.46 cm | 12.6 cm |
-  | Mixed | 2° + 3 cm | 2° + 3 cm |
-  | Scale L4 | 1.62 % | 1.15 % |
-  | Yaw L4 | 0.165 °/m | 0.0981 °/m |
-  | Exposure L5 | 1.27 EV | 1.19 EV |
-  | Blur | 32 ms | 32 ms |
-
-- 本地训练每次约 8–9 分钟（训练 410–488 s，评测约 70 s）。
-
-## Dead ends（不要重试）
-- trust region（逐像素掩码）：报告 1。
-- "选远处像素"：旋转误差在所有深度都约 10 px。
-- 只用像素的本质矩阵求旋转：相邻帧基线太短，经常解不出来。
-- 时间偏移补偿（估计 13–17 ms）：只改善约 0.3 px。
-- κ 自由的 drift 模型：把 fr1 的 1.5 % 尺度差带进来。
-- 没有回环时用 drift 模型：结果不可靠（笔记 D）。
-- 相对形式（B6）：在抖动输入上失败。
-- 削弱先验（×4、×16）：都更差。
-- 在先验图里加回环：fr1 的 Clean 和抖动输入都略变差。
-
-## Pitfalls（流程上踩过的坑）
-- 第 5 节"可接受"把 X 和 B0 的中心、旋转误差**分开**取最小作参照，但 Rotation L5 的输入中心准、Translation L5 的输入旋转准，任何修正都不可能满足。**写规则后，先拿已知格子检查一遍规则能不能被满足。**
-- 曾把"闸门 1"（要读参考位姿）写进了方法的分支条件，在看数据前改掉了。**方法内部的任何条件都不能读参考位姿。**
-- 我曾错说"本地没有 RGB"。实际在 `F:\ETH\Vision Algorithm\WP2\vamr_scripts\wp2v2_for_wp4\data\<scene>\frames\rgb\`，里面也有验证帧和测试帧；只能按 `X.npz` 里的 `names` 取训练帧，并按 `POOL_MANIFEST.json` 核对 sha256。
-- 我曾错说"测试位姿也带 drift"，实际是干净的。
-- Git Bash 会改写 `/mnt/...` 路径：调用 `wsl.exe` 时加 `MSYS_NO_PATHCONV=1`，或者把命令写成脚本文件。
-- Windows 的系统 Python 没有 numpy。用临时目录里的虚拟环境（可能被清理）：`F:\Temp\claude\s\174793706671\scratchpad\venv_diag`；重建方法：`python -m venv` 之后 `pip install numpy scipy opencv-python-headless`。
-- 事后的探索必须标成"事后"，不能当作按规则做的选择。
+## Decisions（夜里自己做的，需要用户过目）
+1. **Clean 条件在本机重新生成**（组 `v4p`）。WP2 原有的 `conditions/<scene>_clean` 是从主机 forge 拷来的：文件哈希与 WP2 清单一致，但只读属性丢了，点云在本机重建后不逐字节相同，所以 WP2 检查不通过。重新生成后 10 个条件全部通过。打包时点云总是重建（第三轮 N8），所以不影响结果。
+2. **fr3 原始元数据的路径**：WP2 生成器要在 `~/wp1/data/tum/<序列>` 找 `groundtruth.txt`、`rgb.txt`，本机没有；建了一个链接，指向 WP2 场景目录本来就链接的 `~/Towards_Robuster_3DGS/data/raw/tum/<序列>`，两个文件的 sha256 与 WP2 记录一致。
+3. **沙箱适配本机环境**（`sandbox_v3.py`）：设 `PYTHONHOME`（Python 3.11 否则会去 env 的上级目录找 `python311.zip`，sys.path 不变）；只读挂载 `splatfacto-w` 插件的代码目录（nerfstudio 启动时会导入所有已注册插件）。
+4. **访问检查器放宽两处**（`check_access.py`，都有单元测试，每次都在 check.json 里列出）：
+   - 编译在第三方程序里的构建期路径（`/opt/open3d-cuda`、`/home/conda/feedstock_root`）的 ENOENT 探测，只在本机不存在该路径时豁免；
+   - strace 6.19 在进程退出时把卡在系统调用里的线程打成 `???( <unfinished ...>`，只在该线程下一行就是退出时接受。
+   这两处都不改变沙箱本身（未挂载的文件仍然读不到）。第三轮的威胁模型就是"沙箱是保证，日志是记录"。
+5. **打分端环境**：第一次打分因为没激活 conda（没有 nvcc），gsplat 加载失败；`run_pilot.sh` 改为先 `conda activate r3dgs-sfw`，再把 `TORCH_EXTENSIONS_DIR` 固定到校验过的只读副本（第三轮同样做法）。那一次只重新打分，没有重训。
+6. **防止空闲睡眠**：机器在插电时 60 分钟空闲会睡眠。GPU 队列运行期间用 `code/keep_awake.ps1`（`SetThreadExecutionState`）请求不睡眠，队列结束即停；没有改任何电源设置。
 
 ## Next steps
-1. **先问用户确认试点方案。** 1 个种子（k3），两个场景，共 18 次训练，约 2.7 GPU 小时：
-   - **P1 曝光（8 次）**：Clean 和 Exposure L5 上各训"不修曝光"和 Frozen。Frozen 再按三种方式打分（不用多训）：中性曝光、按时间插值训练帧的增益、先对增益做时间平滑再插值。
-   - **P2 位姿（4 次）**：Mixed 上训第三轮 Robust 和 B3。
-   - **P3 drift（6 次）**：Yaw L4 上训 B3（即原样输入）和 E1；Clean 上训 E1。
-   - P1 先跑，P2、P3 用 P1 选出的曝光方式。
-   - 不训的部分：Rotation L5、Translation L5（三类抖动的轨迹改善几乎一样）、Scale L4（E1 不改尺度）、Blur（WP2 普通地图的位姿准确，打分等于直接渲染，32 ms 时 PSNR 反而高 0.13 / 0.22 dB）、Robust 在 drift 上、和第三轮的复现检查。
-   - 单种子判定规则（提案，跑之前写进规则文件第 9 节）：两个场景都 ≥ +0.5 dB 就采用；任一场景 < −0.3 dB 就不采用；其余不下结论。
-2. **写本地版代码。** 复制第三轮代码包 `experiments/wp4-v3-direct/code/wp4v3_bundle_20261216d`，改成 WSL 本地路径（`~/wp2_local`、`~/wp4_runs`）。新增方法：`plain`（不修曝光，冻结相机）、`frozen`、`robust`（B0）、`b3`、`e1`。参考实现在 `s00_diag.py`（`part_a`、`refine_reproj`）、`s03_loops.py`、`s04_backends.py`（`jitter_test`、`fit_drift_to_edges`、`apply_drift`）。
-   - 数据包：Exposure L5 k3 和 Yaw L4 的条件用 `wp2gen/s03_60_make_condition.py` 生成，核对方法见 WP2 v2 README 第 4 节。
-   - 打分器新增两种曝光方式（按时间插值；先时间平滑再插值）。
-3. **装 strace**：用户在 WSL 里执行 `sudo apt install strace`，这样能保留第三轮的访问检查。不装就在报告里记一笔偏差。
-4. **CPU 检查**：在 Exposure L5 和 Blur 的图像上跑抖动判断和 E1 的 drift 拟合，确认它们会原样返回位姿，或者只挪动很少。
-5. 跑 P1，定曝光方式；再跑 P2、P3；按单种子规则得出最终的 WP4 方案。
-6. 写正式实验的冻结计划（3 个种子，再加档位细扫），跑 GPU，test 只评一次；补 WP3 伪影分析；更新报告和网站。
+1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
+2. **写正式实验的冻结计划**（`FROZEN_RULES_v4_pose.md` 第 11 节，看正式数据之前冻结）：主方法 B3（plain）；3 个种子（k3–k5）；条件至少 Clean、Rotation L5、Translation L5、Mixed、Scale L4、Yaw L4、Exposure L5、Blur，再加档位细扫；对照 plain（原样输入）和第三轮 Robust；第 8 节各条在新主方法下怎么判（"成立""保持"）；Frozen 作为负结果怎么报告；test 只评一次。先估算 GPU 时间（每次约 7.5 分钟）。
+3. 跑正式实验；补 WP3 伪影分析；更新报告和网站。
 
-## Owed to the user
-- 试点方案和单种子规则的确认。
-- 是否允许打分时用测试帧的时间戳去插值曝光增益（协议问题）。
-- 是否提交、提交到哪个分支。提交时排除 `outputs/loops/match_*.npz`（约 52 MB，1.5 分钟就能重建）。
-- 两份过时的说明要更新：队友写的 `experiments/wp4-v4-pilot/README.md` 还写着"`s00_diag.py` 还没写"（那是队友的文件，没动过）；`Downloads\WP4_诊断_README.md` 是早期版本。
+## Open questions（给用户）
+- 试点结论意味着 WP4 的方法只修抖动；drift 和曝光都没有修（E1、Frozen 作为负结果）。这样交付可以吗？还是要在正式实验前再试别的思路（会是新的事后探索，要另写规则）？
+- 曝光：按 WP2 的打分 Frozen 不采用；额外打分显示地图本身更好。报告里是否把 I / S 作为补充结果一起报告？
+- 上面 Decisions 1–6 是否认可？
+- 是否推送、推到哪个分支（现在 `wp4-v4-pilot` 只在本地）。
+- 两份过时的说明：队友写的 `README.md` 还写着"`s00_diag.py` 还没写"（队友的文件，没动）；`C:\Users\TCZ\Downloads\WP4_诊断_README.md` 是早期版本。
 
-## Key files
-- `experiments/wp4-v4-pilot/FROZEN_RULES_v4_pose.md`：规则（第 1–6 节）、结果（第 7 节）、修订 1（第 8 节）。
-- `experiments/wp4-v4-pilot/outputs/backends/summary.md`：B0–B7 的表和判定；`explore_rotonly.md`：E1 探索；`scale_check.json`：尺度差。
-- `experiments/wp4-v4-pilot/outputs/loops/`：回环边 `loops_<scene>_k<k>.npz`、间隔边 `gap_*.npz`、闸门 1 结果 `gate1_*.json`、日志 `../loops_run.log`。
-- `experiments/wp4-v4-pilot/outputs/diag_*.md`、`offset_fit.json`、`time_shift.json`：s00–s02 的诊断。
-- `experiments/wp4-v4-pilot/scripts/`：`s00_diag.py`（诊断）、`s03_loops.py`（回环）、`s04_backends.py`（B0–B7）、`s05_scale_check.py`、`s06_explore_rotonly.py`。
-- `experiments/wp4-v4-pilot/sim_loop_drift/fastpg.py`：向量化的位姿图求解器，与第三轮完全一致（误差 ≤ 2.6·10⁻¹¹ m），比原版快约 8 倍。
-- `reports/`：三份调研报告；`research_notes/`：对应的笔记。
-- `experiments/wp4-v3-direct/`：第三轮的代码包、`docs/results.md`、`refine-logs/DECISIONS.md`。
-- `F:\ETH\Vision Algorithm\3DGS\HANDOFF.md`：整个 WP4 的总 handoff，包括第一轮 pilot、本地环境和 WSL 的坑。
-
-## Run and verify
-- 在 `experiments/wp4-v4-pilot` 下，用 `PY=F:/Temp/claude/s/174793706671/scratchpad/venv_diag/Scripts/python`，并设 `PYTHONDONTWRITEBYTECODE=1`：
-  - `$PY scripts/s03_loops.py all`：约 5 分钟。成功的标志是闸门 1 全部通过，日志里有"gap-1 match counts equal to the round-3 cache: 20 / 20"。
-  - `$PY scripts/s04_backends.py`：约 4 分钟。B0 与存档 `Y.npz` 的最大差应 ≤ 3·10⁻¹¹ m。
-  - `$PY scripts/s00_diag.py --root data/tool --bundle ../wp4-v3-direct/code/wp4v3_bundle_20261216d --scene fr1 --k 3 --out outputs`：成功的标志是"stored edges reproduced: True"。
-
-## Assumptions
-- Clean 上 1.7 dB 的差来自"曝光增益加中性渲染"。这未经证实：两组的种子和训练批次不同。P1 就是为了检验它。
-- 本地 `r3dgs-sfw` 环境给出的相对比较可信。
-- 动捕参考的精度约为 0.34–0.5° 和 1 cm 以内（TUM 论文第 VI-C 节，只覆盖 fr1、fr2）。
-- 合成 drift 落在模型范围内，所以 drift 修正的数字是上限。
+## Key constants and settings
+- 冻结规则：第 1–6 节（CPU 阶段）、第 8 节修订 1、第 9 节 GPU 试点规则（单种子："采用" 两场景都 ≥ +0.5 dB，"不采用" 任一场景 < −0.3 dB，"保持" 两场景都 ≥ −0.3 dB）。
+- 位姿图、匹配、回环、drift 模型的参数见第 2、3 节（与上一版交接相同）；B3 / E1 的沙箱实现在 bundle 的 `robust3dgs/v4p/`，与 CPU 脚本对照全部通过（`code/checks/check_v4p_port.py`）。
+- 档位：Rotation L5 7.34° / 4.44°，Translation L5 7.46 / 12.6 cm，Mixed 2° + 3 cm，Scale L4 1.62 / 1.15 %，Yaw L4 0.165 / 0.0981 °/m，Exposure L5 1.27 / 1.19 EV，Blur 0.032 / 0.0321 s（fr1 / fr3）。
 
 ## Environment
-- Setup：
-  - git：是，仓库 scripts-and-results，分支 main，远程 GitHub `Towards-Robuster-3DGS/scripts-and-results`，与队友共用。
-  - 实验追踪工具：无。每个 run 的记录是 `outputs/` 下的 JSON。
-  - 第三轮在 GPU 主机 `tool` 上跑（`/data/vamr/wp4v3`），从本机访问不到。
-  - 新的运行计划在本机 WSL Ubuntu 上：GPU 是 RTX 5070 Ti Laptop 12 GB；conda 环境 `r3dgs-sfw`（torch 2.13+cu129、nerfstudio 1.1.5、gsplat 1.4.0）；工作区 `~/wp2_local`、`~/wp4_runs`；有 bwrap，没装 strace；WSL 内存约 23 GB。
-  - 第三轮环境：torch 2.1.2+cu118、nerfstudio 1.1.5、gsplat 1.4.0，RTX 4060 Ti。
-- 本地数据：pilot 数据在 `experiments/wp4-v4-pilot/data/tool/`，是主机上的文件，用 sha256 核对过；RGB 在 WP2 文件夹里（见 Pitfalls）。
-- 进行中的任务：无。
+- WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；strace 6.19、bwrap 0.11.1 已装。
+- 代码：`experiments/wp4-v4-pilot/code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；试点全部用 `wp4v4p_bundle_20261220e`。
+- 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存 `.torch_extensions`、`.torch_hub` 及其清单）；WP2 条件在 `~/wp2_local/data/<scene>/v4p/` 和 `conditions/`；失败尝试留在 `~/wp4v4p/attempts/`。
+- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把小结果文件拷进仓库 `outputs/gpu_pilot/`。
+- 电源：High performance，插电 60 分钟空闲睡眠，合盖休眠；P: 页面文件已加载（跑 GPU 前查 `Get-CimInstance Win32_PageFileUsage`）。
 
-## Experiments
-- 目前只有 CPU 上的轨迹实验，还没有训练。完整记录在 `experiments/wp4-v4-pilot/EXPERIMENTS.md`。
+## Pitfalls（流程上踩过的坑）
+- 写规则后，先拿已知格子检查规则能不能被满足（这次第 9.9 节做了，预测全部应验）。
+- 方法内部的任何条件都不能读参考位姿；事后的探索必须标成"事后"。
+- PowerShell 调 `wsl.exe` 时复杂引号会被改写：把命令写进脚本文件再执行。
+- 不要在 bash 脚本运行时编辑它（bash 边读边执行，会读到错位的行）。
+- 宿主侧打分要先激活 conda 环境（nvcc、CUDA_HOME），并把 `TORCH_EXTENSIONS_DIR` 指到校验过的只读副本。
+- 访问检查是"失败也算"的严格检查：新环境里先跑反向对照和 GPU 探针。
+- Windows 工作区的文件是 CRLF：bundle 拷到 WSL 时转成 LF 并对照清单（`build_bundle.sh` 已做）；`code/` 和 `*.sh` 已用 `.gitattributes` 固定为 LF。
 
-## Open questions
-- 试点方案（18 次）和单种子规则是否确认？
-- 打分时能否用测试帧的时间戳插值曝光增益？
-- 是否装 strace？
-- 是否提交，提交到哪个分支？
+## Key files
+- `FROZEN_RULES_v4_pose.md`：规则（1–6、8、9 节）和结果（7、10 节）。
+- `EXPERIMENTS.md`：每一步的记录（只追加）。
+- `outputs/gpu_pilot/`：试点的判定（`decision_P1/P2/P3a.{json,md}`）、`cpu_check.json`、`repro_check.json`、每次运行的小结果文件。
+- `code/`：overlay、构建、条件生成、缓存、试点驱动（overlay 里的 `formal_v4p/pilot.py`）、检查脚本。
+- `reports/`、`research_notes/`：三份调研报告和笔记（上一轮会话）。

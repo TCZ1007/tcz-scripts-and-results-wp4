@@ -1,0 +1,85 @@
+{
+ "group": "P2",
+ "rule": "FROZEN_RULES_v4_pose.md 9.3-9.6 (N only)",
+ "k": 3,
+ "thresholds_db": [
+  0.5,
+  -0.3
+ ],
+ "E_star": "plain",
+ "methods": {
+  "base": "plain",
+  "robust": "robust_plain",
+  "b3": "b3_plain",
+  "e1": "e1_plain"
+ },
+ "delta_mixed_b3_minus_robust": {
+  "fr1": 0.5829705132378464,
+  "fr3": 0.5357109192878973
+ },
+ "verdict": "adopt",
+ "pose_method": "B3",
+ "note": "",
+ "runs": {
+  "fr1|mixed robust": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k3_robust_plain",
+   "psnr_N": 18.169805659188164,
+   "extra": {
+    "run_id": "fr1_pose_rot_2deg__pose_trans_3cm_k3_robust_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 18.169805659188164,
+     "ssim": 0.6529193967580795,
+     "lpips": 0.23171962259544265
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr1|mixed b3": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_pose_rot_2deg__pose_trans_3cm_k3_b3_plain",
+   "psnr_N": 18.75277617242601,
+   "extra": {
+    "run_id": "fr1_pose_rot_2deg__pose_trans_3cm_k3_b3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 18.75277617242601,
+     "ssim": 0.6609719263182746,
+     "lpips": 0.2050983738154173
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|mixed robust": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k3_robust_plain",
+   "psnr_N": 19.79747446121708,
+   "extra": {
+    "run_id": "fr3_pose_rot_2deg__pose_trans_3cm_k3_robust_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 19.79747446121708,
+     "ssim": 0.680000739712869,
+     "lpips": 0.22576825320720673
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|mixed b3": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_pose_rot_2deg__pose_trans_3cm_k3_b3_plain",
+   "psnr_N": 20.33318538050498,
+   "extra": {
+    "run_id": "fr3_pose_rot_2deg__pose_trans_3cm_k3_b3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 20.33318538050498,
+     "ssim": 0.70158677716409,
+     "lpips": 0.20619446399711794
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  }
+ }
+}

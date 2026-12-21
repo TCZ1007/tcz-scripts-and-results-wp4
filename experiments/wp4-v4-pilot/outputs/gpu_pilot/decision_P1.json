@@ -1,0 +1,212 @@
+{
+ "group": "P1",
+ "rule": "FROZEN_RULES_v4_pose.md 9.3-9.6 (N only)",
+ "k": 3,
+ "thresholds_db": [
+  0.5,
+  -0.3
+ ],
+ "delta_exposure": {
+  "fr1": 0.10426643159654247,
+  "fr3": 1.896968872316421
+ },
+ "delta_clean": {
+  "fr1": -1.606122705671524,
+  "fr3": -1.5948648760395656
+ },
+ "exposure_term": "inconclusive",
+ "clean_keeps": false,
+ "verdict": "reject",
+ "E_star": "plain",
+ "formal": "no exposure correction in the formal experiment; Frozen reported as a negative result",
+ "runs": {
+  "fr1|clean|plain": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_clean_k3_plain",
+   "psnr_N": 22.33874813715617,
+   "extra": {
+    "run_id": "fr1_clean_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 22.33874813715617,
+     "ssim": 0.7842372374402152,
+     "lpips": 0.19568986093832386
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr1|clean|frozen": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_clean_k3_frozen",
+   "psnr_N": 20.732625431484646,
+   "extra": {
+    "run_id": "fr1_clean_k3_frozen",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 20.732625431484646,
+     "ssim": 0.7803436815738678,
+     "lpips": 0.19732753021849525
+    },
+    "I": {
+     "psnr": 22.574326621161568,
+     "ssim": 0.786791647473971,
+     "lpips": 0.18973438317577043
+    },
+    "S": {
+     "psnr": 22.554841995239258,
+     "ssim": 0.7866712278789945,
+     "lpips": 0.18980824885269007
+    },
+    "I-inj": {
+     "psnr": 22.574326621161568,
+     "ssim": 0.786791647473971,
+     "lpips": 0.18973438317577043
+    },
+    "S_choice": "2x",
+    "S_bandwidth_s": 0.13610196113586426,
+    "I_inj": "no injected exposure in this condition: I-inj = I"
+   }
+  },
+  "fr1|exposure|plain": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_exposure_1p27ev_k3_plain",
+   "psnr_N": 20.482364230685764,
+   "extra": {
+    "run_id": "fr1_exposure_1p27ev_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 20.482364230685764,
+     "ssim": 0.7619657301240497,
+     "lpips": 0.2323951367288828
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr1|exposure|frozen": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr1/runs/fr1_exposure_1p27ev_k3_frozen",
+   "psnr_N": 20.586630662282307,
+   "extra": {
+    "run_id": "fr1_exposure_1p27ev_k3_frozen",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 20.586630662282307,
+     "ssim": 0.7754644569423463,
+     "lpips": 0.19907492937313187
+    },
+    "I": {
+     "psnr": 17.037699275546604,
+     "ssim": 0.7396082546975877,
+     "lpips": 0.23276951681408617
+    },
+    "S": {
+     "psnr": 20.398260328504776,
+     "ssim": 0.7725343008836111,
+     "lpips": 0.20087438387175402
+    },
+    "I-inj": {
+     "psnr": 22.431782245635986,
+     "ssim": 0.7806525677442551,
+     "lpips": 0.19313216085235277
+    },
+    "S_choice": "16x",
+    "S_bandwidth_s": 1.088815689086914,
+    "I_inj": "interpolated (learned - ln2 * exposure__g)"
+   }
+  },
+  "fr3|clean|plain": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_clean_k3_plain",
+   "psnr_N": 23.253753415999874,
+   "extra": {
+    "run_id": "fr3_clean_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 23.253753415999874,
+     "ssim": 0.7957711142878379,
+     "lpips": 0.19438238033363897
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|clean|frozen": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_clean_k3_frozen",
+   "psnr_N": 21.65888853996031,
+   "extra": {
+    "run_id": "fr3_clean_k3_frozen",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 21.65888853996031,
+     "ssim": 0.791268487130442,
+     "lpips": 0.18980733521523013
+    },
+    "I": {
+     "psnr": 23.62824316947691,
+     "ssim": 0.800601484314088,
+     "lpips": 0.1844066516045601
+    },
+    "S": {
+     "psnr": 23.633274693642893,
+     "ssim": 0.8006084965121362,
+     "lpips": 0.1843663850618947
+    },
+    "I-inj": {
+     "psnr": 23.62824316947691,
+     "ssim": 0.800601484314088,
+     "lpips": 0.1844066516045601
+    },
+    "S_choice": "1x",
+    "S_bandwidth_s": 0.3678441047668457,
+    "I_inj": "no injected exposure in this condition: I-inj = I"
+   }
+  },
+  "fr3|exposure|plain": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_exposure_1p19ev_k3_plain",
+   "psnr_N": 19.71075636340726,
+   "extra": {
+    "run_id": "fr3_exposure_1p19ev_k3_plain",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 19.71075636340726,
+     "ssim": 0.7568379429078871,
+     "lpips": 0.24783367399246461
+    },
+    "reason": "no linear exposure model: extra scores not defined"
+   }
+  },
+  "fr3|exposure|frozen": {
+   "run": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_exposure_1p19ev_k3_frozen",
+   "psnr_N": 21.60772523572368,
+   "extra": {
+    "run_id": "fr3_exposure_1p19ev_k3_frozen",
+    "split": "val",
+    "branch": "U",
+    "N": {
+     "psnr": 21.60772523572368,
+     "ssim": 0.7885769028817454,
+     "lpips": 0.1899334093736064
+    },
+    "I": {
+     "psnr": 18.28634080579204,
+     "ssim": 0.7580516645985265,
+     "lpips": 0.21023130032324022
+    },
+    "S": {
+     "psnr": 21.60772551259687,
+     "ssim": 0.7885772874278407,
+     "lpips": 0.18993338365708629
+    },
+    "I-inj": {
+     "psnr": 23.398766302293346,
+     "ssim": 0.797341896641639,
+     "lpips": 0.1852685859607112
+    },
+    "S_choice": "zero",
+    "S_bandwidth_s": null,
+    "I_inj": "interpolated (learned - ln2 * exposure__g)"
+   }
+  }
+ }
+}

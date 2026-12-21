@@ -1,0 +1,127 @@
+{
+ "mode": "e1",
+ "scene": "fr3",
+ "k": 3,
+ "jitter_test": {
+  "jitter": false,
+  "ratio_trans": 1.4810058037895193,
+  "ratio_rot": 1.8364057849819457,
+  "median_gap1_X": [
+   0.005812187858504995,
+   0.2965481946712982
+  ],
+  "median_gap1_Ye": [
+   0.003924486888324865,
+   0.16148293427109503
+  ],
+  "edges_only_solve_end_state": "converged",
+  "threshold": 4.0
+ },
+ "n_gap_candidates": 544,
+ "n_gap_edges": 422,
+ "gap_edges_by_gap": {
+  "1": 185,
+  "3": 176,
+  "10": 61
+ },
+ "branch": "no jitter, 979 loops: Y = D_(0, w)(X)",
+ "end_state": "drift_fit",
+ "Y_equals_X": false,
+ "n_loops_accepted": 979,
+ "loops": {
+  "n_pairs": 3452,
+  "ransac_accepted": 1484,
+  "l1": 1119,
+  "l1_l2": 1119,
+  "l1_l2_l3": 1102,
+  "l4_rounds": [
+   {
+    "round": 1,
+    "n_in": 1102,
+    "median_r": 0.2209051832896775,
+    "thr": 0.6381459848016872,
+    "n_dropped": 102,
+    "solve": "converged"
+   },
+   {
+    "round": 2,
+    "n_in": 1000,
+    "median_r": 0.19366127813236772,
+    "thr": 0.5321238696038173,
+    "n_dropped": 21,
+    "solve": "converged"
+   }
+  ],
+  "accepted": 979,
+  "gaps_accepted": {
+   "min": 11,
+   "median": 147.0,
+   "max": 185
+  },
+  "frames_with_loop": 79
+ },
+ "omega_deg": [
+  0.26709944325166346,
+  0.2394208895739668,
+  -2.408594954912877
+ ],
+ "kappa": 0.0,
+ "n_package_sha256": "b6181196fbd3a864bbd634815fab51290498682da78e256225c24cbf93ffe2df",
+ "package_kind": "N",
+ "package_cell": "fr3_drift_yaw_0p0981degpm",
+ "X_sha256": "df0cf9f297bd9c8547f1b911fbc767afcb080c95d23d7ddda6c5dc27bfa3d393",
+ "Y_sha256": "019e244bc2c84226da6b92be125756f317078de9423007b7f67991ef928c9f22",
+ "cache_key": "ed8506754cbaf13152364f0993f09092a25f7feba33aab3d90e86c6a54c69a97",
+ "cache_npz_sha256": "ff4fff8569c2339fd180ca34d9356af52711a29c1423ea84b829c74706690e65",
+ "loop_cache_key": "7cfc246ebda159412b257a3a724707b4d7bd5811500421c5c286edc95fb5b800",
+ "loop_cache_npz_sha256": "2c0dadd8aa6c63bbfd38a9b480b56b46e1cf39bc9492c836767e20ff6ab74ac0",
+ "params": {
+  "jitter_threshold": 4.0,
+  "min_loops": 10,
+  "gap_reproj_px": 3.0,
+  "edge_sigma": [
+   0.05,
+   0.05,
+   0.05,
+   0.05235987755982989,
+   0.05235987755982989,
+   0.05235987755982989
+  ],
+  "prior_sigma": [
+   0.2,
+   0.2,
+   0.2,
+   0.17453292519943295,
+   0.17453292519943295,
+   0.17453292519943295
+  ],
+  "huber_delta": 1.0,
+  "lm_max_iters": 30,
+  "omega_prior_deg": [
+   10.0,
+   10.0,
+   10.0
+  ]
+ },
+ "seeds": {
+  "ransac": "SeedSequence([20261216, 3, k=3, i, j])"
+ },
+ "cloud": {
+  "n_frames": 186,
+  "n_raw_points": 2833651,
+  "n_after_voxel": 363847,
+  "cap_applied": true,
+  "n_final": 300000,
+  "built_twice_identical": true,
+  "sha256": "7aec825dcfaf674521b62d6010745484d7839e6dbb2be1f7bcef3128628450f0",
+  "build_s": 9.4,
+  "poses": "Y (e1)"
+ },
+ "code_sha256": {
+  "solve_v4p.py": "75047d29df158579a2ebd9aa2204d104f7d8db77c0e7fcfdb7eb9ff57ebc6b36",
+  "edges.py": "53b04779519762bff8b1d206805a26775e7c1fe6d8440f498c8886204c4391db",
+  "backend.py": "3af8a8ef99d8a40539bf69d5d003468147c7dd4a5607cf560cba168255d76f7e",
+  "geom.py": "65c49206d947466ede9b049f528128498991fe5328b25a4325e7fe45cc183ac9",
+  "fastpg.py": "a28c5526a4e798629281f95a271f352a570e1ec0a5e7a9d7dd295d00a6bcb11b"
+ }
+}

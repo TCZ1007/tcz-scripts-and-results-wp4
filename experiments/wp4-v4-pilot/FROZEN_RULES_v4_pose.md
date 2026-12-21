@@ -248,3 +248,14 @@ B3 对 Robust，在 Mixed 上：
   - Yaw L4 上，WP2 plain 比 Clean 低 3.74 / 5.29 dB（中心误差 1.39 / 4.82 cm）。E1 消掉 86–87 % 的中心误差，"采用"大概率能达到。
   - 但 E1 在 Clean 上偏离参考 0.17 / 0.69 cm，按同一比例约合 −0.46 / −0.76 dB，大概率过不了 −0.3 dB 的"保持"线。
   - 所以规则能被满足，但按现有数字，E1 很可能被判"不采用"。
+
+## 10. GPU 试点结果（2026-12-21 凌晨，看过结果之后写；上面各节未改动）
+
+代码 bundle `wp4v4p_bundle_20261220e`，种子 k3，验证集，判定只用 N。数字和每次运行的记录见 `EXPERIMENTS.md` 和 WSL 的 `~/wp4v4p/outputs/pilot/decision_*.json`。
+
+- **9.7 CPU 检查：通过。** 抖动判断在 Exposure L5、Blur 上都判"无抖动"。按 9.7 记一笔：fr1 Blur 上 E1 的输出与它在 Clean 上的输出差 0.110 cm（> 0.1 cm）。
+- **P1 曝光：不采用 → E\* = plain。** Frozen − plain：Exposure L5 上 fr1 +0.10、fr3 +1.90 dB（不下结论）；Clean 上 −1.61、−1.59 dB（不保持）。
+  - 额外打分（不参与判定）：Clean 上按时间插值或平滑后的增益，Frozen 比 plain 高 0.2–0.4 dB（fr1 22.57 对 22.34，fr3 23.63 对 23.25），所以 Clean 上的损失来自中性渲染，不是地图本身。Exposure L5 上 S 与 N 相当，只有用评测端真值的 I−inj 明显更高（22.43 / 23.40 dB）。
+- **P2 抖动：采用 → B3 取代 Robust。** B3 − Robust（Mixed）：fr1 +0.58、fr3 +0.54 dB。
+- **P3a drift：E1 不采用（P3b 不跑）。** E1 − B3（Clean）：fr1 −0.29、fr3 −0.77 dB；fr3 不保持。
+- **带进正式实验**：主方法 B3（plain 建图）；不设 drift 修正和曝光修正；Frozen 作为负结果报告。正式实验的计划（3 个种子、档位、第 8 节各条在新主方法下怎么判）要另写一节，在看正式数据之前冻结。
