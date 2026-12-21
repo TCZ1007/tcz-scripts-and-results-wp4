@@ -50,10 +50,10 @@ Validation views, N score (neutral exposure, given reference poses). Î” = arm âˆ
 | condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
 |---|---|---|---|---|---|---|
 | clean | -0.31 | -0.36 | **-0.34** | -0.88 | -1.02 | **-0.95** |
-| exposure | pending | pending | pending | pending | pending | pending |
-| scale | pending | pending | pending | pending | pending | pending |
-| yaw | +3.36 | pending | pending | +4.06 | pending | pending |
-| blur | pending | pending | pending | pending | pending | pending |
+| exposure | -0.03 | -0.03 | **-0.03** | -0.23 | -0.84 | **-0.54** |
+| scale | -0.12 | -0.13 | **-0.13** | +0.13 | +0.22 | **+0.17** |
+| yaw | +3.36 | +3.29 | **+3.33** | +4.06 | +4.30 | **+4.18** |
+| blur | -0.07 | +0.01 | **-0.03** | -0.83 | -0.89 | **-0.86** |
 
 ## E1-dz - X
 
@@ -62,8 +62,20 @@ Validation views, N score (neutral exposure, given reference poses). Î” = arm âˆ
 | clean | +0.00 | +0.00 | **+0.00** | +0.00 | +0.00 | **+0.00** |
 | exposure | +0.00 | +0.00 | **+0.00** | +0.00 | +0.00 | **+0.00** |
 | scale | +0.00 | +0.00 | **+0.00** | +0.00 | +0.00 | **+0.00** |
-| yaw | +3.36 | pending | pending | +4.06 | pending | pending |
+| yaw | +3.36 | +3.29 | **+3.33** | +4.06 | +4.30 | **+4.18** |
 | blur | +0.00 | +0.00 | **+0.00** | +0.00 | +0.00 | **+0.00** |
+
+## Robust - X on Clean (section 12)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| clean | pending | pending | pending | pending | pending | pending |
+
+## B3 - Robust on Clean (section 12; B3 = X there)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| clean | pending | pending | pending | pending | pending | pending |
 
 ## Frozen: extra exposure scores (reported only; never decide)
 

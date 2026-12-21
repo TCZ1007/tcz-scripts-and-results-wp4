@@ -163,8 +163,8 @@ bash code/score_k45.sh             wp4v4p_bundle_20261220e score table
 | B3 − X | Rotation L5 / Translation L5 / Mixed | +4.04 / +5.01，+2.60 / +3.14，+1.13 / +2.85 |
 | B3 − Robust | 同上 | +0.12 / +0.04，+0.19 / −0.01，+0.17 / +0.32 |
 | X 的退化损失 | Scale L4 / Yaw L4 / Exposure L5 / Blur | −5.44 / −5.96，−3.62 / −5.28，−2.25 / −3.87，+0.11 / +0.13 |
-| E1 − X | Clean / Yaw L4（只有 k4） | −0.34 / −0.95，+3.36 / +4.06 |
-| E1-dz − X | Clean、Exposure、Scale、Blur / Yaw L4（只有 k4） | 0 / +3.36 / +4.06 |
+| E1 − X | Clean / Exposure L5 / Blur / Scale L4 / Yaw L4 | −0.34 / −0.95，−0.03 / −0.54，−0.03 / −0.86，−0.13 / +0.17，+3.33 / +4.18 |
+| E1-dz − X | Clean、Exposure、Scale、Blur / Yaw L4 | 0 / +3.33 / +4.18（收回 Yaw 损失的 92% / 79%） |
 | Frozen − X | Clean / Exposure L5 | −1.68 / −1.75，+0.55 / +1.75 |
 
 完整表：[`outputs/formal_interim/interim_k45.md`](outputs/formal_interim/interim_k45.md)。计算代价：[`outputs/cost_summary.md`](outputs/cost_summary.md)（B3 每条轨迹约 30 s CPU，训练约 6.5 分钟，显存约 1.1 GB）。
