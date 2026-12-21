@@ -1,4 +1,4 @@
-# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 清晨（GPU 试点已完成，k4/k5 基线已训练未打分）
+# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 上午（GPU 试点已完成；正式实验 k4/k5 的 64 次已训练、未打分）
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`（只在本地，没有推送）**，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
 
 ## Goal
@@ -10,7 +10,8 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
 - **正式实验的计划已写成草稿**（`FROZEN_RULES_v4_pose.md` 第 11 节，未冻结，等用户审）。
 - **冻结前的准备**（夜里自己决定的，见 Decisions 7）：k4、k5 的条件已生成并检查通过；基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上的 32 次训练**已完成**（01:29–05:04，`code/formal_train_baseline.sh`）：全部到第 29999 步、访问检查 0 违规（每次豁免同样的 7 条）、记录检查通过。**只训不打分**，冻结前没有任何画质数字。运行记录在 `outputs/formal_baseline/`。
-- **接着在跑**（Decisions 8）：k4、k5 的 B3、Robust、Frozen 准备（`code/formal_prep_k45.sh`，05:30 左右开始，约 4 小时）：CPU 解算和抖动判断确认、Y 包，然后约 32 次训练，同样不打分。
+- **k4、k5 的 B3、Robust、Frozen 也已训练完**（Decisions 8，05:10–09:20，`code/formal_prep_k45.sh`）：44 次解算、32 次训练全部通过，同样不打分；抖动判断在 k4、k5 的 32 个格子上全部判对。记录在 `outputs/formal_prep_k45/`。**草稿计划的 96 次里已训练 64 次**，剩第三个种子的 32 次。
+- **用户 2026-12-21 上午的意见**：干净数据上掉一点、但高档退化上明显变好的修正，也值得做实验、写进报告。据此提议（**待用户确认**）：把 E1 作为"代价和收益一起报告"的一组加进正式计划（标"事后"），完整版是 5 个无抖动条件 × 2 场景 × 3 种子 = 30 次，精简版是 Clean、Scale L4、Yaw L4 共 18 次；另加 Robust 在 Clean 上 6 次，让"B3 不伤干净数据、Robust 伤"在本轮设置下也有数字。
 
 ## 试点结果（种子 k3，验证集，判定只用 N = 与 WP2 一致的打分）
 | 组 | 比较 | fr1 | fr3 | 判定 |
@@ -44,14 +45,16 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 ## Next steps
 1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
 2. **用户审第 11 节草稿**（种子 k4–k6 还是 k3–k5；要不要档位细扫），改完后冻结并单独提交。
-3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 6–7 分钟），其中 32 次已训练（k4、k5 的基线 X；第 11 节冻结时要把"这 32 次在冻结前训练、未打分"写进去）。
+3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 6–7.5 分钟），其中 64 次已训练（k4、k5 的 X、B3、Robust、Frozen；第 11 节冻结时要把"这 64 次在冻结前训练、未打分"写进去）。如果加 E1 和 Robust Clean，另加 36 次（或精简版 24 次）。
 4. 补 WP3 伪影分析；更新报告和网站。
 
 ## Open questions（给用户）
 - 试点结论意味着 WP4 的方法只修抖动；drift 和曝光都没有修（E1、Frozen 作为负结果）。这样交付可以吗？还是要在正式实验前再试别的思路（会是新的事后探索，要另写规则）？
-- 曝光：按 WP2 的打分 Frozen 不采用；额外打分显示地图本身更好。报告里是否把 I / S 作为补充结果一起报告？
+- 曝光：按 WP2 的打分 Frozen 不采用；额外打分显示地图本身更好。报告里是否把 I / S 作为补充结果一起报告？**用户 2026-12-21：有价值的话可以提。**
+- 档位细扫：**用户 2026-12-21：先不用。** 第三个种子（k6 或 k3）还没定。
+- 是否把 E1（完整版 30 次或精简版 18 次）和 Robust 的 Clean（6 次）加进第 11 节草稿（见 State 最后一条），再一起冻结？
 - 上面 Decisions 1–8 是否认可？
-- 第 11 节草稿：种子用 k4–k6（建议，独立于试点）还是 k3–k5；要不要档位细扫（另加约 6 小时）。
+- 第 11 节草稿：第三个种子用 k6（建议，独立于试点）还是 k3（档位细扫已答：先不用）。
 - 是否推送、推到哪个分支（现在 `wp4-v4-pilot` 只在本地）。
 - 两份过时的说明：队友写的 `README.md` 还写着"`s00_diag.py` 还没写"（队友的文件，没动）；`C:\Users\TCZ\Downloads\WP4_诊断_README.md` 是早期版本。
 
@@ -64,7 +67,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；strace 6.19、bwrap 0.11.1 已装。
 - 代码：`experiments/wp4-v4-pilot/code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；试点全部用 `wp4v4p_bundle_20261220e`。
 - 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存 `.torch_extensions`、`.torch_hub` 及其清单）；WP2 条件在 `~/wp2_local/data/<scene>/v4p/` 和 `conditions/`；失败尝试留在 `~/wp4v4p/attempts/`。
-- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把试点（k3）的小结果文件拷进仓库 `outputs/gpu_pilot/`（如果正式实验用 k3，要再区分）；`bash code/formal_train_baseline.sh <bundle> [停止文件]` 训练 k4、k5 的基线；`code/collect_formal_baseline.sh` 把基线的运行记录拷进 `outputs/formal_baseline/`。
+- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把试点（k3）的小结果文件拷进仓库 `outputs/gpu_pilot/`（如果正式实验用 k3，要再区分）；`bash code/formal_train_baseline.sh <bundle> [停止文件]` 训练 k4、k5 的基线；`code/collect_formal_baseline.sh` 把基线的运行记录拷进 `outputs/formal_baseline/`；`bash code/formal_prep_k45.sh <bundle> [停止文件] [起始步骤]` 做 k4、k5 的 B3、Robust、Frozen（解算、CPU 确认、Y 包、训练，不打分；驱动先拷到 `~/wp4v4p/outputs/formal/driver/` 再运行）；`code/collect_formal_prep_k45.sh` 把它的记录拷进 `outputs/formal_prep_k45/`。
 - 电源：High performance，插电 60 分钟空闲睡眠，合盖休眠；P: 页面文件已加载（跑 GPU 前查 `Get-CimInstance Win32_PageFileUsage`）。
 
 ## Pitfalls（流程上踩过的坑）
@@ -81,5 +84,6 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - `EXPERIMENTS.md`：每一步的记录（只追加）。
 - `outputs/gpu_pilot/`：试点的判定（`decision_P1/P2/P3a.{json,md}`）、`cpu_check.json`、`repro_check.json`、每次运行的小结果文件。
 - `outputs/formal_baseline/`：k4、k5 基线 32 次训练的记录（`run_meta`、`cost`、`record_check`、`access_check`）和队列日志；没有打分文件。
+- `outputs/formal_prep_k45/`：k4、k5 的 B3、Robust、Frozen 32 次训练和 44 次解算的记录、`cpu_check_k45.json`（抖动判断逐格结果）、日志；没有打分文件。
 - `code/`：overlay、构建、条件生成、缓存、试点驱动（overlay 里的 `formal_v4p/pilot.py`）、检查脚本。
 - `reports/`、`research_notes/`：三份调研报告和笔记（上一轮会话）。
