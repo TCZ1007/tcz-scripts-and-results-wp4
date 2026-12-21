@@ -101,6 +101,13 @@ def runs():
                         pg = rj(b3s / "solve_record.json").get("pose_graph") or {}
                         rot_only = bool(pg.get("jit_r")) and not bool(pg.get("jit_c"))
                         out[("B3h", s, role, k)] = out[("B3", s, role, k)] if rot_only else out[("B3s", s, role, k)]
+                        e1q = traj(s, role, k, "e1q")          # section 20 (post-hoc): drift check "input" -> B3h's run
+                        if (e1q / "solve_record.json").exists():
+                            dq = (rj(e1q / "solve_record.json").get("drift_t") or {}).get("branch")
+                            if dq in (None, "input"):
+                                out[("E1q", s, role, k)] = out[("B3h", s, role, k)]
+                            elif has_pkg(s, e1q.name):
+                                out[("E1q", s, role, k)] = run_dir(s, e1q.name, k, "e1q_plain")
                 if role in JITTER or role == "clean":   # Robust on Clean: section 12 (post-hoc)
                     rname = traj(s, role, k, "robust").name
                     if has_pkg(s, rname):                # Y package not built yet -> pending
@@ -194,6 +201,8 @@ COMPARISONS = [  # (name, arm, reference arm, roles); reference "X@clean" = X on
     ("B3s - Robust (section 16, post-hoc)", "B3s", "Robust", JITTER),
     ("B3h - B3 (section 17, post-hoc)", "B3h", "B3", JITTER),
     ("B3h - X (section 17, post-hoc)", "B3h", "X", JITTER),
+    ("E1q - B3h on pure jitter (section 20, post-hoc)", "E1q", "B3h", JITTER),
+    ("E1q - X on pure jitter (section 20, post-hoc)", "E1q", "X", JITTER),
     ("X - X@clean on drift_trans (degradation loss, section 18.5)", "X", "X@clean", ("dtrans",)),
     ("E1-dz - X on drift_trans (current pipeline, section 18.5)", "E1-dz", "X", ("dtrans",)),
     ("E1t - X on drift_trans (C1g, section 18.5, post-hoc)", "E1t", "X", ("dtrans",)),
