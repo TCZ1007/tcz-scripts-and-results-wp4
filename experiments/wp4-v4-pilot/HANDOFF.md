@@ -10,6 +10,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
 - **正式实验的计划已写成草稿**（`FROZEN_RULES_v4_pose.md` 第 11 节，未冻结，等用户审）。
 - **冻结前的准备**（夜里自己决定的，见 Decisions 7）：k4、k5 的条件已生成并检查通过；基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上的 32 次训练**已完成**（01:29–05:04，`code/formal_train_baseline.sh`）：全部到第 29999 步、访问检查 0 违规（每次豁免同样的 7 条）、记录检查通过。**只训不打分**，冻结前没有任何画质数字。运行记录在 `outputs/formal_baseline/`。
+- **接着在跑**（Decisions 8）：k4、k5 的 B3、Robust、Frozen 准备（`code/formal_prep_k45.sh`，05:30 左右开始，约 4 小时）：CPU 解算和抖动判断确认、Y 包，然后约 32 次训练，同样不打分。
 
 ## 试点结果（种子 k3，验证集，判定只用 N = 与 WP2 一致的打分）
 | 组 | 比较 | fr1 | fr3 | 判定 |
@@ -38,6 +39,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 5. **打分端环境**：第一次打分因为没激活 conda（没有 nvcc），gsplat 加载失败；`run_pilot.sh` 改为先 `conda activate r3dgs-sfw`，再把 `TORCH_EXTENSIONS_DIR` 固定到校验过的只读副本（第三轮同样做法）。那一次只重新打分，没有重训。
 6. **防止空闲睡眠**：机器在插电时 60 分钟空闲会睡眠。GPU 队列运行期间用 `code/keep_awake.ps1`（`SetThreadExecutionState`）请求不睡眠，队列结束即停；没有改任何电源设置。
 7. **正式实验的基线先训练、不打分**：试点结束后 GPU 空着。任何正式计划都需要基线 X 的 k4、k5，所以先训练这 32 次；第 11 节冻结之前不打分，所以不违反"先定规则、后看数据"。如果用户改了计划（比如种子），这些训练可以不用。
+8. **基线跑完后，接着准备 k4、k5 的 B3、Robust、Frozen**（05:30 左右开始，`code/formal_prep_k45.sh`，约 4 小时）：草稿的两种种子选项都含 k4、k5，这三组在草稿里都有。先在 CPU 上逐个条件、逐个种子跑 B3 的抖动判断（草稿 11.1），Robust 只在 3 个抖动条件上；然后训练，**同样不打分**，Frozen 排在最后。如果 B3 在没有注入抖动的条件上判"有抖动"，只记一笔、不训练那一次，留给用户。如果用户决定不报告 Frozen，最后 8 次可以停掉。
 
 ## Next steps
 1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
@@ -48,7 +50,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 ## Open questions（给用户）
 - 试点结论意味着 WP4 的方法只修抖动；drift 和曝光都没有修（E1、Frozen 作为负结果）。这样交付可以吗？还是要在正式实验前再试别的思路（会是新的事后探索，要另写规则）？
 - 曝光：按 WP2 的打分 Frozen 不采用；额外打分显示地图本身更好。报告里是否把 I / S 作为补充结果一起报告？
-- 上面 Decisions 1–7 是否认可？
+- 上面 Decisions 1–8 是否认可？
 - 第 11 节草稿：种子用 k4–k6（建议，独立于试点）还是 k3–k5；要不要档位细扫（另加约 6 小时）。
 - 是否推送、推到哪个分支（现在 `wp4-v4-pilot` 只在本地）。
 - 两份过时的说明：队友写的 `README.md` 还写着"`s00_diag.py` 还没写"（队友的文件，没动）；`C:\Users\TCZ\Downloads\WP4_诊断_README.md` 是早期版本。
