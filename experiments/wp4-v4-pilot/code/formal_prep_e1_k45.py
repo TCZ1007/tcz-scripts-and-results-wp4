@@ -9,13 +9,18 @@ conditions without injected jitter are run.  Run through code/formal_prep_e1_k45
 
     python formal_prep_e1_k45.py loopcaches  loop-match caches of the five conditions (P-solve sandbox, CPU; reused when
                                               a complete cache with the same key exists)
-    python formal_prep_e1_k45.py solves      E1 solves (P-solve sandbox, CPU)
+    python formal_prep_e1_k45.py solves [--jobs N]   E1 solves (P-solve sandbox, CPU; N at a time, default 1)
     python formal_prep_e1_k45.py cpucheck    jitter test, branch, accepted loops, omega per solve; E1's output on Exposure
                                               and Blur against its Clean output (method outputs only, as pilot 9.7)
                                               -> outputs/formal/cpu_check_e1_k45.json
     python formal_prep_e1_k45.py ypkgs       Y packages of the E1 solves whose Y differs from X
-    python formal_prep_e1_k45.py train       e1_plain on those Y packages (P-map sandbox, GPU, serial); NO scoring
+    python formal_prep_e1_k45.py train [--jobs N]    e1_plain on those Y packages (P-map sandbox, GPU, N at a time,
+                                                      default 1); NO scoring
     python formal_prep_e1_k45.py status
+
+Parallel runs (user, 2026-12-21: the GPU and CPU were mostly idle): each solve and each training is its own sandboxed
+process with its own output directory, so N of them can run at once.  Wall times of runs made in parallel are not
+comparable as cost measurements; the serial runs of the other arms give the cost.
 
 Method conditions never read reference poses (P-solve / P-map sandboxes, as in the pilot).  Every step keeps an
 existing, checked output and stops at the first failure.  An E1 solve that finds jitter here (none was injected) or
@@ -94,6 +99,42 @@ def rj(p: Path):
     return json.load(open(p))
 
 
+def run_parallel(items, jobs: int) -> None:
+    """items: [(tag, args, after)]; at most `jobs` at once, each into logs/<tag>.log; `after()` runs when a job exits 0
+    and returns an error message or None.  After the first failure no new job starts; the running ones finish."""
+    LOGS.mkdir(parents=True, exist_ok=True)
+    pending, running, failed = list(items), [], []
+    while pending or running:
+        while pending and not failed and len(running) < jobs:
+            tag, args, after = pending.pop(0)
+            fh = open(LOGS / ("%s.log" % tag), "a")
+            fh.write("\n### %s  %s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), " ".join(str(a) for a in args)))
+            fh.flush()
+            running.append((tag, subprocess.Popen([str(a) for a in args], stdout=fh, stderr=subprocess.STDOUT), fh,
+                            time.time(), after))
+            print("%-64s started (%d running)" % (tag, len(running)), flush=True)
+        time.sleep(5)
+        for item in list(running):
+            tag, p, fh, t0, after = item
+            rc = p.poll()
+            if rc is None:
+                continue
+            fh.close()
+            running.remove(item)
+            log_row(tag, rc, round(time.time() - t0, 1), "parallel x%d" % jobs)
+            print("%-64s exit %d  (%.0f s)" % (tag, rc, time.time() - t0), flush=True)
+            if rc != 0:
+                failed.append("%s (exit %d)" % (tag, rc))
+            elif after is not None:
+                msg = after()
+                if msg:
+                    failed.append("%s: %s" % (tag, msg))
+        if failed:
+            pending.clear()
+    if failed:
+        raise SystemExit("STOP: %s; see %s" % ("; ".join(failed), LOGS))
+
+
 # ------------------------------------------------------------------------------------------------ CPU
 def cmd_loopcaches() -> None:
     done = set()
@@ -121,7 +162,8 @@ def solve_ok(d: Path) -> bool:
         rj(d / "psolve_meta.json").get("access_check_pass") is True
 
 
-def cmd_solves() -> None:
+def cmd_solves(jobs: int = 1) -> None:
+    items = []
     for k in KS:
         for s in SCENES:
             for role in ROLES:
@@ -130,9 +172,12 @@ def cmd_solves() -> None:
                     continue
                 if d.exists():
                     raise SystemExit("STOP: %s exists but did not pass; inspect it before a rerun" % d)
-                sh([PY, "-m", "robust3dgs.v3.psolve", "solve", "--pkg-root", PKG, "--scene", s, "--pkg", cell(s, role, k),
-                    "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s), "--k", k, "--mode", "e1",
-                    "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"], "solve_%s" % d.name)
+                items.append(("solve_%s" % d.name,
+                              [PY, "-m", "robust3dgs.v3.psolve", "solve", "--pkg-root", PKG, "--scene", s, "--pkg",
+                               cell(s, role, k), "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s), "--k", k,
+                               "--mode", "e1", "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"], None))
+    print("solves to run: %d (%d at a time)" % (len(items), jobs), flush=True)
+    run_parallel(items, jobs)
 
 
 def centres(d: Path) -> np.ndarray:
@@ -214,22 +259,31 @@ def trained(rd: Path) -> bool:
     return (rd / "run_meta.json").exists() and rj(rd / "run_meta.json").get("ok") is True
 
 
-def cmd_train() -> None:
+def _after_train(rd: Path):
+    def check():
+        subprocess.run(["sync"])
+        if (rd / "eval_v3").exists():
+            return "has scores; nothing may be scored before section 11 is frozen"
+        return None if trained(rd) else "run_meta.json is not ok"
+    return check
+
+
+def cmd_train(jobs: int = 1) -> None:
     if not (FORMAL / "cpu_check_e1_k45.json").exists():
         raise SystemExit("STOP: run cpucheck first")
     rows = plan()
-    print("planned runs: %d" % len(rows), flush=True)
+    items = []
     for s, pkg, k, m in rows:
         rd = run_dir(s, pkg, k, m)
         if trained(rd):
             continue
         if rd.exists():
             raise SystemExit("STOP: %s exists but is not a complete run; record the reason before a rerun" % rd)
-        sh([PY, "-m", "robust3dgs.v3.train_v3", "--pkg-root", PKG, "--scene", s, "--pkg", pkg, "--k", k, "--method", m,
-            "--out", OUT, "--wp2-scene-dir", sd(s)], "train_%s" % rd.name)
-        subprocess.run(["sync"])
-        if (rd / "eval_v3").exists():
-            raise SystemExit("STOP: %s has scores; nothing may be scored before section 11 is frozen" % rd)
+        items.append(("train_%s" % rd.name,
+                      [PY, "-m", "robust3dgs.v3.train_v3", "--pkg-root", PKG, "--scene", s, "--pkg", pkg, "--k", k,
+                       "--method", m, "--out", OUT, "--wp2-scene-dir", sd(s)], _after_train(rd)))
+    print("planned runs: %d, to train: %d (%d at a time)" % (len(rows), len(items), jobs), flush=True)
+    run_parallel(items, jobs)
 
 
 def cmd_status() -> None:
@@ -246,10 +300,23 @@ def cmd_status() -> None:
 def main(argv) -> int:
     cmds = {"loopcaches": cmd_loopcaches, "solves": cmd_solves, "cpucheck": cmd_cpucheck, "ypkgs": cmd_ypkgs,
             "train": cmd_train, "status": cmd_status}
-    if len(argv) != 1 or argv[0] not in cmds:
+    if not argv or argv[0] not in cmds:
         print(__doc__)
         return 2
-    cmds[argv[0]]()
+    c, opts = argv[0], argv[1:]
+    if c in ("solves", "train"):
+        jobs = 1
+        if opts:
+            if len(opts) != 2 or opts[0] != "--jobs" or not opts[1].isdigit() or int(opts[1]) < 1:
+                print(__doc__)
+                return 2
+            jobs = int(opts[1])
+        cmds[c](jobs)
+    elif opts:
+        print(__doc__)
+        return 2
+    else:
+        cmds[c]()
     return 0
 
 
