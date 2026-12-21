@@ -8,7 +8,8 @@ was seen).  Validation views only (test is never rendered here).  Run through co
 Arms: X (plain), B3 (b3_plain where B3's Y differs from X; elsewhere B3 = X), Robust (robust_plain; on Clean per
 section 12), Frozen (frozen),
 E1 (e1_plain where trained), E1-dz (post-hoc variant: X's run where E1's |omega| < 0.5 deg, else E1's run; no training),
-B3s (section 16, post-hoc: b3s_plain where B3s's Y differs from X; elsewhere B3s = X).
+B3s (section 16, post-hoc: b3s_plain where B3s's Y differs from X; elsewhere B3s = X),
+B3h (section 17, post-hoc: B3's run where B3s's jitter test found jitter in rotation only, else B3s's run; no training).
 """
 from __future__ import annotations
 
@@ -93,6 +94,10 @@ def runs():
                         out[("B3s", s, role, k)] = x
                     elif has_pkg(s, b3s.name):
                         out[("B3s", s, role, k)] = run_dir(s, b3s.name, k, "b3s_plain")
+                    if ("B3s", s, role, k) in out:           # section 17: rotation-only jitter -> B3, else B3s
+                        pg = rj(b3s / "solve_record.json").get("pose_graph") or {}
+                        rot_only = bool(pg.get("jit_r")) and not bool(pg.get("jit_c"))
+                        out[("B3h", s, role, k)] = out[("B3", s, role, k)] if rot_only else out[("B3s", s, role, k)]
                 if role in JITTER or role == "clean":   # Robust on Clean: section 12 (post-hoc)
                     rname = traj(s, role, k, "robust").name
                     if has_pkg(s, rname):                # Y package not built yet -> pending
@@ -167,6 +172,8 @@ COMPARISONS = [  # (name, arm, reference arm, roles); reference "X@clean" = X on
     ("B3s - B3 (section 16, post-hoc)", "B3s", "B3", JITTER),
     ("B3s - X (section 16, post-hoc)", "B3s", "X", JITTER),
     ("B3s - Robust (section 16, post-hoc)", "B3s", "Robust", JITTER),
+    ("B3h - B3 (section 17, post-hoc)", "B3h", "B3", JITTER),
+    ("B3h - X (section 17, post-hoc)", "B3h", "X", JITTER),
 ]
 
 

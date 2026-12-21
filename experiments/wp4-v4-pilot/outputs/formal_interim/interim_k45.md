@@ -101,6 +101,22 @@ Validation views, N score (neutral exposure, given reference poses). Δ = arm �
 | trans | +0.53 | +1.15 | **+0.84** | +0.83 | +1.03 | **+0.93** |
 | mixed | +1.40 | +1.43 | **+1.42** | +0.43 | +0.24 | **+0.33** |
 
+## B3h - B3 (section 17, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +0.00 | +0.00 | **+0.00** | +0.00 | +0.00 | **+0.00** |
+| trans | +0.18 | +1.14 | **+0.66** | +0.65 | +1.22 | **+0.94** |
+| mixed | +1.19 | +1.31 | **+1.25** | +0.05 | -0.03 | **+0.01** |
+
+## B3h - X (section 17, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +3.99 | +4.10 | **+4.04** | +5.29 | +4.72 | **+5.01** |
+| trans | +3.21 | +3.30 | **+3.26** | +4.00 | +4.16 | **+4.08** |
+| mixed | +2.34 | +2.42 | **+2.38** | +2.78 | +2.94 | **+2.86** |
+
 ## Frozen: extra exposure scores (reported only; never decide)
 
 | run | N | I | S | I−inj |
