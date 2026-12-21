@@ -1,7 +1,7 @@
-"""P-solve inside the sandbox for the round-4 pilot back ends B3 and E1 (FROZEN_RULES_v4_pose.md sections 3, 8 and 9).
+"""P-solve inside the sandbox for the round-4 pilot back ends B3, E1 and B3s (FROZEN_RULES_v4_pose.md sections 3, 8, 9, 16).
 
     python -m robust3dgs.v4p.solve_v4p loopmatch --scene fr1 --pkg <pkg>/train --pool <pool> --out <loop cache root>/<key>
-    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1 --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
+    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
         --cache <match cache root>/<key> [--loop-cache <loop cache root>/<key>] --out <traj dir>
 
 Reads only the training package (X.npz, transforms.json, norm_cell.json, PKG_MANIFEST.json), its frame pool and the
@@ -10,6 +10,8 @@ caches; writes only into --out (the host wrapper robust3dgs.v3.psolve runs it in
 B3: jitter test on the gap edges (`reproj_all`); jitter -> B1 (gap edges + prior to X); otherwise Y = X exactly.
 E1: as B3, but without jitter and with >= 10 accepted loop edges Y = D_(0, w)(X), the rotation-only drift fit to gap edges
     and loops; with fewer loops Y = X.
+B3s: as B3, but the jitter branch uses B1s (robust3dgs.v4p.splitprior: split L2 prior, tight on the component the jitter
+    test calls clean, SURE-chosen sigma on a jittered component); without jitter Y = X exactly.
 Writes Y.npz, sparse_pc_Y.ply (cloud from Y, as round 3's Robust), edges_v4p.npz, solve_record.json, cost.json.
 """
 from __future__ import annotations
@@ -25,8 +27,9 @@ from robust3dgs.v3 import match_v3 as MV
 from robust3dgs.v3 import proto as PR
 from robust3dgs.v4p import backend as BE
 from robust3dgs.v4p import edges as ED
+from robust3dgs.v4p import splitprior as SP
 
-MODES = ("b3", "e1")
+MODES = ("b3", "e1", "b3s")
 LOOP_CACHE_KIND = "v4p_loop_matches"
 
 
@@ -112,11 +115,15 @@ def cmd_solve(a) -> int:
     loops, loop_summary, loop_meta, w = {}, None, None, None
     t1 = time.time()
     if jt["jitter"]:
-        Y, prec = BE.b1(X, Er)
-        branch = "jitter: B1 (gap edges + prior to X)"
+        if a.mode == "b3s":
+            Y, prec = SP.b1s(X, Er, jt)
+            branch = "jitter: B1s (gap edges + component-aware split prior to X)"
+        else:
+            Y, prec = BE.b1(X, Er)
+            branch = "jitter: B1 (gap edges + prior to X)"
         rec["pose_graph"] = {k: v for k, v in prec.items() if k != "edge_residuals"}
         end_state = prec["end_state"]
-    elif a.mode == "b3":
+    elif a.mode in ("b3", "b3s"):
         Y, branch, end_state = X.copy(), "no jitter: Y = X", "input"
     else:
         if not a.loop_cache:
@@ -152,11 +159,12 @@ def cmd_solve(a) -> int:
                 "params": {"jitter_threshold": BE.JIT_THR, "min_loops": BE.MIN_LOOPS, "gap_reproj_px": ED.GAP_REPROJ_PX,
                            "edge_sigma": [float(x) for x in BE.F.EDGE_SIGMA], "prior_sigma": [float(x) for x in BE.F.PRIOR_SIGMA],
                            "huber_delta": BE.F.HUBER_DELTA, "lm_max_iters": BE.F.MAX_ITERS,
-                           "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)]},
+                           "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)],
+                           "split_prior": SP.params() if a.mode == "b3s" else None},
                 "seeds": {"ransac": "SeedSequence([%d, %d, k=%d, i, j])" % (PR.ENTROPY_V3, sid, a.k)},
                 "cloud": dict(crec, poses="Y (%s)" % a.mode),
                 "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in
-                                ("solve_v4p.py", "edges.py", "backend.py", "geom.py", "fastpg.py")}})
+                                ("solve_v4p.py", "edges.py", "backend.py", "geom.py", "fastpg.py", "splitprior.py")}})
     PR.write_json(out / "solve_record.json", rec)
     cost = {"match_cache_first_build_s": meta.get("build_time_s"), "match_cache_first_build_cpu_s": meta.get("build_cpu_s"),
             "loop_cache_first_build_s": None if loop_meta is None else loop_meta.get("build_time_s"),

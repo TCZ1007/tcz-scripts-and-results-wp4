@@ -7,7 +7,8 @@ was seen).  Validation views only (test is never rendered here).  Run through co
 
 Arms: X (plain), B3 (b3_plain where B3's Y differs from X; elsewhere B3 = X), Robust (robust_plain; on Clean per
 section 12), Frozen (frozen),
-E1 (e1_plain where trained), E1-dz (post-hoc variant: X's run where E1's |omega| < 0.5 deg, else E1's run; no training).
+E1 (e1_plain where trained), E1-dz (post-hoc variant: X's run where E1's |omega| < 0.5 deg, else E1's run; no training),
+B3s (section 16, post-hoc: b3s_plain where B3s's Y differs from X; elsewhere B3s = X).
 """
 from __future__ import annotations
 
@@ -86,6 +87,12 @@ def runs():
                 out[("X", s, role, k)] = x
                 b3 = traj(s, role, k, "b3")
                 out[("B3", s, role, k)] = x if y_equals_x(b3) else run_dir(s, b3.name, k, "b3_plain")
+                b3s = traj(s, role, k, "b3s")                # section 16 (post-hoc); pending until solved / packaged
+                if (b3s / "solve_record.json").exists():
+                    if y_equals_x(b3s):
+                        out[("B3s", s, role, k)] = x
+                    elif has_pkg(s, b3s.name):
+                        out[("B3s", s, role, k)] = run_dir(s, b3s.name, k, "b3s_plain")
                 if role in JITTER or role == "clean":   # Robust on Clean: section 12 (post-hoc)
                     rname = traj(s, role, k, "robust").name
                     if has_pkg(s, rname):                # Y package not built yet -> pending
@@ -157,6 +164,9 @@ COMPARISONS = [  # (name, arm, reference arm, roles); reference "X@clean" = X on
     ("E1-dz - X", "E1-dz", "X", OTHER),
     ("Robust - X on Clean (section 12)", "Robust", "X", ("clean",)),
     ("B3 - Robust on Clean (section 12; B3 = X there)", "B3", "Robust", ("clean",)),
+    ("B3s - B3 (section 16, post-hoc)", "B3s", "B3", JITTER),
+    ("B3s - X (section 16, post-hoc)", "B3s", "X", JITTER),
+    ("B3s - Robust (section 16, post-hoc)", "B3s", "Robust", JITTER),
 ]
 
 

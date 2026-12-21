@@ -177,5 +177,43 @@ class TestCheckerPilotRules(unittest.TestCase):
         self.assertTrue(any("groundtruth" in v.get("reason", "") for v in r["violations"]))
 
 
+class TestSplitPrior(unittest.TestCase):
+    """robust3dgs.v4p.splitprior (B3s, FROZEN_RULES_v4_pose.md section 16), synthetic data."""
+
+    @staticmethod
+    def rot_jitter(deg=5.0, seed=2):
+        G = trajectory(40)
+        rng = np.random.default_rng(seed)
+        X = G.copy()
+        for i in range(len(X)):
+            X[i, :3, :3] = X[i, :3, :3] @ F.so3_exp(np.radians(deg) * rng.standard_normal(3) / math.sqrt(3))
+        return G, X
+
+    def test_prior_residual_is_zero_at_the_input(self):
+        from robust3dgs.v4p import splitprior as SP
+        X = trajectory(20)
+        _, ep = SP.SplitProblem(X, edges_from(X), 0.01, 0.01).residuals(X)
+        self.assertLess(float(np.abs(ep).max()), 1e-9)
+
+    def test_clean_component_kept_jittered_component_corrected(self):
+        from robust3dgs.v4p import splitprior as SP
+        G, X = self.rot_jitter()
+        jt = {"ratio_trans": 2.0, "ratio_rot": 40.0, "median_gap1_X": [0.004, 2.175 * 5.0 / math.sqrt(3)]}
+        Y, rec = SP.b1s(X, edges_from(G), jt)
+        self.assertFalse(rec["jit_c"])
+        self.assertTrue(rec["jit_r"])
+        self.assertLessEqual(rec["n_grid_solves"], len(SP.GRID))
+        self.assertLess(float(np.abs(Y[:, :3, 3] - X[:, :3, 3]).max()), 2e-3)     # centre prior 1 mm per axis
+        self.assertLess(F.metrics(Y, G)[1], 0.5 * F.metrics(X, G)[1])
+
+    def test_sure_divergence_is_within_bounds(self):
+        from robust3dgs.v4p import splitprior as SP
+        G, X = self.rot_jitter()
+        Y, _, P = SP.solve_split(X, edges_from(G), 0.05, math.radians(5.0))
+        s = SP.sure(P, Y, X, 0.001, math.radians(3.0))
+        self.assertTrue(0.0 < s["tr_r"] < 3 * len(X))
+        self.assertTrue(0.0 < s["tr_c"] <= 3 * len(X))
+
+
 if __name__ == "__main__":
     unittest.main()
