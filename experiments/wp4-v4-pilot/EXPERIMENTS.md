@@ -35,3 +35,4 @@
 |---|---|---|---|---|---|---|---|
 | formal-conditions | 2026-12-21 | 83f59d52 | k4、k5 的 Rotation L5、Translation L5、Mixed、Exposure L5，以及两场景的 Scale L4 | `code/make_conditions_formal.sh` | 18 个条件全部生成，WP2 检查全部通过 | `~/wp2_local/data/<scene>/v4p/` | — |
 | formal-baseline | 2026-12-21 | 83f59d52 | 基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上训练，共 32 次；冻结前不打分 | `code/formal_train_baseline.sh wp4v4p_bundle_20261220e` | 01:30 开始，预计约 4 小时 | `~/wp4v4p/outputs/<scene>/runs/*_k{4,5}_plain` | 待正式计划冻结后打分 |
+| formal-baseline-done | 2026-12-21 | cf91a77f | 上一行那批训练跑完 | 同上；记录用 `code/collect_formal_baseline.sh` 拷进 `outputs/formal_baseline/` | 32/32 次训练到第 29999 步，退出码 0，`ok=True`。访问检查全部通过、0 违规，每次豁免 7 条（前缀同试点 GPU 探针：`/opt/open3d-cuda`、`/home/conda/feedstock_root`），没有退出时的竞态行。记录检查、包扫描全部通过，gsplat 缓存没变，都用 bundle e。每次 361–424 s，01:29 开始，05:04 结束。**没有任何打分文件** | `~/wp4v4p/outputs/<scene>/runs/*_k{4,5}_plain` | 待正式计划冻结后打分 |

@@ -9,12 +9,12 @@ D="/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot/outp
 mkdir -p "$D"
 cp "$R"/pilot/decision_*.json "$R"/pilot/decision_*.md "$R"/pilot/cpu_check.json "$R"/pilot/repro_check.json \
    "$R"/pilot/pilot_log.tsv "$R"/pilot/commands.log "$D/"
-for rd in "$R"/fr*/runs/*/; do
+for rd in "$R"/fr*/runs/*_k3_*/; do   # pilot runs only (all k3); the formal baseline has its own script
   s=$(basename "$(dirname "$(dirname "$rd")")"); n=$(basename "$rd"); o="$D/runs/$s/$n"; mkdir -p "$o"
   cp "$rd/run_meta.json" "$rd/cost.json" "$o/" 2>/dev/null || true
   cp "$rd"/eval_v3/val_summary*.json "$o/" 2>/dev/null || true
 done
-for td in "$R"/fr*/traj/*/; do
+for td in "$R"/fr*/traj/*_k3_*/; do
   s=$(basename "$(dirname "$(dirname "$td")")"); n=$(basename "$td"); o="$D/traj/$s/$n"; mkdir -p "$o"
   cp "$td/solve_record.json" "$td/cost.json" "$td/psolve_meta.json" "$o/" 2>/dev/null || true
 done

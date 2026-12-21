@@ -1,4 +1,4 @@
-# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 凌晨（GPU 试点已完成）
+# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 清晨（GPU 试点已完成，k4/k5 基线已训练未打分）
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`（只在本地，没有推送）**，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
 
 ## Goal
@@ -9,7 +9,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - **GPU 试点已经按冻结规则做完**（`FROZEN_RULES_v4_pose.md` 第 9 节，冻结于 `e6ebb227`；结果写在第 10 节和 `EXPERIMENTS.md`）。14 次训练，全部训练、访问检查、打分通过。
 - 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
 - **正式实验的计划已写成草稿**（`FROZEN_RULES_v4_pose.md` 第 11 节，未冻结，等用户审）。
-- **冻结前的准备**（夜里自己决定的，见 Decisions 7）：k4、k5 的条件已生成并检查通过；基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上的 32 次训练 01:30 开始（`code/formal_train_baseline.sh`），**只训不打分**，冻结前没有任何画质数字。
+- **冻结前的准备**（夜里自己决定的，见 Decisions 7）：k4、k5 的条件已生成并检查通过；基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上的 32 次训练**已完成**（01:29–05:04，`code/formal_train_baseline.sh`）：全部到第 29999 步、访问检查 0 违规（每次豁免同样的 7 条）、记录检查通过。**只训不打分**，冻结前没有任何画质数字。运行记录在 `outputs/formal_baseline/`。
 
 ## 试点结果（种子 k3，验证集，判定只用 N = 与 WP2 一致的打分）
 | 组 | 比较 | fr1 | fr3 | 判定 |
@@ -42,7 +42,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 ## Next steps
 1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
 2. **用户审第 11 节草稿**（种子 k4–k6 还是 k3–k5；要不要档位细扫），改完后冻结并单独提交。
-3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 7.6 分钟），其中 32 次已训练。
+3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 6–7 分钟），其中 32 次已训练（k4、k5 的基线 X；第 11 节冻结时要把"这 32 次在冻结前训练、未打分"写进去）。
 4. 补 WP3 伪影分析；更新报告和网站。
 
 ## Open questions（给用户）
@@ -62,7 +62,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；strace 6.19、bwrap 0.11.1 已装。
 - 代码：`experiments/wp4-v4-pilot/code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；试点全部用 `wp4v4p_bundle_20261220e`。
 - 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存 `.torch_extensions`、`.torch_hub` 及其清单）；WP2 条件在 `~/wp2_local/data/<scene>/v4p/` 和 `conditions/`；失败尝试留在 `~/wp4v4p/attempts/`。
-- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把小结果文件拷进仓库 `outputs/gpu_pilot/`。
+- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把试点（k3）的小结果文件拷进仓库 `outputs/gpu_pilot/`（如果正式实验用 k3，要再区分）；`bash code/formal_train_baseline.sh <bundle> [停止文件]` 训练 k4、k5 的基线；`code/collect_formal_baseline.sh` 把基线的运行记录拷进 `outputs/formal_baseline/`。
 - 电源：High performance，插电 60 分钟空闲睡眠，合盖休眠；P: 页面文件已加载（跑 GPU 前查 `Get-CimInstance Win32_PageFileUsage`）。
 
 ## Pitfalls（流程上踩过的坑）
@@ -78,5 +78,6 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - `FROZEN_RULES_v4_pose.md`：规则（1–6、8、9 节）和结果（7、10 节）。
 - `EXPERIMENTS.md`：每一步的记录（只追加）。
 - `outputs/gpu_pilot/`：试点的判定（`decision_P1/P2/P3a.{json,md}`）、`cpu_check.json`、`repro_check.json`、每次运行的小结果文件。
+- `outputs/formal_baseline/`：k4、k5 基线 32 次训练的记录（`run_meta`、`cost`、`record_check`、`access_check`）和队列日志；没有打分文件。
 - `code/`：overlay、构建、条件生成、缓存、试点驱动（overlay 里的 `formal_v4p/pilot.py`）、检查脚本。
 - `reports/`、`research_notes/`：三份调研报告和笔记（上一轮会话）。
