@@ -77,6 +77,30 @@ Validation views, N score (neutral exposure, given reference poses). Δ = arm �
 |---|---|---|---|---|---|---|
 | clean | +3.99 | +4.01 | **+4.00** | +3.12 | +3.06 | **+3.09** |
 
+## B3s - B3 (section 16, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +0.08 | -0.09 | **-0.00** | -0.97 | +0.02 | **-0.48** |
+| trans | +0.18 | +1.14 | **+0.66** | +0.65 | +1.22 | **+0.94** |
+| mixed | +1.19 | +1.31 | **+1.25** | +0.05 | -0.03 | **+0.01** |
+
+## B3s - X (section 16, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +4.08 | +4.01 | **+4.04** | +4.32 | +4.74 | **+4.53** |
+| trans | +3.21 | +3.30 | **+3.26** | +4.00 | +4.16 | **+4.08** |
+| mixed | +2.34 | +2.42 | **+2.38** | +2.78 | +2.94 | **+2.86** |
+
+## B3s - Robust (section 16, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +0.05 | +0.20 | **+0.12** | -0.58 | -0.29 | **-0.44** |
+| trans | +0.53 | +1.15 | **+0.84** | +0.83 | +1.03 | **+0.93** |
+| mixed | +1.40 | +1.43 | **+1.42** | +0.43 | +0.24 | **+0.33** |
+
 ## Frozen: extra exposure scores (reported only; never decide)
 
 | run | N | I | S | I−inj |

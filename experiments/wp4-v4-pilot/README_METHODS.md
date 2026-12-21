@@ -2,7 +2,7 @@
 
 这份说明面向要复现或继续开发第四轮方法的组员：每个方法做什么、算法细节、代码在哪、数据和输出放在哪、怎么跑。判定规则和结果以 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md) 为准；本目录原有的 [`README.md`](README.md) 是第三轮之后诊断的说明，与本文件互不替代。
 
-**现状（2026-12-21 傍晚）**：GPU 试点（种子 k3）已按冻结规则做完；正式实验的打分标准和判定规则已冻结（规则第 11、12 节），k4、k5 已训练并打了中期分数（两个种子，不下结论），第三个种子 k6 在方法定下来后补。目前最有希望的组合是 **B3 修抖动 + E1-dz 修偏航漂移 + Frozen 加渲染测光（P）处理曝光**。B3 的改进版 **B3s**（按抖动分量加权的先验，规则第 14–16 节）通过了 CPU 初筛，正在 k4、k5 上训练（§3b）。
+**现状（2026-12-21 傍晚）**：GPU 试点（种子 k3）已按冻结规则做完；正式实验的打分标准和判定规则已冻结（规则第 11、12 节），k4、k5 已训练并打了中期分数（两个种子，不下结论），第三个种子 k6 在方法定下来后补。目前最有希望的组合是 **B3 修抖动 + E1-dz 修偏航漂移 + Frozen 加渲染测光（P）处理曝光**。B3 的改进版 **B3s**（按抖动分量加权的先验，规则第 14–16 节）已在 k4、k5 上训练打分：Translation L5、Mixed（fr1）明显更好，Rotation L5 没有变好、fr3 还低一点，按第 16 节**不替换 B3**，作为事后变体报告（§3b）。
 
 ## 1. 方法一览
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **X**（`plain`） | 原样使用输入位姿，相机冻结，splatfacto 训练 30,000 步，不带曝光模型 | `configs/wp4v3/methods.yaml` 的 `plain` | 基线 |
 | **B3**（主方法，`b3_plain`） | 先判断输入位姿有没有逐帧抖动；有就用图像加深度的位姿图修正（B1），没有就原样返回输入，然后冻结相机建图 | `psolve.py solve --mode b3` → `robust3dgs/v4p/solve_v4p.py` | 主方法 |
-| **B3s**（`b3s_plain`，事后） | 同 B3；有抖动时把每个相机的先验拆成位置、朝向两项：抖动判断说没抖的分量几乎锁住输入，抖了的分量按 SURE 选先验强度 | `psolve.py solve --mode b3s` → `robust3dgs/v4p/splitprior.py` | CPU 初筛通过，k4、k5 训练中（§3b） |
+| **B3s**（`b3s_plain`，事后） | 同 B3；有抖动时把每个相机的先验拆成位置、朝向两项：抖动判断说没抖的分量几乎锁住输入，抖了的分量按 SURE 选先验强度 | `psolve.py solve --mode b3s` → `robust3dgs/v4p/splitprior.py` | 事后变体，按第 16 节不替换 B3（§3b） |
 | **E1**（`e1_plain`） | 同 B3；没有抖动、且接受的回环边 ≥ 10 条时，拟合一个只含旋转的漂移模型来修正输入 | `psolve.py solve --mode e1` | 作为"代价和收益"报告 |
 | **E1-dz** | E1 加一个门槛：拟合出的累计旋转漂移 \|ω\| < 0.5° 时原样返回输入 | 目前只在选 run 时实现（`code/score_k45.py`），见 §5 | 最有希望的漂移补充（事后提出） |
 | **Robust**（`robust_plain`） | 第三轮方法：Kabsch 边加逐相机先验的位姿图，总是修正 | 第三轮 `robust3dgs/v3/solve.py` | 对照 |
@@ -66,7 +66,15 @@ B3 和 E1 共用这部分，代码在 [`v4p/edges.py`](code/overlay/Towards_Robu
 | Mixed，中心 | 1.91 / 1.97 / 1.48 / 1.51 cm | 1.44 / 1.33 / 1.09 / 1.17 cm |
 | Mixed，旋转 | 1.25 / 1.25 / 0.68 / 0.67° | 0.87 / 0.86 / 0.62 / 0.61° |
 
-顺序是 fr1 k4、k5，fr3 k4、k5。另外两个变体没有带上 GPU：V1 只做分量门控、不用 SURE，在 Mixed 上等于 B3；V2 直接取 σ = σ̂，在 fr3 上变差，没通过。GPU 结果（PSNR）出来后补在 §10。
+顺序是 fr1 k4、k5，fr3 k4、k5。另外两个变体没有带上 GPU：V1 只做分量门控、不用 SURE，在 Mixed 上等于 B3；V2 直接取 σ = σ̂，在 fr3 上变差，没通过。
+
+**GPU 结果**（k4、k5，验证集，N；B3s − B3，fr1 k4 / k5，fr3 k4 / k5）：
+- Rotation L5：+0.08 / −0.09，−0.97 / +0.02（平均 −0.00 / −0.48）；
+- Translation L5：+0.18 / +1.14，+0.65 / +1.22（平均 +0.66 / +0.94，4 个配对全正）；
+- Mixed：+1.19 / +1.31，+0.05 / −0.03（平均 +1.25 / +0.01）。
+
+PSNR 涨在 B3 留下较大旋转误差的地方（Translation L5 的旋转误差 0.7–1.2° 变成 0，Mixed fr1 从 1.25° 降到 0.87°）；Rotation L5 上只锁了位置（1.5–2 cm 变成 0），PSNR 没有涨，fr3 k4 还低了 0.97 dB（分布在多数视角上）。第 16 节的条件 (ii) 由 Translation L5 满足，条件 (i) 因 Rotation L5 的 fr3（−0.48 dB）不满足，所以**不替换 B3**。
+
 
 ## 4. E1（B3 + 只修旋转的漂移拟合）
 
@@ -207,7 +215,8 @@ bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 | E1-dz − X | Clean、Exposure、Scale、Blur / Yaw L4 | 0 / +3.33 / +4.18（收回 Yaw 损失的 92% / 79%） |
 | Frozen − X（N 分数） | Clean / Exposure L5 | −1.68 / −1.75，+0.55 / +1.75 |
 | Frozen-P − X-N（第 15 节，事后） | Clean / Exposure L5 | +0.18 / +0.18，+0.97 / +2.28（收回曝光损失的 43% / 59%；8 个配对全正） |
-| B3s − B3 | Rotation L5 / Translation L5 / Mixed | 训练中（§3b） |
+| B3s − B3（第 16 节，事后） | Rotation L5 / Translation L5 / Mixed | −0.00 / −0.48，+0.66 / +0.94，+1.25 / +0.01（不替换 B3，§3b） |
+| B3s − X（事后） | 同上 | +4.04 / +4.53，+3.26 / +4.08，+2.38 / +2.86（修回 41 / 51 %、46 / 49 %、42 / 44 %；B3 为 41 / 56、37 / 38、20 / 44 %） |
 
 完整表：[`outputs/formal_interim/interim_k45.md`](outputs/formal_interim/interim_k45.md)。计算代价：[`outputs/cost_summary.md`](outputs/cost_summary.md)（B3 每条轨迹约 30 s CPU，训练约 6.5 分钟，显存约 1.1 GB）。
 

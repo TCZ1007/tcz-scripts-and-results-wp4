@@ -9,7 +9,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - **最新（2026-12-21 下午）**：
   - 第 11 节已冻结（打分标准和判定规则）。k4、k5 的 X、B3、Robust、Frozen、E1 共 88 次已打中期分数（两个种子，不下结论）：`README_METHODS.md` §10，`outputs/formal_interim/`。
   - 曝光组：第 13 节的渲染测光探针在 k3 上通过；第 15 节（用户同意）规定曝光组按 Frozen-P 对 X-N 判定，同时报告 N。k4、k5 上 8 个配对全正：Clean +0.18 / +0.18 dB，Exposure L5 +0.97 / +2.28 dB。这两个种子是事后的，k6 是第一个没看过的种子。
-  - 位姿组：第 14 / 14.1 节的 CPU 初筛（按抖动分量加权的先验）V1、V3 通过，V2 不通过（`outputs/b3_prior_screen/`）。第 16 节把 V3 作为 **B3s** 带上 GPU：bundle `wp4v4p_bundle_20261221f`，`code/formal_b3s_k45.sh`（32 格解算 → 第 16 节检查 → 12 个 Y 包 → 12 次串行训练），然后 `code/score_k45.sh wp4v4p_bundle_20261221f score table`。是否用 B3s 替换 B3，按第 16 节的两条判断。
+  - 位姿组：第 14 / 14.1 节的 CPU 初筛（按抖动分量加权的先验）V1、V3 通过，V2 不通过（`outputs/b3_prior_screen/`）。第 16 节把 V3 作为 **B3s** 带上 GPU（bundle `wp4v4p_bundle_20261221f`，`code/formal_b3s_k45.sh`，32 / 32 通过检查，12 次训练、打分都成功）。结果：B3s − B3 在 Translation L5 +0.66 / +0.94、Mixed +1.25 / +0.01、Rotation L5 −0.00 / −0.48 dB；按第 16 节**不替换 B3**（条件 (i) 因 Rotation L5 fr3 不满足），作为事后变体报告。
   - 暂缓：机器人数据集 pioneer_slam3（用户："先放着"）；档位细扫（用户："先不用"）；k6 在方法定下来后补。
   - 给组员的方法说明：`README_METHODS.md`（已推送到 `personal`）。
 - **GPU 试点已经按冻结规则做完**（`FROZEN_RULES_v4_pose.md` 第 9 节，冻结于 `e6ebb227`；结果写在第 10 节和 `EXPERIMENTS.md`）。14 次训练，全部训练、访问检查、打分通过。
@@ -51,7 +51,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 
 ## Next steps
 **当前（2026-12-21 下午）**：
-1. B3s 训练完成后打分（`code/score_k45.sh wp4v4p_bundle_20261221f score table`），按第 16 节决定是否替换 B3，更新 `EXPERIMENTS.md`、`README_METHODS.md` §10。
+1. B3s 已打分、已按第 16 节判定（不替换 B3）。待用户定：是否补"里程计式漂移"或"抖动 + 漂移"组合条件；"只锁旋转"的 B3s 变体只能在 k6 上确认。
 2. 方法定下来后：k6 的条件、解算、训练（主方法和对照都要；第 15、16 节要求 k6 方向相同），然后按第 11 节判定，test 只评一次。
 3. 报告和网站。
 
