@@ -1,4 +1,4 @@
-# Handoff: WP4 第四轮试点（位姿 + 曝光），2026-12-21 上午（GPU 试点已完成；正式实验 k4/k5 的 64 次已训练、未打分）
+# Handoff: WP4 第四轮（位姿 + 曝光），2026-12-21 下午（k4/k5 中期分数已出；B3s 在 k4/k5 上训练中）
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`**：2026-12-21 起推送到用户自己的公开仓库 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`，本地分支跟踪它；用户确认公开）。组织仓库 `origin`（`Towards-Robuster-3DGS/scripts-and-results`）没有写权限、fork 也失败，没有推送，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
 
 ## Goal
@@ -6,6 +6,12 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 试点用最少的训练定下最终的 WP4 方案；试点数据不写进报告。之后做 3 个种子、多档位的正式实验，再写报告。
 
 ## State
+- **最新（2026-12-21 下午）**：
+  - 第 11 节已冻结（打分标准和判定规则）。k4、k5 的 X、B3、Robust、Frozen、E1 共 88 次已打中期分数（两个种子，不下结论）：`README_METHODS.md` §10，`outputs/formal_interim/`。
+  - 曝光组：第 13 节的渲染测光探针在 k3 上通过；第 15 节（用户同意）规定曝光组按 Frozen-P 对 X-N 判定，同时报告 N。k4、k5 上 8 个配对全正：Clean +0.18 / +0.18 dB，Exposure L5 +0.97 / +2.28 dB。这两个种子是事后的，k6 是第一个没看过的种子。
+  - 位姿组：第 14 / 14.1 节的 CPU 初筛（按抖动分量加权的先验）V1、V3 通过，V2 不通过（`outputs/b3_prior_screen/`）。第 16 节把 V3 作为 **B3s** 带上 GPU：bundle `wp4v4p_bundle_20261221f`，`code/formal_b3s_k45.sh`（32 格解算 → 第 16 节检查 → 12 个 Y 包 → 12 次串行训练），然后 `code/score_k45.sh wp4v4p_bundle_20261221f score table`。是否用 B3s 替换 B3，按第 16 节的两条判断。
+  - 暂缓：机器人数据集 pioneer_slam3（用户："先放着"）；档位细扫（用户："先不用"）；k6 在方法定下来后补。
+  - 给组员的方法说明：`README_METHODS.md`（已推送到 `personal`）。
 - **GPU 试点已经按冻结规则做完**（`FROZEN_RULES_v4_pose.md` 第 9 节，冻结于 `e6ebb227`；结果写在第 10 节和 `EXPERIMENTS.md`）。14 次训练，全部训练、访问检查、打分通过。
 - **用户的工作方式（2026-12-21）**：调研报告或分析里的建议，我认同的直接采纳，不认同的、或觉得用户某个决定理由不成立的，拿出来讨论；不要逐条等批准。
 - 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
@@ -44,6 +50,12 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 8. **基线跑完后，接着准备 k4、k5 的 B3、Robust、Frozen**（05:30 左右开始，`code/formal_prep_k45.sh`，约 4 小时）：草稿的两种种子选项都含 k4、k5，这三组在草稿里都有。先在 CPU 上逐个条件、逐个种子跑 B3 的抖动判断（草稿 11.1），Robust 只在 3 个抖动条件上；然后训练，**同样不打分**，Frozen 排在最后。如果 B3 在没有注入抖动的条件上判"有抖动"，只记一笔、不训练那一次，留给用户。如果用户决定不报告 Frozen，最后 8 次可以停掉。
 
 ## Next steps
+**当前（2026-12-21 下午）**：
+1. B3s 训练完成后打分（`code/score_k45.sh wp4v4p_bundle_20261221f score table`），按第 16 节决定是否替换 B3，更新 `EXPERIMENTS.md`、`README_METHODS.md` §10。
+2. 方法定下来后：k6 的条件、解算、训练（主方法和对照都要；第 15、16 节要求 k6 方向相同），然后按第 11 节判定，test 只评一次。
+3. 报告和网站。
+
+以下是上午的旧列表，留作记录：
 1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
 2. **用户审第 11 节草稿**（种子 k4–k6 还是 k3–k5；要不要档位细扫），改完后冻结并单独提交。
 3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 6–7.5 分钟），其中 64 次已训练（k4、k5 的 X、B3、Robust、Frozen；第 11 节冻结时要把"这 64 次在冻结前训练、未打分"写进去）。如果加 E1 和 Robust Clean，另加 36 次（或精简版 24 次）。
@@ -57,7 +69,7 @@ VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:5
 - 上面 Decisions 1–8 是否认可？
 - 第 11 节草稿：第三个种子用 k6（建议，独立于试点）还是 k3（档位细扫已答：先不用）。**用户 2026-12-21："第三个种子先不用；现在还在确定最终的 WP4，更 rigorous 或展示数据真实性的实验放在末尾。"** 所以不跑第三个种子。用户随后同意：先冻结第 11 节的打分标准和判定规则（方法集合和种子不冻结；冻结后仍可重新打分），再给 k4、k5 打分，作中期报告；k6 放到最后补。第 11 节 2026-12-21 中午冻结。
 - 用户 2026-12-21 提出的新方向（待定优先级）：其他数据集（机器人数据，例如 TUM fr2 pioneer）；利用运动连续性（相邻位姿在物理范围内）的修正或更真实的退化。
-- 是否推送、推到哪个分支（现在 `wp4-v4-pilot` 只在本地）。
+- 是否推送、推到哪个分支：**已解决（2026-12-21）**，推送到用户的公开仓库 `personal`。
 - 两份过时的说明：队友写的 `README.md` 还写着"`s00_diag.py` 还没写"（队友的文件，没动）；`C:\Users\TCZ\Downloads\WP4_诊断_README.md` 是早期版本。
 
 ## Key constants and settings
