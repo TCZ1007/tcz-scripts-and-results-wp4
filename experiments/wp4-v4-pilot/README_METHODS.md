@@ -1,8 +1,8 @@
-# WP4 第四轮：方法实现说明（B3、E1、E1-dz 和对照方法）
+# WP4 第四轮：方法实现说明（B3、B3s、E1、E1-dz、曝光组和对照方法）
 
 这份说明面向要复现或继续开发第四轮方法的组员：每个方法做什么、算法细节、代码在哪、数据和输出放在哪、怎么跑。判定规则和结果以 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md) 为准；本目录原有的 [`README.md`](README.md) 是第三轮之后诊断的说明，与本文件互不替代。
 
-**现状（2026-12-21）**：GPU 试点（种子 k3）已按冻结规则做完；正式实验的打分标准和判定规则已冻结（规则第 11、12 节），k4、k5 已训练并打了中期分数（两个种子，不下结论），第三个种子 k6 在方法定下来后补。目前最有希望的组合是 **B3 修抖动 + E1-dz 修偏航漂移**。
+**现状（2026-12-21 傍晚）**：GPU 试点（种子 k3）已按冻结规则做完；正式实验的打分标准和判定规则已冻结（规则第 11、12 节），k4、k5 已训练并打了中期分数（两个种子，不下结论），第三个种子 k6 在方法定下来后补。目前最有希望的组合是 **B3 修抖动 + E1-dz 修偏航漂移 + Frozen 加渲染测光（P）处理曝光**。B3 的改进版 **B3s**（按抖动分量加权的先验，规则第 14–16 节）通过了 CPU 初筛，正在 k4、k5 上训练（§3b）。
 
 ## 1. 方法一览
 
@@ -10,10 +10,11 @@
 |---|---|---|---|
 | **X**（`plain`） | 原样使用输入位姿，相机冻结，splatfacto 训练 30,000 步，不带曝光模型 | `configs/wp4v3/methods.yaml` 的 `plain` | 基线 |
 | **B3**（主方法，`b3_plain`） | 先判断输入位姿有没有逐帧抖动；有就用图像加深度的位姿图修正（B1），没有就原样返回输入，然后冻结相机建图 | `psolve.py solve --mode b3` → `robust3dgs/v4p/solve_v4p.py` | 主方法 |
+| **B3s**（`b3s_plain`，事后） | 同 B3；有抖动时把每个相机的先验拆成位置、朝向两项：抖动判断说没抖的分量几乎锁住输入，抖了的分量按 SURE 选先验强度 | `psolve.py solve --mode b3s` → `robust3dgs/v4p/splitprior.py` | CPU 初筛通过，k4、k5 训练中（§3b） |
 | **E1**（`e1_plain`） | 同 B3；没有抖动、且接受的回环边 ≥ 10 条时，拟合一个只含旋转的漂移模型来修正输入 | `psolve.py solve --mode e1` | 作为"代价和收益"报告 |
 | **E1-dz** | E1 加一个门槛：拟合出的累计旋转漂移 \|ω\| < 0.5° 时原样返回输入 | 目前只在选 run 时实现（`code/score_k45.py`），见 §5 | 最有希望的漂移补充（事后提出） |
 | **Robust**（`robust_plain`） | 第三轮方法：Kabsch 边加逐相机先验的位姿图，总是修正 | 第三轮 `robust3dgs/v3/solve.py` | 对照 |
-| **Frozen**（`frozen`） | 每张图一个线性光照增益（对数增益零均值惩罚），相机冻结 | `methods.yaml` 的 `frozen` | 曝光修正；中性打分下是负结果 |
+| **Frozen**（`frozen`） | 每张图一个线性光照增益（对数增益零均值惩罚），相机冻结；验证视角的曝光用渲染测光 P 推测（§6） | `methods.yaml` 的 `frozen`；P：`scripts/expo_metering_probe.py` | 曝光组（第 15 节按 P 判定，同时报告 N） |
 
 所有方法内部都不读参考位姿：解算和训练在沙箱里进行，沙箱只挂载训练包、帧池、缓存和代码（§7）。
 
@@ -39,6 +40,33 @@ B3 和 E1 共用这部分，代码在 [`v4p/edges.py`](code/overlay/Towards_Robu
 4. **建图**：用 Y 生成初始点云（`package.cloud_bytes`），打成 Y 包（`package.py ypkg`），相机冻结训练（`b3_plain`）。
 
 无泄露检验：[`code/checks/leak_test_b3.sh`](code/checks/leak_test_b3.sh)（把标签和位姿交换，判断只跟位姿走；结果见 `outputs/checks/leak_test_b3_20261221.txt`）。
+
+## 3b. B3s（B3 + 按抖动分量加权的先验，事后）
+
+规则第 14、14.1、16 节。代码 [`v4p/splitprior.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/splitprior.py)（`b1s`），在 `solve_v4p.py` 里是模式 `b3s`；bundle `wp4v4p_bundle_20261221f`。
+
+**动机**：B3 的修正分支 B1 对每个相机用同一个宽松的先验（20 cm / 10°），基本只听图像。只抖旋转的 Rotation L5 输入里，相机位置本来是准的，B3 却按图像把位置也改了，修完离参考约 1.4–2.0 cm；只抖平移的 Translation L5 里，旋转本来是准的，也被改偏 0.7–1.2°。抖动判断本来就分别测了平移和旋转的残差比，可以用来决定输入的每个分量该信多少。
+
+**算法**（只改有抖动的分支；边、抖动判断、无抖动时原样返回，都和 B3 相同）：
+1. 每个相机的先验拆成两项，都用 L2（不加鲁棒核）：位置项 (C_Y − C_X) / σ_c（世界坐标）和朝向项 Log(R_Xᵀ R_Y) / σ_r。边不变（5 cm / 3°，Huber）。
+2. 抖动判断里比值 ≤ 4 的分量（没抖）：σ 取每轴 1 mm / 0.05°，基本锁住输入。
+3. 比值 > 4 的分量（抖了）：先估输入噪声 σ̂ = 间隔 1 残差中位数 ÷ 2.175（把相邻帧残差范数的中位数换算成单帧每轴标准差），再从 {1, 1.5, 2, 3, 4, 6} × σ̂ 里选 σ（封顶 20 cm / 10°）。
+   - 选法是 SURE（Stein 无偏风险估计）。输入 = 真值 + 零均值、逐帧独立的噪声，所以"解离真值多远"可以不用真值、从输入本身无偏地估出来：SURE = Σ‖Y − X‖² − 3Nσ̂² + 2σ̂² tr(S)，tr(S) 由解处 Gauss–Newton 矩阵的逆算出。
+   - 两个分量都抖时，在 6 × 6 网格上联合选：各自除以不修正时的风险 3Nσ̂² 后相加。
+   - 每个网格点解一次位姿图（约 0.3 s），一条轨迹最多 36 次。
+
+**CPU 初筛**：12 个抖动格子（k4、k5），中心 RMSE / 旋转 RMS 相对参考、不对齐。结果在 [`outputs/b3_prior_screen/`](outputs/b3_prior_screen/b3_prior_screen.md)，脚本是 [`scripts/b3_prior_screen.py`](scripts/b3_prior_screen.py)。
+
+| 条件 | B3（V0） | B3s（V3） |
+|---|---|---|
+| Rotation L5，中心 | 2.01 / 1.97 / 1.50 / 1.44 cm | 0.00 cm |
+| Rotation L5，旋转 | 1.61 / 1.55 / 0.79 / 0.78° | 1.51 / 1.44 / 0.75 / 0.72° |
+| Translation L5，旋转 | 1.19 / 1.18 / 0.69 / 0.71° | 0.00° |
+| Translation L5，中心 | 1.98 / 2.16 / 2.19 / 2.61 cm | 1.85 / 1.86 / 2.08 / 2.56 cm |
+| Mixed，中心 | 1.91 / 1.97 / 1.48 / 1.51 cm | 1.44 / 1.33 / 1.09 / 1.17 cm |
+| Mixed，旋转 | 1.25 / 1.25 / 0.68 / 0.67° | 0.87 / 0.86 / 0.62 / 0.61° |
+
+顺序是 fr1 k4、k5，fr3 k4、k5。另外两个变体没有带上 GPU：V1 只做分量门控、不用 SURE，在 Mixed 上等于 B3；V2 直接取 σ = σ̂，在 fr3 上变差，没通过。GPU 结果（PSNR）出来后补在 §10。
 
 ## 4. E1（B3 + 只修旋转的漂移拟合）
 
@@ -70,27 +98,32 @@ B3 和 E1 共用这部分，代码在 [`v4p/edges.py`](code/overlay/Towards_Robu
 ## 6. 对照方法
 
 - **Robust**（第三轮）：[`robust3dgs/v3/solve.py`](../wp4-v3-direct/code/wp4v3_bundle_20261216d/Towards_Robuster_3DGS/robust3dgs/v3/solve.py)，Kabsch 边加逐相机先验（20 cm / 10°）的位姿图，不判断有没有抖动，总是修正。第四轮用 `robust_plain`（plain 建图）。
-- **Frozen**：`methods.yaml` 的 `frozen` = `{exposure: linear, exposure_reg: 1.0}`，每张训练图学一个对数增益，惩罚所有增益的平均值，防止整张地图变亮或变暗；评测时验证视角按增益 0（中性）渲染。
+- **Frozen**：`methods.yaml` 的 `frozen` = `{exposure: linear, exposure_reg: 1.0}`，每张训练图学一个对数增益，惩罚所有增益的平均值，防止整张地图变亮或变暗；N 分数下验证视角按增益 0（中性）渲染。
+- **渲染测光 P**（规则第 13、15 节；[`scripts/expo_metering_probe.py`](scripts/expo_metering_probe.py)）：评测时推测验证视角当时的曝光，不看验证帧的像素。
+  1. 每个视角用模型渲染中性图像，算平均线性亮度 M（Rec. 709）。
+  2. 相机的自动曝光会把画面拉到差不多的亮度，所以训练视角上 ln M + 学到的增益 a_j 近似是常数 C（取训练视角的平均）。验证视角的增益 ≈ C − ln M。
+  3. 训练视角上剩下的残差按时间做高斯过程插值（OU 核，超参数按边际似然在网格上选），加到验证视角上，截在 ±2 ln 2。
+  - 第 15 节规定曝光组按 Frozen-P 对 X-N 判定，同时报告 N。
 - 第四轮新增的方法项在 [`configs/wp4v3/methods.yaml`](code/overlay/Towards_Robuster_3DGS/configs/wp4v3/methods.yaml)：`plain`、`robust_plain`、`b3`、`b3_plain`、`e1`、`e1_plain`（不带 `_plain` 的版本带线性曝光增益，正式实验不用）。
 
 ## 7. 流程、沙箱和代码位置
 
-第四轮的代码是在第三轮代码包 bundle d（[`../wp4-v3-direct/code/wp4v3_bundle_20261216d/`](../wp4-v3-direct/code/wp4v3_bundle_20261216d/)）上叠加改动。改动放在 [`code/overlay/`](code/overlay/)，由 [`code/build_bundle.sh`](code/build_bundle.sh) 组装成只读的 bundle（带 sha256 清单），放到 WSL 的 `~/wp4v4p/code/<名字>`。目前全部运行都用 `wp4v4p_bundle_20261220e`。
+第四轮的代码是在第三轮代码包 bundle d（[`../wp4-v3-direct/code/wp4v3_bundle_20261216d/`](../wp4-v3-direct/code/wp4v3_bundle_20261216d/)）上叠加改动。改动放在 [`code/overlay/`](code/overlay/)，由 [`code/build_bundle.sh`](code/build_bundle.sh) 组装成只读的 bundle（带 sha256 清单），放到 WSL 的 `~/wp4v4p/code/<名字>`。B3s 之前的全部运行都用 `wp4v4p_bundle_20261220e`；B3s 用 `wp4v4p_bundle_20261221f`（= e 加上 `splitprior.py`、模式 `b3s`、方法 `b3s_plain`，其余代码相同）。
 
 | 阶段 | 做什么 | 代码 |
 |---|---|---|
 | P-gen | 帧池、N 包（来自 WP2 条件文件夹）、Y 包（来自解算输出）、包检查 | `robust3dgs/v3/package.py`（`pool`、`cell`、`ypkg`、`verify`） |
-| P-solve | 匹配缓存、回环缓存、位姿解算，在 bwrap 沙箱里运行，strace 记录文件访问 | `robust3dgs/v3/psolve.py`（`match`、`loopmatch`、`solve`）；B3、E1 实际调用 `robust3dgs/v4p/solve_v4p.py` |
+| P-solve | 匹配缓存、回环缓存、位姿解算，在 bwrap 沙箱里运行，strace 记录文件访问 | `robust3dgs/v3/psolve.py`（`match`、`loopmatch`、`solve`）；B3、E1、B3s 实际调用 `robust3dgs/v4p/solve_v4p.py` |
 | P-map | 检查包，在沙箱里训练 splatfacto，写 `run_meta.json` | `robust3dgs/v3/train_v3.py` |
 | P-score | 宿主侧在验证视角上渲染并打分：N（中性曝光）和额外曝光分数 I、S、I−inj | `robust3dgs/v3/score_v3.py run --split val [--extra-exposure]` |
 | 访问检查 | 按挂载清单逐条检查 strace 日志，失败即不通过；本机特有的两处放宽见 HANDOFF.md 的 Decisions 4 | `robust3dgs/v3/check_access.py`、`sandbox_v3.py` |
 
 overlay 里的文件：
 
-- `robust3dgs/v4p/`：第四轮新增（`edges.py`、`backend.py`、`fastpg.py`、`geom.py`、`solve_v4p.py`）；与 CPU 阶段脚本逐项对照过（`code/checks/check_v4p_port.py`）。
-- `robust3dgs/v3/`：对第三轮的改动，包括曝光和模糊条件的打包、b3 / e1 解算模式、额外曝光打分、沙箱适配本机。
+- `robust3dgs/v4p/`：第四轮新增（`edges.py`、`backend.py`、`fastpg.py`、`geom.py`、`solve_v4p.py`；B3s 的 `splitprior.py`）；前五个与 CPU 阶段脚本逐项对照过（`code/checks/check_v4p_port.py`），`splitprior.py` 的输出与初筛脚本逐位对照（`code/formal_b3s_k45.py cpucheck`）。
+- `robust3dgs/v3/`：对第三轮的改动，包括曝光和模糊条件的打包、b3 / e1 / b3s 解算模式、额外曝光打分、沙箱适配本机。
 - `formal_v4p/`：环境变量 `env.sh` 和试点驱动 `pilot.py`。
-- `tests/test_v4p_units.py`（17 项）和更新后的 `tests/test_v3_newproto.py`。
+- `tests/test_v4p_units.py`（20 项）和更新后的 `tests/test_v3_newproto.py`。
 
 运行驱动（都在 `code/` 下，WSL 里执行）：
 
@@ -102,7 +135,8 @@ overlay 里的文件：
 | `formal_train_baseline.sh` | k4、k5 的 N 包和基线 X 训练（不打分） |
 | `formal_prep_k45.sh` + `.py` | k4、k5 的 B3、Robust 解算、CPU 确认、Y 包，B3、Robust、Frozen 训练（不打分） |
 | `formal_prep_e1_k45.sh` + `.py` | E1：回环缓存、解算（`SOLVE_JOBS` 个并行）、Y 包、训练（`GPU_JOBS`，**建议 1**，两个并行实测更慢） |
-| `score_k45.sh` + `.py` | 按冻结的第 11 节打分，生成中期表 `~/wp4v4p/outputs/formal/interim_k45.md` |
+| `formal_b3s_k45.sh` + `.py` | B3s：32 格解算、第 16 节的训练前检查、Y 包、12 次串行训练（不打分） |
+| `score_k45.sh` + `.py` | 按冻结的第 11 节打分，生成中期表 `~/wp4v4p/outputs/formal/interim_k45.md`（含 B3s 的比较） |
 | `collect_*.sh` | 把小记录文件拷进仓库 `outputs/` |
 | `keep_awake.ps1` | Windows 端：跑 GPU 期间请求不睡眠，停止文件出现后退出 |
 
@@ -145,13 +179,18 @@ overlay 里的文件：
 ```bash
 # 组装 bundle（第三轮 bundle d + overlay），只读，带清单
 bash code/build_bundle.sh wp4v4p_bundle_20261220e
-# 单元测试（在 bundle 的 Towards_Robuster_3DGS 目录里）
-python -m unittest discover -s tests
+# 单元测试（在 bundle 的 Towards_Robuster_3DGS 目录里；不要写成 python -m unittest tests.test_v4p_units：
+# conda 环境里另有一个叫 tests 的包，会把它遮住）
+python tests/test_v4p_units.py
 # k4/k5：基线 X → B3、Robust、Frozen → E1（都只训练、不打分），然后按冻结规则打分
 bash code/formal_train_baseline.sh wp4v4p_bundle_20261220e [停止文件]
 bash code/formal_prep_k45.sh       wp4v4p_bundle_20261220e [停止文件] [起始步骤]
 GPU_JOBS=1 bash code/formal_prep_e1_k45.sh wp4v4p_bundle_20261220e [停止文件] [起始步骤]
 bash code/score_k45.sh             wp4v4p_bundle_20261220e score table
+# B3s（第 16 节）：新 bundle，解算 → 检查 → Y 包 → 串行训练，然后打分
+bash code/build_bundle.sh wp4v4p_bundle_20261221f
+bash code/formal_b3s_k45.sh        wp4v4p_bundle_20261221f [停止文件] [起始步骤]
+bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 ```
 
 每个驱动都会跳过已经完成且检查通过的输出，在第一个失败处停下。驱动先拷一份到 `~/wp4v4p/outputs/formal/driver/` 再运行，sha256 记在 `commands.log` 里。
@@ -166,20 +205,21 @@ bash code/score_k45.sh             wp4v4p_bundle_20261220e score table
 | X 的退化损失 | Scale L4 / Yaw L4 / Exposure L5 / Blur | −5.44 / −5.96，−3.62 / −5.28，−2.25 / −3.87，+0.11 / +0.13 |
 | E1 − X | Clean / Exposure L5 / Blur / Scale L4 / Yaw L4 | −0.34 / −0.95，−0.03 / −0.54，−0.03 / −0.86，−0.13 / +0.17，+3.33 / +4.18 |
 | E1-dz − X | Clean、Exposure、Scale、Blur / Yaw L4 | 0 / +3.33 / +4.18（收回 Yaw 损失的 92% / 79%） |
-| Frozen − X | Clean / Exposure L5 | −1.68 / −1.75，+0.55 / +1.75 |
+| Frozen − X（N 分数） | Clean / Exposure L5 | −1.68 / −1.75，+0.55 / +1.75 |
+| Frozen-P − X-N（第 15 节，事后） | Clean / Exposure L5 | +0.18 / +0.18，+0.97 / +2.28（收回曝光损失的 43% / 59%；8 个配对全正） |
+| B3s − B3 | Rotation L5 / Translation L5 / Mixed | 训练中（§3b） |
 
 完整表：[`outputs/formal_interim/interim_k45.md`](outputs/formal_interim/interim_k45.md)。计算代价：[`outputs/cost_summary.md`](outputs/cost_summary.md)（B3 每条轨迹约 30 s CPU，训练约 6.5 分钟，显存约 1.1 GB）。
 
 ## 11. 还没实现、但有希望的方向
 
-- **曝光的"渲染测光"**：用验证视角中性渲染的亮度，按相机自动曝光的规律推测它的曝光，不看验证帧像素。准备先在 k3 的模型上做一次约 15 分钟 GPU 的探针。见 [`reports/曝光修正手段与评测.md`](../../reports/曝光修正手段与评测.md)。
-- **尺度漂移**：同时估尺度和旋转的版本（CPU 阶段的 B4）在 fr3 上有效、在 fr1 上不行，卡在 fr1 那约 1.5% 的尺度差上；正在诊断这个差有多少来自预处理或已知的标定问题。
+- **尺度漂移**：同时估尺度和旋转的版本（CPU 阶段的 B4）在 fr3 上有效、在 fr1 上不行，卡在 fr1 那约 1.5% 的尺度差上。诊断已做完（[`outputs/floor_diag/`](outputs/floor_diag/)）：WP2 的预处理没问题，公开的标定修正也消不掉这个差；深度比彩色早约 21 ms 只解释约 10%，其余在参考轨迹自身标称精度的量级。
 - **锁住地图修位姿再重建**：预计只有 +0.1–0.5 dB，暂不做。见 [`reports/先修位姿联合优化还是交替.md`](../../reports/先修位姿联合优化还是交替.md)。
-- **运动连续性约束和机器人数据集**：在调研中。
+- **运动连续性约束和机器人数据集**：调研过；机器人数据集 pioneer_slam3 已下载检查（见 [`../../research_notes/机器人数据集可行性/`](../../research_notes/机器人数据集可行性/)），按用户 2026-12-21 的决定暂缓。
 
 ## 12. 相关文件
 
-- [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)：判定规则（第 1–6、8、9、11、12 节）和结果（第 7、10 节）。
+- [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)：判定规则（第 1–6、8、9、11–16 节；第 13–16 节是事后补充，都在运行之前写定）和结果（第 7、10 节）。
 - [`EXPERIMENTS.md`](EXPERIMENTS.md)：每一步的记录（只追加）。
 - [`HANDOFF.md`](HANDOFF.md)：当前状态、自行做的决定、待定问题、环境和踩过的坑。
 - [`../../reports/`](../../reports/)：调研报告；对应笔记在 [`../../research_notes/`](../../research_notes/)。
