@@ -1,0 +1,386 @@
+{
+ "rule": "FROZEN_RULES_v4_pose.md section 20 (checks before training; method outputs only)",
+ "rows": {
+  "fr1_pose_rot_7p34deg_k4_e1q": {
+   "role": "rot",
+   "jitter": true,
+   "branch": "jitter: B1 (gap edges + prior to X); then 2752 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 0.9027325656997908,
+   "v_cm": 1.1541262929072478,
+   "b3h_ref": "fr1_pose_rot_7p34deg_k4_b3",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr1_pose_trans_7p46cm_k4_e1q": {
+   "role": "trans",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 2752 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.15810099344856288,
+   "v_cm": 1.1276685417679029,
+   "b3h_ref": "fr1_pose_trans_7p46cm_k4_b3s",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr1_pose_rot_2deg__pose_trans_3cm_k4_e1q": {
+   "role": "mixed",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 2752 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.44146420661909147,
+   "v_cm": 0.44071358599907023,
+   "b3h_ref": "fr1_pose_rot_2deg__pose_trans_3cm_k4_b3s",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr1_clean_k4_e1q": {
+   "role": "clean",
+   "jitter": false,
+   "branch": "no jitter, 2752 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.18373708684911086,
+   "v_cm": 0.5022244371917409,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_exposure_1p27ev_k4_e1q": {
+   "role": "exposure",
+   "jitter": false,
+   "branch": "no jitter, 1986 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.13481092739971506,
+   "v_cm": 0.6026022346085372,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_scale_1p62pct_k4_e1q": {
+   "role": "scale",
+   "jitter": false,
+   "branch": "no jitter, 2752 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.23633015250494813,
+   "v_cm": 0.5745640563027756,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_yaw_0p165degpm_k4_e1q": {
+   "role": "yaw",
+   "jitter": false,
+   "branch": "no jitter, 2752 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 1.3494309256504842,
+   "v_cm": 0.49384002371912394,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_blur_0p032s_k4_e1q": {
+   "role": "blur",
+   "jitter": false,
+   "branch": "no jitter, 1380 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.07162153883489404,
+   "v_cm": 0.5826165883611859,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_trans_1p98cm_k4_e1q": {
+   "role": "dtrans",
+   "jitter": false,
+   "branch": "no jitter, 2752 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.5589373339100792,
+   "v_cm": 1.7432462853371582,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_pose_rot_4p44deg_k4_e1q": {
+   "role": "rot",
+   "jitter": true,
+   "branch": "jitter: B1 (gap edges + prior to X); then 985 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 0.5196077614223252,
+   "v_cm": 1.3864517807633905,
+   "b3h_ref": "fr3_pose_rot_4p44deg_k4_b3",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr3_pose_trans_12p6cm_k4_e1q": {
+   "role": "trans",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 985 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.289601559208547,
+   "v_cm": 1.637440162761356,
+   "b3h_ref": "fr3_pose_trans_12p6cm_k4_b3s",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr3_pose_rot_2deg__pose_trans_3cm_k4_e1q": {
+   "role": "mixed",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 985 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.16320426911369318,
+   "v_cm": 1.421363198679765,
+   "b3h_ref": "fr3_pose_rot_2deg__pose_trans_3cm_k4_b3s",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr3_clean_k4_e1q": {
+   "role": "clean",
+   "jitter": false,
+   "branch": "no jitter, 985 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.30988556617588164,
+   "v_cm": 0.2944443454053752,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_exposure_1p19ev_k4_e1q": {
+   "role": "exposure",
+   "jitter": false,
+   "branch": "no jitter, 882 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.30886777875623755,
+   "v_cm": 0.3432438765509297,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_scale_1p15pct_k4_e1q": {
+   "role": "scale",
+   "jitter": false,
+   "branch": "no jitter, 985 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.3054525567403764,
+   "v_cm": 0.9599883365540537,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_yaw_0p0981degpm_k4_e1q": {
+   "role": "yaw",
+   "jitter": false,
+   "branch": "no jitter, 985 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 2.4365168025195545,
+   "v_cm": 0.26309650376646904,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_blur_0p0321s_k4_e1q": {
+   "role": "blur",
+   "jitter": false,
+   "branch": "no jitter, 883 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.31380980208422865,
+   "v_cm": 0.31729391604591,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_trans_3p25cm_k4_e1q": {
+   "role": "dtrans",
+   "jitter": false,
+   "branch": "no jitter, 985 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.45345294574248285,
+   "v_cm": 3.0279801691966948,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_pose_rot_7p34deg_k5_e1q": {
+   "role": "rot",
+   "jitter": true,
+   "branch": "jitter: B1 (gap edges + prior to X); then 2740 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 1.3586233320096677,
+   "v_cm": 2.514853195692488,
+   "b3h_ref": "fr1_pose_rot_7p34deg_k5_b3",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr1_pose_trans_7p46cm_k5_e1q": {
+   "role": "trans",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 2740 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.09908818458839572,
+   "v_cm": 1.3590253078331644,
+   "b3h_ref": "fr1_pose_trans_7p46cm_k5_b3s",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr1_pose_rot_2deg__pose_trans_3cm_k5_e1q": {
+   "role": "mixed",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 2740 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.35531735350730626,
+   "v_cm": 0.8218322814689301,
+   "b3h_ref": "fr1_pose_rot_2deg__pose_trans_3cm_k5_b3s",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr1_clean_k5_e1q": {
+   "role": "clean",
+   "jitter": false,
+   "branch": "no jitter, 2740 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.18570311097090336,
+   "v_cm": 0.49104348592659763,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_exposure_1p27ev_k5_e1q": {
+   "role": "exposure",
+   "jitter": false,
+   "branch": "no jitter, 1930 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.0993317566958822,
+   "v_cm": 0.6414131144138554,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_scale_1p62pct_k5_e1q": {
+   "role": "scale",
+   "jitter": false,
+   "branch": "no jitter, 2740 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.23676912699294733,
+   "v_cm": 0.569354281550638,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_yaw_0p165degpm_k5_e1q": {
+   "role": "yaw",
+   "jitter": false,
+   "branch": "no jitter, 2740 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 1.3466065152094,
+   "v_cm": 0.4827346248801295,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_blur_0p032s_k5_e1q": {
+   "role": "blur",
+   "jitter": false,
+   "branch": "no jitter, 1376 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.07589784800229604,
+   "v_cm": 0.5827386180396351,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr1_drift_trans_1p98cm_k5_e1q": {
+   "role": "dtrans",
+   "jitter": false,
+   "branch": "no jitter, 2740 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.891294078882941,
+   "v_cm": 3.255793107755027,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_pose_rot_4p44deg_k5_e1q": {
+   "role": "rot",
+   "jitter": true,
+   "branch": "jitter: B1 (gap edges + prior to X); then 978 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.4252703053918776,
+   "v_cm": 1.0048225351727942,
+   "b3h_ref": "fr3_pose_rot_4p44deg_k5_b3",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr3_pose_trans_12p6cm_k5_e1q": {
+   "role": "trans",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 978 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.3455660221286629,
+   "v_cm": 2.7062617556441073,
+   "b3h_ref": "fr3_pose_trans_12p6cm_k5_b3s",
+   "equal_b3h": false,
+   "failures": []
+  },
+  "fr3_pose_rot_2deg__pose_trans_3cm_k5_e1q": {
+   "role": "mixed",
+   "jitter": true,
+   "branch": "jitter: B1s (gap edges + component-aware split prior to X); then 978 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.34305309829762065,
+   "v_cm": 1.1756483954474908,
+   "b3h_ref": "fr3_pose_rot_2deg__pose_trans_3cm_k5_b3s",
+   "equal_b3h": true,
+   "failures": []
+  },
+  "fr3_clean_k5_e1q": {
+   "role": "clean",
+   "jitter": false,
+   "branch": "no jitter, 978 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.3114618635983242,
+   "v_cm": 0.2798207877145041,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_exposure_1p19ev_k5_e1q": {
+   "role": "exposure",
+   "jitter": false,
+   "branch": "no jitter, 842 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.29992110575374553,
+   "v_cm": 0.27922751366214876,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_scale_1p15pct_k5_e1q": {
+   "role": "scale",
+   "jitter": false,
+   "branch": "no jitter, 978 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.3077159049824101,
+   "v_cm": 0.9380486966714424,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_yaw_0p0981degpm_k5_e1q": {
+   "role": "yaw",
+   "jitter": false,
+   "branch": "no jitter, 978 loops: C1g rotation only (E1-dz)",
+   "drift_branch": "rotation only (E1-dz)",
+   "w_deg": 2.4402472079843496,
+   "v_cm": 0.24797228536794488,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_blur_0p0321s_k5_e1q": {
+   "role": "blur",
+   "jitter": false,
+   "branch": "no jitter, 890 loops: C1g input",
+   "drift_branch": "input",
+   "w_deg": 0.3122405317092399,
+   "v_cm": 0.3189179789135359,
+   "equal_e1t": true,
+   "failures": []
+  },
+  "fr3_drift_trans_3p25cm_k5_e1q": {
+   "role": "dtrans",
+   "jitter": false,
+   "branch": "no jitter, 978 loops: C1g joint (w, v)",
+   "drift_branch": "joint (w, v)",
+   "w_deg": 0.6528454294224201,
+   "v_cm": 3.4224513829032124,
+   "equal_e1t": true,
+   "failures": []
+  }
+ },
+ "failures": [],
+ "to_train": [
+  "fr1_pose_rot_7p34deg_k4_e1q",
+  "fr3_pose_rot_4p44deg_k4_e1q",
+  "fr3_pose_trans_12p6cm_k4_e1q",
+  "fr3_pose_rot_2deg__pose_trans_3cm_k4_e1q",
+  "fr1_pose_rot_7p34deg_k5_e1q",
+  "fr3_pose_trans_12p6cm_k5_e1q"
+ ]
+}

@@ -117,6 +117,22 @@ Validation views, N score (neutral exposure, given reference poses). Î” = arm âˆ
 | trans | +3.21 | +3.30 | **+3.26** | +4.00 | +4.16 | **+4.08** |
 | mixed | +2.34 | +2.42 | **+2.38** | +2.78 | +2.94 | **+2.86** |
 
+## E1q - B3h on pure jitter (section 20, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | -0.30 | -1.11 | **-0.70** | -0.23 | +0.00 | **-0.12** |
+| trans | +0.00 | +0.00 | **+0.00** | -0.26 | +0.27 | **+0.01** |
+| mixed | +0.00 | +0.00 | **+0.00** | -1.25 | +0.00 | **-0.62** |
+
+## E1q - X on pure jitter (section 20, post-hoc)
+
+| condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
+|---|---|---|---|---|---|---|
+| rot | +3.69 | +2.99 | **+3.34** | +5.06 | +4.72 | **+4.89** |
+| trans | +3.21 | +3.30 | **+3.26** | +3.74 | +4.43 | **+4.09** |
+| mixed | +2.34 | +2.42 | **+2.38** | +1.53 | +2.94 | **+2.24** |
+
 ## X - X@clean on drift_trans (degradation loss, section 18.5)
 
 | condition | fr1 k4 | fr1 k5 | fr1 mean | fr3 k4 | fr3 k5 | fr3 mean |
