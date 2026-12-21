@@ -119,19 +119,20 @@ def runs():
             if has_pkg(s, cond(s, "dtrans", k)):                      # section 18.5 (post-hoc)
                 x = run_dir(s, cond(s, "dtrans", k), k, "plain")
                 out[("X", s, "dtrans", k)] = x
-                for mode, arm in (("e1", "E1"), ("e1t", "E1t")):
+                for mode in ("e1", "e1t"):
                     d = traj(s, "dtrans", k, mode)
                     if not (d / "solve_record.json").exists():
                         continue
                     rec = rj(d / "solve_record.json")
-                    if rec["Y_equals_X"] or has_pkg(s, d.name):
-                        run = x if rec["Y_equals_X"] else run_dir(s, d.name, k, "%s_plain" % mode)
-                        if mode == "e1":
-                            w = rec.get("omega_deg")
-                            mag = 0.0 if w is None else math.sqrt(sum(float(v) ** 2 for v in w))
-                            out[("E1-dz", s, "dtrans", k)] = x if mag < DZ_DEG else run
-                        else:
-                            out[(arm, s, "dtrans", k)] = run
+                    if mode == "e1":                                   # E1-dz: |omega| < 0.5 deg -> X's run (no package)
+                        w = rec.get("omega_deg")
+                        mag = 0.0 if w is None else math.sqrt(sum(float(v) ** 2 for v in w))
+                        if mag < DZ_DEG or rec["Y_equals_X"]:
+                            out[("E1-dz", s, "dtrans", k)] = x
+                        elif has_pkg(s, d.name):
+                            out[("E1-dz", s, "dtrans", k)] = run_dir(s, d.name, k, "e1_plain")
+                    elif rec["Y_equals_X"] or has_pkg(s, d.name):
+                        out[("E1t", s, "dtrans", k)] = x if rec["Y_equals_X"] else run_dir(s, d.name, k, "e1t_plain")
     return out
 
 
