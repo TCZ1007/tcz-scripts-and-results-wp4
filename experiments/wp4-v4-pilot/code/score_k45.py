@@ -68,6 +68,10 @@ def run_dir(s: str, pkg: str, k: int, method: str) -> Path:
     return OUT / s / "runs" / TV.run_id(TV.root_cell(PKG, s, pkg), k, method)
 
 
+def has_pkg(s: str, name: str) -> bool:
+    return (PKG / s / name / "train" / "PKG_MANIFEST.json").exists()
+
+
 def y_equals_x(d: Path) -> bool:
     return bool(rj(d / "solve_record.json").get("Y_equals_X", False))
 
@@ -83,11 +87,13 @@ def runs():
                 b3 = traj(s, role, k, "b3")
                 out[("B3", s, role, k)] = x if y_equals_x(b3) else run_dir(s, b3.name, k, "b3_plain")
                 if role in JITTER or role == "clean":   # Robust on Clean: section 12 (post-hoc)
-                    out[("Robust", s, role, k)] = run_dir(s, traj(s, role, k, "robust").name, k, "robust_plain")
+                    rname = traj(s, role, k, "robust").name
+                    if has_pkg(s, rname):                # Y package not built yet -> pending
+                        out[("Robust", s, role, k)] = run_dir(s, rname, k, "robust_plain")
                 if role not in JITTER:
                     e1 = traj(s, role, k, "e1")
-                    if (e1 / "solve_record.json").exists():
-                        rec = rj(e1 / "solve_record.json")
+                    rec = rj(e1 / "solve_record.json") if (e1 / "solve_record.json").exists() else None
+                    if rec is not None and (rec["Y_equals_X"] or has_pkg(s, e1.name)):   # else pending
                         e1_run = x if rec["Y_equals_X"] else run_dir(s, e1.name, k, "e1_plain")
                         out[("E1", s, role, k)] = e1_run
                         w = rec.get("omega_deg")
