@@ -8,6 +8,10 @@ never rendered here.  Run through code/score_v23.sh (bundle environment; pauses 
     python score_v23.py table [--subs ...]         comparisons of 23.7 on the cells that have all three seeds; partial
                                                    cells are listed with their deltas and "pending"
                                                    -> outputs/final_v23/tables/final_v23.{json,md}
+    python score_v23.py test --final [--dry-run]   23.2 / 23.8: the test split, once, at the very end: refuses while a
+                                                   queue or a prep runs or any row is still trainable; official test
+                                                   scoring (sealed_v3/) and P on the test views of every trained run that
+                                                   has no test score yet, then -> tables/final_v23_test.{json,md}
 
 PSNR used for verdicts: P for configurations with the per-frame gain (frozen, e1s, e1qs, b3, nf, nf_depth, frozen_depth,
 robust, ext), N for plain, e1s_plain, robust_plain (section 15).  Trajectory metrics are computed here from the training
@@ -37,6 +41,7 @@ PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_meterin
 TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))
 TTO_DIR = FV.FINAL / "tto"
 EXPOP = FV.FINAL / "expoP"
+EXPOP_TEST = FV.FINAL / "expoP_test"         # 23.2: test views, written once at the very end
 TABLES = FV.FINAL / "tables"
 ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
 
@@ -66,8 +71,8 @@ def cells(subs):
     return out
 
 
-def official_ok(rd: Path) -> bool:
-    p = rd / "eval_v3" / "val_summary.json"
+def official_ok(rd: Path, split: str = "val") -> bool:
+    p = rd / ("eval_v3" if split == "val" else "sealed_v3") / ("%s_summary.json" % split)
     return p.exists() and FV.rj(p).get("checks_pass") is True
 
 
@@ -109,6 +114,64 @@ def cmd_score(subs) -> None:
     finally:
         if FV.PAUSE.exists():
             FV.PAUSE.unlink()
+
+
+def cmd_test(final: bool, dry_run: bool) -> None:
+    """23.2 / 23.8: the test split, once, after every training and every verdict (validation tables final)"""
+    busy = [p for p in ("final_v23.py train", "final_v23.py prep", "run_final_prep.sh")
+            if subprocess.run(["pgrep", "-f", p], stdout=subprocess.DEVNULL).returncode == 0]
+    if busy:
+        raise SystemExit("STOP: %s still running; the test split is scored after every training" % busy)
+    states, waiting = {}, []
+    for sub, k, s, cid, m in FV.all_rows(ALL_SUBS, SP.SEEDS):
+        try:
+            st = FV.row_state(s, cid, k, m)[0].split(":")[0]
+        except Exception:                                      # noqa: BLE001  (package not built)
+            st = "wait"
+        states[st] = states.get(st, 0) + 1
+        if st == "wait":
+            waiting.append("%s k%d %s %s %s" % (sub, k, s, cid, m))
+    print("rows:", states, flush=True)
+    for w in waiting:
+        print("  never trained (input not ready):", w)
+    if states.get("ready"):
+        raise SystemExit("STOP: %d rows are still trainable; the test split is scored after every training" % states["ready"])
+    if not final:
+        raise SystemExit("STOP: pass --final to confirm that every training and every verdict is final (23.8)")
+    todo_off, todo_p = [], []
+    for cid, m in cells(ALL_SUBS):
+        for k in SP.SEEDS:
+            for s in SP.SCENES:
+                rd = resolve(k, s, cid, m)
+                if rd is None:
+                    continue
+                if not official_ok(rd, "test") and rd not in todo_off:
+                    todo_off.append(rd)
+                if m in GAIN and not (EXPOP_TEST / ("%s.json" % rd.name)).exists() and rd not in todo_p:
+                    todo_p.append(rd)
+    print("test: official to score %d; P to compute %d" % (len(todo_off), len(todo_p)), flush=True)
+    if dry_run:
+        for rd in todo_off:
+            print("  official", rd.name)
+        return
+    pause_queue()
+    try:
+        for rd in todo_off:
+            s = rd.parent.parent.name
+            FV.sh([FV.PY, "-m", "robust3dgs.v3.score_v3", "run", "--run-dir", rd, "--pkg-root", FV.PKG,
+                   "--wp2-scene-dir", FV.sd(s), "--split", "test", "--allow-test", "--extra-exposure"],
+                  "scoretest_%s" % rd.name)
+            if not official_ok(rd, "test"):
+                raise SystemExit("STOP: official test scoring of %s did not pass its checks" % rd.name)
+        EXPOP_TEST.mkdir(parents=True, exist_ok=True)
+        for i in range(0, len(todo_p), 8):
+            batch = todo_p[i:i + 8]
+            FV.sh([FV.PY, PROBE, "--pkg-root", FV.PKG, "--wp2-data", FV.WP2, "--out", EXPOP_TEST, "--split", "test",
+                   "--allow-test"] + batch, "expoPtest_%s" % batch[0].name)
+    finally:
+        if FV.PAUSE.exists():
+            FV.PAUSE.unlink()
+    cmd_table(ALL_SUBS, "test")
 
 
 def tto_runs():
@@ -240,17 +303,17 @@ def traj_metrics(rd: Path) -> dict:
             "ate_se3_cm": float(np.sqrt((ate ** 2).mean()))}
 
 
-def metrics(rd: Path, m: str) -> dict | None:
-    if not official_ok(rd):
+def metrics(rd: Path, m: str, split: str = "val") -> dict | None:
+    if not official_ok(rd, split):
         return None
-    off = FV.rj(rd / "eval_v3" / "val_summary.json")["U"]
+    off = FV.rj(rd / ("eval_v3" if split == "val" else "sealed_v3") / ("%s_summary.json" % split))["U"]
     out = {"run": rd.name, "N_psnr": off["psnr"], "N_ssim": off["ssim"], "N_lpips": off["lpips"],
            "depth_mae_m": off.get("depth_mae_mean_own")}
     if m in GAIN:
-        p = EXPOP / ("%s.json" % rd.name)
+        p = (EXPOP if split == "val" else EXPOP_TEST) / ("%s.json" % rd.name)
         if not p.exists():
             return None
-        v = FV.rj(p)["val"]["P"]
+        v = FV.rj(p)[split]["P"]
         out.update(psnr=v["psnr"], ssim=v["ssim"], lpips=v["lpips"], score="P")
     else:
         out.update(psnr=off["psnr"], ssim=off["ssim"], lpips=off["lpips"], score="N")
@@ -330,7 +393,7 @@ def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
     return row
 
 
-def cmd_table(subs) -> None:
+def cmd_table(subs, split: str = "val") -> None:
     M, runs = {}, {}
     for cid, m in cells(ALL_SUBS):
         for k in SP.SEEDS:
@@ -338,7 +401,7 @@ def cmd_table(subs) -> None:
                 rd = resolve(k, s, cid, m)
                 if rd is None:
                     continue
-                mm = metrics(rd, m)
+                mm = metrics(rd, m, split)
                 if mm:
                     M[(cid, m, s, k)] = mm
     comps = []
@@ -439,11 +502,17 @@ def cmd_table(subs) -> None:
                                     "after": t["after"], "median_rot_change_deg": t["median_rot_change_deg"],
                                     "median_trans_change_cm": t["median_trans_change_cm"]})
     TABLES.mkdir(parents=True, exist_ok=True)
-    doc = {"tto": tto, "timing": timing(),"rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
+    if split != "val":
+        tto = []                                # TTO is a validation-only literature protocol (23.6)
+    doc = {"split": split, "tto": tto, "timing": timing(),
+           "rule": ("FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)"
+                    if split == "val" else "FROZEN_RULES_v4_pose.md 23.2, 23.8 (test split, scored once after every "
+                    "training and every verdict; reported, the verdicts stay those of the validation split)"),
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
            "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "staggered_3x3": stag}
-    json.dump(doc, open(TABLES / "final_v23.json", "w"), indent=1)
-    write_md(doc, M)
+    stem = "final_v23" if split == "val" else "final_v23_%s" % split
+    json.dump(doc, open(TABLES / ("%s.json" % stem), "w"), indent=1)
+    write_md(doc, M, stem)
     print("tables written: %d metric rows, %d comparisons" % (len(M), len(comps)))
 
 
@@ -451,8 +520,9 @@ def fmt(x, nd=2):
     return "–" if x is None else ("%+.*f" % (nd, x))
 
 
-def write_md(doc, M) -> None:
-    L = ["# Final experiment (rules section 23), validation, %s" % doc["written"], "",
+def write_md(doc, M, stem: str = "final_v23") -> None:
+    L = ["# Final experiment (rules section 23), %s, %s" % ({"val": "validation", "test": "TEST split (scored once; the "
+         "verdicts are those of the validation split)"}[doc.get("split", "val")], doc["written"]), "",
          "PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both "
          "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).", ""]
     group = None
@@ -512,19 +582,23 @@ def write_md(doc, M) -> None:
             L.append("| L%d | L%d | %s | %d | %.2f / %.2f | %s / %s | %.2f | %.2f |" % (
                 r["rot_level"], r["trans_level"], r["scene"], r["k"], r["ratio_rot"], r["ratio_trans"], r["jitter_rot"],
                 r["jitter_trans"], r["centre_rmse_cm"], r["rot_rms_deg"]))
-    (TABLES / "final_v23.md").write_text("\n".join(L) + "\n")
+    (TABLES / ("%s.md" % stem)).write_text("\n".join(L) + "\n")
 
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["score", "table", "tto"])
+    ap.add_argument("cmd", choices=["score", "table", "tto", "test"])
     ap.add_argument("--subs", default=",".join(ALL_SUBS))
+    ap.add_argument("--final", action="store_true", help="test only: confirms that every training and verdict is final")
+    ap.add_argument("--dry-run", action="store_true", help="test only: list what would be scored, render nothing")
     a = ap.parse_args(argv)
     subs = a.subs.split(",")
     if a.cmd == "score":
         cmd_score(subs)
     elif a.cmd == "tto":
         cmd_tto()
+    elif a.cmd == "test":
+        cmd_test(a.final, a.dry_run)
     else:
         cmd_table(subs)
     return 0

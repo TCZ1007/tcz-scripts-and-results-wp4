@@ -4,7 +4,9 @@
 For each run: render the neutral image at every training pose and every validation pose; meter the linear Rec. 709
 luminance; predict each validation view's log gain P (metering + OU-GP residual in time) and P0 (metering only); score
 N, P and P0 on the same validation render.  Diagnostics: leave-one-out metering error on the training views, and the
-per-view PSNR-optimal gain (uses validation pixels: diagnostic only, never used to choose anything).  Validation views only.
+per-view PSNR-optimal gain (uses validation pixels: diagnostic only, never used to choose anything).  Validation views by
+default; `--split test --allow-test` scores the test views the same way (FROZEN_RULES_v4_pose.md 23.2, 23.8: once, at the
+very end, after every training and every verdict; the output then has "test" / "n_test" in place of "val" / "n_val").
 Inside WSL with bundle e's environment (code/run_pilot.sh-style activation):
     python scripts/expo_metering_probe.py --pkg-root ~/wp4v4p/data/pkg --wp2-data ~/wp2_local/data --out <dir> <run dir>...
 """
@@ -53,7 +55,7 @@ def ou_gp(t: np.ndarray, r: np.ndarray, t_eval: np.ndarray):
                   "var_r": var, "mean_r": mu}, loo
 
 
-def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path) -> dict:
+def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path, split: str = "val") -> dict:
     import torch
     from PIL import Image
 
@@ -74,8 +76,8 @@ def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path) -> dict:
     doc, z = SC.score_pkg(pkg_root, scene, n_cell)
     T, s = PK.load_norm_cell(pkg / "norm_cell.json")
     split_doc = PR.read_json(wp2_data / SCENE_DIR[scene] / "split.json")
-    names_v = [str(x) for x in z["names_val"]]
-    Gv = np.asarray(z["G_val"], dtype=np.float64)
+    names_v = [str(x) for x in z["names_%s" % split]]
+    Gv = np.asarray(z["G_%s" % split], dtype=np.float64)
     nx = np.load(str(pkg / "X.npz"), allow_pickle=False)
     X = np.asarray(nx["X"], dtype=np.float64)
     names_t = [str(x) for x in nx["names"]]
@@ -158,16 +160,16 @@ def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path) -> dict:
             row["gain_oracle"] = (lo + hi) / 2
         rows[n] = row
     mean = lambda md, k: float(np.mean([rows[n][md][k] for n in names_v]))
-    res = {"run": rdir.name, "scene": scene, "kind": kind, "step": step, "n_train": len(names_t), "n_val": len(names_v),
+    res = {"run": rdir.name, "scene": scene, "kind": kind, "step": step, "n_train": len(names_t), "n_%s" % split: len(names_v),
            "C": C, "gp": gp,
            "loo_train_ev": {"metering_only_rms": float(np.sqrt(np.mean(e0 ** 2)) / LN2),
                             "metering_plus_gp_rms": float(np.sqrt(np.mean(e1 ** 2)) / LN2),
                             "neutral_rms": float(np.sqrt(np.mean((a - a.mean()) ** 2)) / LN2)},
-           "val": {md: {k: mean(md, k) for k in ("psnr", "ssim", "lpips")} for md in ("N", "P", "P0")},
+           split: {md: {k: mean(md, k) for k in ("psnr", "ssim", "lpips")} for md in ("N", "P", "P0")},
            "gain_minus_oracle_ev": {md: float(np.sqrt(np.mean([(rows[n]["gain_" + md] - rows[n]["gain_oracle"]) ** 2
                                                                for n in names_v])) / LN2) for md in ("P", "P0")},
            "per_view": rows, "wall_s": round(time.time() - t0, 1)}
-    ex = rdir / "eval_v3" / "val_summary_extra_exposure.json"
+    ex = rdir / ("eval_v3" if split == "val" else "sealed_v3") / ("%s_summary_extra_exposure.json" % split)
     if ex.exists():
         d = json.load(open(ex))
         res["existing_extra"] = {m: d[m]["psnr"] for m in ("I", "S", "I-inj") if m in d and "psnr" in d[m]}
@@ -182,21 +184,25 @@ def main() -> int:
     ap.add_argument("--pkg-root", type=Path, required=True)
     ap.add_argument("--wp2-data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--split", default="val", choices=["val", "test"])
+    ap.add_argument("--allow-test", action="store_true", help="the test split: once, at the very end (23.2, 23.8)")
     ap.add_argument("runs", nargs="+", type=Path)
     a = ap.parse_args()
+    if a.split == "test" and not a.allow_test:
+        raise SystemExit("the test split is scored once at the very end: --allow-test only then")
     a.out.mkdir(parents=True, exist_ok=True)
     allres = []
     for rd in a.runs:
-        res = probe_run(rd.resolve(), a.pkg_root, a.wp2_data)
+        res = probe_run(rd.resolve(), a.pkg_root, a.wp2_data, a.split)
         json.dump(res, open(a.out / ("%s.json" % rd.name), "w"), indent=1)
         print("%-34s %-22s N %.2f  P %.2f  P0 %.2f  existing I %s  (%.0f s)" % (
-            res["run"], res["kind"], res["val"]["N"]["psnr"], res["val"]["P"]["psnr"], res["val"]["P0"]["psnr"],
+            res["run"], res["kind"], res[a.split]["N"]["psnr"], res[a.split]["P"]["psnr"], res[a.split]["P0"]["psnr"],
             res.get("existing_extra", {}).get("I"), res["wall_s"]), flush=True)
         allres.append({k: v for k, v in res.items() if k != "per_view"})
     # section 13 pass criteria (gain-model runs only)
     by = {(r["scene"], "exposure" if "exposure" in r["run"] else "clean"): r for r in allres if r["kind"] == "gain model"}
     crit = {}
-    if len(by) == 4:
+    if len(by) == 4 and a.split == "val":
         c1 = {s: by[(s, "exposure")]["val"]["P"]["psnr"] - by[(s, "exposure")]["val"]["N"]["psnr"] for s in ("fr1", "fr3")}
         c2 = {s: by[(s, "clean")]["val"]["P"]["psnr"] - by[(s, "clean")]["existing_extra"]["I"] for s in ("fr1", "fr3")}
         crit = {"exposure_P_minus_N": c1, "exposure_pass": all(v >= 0.3 for v in c1.values()),

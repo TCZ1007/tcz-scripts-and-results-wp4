@@ -32,7 +32,8 @@
   - 第二阶段加补跑约 2 天，3、4 约 1 天，全部训练预计 12-28 前后结束。
 - **新会话先看**：`orchestrator.log`、`chain_gpu3.log`、`queue_1bcd.log` 的最后几行；`prep_*.log`、`noamp.log` 里有没有 STOP。
 - **还要手动做的**：
-  - 写测试集打分（做法见下面 03:00 那段），全部训练完成后只评一次。
+  - 测试集打分已写好（00:10）：`score_v23.sh <包> test --final`（先加 `--dry-run` 看清单）。它在有队列或准备在跑、或还有可训练的行时拒绝执行；每个 run 只评一次（官方打分写 `sealed_v3/`，P 写 `outputs/final_v23/expoP_test/`），表格是 `tables/final_v23_test.{json,md}`，判定仍以验证集为准。
+    **评之前先核对**：新探针（加了 `--split`）在验证集上对 k4、k5 的 8 个 Frozen run 重算 P，与 `expoP/` 逐位相同（同 `run_final_chain.sh` 里那段 P 复核，输出放临时目录）。
   - 新的中期表摘要随时写进 README。
   - Open3D 要不要跑、外部对照的 TTO（事后，只报告），等主实验跑完再定。
 
