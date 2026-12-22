@@ -34,6 +34,8 @@ import v23_spec as SP  # noqa: E402
 GAIN = {"frozen", "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"}
 PLAIN = {"plain", "e1s_plain", "robust_plain"}
 PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
+TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))
+TTO_DIR = FV.FINAL / "tto"
 EXPOP = FV.FINAL / "expoP"
 TABLES = FV.FINAL / "tables"
 ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "3"]
@@ -107,6 +109,68 @@ def cmd_score(subs) -> None:
     finally:
         if FV.PAUSE.exists():
             FV.PAUSE.unlink()
+
+
+def tto_runs():
+    """23.6: Frozen and B on Clean, the three L5 jitters and the two L4 drifts (B equal to Frozen = the same run)"""
+    out = []
+    for cid in SP.EXT_SET:
+        for m in ("frozen", "e1s"):
+            for k in SP.SEEDS:
+                for s in SP.SCENES:
+                    rd = resolve(k, s, cid, m)
+                    if rd is not None and rd not in out:
+                        out.append(rd)
+    return out
+
+
+def cmd_tto() -> None:
+    todo = [rd for rd in tto_runs() if not (TTO_DIR / ("%s.json" % rd.name)).exists()
+            and (EXPOP / ("%s.json" % rd.name)).exists()]
+    print("TTO to run: %d" % len(todo), flush=True)
+    if not todo:
+        return
+    pause_queue()
+    try:
+        TTO_DIR.mkdir(parents=True, exist_ok=True)
+        for rd in todo:
+            FV.sh([FV.PY, TTO_SCRIPT, "--pkg-root", FV.PKG, "--wp2-data", FV.WP2, "--expoP", EXPOP, "--out", TTO_DIR, rd],
+                  "tto_%s" % rd.name)
+    finally:
+        if FV.PAUSE.exists():
+            FV.PAUSE.unlink()
+
+
+def timing() -> dict:
+    """23.6: wall time per stage (medians over the records on disk)"""
+    st = {}
+
+    def add(key, v):
+        if v is not None:
+            st.setdefault(key, []).append(float(v))
+    for s in SP.SCENES:
+        for rd in (FV.OUT / s / "runs").glob("*"):
+            if (rd / "run_meta.json").exists():
+                m = FV.rj(rd / "run_meta.json")
+                if m.get("ok") and m.get("max_iters") == 30000:
+                    add("training (%s)" % m["method"], m.get("pmap_wall_s"))
+        for d in (FV.OUT / s / "traj").glob("*"):
+            if (d / "cost.json").exists() and (d / "solve_record.json").exists():
+                c, mode = FV.rj(d / "cost.json"), FV.rj(d / "solve_record.json").get("mode")
+                add("solve total (%s)" % mode, c.get("solve_total_wall_s"))
+                add("gap edges (matching + RANSAC)", c.get("gap_edges_wall_s"))
+                add("back end (%s)" % mode, c.get("backend_wall_s"))
+    for d in (FV.OUT / "match_cache_v3").glob("*/meta.json"):
+        add("match cache build", FV.rj(d).get("build_time_s"))
+    for d in (FV.OUT / "loop_cache_v4p").glob("*/meta.json"):
+        add("loop match cache build", FV.rj(d).get("build_time_s"))
+    for p in EXPOP.glob("*.json"):
+        add("P (metering + GP, val render)", FV.rj(p).get("wall_s"))
+    for p in TTO_DIR.glob("*.json"):
+        add("TTO (all val views, 300 steps)", FV.rj(p).get("wall_s"))
+    for p in FV.EXT_RUNS.glob("*/*/result/ext_record.json"):
+        add("external ORB-SLAM3 run (%s)" % p.parts[-4], FV.rj(p).get("wall_s"))
+    return {k: {"median_s": float(np.median(v)), "n": len(v)} for k, v in sorted(st.items())}
 
 
 # ------------------------------------------------------------------------------------------------ metrics
@@ -332,8 +396,19 @@ def cmd_table(subs) -> None:
                                  "ratio_trans": jt["ratio_trans"], "jitter_rot": jt["ratio_rot"] > 4.0,
                                  "jitter_trans": jt["ratio_trans"] > 4.0, "centre_rmse_cm": float(np.sqrt((dC ** 2).mean())),
                                  "rot_rms_deg": float(np.sqrt((ang ** 2).mean()))})
+    tto = []
+    for cid in SP.EXT_SET:
+        for m in ("frozen", "e1s"):
+            for s in SP.SCENES:
+                for k in SP.SEEDS:
+                    rd = resolve(k, s, cid, m)
+                    if rd is not None and (TTO_DIR / ("%s.json" % rd.name)).exists():
+                        t = FV.rj(TTO_DIR / ("%s.json" % rd.name))
+                        tto.append({"cid": cid, "config": m, "scene": s, "k": k, "run": rd.name, "before": t["before"],
+                                    "after": t["after"], "median_rot_change_deg": t["median_rot_change_deg"],
+                                    "median_trans_change_cm": t["median_trans_change_cm"]})
     TABLES.mkdir(parents=True, exist_ok=True)
-    doc = {"rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
+    doc = {"tto": tto, "timing": timing(),"rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
            "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "staggered_3x3": stag}
     json.dump(doc, open(TABLES / "final_v23.json", "w"), indent=1)
@@ -385,6 +460,19 @@ def write_md(doc, M) -> None:
         if not r["correct"]:
             L.append("- %s: injected %s, detected %s (ratio rot %.2f, trans %.2f)" % (
                 r["cell"], r["injected"], r["detected"], r["ratio_rot"] or 0, r["ratio_trans"] or 0))
+    if doc.get("tto"):
+        L += ["", "## Literature protocol: test-time pose optimisation (report only)", "",
+              "| condition | config | scene | k | PSNR before | PSNR after | SSIM after | LPIPS after | median change deg / cm |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for r in doc["tto"]:
+            L.append("| %s | %s | %s | %d | %.2f | %.2f | %.3f | %.3f | %.2f / %.2f |" % (
+                r["cid"], r["config"], r["scene"], r["k"], r["before"]["psnr"], r["after"]["psnr"], r["after"]["ssim"],
+                r["after"]["lpips"], r["median_rot_change_deg"], r["median_trans_change_cm"]))
+    if doc.get("timing"):
+        L += ["", "## Wall time per stage (median, s; Intel Core Ultra 9 275HX, RTX 5070 Ti Laptop; CPU stages often ran "
+              "in parallel with training)", "", "| stage | median s | n |", "|---|---|---|"]
+        for k, v in doc["timing"].items():
+            L.append("| %s | %.1f | %d |" % (k, v["median_s"], v["n"]))
     if doc.get("staggered_3x3"):
         L += ["", "## Staggered jitter 3 x 3 (trajectory level, e1s solves)", "",
               "| rot level | trans level | scene | k | ratio rot / trans | detected rot / trans | centre RMSE cm | rot RMS deg |",
@@ -398,12 +486,14 @@ def write_md(doc, M) -> None:
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["score", "table"])
+    ap.add_argument("cmd", choices=["score", "table", "tto"])
     ap.add_argument("--subs", default=",".join(ALL_SUBS))
     a = ap.parse_args(argv)
     subs = a.subs.split(",")
     if a.cmd == "score":
         cmd_score(subs)
+    elif a.cmd == "tto":
+        cmd_tto()
     else:
         cmd_table(subs)
     return 0
