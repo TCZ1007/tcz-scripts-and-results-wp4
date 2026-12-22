@@ -1,104 +1,172 @@
-# Handoff: WP4 第四轮（位姿 + 曝光），2026-12-21 下午（k4/k5 中期分数已出；B3s 在 k4/k5 上训练中）
-仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，**分支 `wp4-v4-pilot`**：2026-12-21 起推送到用户自己的公开仓库 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`，本地分支跟踪它；用户确认公开）。组织仓库 `origin`（`Towards-Robuster-3DGS/scripts-and-results`）没有写权限、fork 也失败，没有推送，从 `main` 的 `781c14fa` 分出。上一版交接记录在提交 `f66a8af1` 里。
+# Handoff：WP4 第四轮，2026-12-22 凌晨（方法已定；下一步是完整实验）
 
-## Goal
-VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，2027-01-04 23:59（苏黎世时间）发邮件提交给 Rong Zou 和 Roberto Pellerito。任务书要求的退化：位姿 jitter、drift、曝光变化、运动模糊。WP4 要求"一种轻量校正，评估效果和计算代价"。
-试点用最少的训练定下最终的 WP4 方案；试点数据不写进报告。之后做 3 个种子、多档位的正式实验，再写报告。
+仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
+`TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
+每次提交后推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
+`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。上一版交接在提交 `fd7c0216`。
 
-## State
-- **最新（2026-12-21 下午）**：
-  - 第 11 节已冻结（打分标准和判定规则）。k4、k5 的 X、B3、Robust、Frozen、E1 共 88 次已打中期分数（两个种子，不下结论）：`README_METHODS.md` §10，`outputs/formal_interim/`。
-  - 曝光组：第 13 节的渲染测光探针在 k3 上通过；第 15 节（用户同意）规定曝光组按 Frozen-P 对 X-N 判定，同时报告 N。k4、k5 上 8 个配对全正：Clean +0.18 / +0.18 dB，Exposure L5 +0.97 / +2.28 dB。这两个种子是事后的，k6 是第一个没看过的种子。
-  - 位姿组：第 14 / 14.1 节的 CPU 初筛（按抖动分量加权的先验）V1、V3 通过，V2 不通过（`outputs/b3_prior_screen/`）。第 16 节把 V3 作为 **B3s** 带上 GPU（bundle `wp4v4p_bundle_20261221f`，`code/formal_b3s_k45.sh`，32 / 32 通过检查，12 次训练、打分都成功）。结果：B3s − B3 在 Translation L5 +0.66 / +0.94、Mixed +1.25 / +0.01、Rotation L5 −0.00 / −0.48 dB；按第 16 节**不替换 B3**（条件 (i) 因 Rotation L5 fr3 不满足），作为事后变体报告。
-  - 暂缓：机器人数据集 pioneer_slam3（用户："先放着"）；档位细扫（用户："先不用"）；k6 在方法定下来后补。
-  - 给组员的方法说明：`README_METHODS.md`（已推送到 `personal`）。
-- **GPU 试点已经按冻结规则做完**（`FROZEN_RULES_v4_pose.md` 第 9 节，冻结于 `e6ebb227`；结果写在第 10 节和 `EXPERIMENTS.md`）。14 次训练，全部训练、访问检查、打分通过。
-- **用户的工作方式（2026-12-21）**：调研报告或分析里的建议，我认同的直接采纳，不认同的、或觉得用户某个决定理由不成立的，拿出来讨论；不要逐条等批准。
-- 用户睡前说："如果你有问题就先自己解决或者做抉择，不用等我的答复"。夜里自己做的决定和偏差都列在下面 "Decisions" 里，**需要用户过目**。
-- **正式实验的计划已写成草稿**（`FROZEN_RULES_v4_pose.md` 第 11 节，未冻结，等用户审）。
-- **冻结前的准备**（夜里自己决定的，见 Decisions 7）：k4、k5 的条件已生成并检查通过；基线 X（plain，原样输入）在 8 个条件 × 2 场景 × k4、k5 上的 32 次训练**已完成**（01:29–05:04，`code/formal_train_baseline.sh`）：全部到第 29999 步、访问检查 0 违规（每次豁免同样的 7 条）、记录检查通过。**只训不打分**，冻结前没有任何画质数字。运行记录在 `outputs/formal_baseline/`。
-- **k4、k5 的 B3、Robust、Frozen 也已训练完**（Decisions 8，05:10–09:20，`code/formal_prep_k45.sh`）：44 次解算、32 次训练全部通过，同样不打分；抖动判断在 k4、k5 的 32 个格子上全部判对。记录在 `outputs/formal_prep_k45/`。**草稿计划的 96 次里已训练 64 次**，剩第三个种子的 32 次。
-- **用户 2026-12-21 上午的意见**：干净数据上掉一点、但高档退化上明显变好的修正，也值得做实验、写进报告。据此提议（**待用户确认**）：把 E1 作为"代价和收益一起报告"的一组加进正式计划（标"事后"），完整版是 5 个无抖动条件 × 2 场景 × 3 种子 = 30 次，精简版是 Clean、Scale L4、Yaw L4 共 18 次；另加 Robust 在 Clean 上 6 次，让"B3 不伤干净数据、Robust 伤"在本轮设置下也有数字。
+## 1. 目标、截止、用户的工作方式
 
-## 试点结果（种子 k3，验证集，判定只用 N = 与 WP2 一致的打分）
-| 组 | 比较 | fr1 | fr3 | 判定 |
-|---|---|---|---|---|
-| P1 | Frozen − plain，Exposure L5 | +0.10 dB | +1.90 dB | 不下结论 |
-| P1 | Frozen − plain，Clean | −1.61 dB | −1.59 dB | 不保持 → **Frozen 不采用，E\* = plain** |
-| P2 | B3 − Robust，Mixed（plain 建图） | +0.58 dB | +0.54 dB | **采用 B3** |
-| P3a | E1 − B3，Clean（plain 建图） | −0.29 dB | −0.77 dB | **E1 不采用**，P3b 不跑 |
+- VAMR 课程项目 "Degradation-Aware 3DGS for Robotic Mapping"，**2027-01-04 23:59（苏黎世时间）** 发邮件交给 Rong Zou 和
+  Roberto Pellerito。任务书要求处理的干扰：位姿误差（逐帧抖动和累积漂移）、曝光变化、运动模糊；WP4 要"一种轻量校正，评估效果和计算代价"。
+- **回复用中文**（代码、路径、术语可保留英文）。
+- **认同的建议直接做**；不认同的、或用户某个决定理由不成立的，拿出来讨论。不要逐条等批准。
+- **用户定的规矩**："判定规则必须在看数据之前写进 FROZEN_RULES_v4_pose.md；方法内部的任何条件都不能读参考位姿；事后的探索要标明'事后'。"
+- 报告草稿的写法见 §6；**报告里结果用 dB，不用百分比**（PSNR 是对数刻度）。
 
-- 绝对值（N，dB）：fr1 Clean plain 22.34 / Frozen 20.73，Exposure plain 20.48 / Frozen 20.59，Mixed Robust 18.17 / B3 18.75，Clean E1 22.04；fr3 依次 23.25 / 21.66，19.71 / 21.61，19.80 / 20.33，22.49。
-- 额外打分（不参与判定）：Clean 上 Frozen 用按时间插值（I）或平滑（S）的增益，比 plain 高 0.2–0.4 dB，说明 Clean 上的 1.6 dB 损失来自中性渲染，不是地图本身。Exposure L5 上 I 只有 17.0 / 18.3 dB（注入的逐帧增益被带到干净的留出帧上），S 与 N 相当（20.40 / 21.61），只有用评测端真值的 I−inj 到 22.43 / 23.40 dB。
-- 第 9.9 节写规则时的预测全部应验：Frozen 在 Clean 上不保持；B3 约 +0.6 dB；E1 在 fr3 Clean 上约 −0.76 dB。
-- **带进正式实验**：主方法 B3（抖动判断，有抖动用重投影精修的位姿图，否则原样输入），plain 建图；不设 drift 修正、不设曝光修正；Frozen 作为负结果报告。
-- 9.7 CPU 检查：抖动判断在 Exposure L5、Blur 上都判"无抖动"；记了一笔：fr1 Blur 上 E1 输出与它的 Clean 输出差 0.110 cm（> 0.1 cm，E1 已不进正式实验，只作记录）。
-- 本地复现第三轮：Clean 输入位姿逐位相同；Mixed k3 差 1.1·10⁻¹⁶；匹配缓存只有像素坐标差 ≤ 0.0011 px（OpenCV 版本）；Mixed 上 Robust 轨迹与第三轮差 ≤ 5·10⁻⁸ m。
-- 代价（本机 RTX 5070 Ti Laptop）：训练每次 402–467 s，打分约 12 s；B3 解算约 35 s（CPU，含匹配缓存复用），E1 82–260 s。
+## 2. 现状：最终方法已定
 
-## Decisions（夜里自己做的，需要用户过目）
-1. **Clean 条件在本机重新生成**（组 `v4p`）。WP2 原有的 `conditions/<scene>_clean` 是从主机 forge 拷来的：文件哈希与 WP2 清单一致，但只读属性丢了，点云在本机重建后不逐字节相同，所以 WP2 检查不通过。重新生成后 10 个条件全部通过。打包时点云总是重建（第三轮 N8），所以不影响结果。
-2. **fr3 原始元数据的路径**：WP2 生成器要在 `~/wp1/data/tum/<序列>` 找 `groundtruth.txt`、`rgb.txt`，本机没有；建了一个链接，指向 WP2 场景目录本来就链接的 `~/Towards_Robuster_3DGS/data/raw/tum/<序列>`，两个文件的 sha256 与 WP2 记录一致。
-3. **沙箱适配本机环境**（`sandbox_v3.py`）：设 `PYTHONHOME`（Python 3.11 否则会去 env 的上级目录找 `python311.zip`，sys.path 不变）；只读挂载 `splatfacto-w` 插件的代码目录（nerfstudio 启动时会导入所有已注册插件）。
-4. **访问检查器放宽两处**（`check_access.py`，都有单元测试，每次都在 check.json 里列出）：
-   - 编译在第三方程序里的构建期路径（`/opt/open3d-cuda`、`/home/conda/feedstock_root`）的 ENOENT 探测，只在本机不存在该路径时豁免；
-   - strace 6.19 在进程退出时把卡在系统调用里的线程打成 `???( <unfinished ...>`，只在该线程下一行就是退出时接受。
-   这两处都不改变沙箱本身（未挂载的文件仍然读不到）。第三轮的威胁模型就是"沙箱是保证，日志是记录"。
-5. **打分端环境**：第一次打分因为没激活 conda（没有 nvcc），gsplat 加载失败；`run_pilot.sh` 改为先 `conda activate r3dgs-sfw`，再把 `TORCH_EXTENSIONS_DIR` 固定到校验过的只读副本（第三轮同样做法）。那一次只重新打分，没有重训。
-6. **防止空闲睡眠**：机器在插电时 60 分钟空闲会睡眠。GPU 队列运行期间用 `code/keep_awake.ps1`（`SetThreadExecutionState`）请求不睡眠，队列结束即停；没有改任何电源设置。
-7. **正式实验的基线先训练、不打分**：试点结束后 GPU 空着。任何正式计划都需要基线 X 的 k4、k5，所以先训练这 32 次；第 11 节冻结之前不打分，所以不违反"先定规则、后看数据"。如果用户改了计划（比如种子），这些训练可以不用。
-8. **基线跑完后，接着准备 k4、k5 的 B3、Robust、Frozen**（05:30 左右开始，`code/formal_prep_k45.sh`，约 4 小时）：草稿的两种种子选项都含 k4、k5，这三组在草稿里都有。先在 CPU 上逐个条件、逐个种子跑 B3 的抖动判断（草稿 11.1），Robust 只在 3 个抖动条件上；然后训练，**同样不打分**，Frozen 排在最后。如果 B3 在没有注入抖动的条件上判"有抖动"，只记一笔、不训练那一次，留给用户。如果用户决定不报告 Frozen，最后 8 次可以停掉。
+**最终方法**（规则第 18.5、20.1、21.2 节；方法部分的写法见报告草稿 4.2.2、4.2.3）：
+- **Method B**：先做抖动判断（输入与"只用图像的解"在相邻帧残差中位数之比，平移、旋转分开，> 4 判为有抖动）。
+  - 有抖动：**B3s**，即重投影细化的 RGB-D 边加位姿图；先验拆成相机中心和朝向两项（L2），判为干净的分量锁在输入
+    （1 mm / 0.05°），有抖动的分量按 SURE 选先验强度。
+  - 没有抖动、且回环 ≥ 10 条：**C1g**，即用边和回环拟合旋转漂移 ω（随归一化路程增长）和恒定平移漂移率 v；
+    ‖v‖ ≥ 1.40 cm 用联合修正，否则 |ω| ≥ 0.5° 只修旋转，否则原样返回。
+  - 抖动和漂移同时出现：**只修抖动**（局限）。两步版 `e1q`（第 20.1 节，纯抖动上 fr1 −0.235、fr3 −0.244 dB）和
+    回环交叉验证（第 22.1 节，6/7 次误触发被确认）都没通过。
+- **曝光**：每帧线性增益（平均对数增益的惩罚）训练；评测视角的增益用渲染测光 P 预测（第 13、15 节）。
+- **运动模糊**：不处理（第一轮测过模糊模型：模糊在 WP2 档位上几乎不降 PSNR，模型让训练时间翻倍）。
+- **尺度漂移**：WP4 不处理（用户 2026-12-21 决定；用什么退化、为什么，由 WP2 写）。
 
-## Next steps
-**当前（2026-12-21 下午）**：
-1. B3s 已打分、已按第 16 节判定（不替换 B3）。待用户定：是否补"里程计式漂移"或"抖动 + 漂移"组合条件；"只锁旋转"的 B3s 变体只能在 k6 上确认。
-2. 方法定下来后：k6 的条件、解算、训练（主方法和对照都要；第 15、16 节要求 k6 方向相同），然后按第 11 节判定，test 只评一次。
-3. 报告和网站。
+**中期效果**（k4、k5 平均，验证集，fr1 / fr3；PSNR 增益相对不修正，单位 dB；都是看过 k4、k5 后才定的，算事后、中期）：
 
-以下是上午的旧列表，留作记录：
-1. **用户过目**上面的结果和 Decisions，回答下面的 Open questions。
-2. **用户审第 11 节草稿**（种子 k4–k6 还是 k3–k5；要不要档位细扫），改完后冻结并单独提交。
-3. 冻结后：生成还缺的条件（k6 或 k3）；B3、Robust 的解算和 Y 包（同试点）；训练其余的 run；按第 11 节判定；test 只评一次。全部约 96 次训练（每次约 6–7.5 分钟），其中 64 次已训练（k4、k5 的 X、B3、Robust、Frozen；第 11 节冻结时要把"这 64 次在冻结前训练、未打分"写进去）。如果加 E1 和 Robust Clean，另加 36 次（或精简版 24 次）。
-4. 补 WP3 伪影分析；更新报告和网站。
+| 退化 | 不修正的损失 | 修回 | 修完的轨迹（不对齐） |
+|---|---|---|---|
+| 旋转抖动 L5 | 9.91 / 8.89 | +4.04 / +4.53（B3s） | 位置 0，旋转 1.4–1.5° / 0.7–0.8° |
+| 平移抖动 L5 | 7.07 / 8.34 | +3.26 / +4.08 | 1.9 / 2.1–2.6 cm |
+| 混合抖动（2° + 3 cm） | 5.61 / 6.44 | +2.38 / +2.86 | 1.3–1.4 / 1.1–1.2 cm |
+| 航向漂移 L4 | 3.62 / 5.28 | +3.33 / +4.18（E1-dz = C1g 的旋转分支） | 0.18 / 0.66 cm |
+| 平移漂移 L4（`drift_trans`） | 5.74 / 6.43 | +0.71 / +1.54（C1g） | 1.65–1.96 / 2.01–2.54 cm |
+| 曝光 L5 | 2.25 / 3.87 | 约 +0.97 / +2.28（增益 + P 对 plain） | — |
 
-## Open questions（给用户）
-- 试点结论意味着 WP4 的方法只修抖动；drift 和曝光都没有修（E1、Frozen 作为负结果）。这样交付可以吗？还是要在正式实验前再试别的思路（会是新的事后探索，要另写规则）？
-- 曝光：按 WP2 的打分 Frozen 不采用；额外打分显示地图本身更好。报告里是否把 I / S 作为补充结果一起报告？**用户 2026-12-21：有价值的话可以提。**
-- 档位细扫：**用户 2026-12-21：先不用。** 第三个种子（k6 或 k3）还没定。
-- 是否把 E1（完整版 30 次或精简版 18 次）和 Robust 的 Clean（6 次）加进第 11 节草稿（见 State 最后一条），再一起冻结？**用户 2026-12-21："E1 先不管，等我把东西理清再 launch training"。** 同日稍后用户改为："现在真的没有东西在跑的话可以不闲着跑 E1"。据此 09:55 左右开始 E1 的 k4、k5（5 个无抖动条件，约 20 次训练，不打分，`code/formal_prep_e1_k45.sh`，事后）。其他新训练（第三个种子）仍等用户决定。
-- 上面 Decisions 1–8 是否认可？
-- 第 11 节草稿：第三个种子用 k6（建议，独立于试点）还是 k3（档位细扫已答：先不用）。**用户 2026-12-21："第三个种子先不用；现在还在确定最终的 WP4，更 rigorous 或展示数据真实性的实验放在末尾。"** 所以不跑第三个种子。用户随后同意：先冻结第 11 节的打分标准和判定规则（方法集合和种子不冻结；冻结后仍可重新打分），再给 k4、k5 打分，作中期报告；k6 放到最后补。第 11 节 2026-12-21 中午冻结。
-- 用户 2026-12-21 提出的新方向（待定优先级）：其他数据集（机器人数据，例如 TUM fr2 pioneer）；利用运动连续性（相邻位姿在物理范围内）的修正或更真实的退化。
-- 是否推送、推到哪个分支：**已解决（2026-12-21）**，推送到用户的公开仓库 `personal`。
-- 两份过时的说明：队友写的 `README.md` 还写着"`s00_diag.py` 还没写"（队友的文件，没动）；`C:\Users\TCZ\Downloads\WP4_诊断_README.md` 是早期版本。
+- 剩下的损失基本是 RGB-D 的误差下限：只用 RGB-D 重新估计位姿（Robust 在 Clean 上）比动捕位姿低 4.00 / 3.09 dB；
+  fr1 Clean 上只用 RGB-D 的轨迹有 1.9 cm 误差，约 85 % 找不到原因（`research_notes/误差地板诊断/`）。
+- 抖动 + 漂移只修抖动时多出的误差、只修漂移的结果：`outputs/drift_only_diag/`（事后诊断，只作分析）。
 
-## Key constants and settings
-- 冻结规则：第 1–6 节（CPU 阶段）、第 8 节修订 1、第 9 节 GPU 试点规则（单种子："采用" 两场景都 ≥ +0.5 dB，"不采用" 任一场景 < −0.3 dB，"保持" 两场景都 ≥ −0.3 dB）。
-- 位姿图、匹配、回环、drift 模型的参数见第 2、3 节（与上一版交接相同）；B3 / E1 的沙箱实现在 bundle 的 `robust3dgs/v4p/`，与 CPU 脚本对照全部通过（`code/checks/check_v4p_port.py`）。
-- 档位：Rotation L5 7.34° / 4.44°，Translation L5 7.46 / 12.6 cm，Mixed 2° + 3 cm，Scale L4 1.62 / 1.15 %，Yaw L4 0.165 / 0.0981 °/m，Exposure L5 1.27 / 1.19 EV，Blur 0.032 / 0.0321 s（fr1 / fr3）。
+## 3. 下一步：完整实验（设计已由用户全部确认，2026-12-21/22）
 
-## Environment
-- WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；strace 6.19、bwrap 0.11.1 已装。
-- 代码：`experiments/wp4-v4-pilot/code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；试点全部用 `wp4v4p_bundle_20261220e`。
-- 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存 `.torch_extensions`、`.torch_hub` 及其清单）；WP2 条件在 `~/wp2_local/data/<scene>/v4p/` 和 `conditions/`；失败尝试留在 `~/wp4v4p/attempts/`。
-- 命令：`bash code/run_pilot.sh <bundle> <packages|probes|caches|solves|cpucheck|ypkgs|run P1|decide P1|status>`；`bash code/gpu_queue.sh <bundle> [停止文件]`；`code/collect_results.sh` 把试点（k3）的小结果文件拷进仓库 `outputs/gpu_pilot/`（如果正式实验用 k3，要再区分）；`bash code/formal_train_baseline.sh <bundle> [停止文件]` 训练 k4、k5 的基线；`code/collect_formal_baseline.sh` 把基线的运行记录拷进 `outputs/formal_baseline/`；`bash code/formal_prep_k45.sh <bundle> [停止文件] [起始步骤]` 做 k4、k5 的 B3、Robust、Frozen（解算、CPU 确认、Y 包、训练，不打分；驱动先拷到 `~/wp4v4p/outputs/formal/driver/` 再运行）；`code/collect_formal_prep_k45.sh` 把它的记录拷进 `outputs/formal_prep_k45/`。
-- 电源：High performance，插电 60 分钟空闲睡眠，合盖休眠；P: 页面文件已加载（跑 GPU 前查 `Get-CimInstance Win32_PageFileUsage`）。
+先把下面的设计和判定写成规则 **第 23 节** 并提交（"冻结"），之后才生成新条件、看新分数。用户说冻结与否"无所谓"，
+但按规矩仍要先写后跑。
 
-## Pitfalls（流程上踩过的坑）
-- 写规则后，先拿已知格子检查规则能不能被满足（这次第 9.9 节做了，预测全部应验）。
-- 方法内部的任何条件都不能读参考位姿；事后的探索必须标成"事后"。
-- PowerShell 调 `wsl.exe` 时复杂引号会被改写：把命令写进脚本文件再执行。
-- 不要在 bash 脚本运行时编辑它（bash 边读边执行，会读到错位的行）。
-- 宿主侧打分要先激活 conda 环境（nvcc、CUDA_HOME），并把 `TORCH_EXTENSIONS_DIR` 指到校验过的只读副本。
-- 访问检查是"失败也算"的严格检查：新环境里先跑反向对照和 GPU 探针。
-- Windows 工作区的文件是 CRLF：bundle 拷到 WSL 时转成 LF 并对照清单（`build_bundle.sh` 已做）；`code/` 和 `*.sh` 已用 `.gitattributes` 固定为 LF。
+### 3.1 场景、种子、评测集
+- TUM fr1/desk、fr3/long_office_household；种子 **k4、k5、k6**（k6 第一次使用，用来确认）。
+- 所有判定用验证集（36 / 31 帧）；全部判定写定之后，测试集（36 / 32 帧）对所有 run 只评一次。
+- **只用这一台电脑**（用户 2026-12-22 决定），GPU 训练串行（两个并行反而慢约 15 %）；CPU 工作与训练并行。
 
-## Key files
-- `FROZEN_RULES_v4_pose.md`：规则（1–6、8、9 节）和结果（7、10 节）。
+### 3.2 条件（每个场景、每个种子 33 个）
+| 组 | 条件 |
+|---|---|
+| 参照 | Clean |
+| 单独抖动 | 旋转、平移、混合（**同档**旋转 + 平移；不用旧的 2° + 3 cm），各 L3、L4、L5 |
+| 单独漂移 | 航向漂移、平移漂移（`drift_trans`），各 L3、L4、L5 |
+| 光度 | 曝光 L3、L4、L5；模糊 L6 |
+| 位姿 × 位姿（会互相放大，每档都做） | 混合抖动 + 航向漂移，混合抖动 + 平移漂移，同档，L3、L4、L5 |
+| 位姿 × 光度（"不放大"测试，只在最强档） | 混合抖动 L5 + 曝光 L5，混合抖动 L5 + 模糊 L6，航向漂移 L5 + 曝光 L5，航向漂移 L5 + 模糊 L6 |
+| 错开的混合抖动（PSNR） | 旋转 L5 + 平移 L3，旋转 L3 + 平移 L5；另外在轨迹层面（只用 CPU）做完整的 3 × 3 |
+| 展示 | 全部同时出现：混合抖动 L4 + 平移漂移 L4 + 曝光 L4 + 模糊 L4 |
+
+- `drift_trans` 的 L3、L5 按第 18.1 节定标（目标 d̄ = WP2 两种漂移在该档 d̄ 的平均，定标种子 k = 100–115）。
+- 错开的混合抖动要测的理由：旋转抖动会漏进平移的抖动判断（相邻帧基线约 3 cm，7° 旋转让平移残差多 3–4 mm，
+  和 L3 平移抖动同量级），"旋转 L5 + 平移 L3"可能把准确的平移误判为有抖动。
+- 漂移 × 光度也要测的理由：修漂移靠回环，回环的两帧在时间上隔得远，模糊和亮度差可能大得多，不能从"抖动 × 光度无关"推出来。
+
+### 3.3 配置（全部带每帧曝光增益，评测用 P，同时记录 N；用户 2026-12-22 同意）
+| 配置 | 跑哪些条件 | 说明 |
+|---|---|---|
+| **Frozen**（输入位姿，固定） | 全部 | 基线 |
+| **Method B**（最终方法，新解算模式，建议名 `e1s`） | 全部；输出与 Frozen 逐位相同的格子沿用 Frozen 的 run | 主方法 |
+| **"两者都修"**（B3s 后再做 C1g，建议名 `e1qs`） | 所有含抖动的条件（组合、纯抖动、错开、交互、展示）；只训练输出与 B 不同的格子 | 分析组：组合上看收益，纯抖动上看误触发的代价 |
+| **B3**（统一先验） | 只抖旋转的 L3–L5 | 第 21 节要求逐档报告 B3s − B3 |
+| **Method A（H）** | Clean、三种 L5 抖动 | RGB 的标准做法（nerfstudio 相机优化，位姿学习率 1e-3） |
+| **A+D**、**Frozen+D** | 同上 | 深度 L1 损失，权重 0.2、前 1000 步预热（第一轮代码的默认值，事后加入，不调）；Frozen+D 用来分开"深度损失改善地图"和"修位姿" |
+| **Robust**（第三轮） | Clean、三种 L5 抖动 | Method B 的消融 |
+| **外部 RGB-D 流程**：ORB-SLAM3 RGB-D（编译不顺或跟丢严重则退回 Open3D 重建流程） | Clean、三种 L5 抖动、两种 L4 漂移 | 用别人的方法做直接对照。喂**除评测帧以外的全部原始帧（30 Hz）**，因为训练帧在 fr3 只有约 2 Hz；评测帧图像一律不用。取训练帧上的位姿，用一次 SE(3) 刚体拟合放进输入位姿的坐标系，再像其他配置一样建图。报告里写明它用的帧比我们多 |
+| **不带增益的对照**（plain，评测用 N） | Frozen、B、Robust 在 Clean、三种 L5 抖动、曝光 L5；Frozen 在两个"…+ 曝光 L5"交互条件 | 报告 Control 一节；k4、k5 已有的 plain run 若条件相同则沿用 |
+
+Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明设置不同。
+
+### 3.4 指标和判定
+- 指标：PSNR（判定用）、SSIM、LPIPS、深度 MAE；不对齐的相机中心 RMSE 和旋转 RMS。
+- **按文献协议重新打分**（只报告，不判定；用户决定保留）：所有 run 算 SE(3) 对齐后的 ATE；在 Clean、三种 L5 抖动、
+  两种 L4 漂移上，对 Frozen、B 和 Clean 做测试时位姿优化后的 PSNR（地图冻结，逐个评测视角优化位姿）。
+- **计算时间**：每个阶段的墙钟时间（匹配和 RANSAC、回环、解算、训练、P、外部流程、测试时位姿优化），报告中位数，写明 CPU 和 GPU 型号。
+- 判定用语沿用第 11.3 节：**成立** = 两个场景各 3 个种子的配对差全部同号，且每个场景中位数 ≥ 0.3 dB；
+  **保持** = 每个场景 PSNR 中位数下降 ≤ 0.2 dB。k6 在两个场景都与 k4、k5 方向相同，才写不加限定的结论。
+- 比较：B 对 Frozen（每个条件、每档）；B 对 A、A+D、Robust、外部流程（它们跑的格子上）；A+D 对 A、A+D 对 Frozen+D、
+  Frozen+D 对 Frozen；曝光：带增益加 P 对 plain（曝光 L3–L5 成立、Clean 保持）。分析组、B3、错开、展示只报告。
+- **"不放大"测试**（位姿 × 光度，L5），三条都满足才算不放大：
+  1. 位姿修正的增益（B − Frozen，dB）在组合上和只有位姿退化时相差 ≤ 0.3 dB（每个场景中位数）；
+  2. 曝光修正的增益（增益加 P 对 plain）在组合上和只有曝光时相差 ≤ 0.3 dB；
+  3. B 修完的轨迹误差变化 ≤ 0.1 cm / 0.1°。
+  不满足的那种组合补跑 L3、L4（Frozen 和 B）；满足的话，报告据此说明不需要每档都组合。
+
+### 3.5 规模和顺序
+- 约 **620 次训练**，每次 7.5–8.5 分钟，在这台电脑上约 80–85 小时；开跑前约 1 天工程。
+- 顺序：① 所有条件的 Frozen 和 B（k4 → k5 → k6）；② A、A+D、Frozen+D、Robust、外部流程；
+  ③ 分析组、B3、错开、交互和不带增益的对照；④ 展示。**全部训练完之前不打分**，测试集最后只评一次。
+
+### 3.6 开跑前的工程（按顺序）
+1. 写规则第 23 节（上面 3.1–3.5），提交、推送。
+2. **生成器**（bundle 的 `wp2gen/` 副本，同步到 `~/wp2_local/scripts_v4p`）：同档混合抖动；最多四种成分的组合（按
+   `STACK_ORDER`）；`drift_trans` L3、L5 定标；所有条件的 k6，以及 k4、k5 缺的新条件；检查（`s03_70_check_condition.py`）
+   全部 PASS；重新生成一个已有条件，必须逐位相同（同第 18.1 节）。
+3. **解算模式** `e1s`（最终）和 `e1qs`（分析组），加在 `solve_v4p.py`；单元测试（`python tests/test_v4p_units.py`，
+   不要用 `-m`）；逐位核对：`e1s` 在 k4、k5 抖动格子上等于已存的 `b3s`，在无抖动格子上等于 `e1t` 的 C1g 分支。
+4. **方法配置**（`configs/wp4v3/methods.yaml`）：所有配置的带增益版本、A+D、Frozen+D；**P 并进正式打分**，
+   必须在 k4、k5 的 Frozen run 上逐位复现 `outputs/expo_probe/` 里探针算出的 P。
+5. **外部流程**：在 WSL 编译 ORB-SLAM3（Pangolin、OpenCV、Eigen）；按 TUM 的 associate 规则喂全部非评测帧
+   （深度系数 5000，内参与我们的流程一致）；刚体放置；失败就退回 Open3D（pip）。轨迹只用 CPU。
+6. **文献协议**：对齐 ATE（Umeyama SE(3)）；测试时位姿优化（每个评测视角固定步数，地图冻结）。
+7. **计时**：补齐各阶段的墙钟时间。
+8. **驱动**：队列脚本仿照 `code/formal_*_k45.sh`（解算、检查、打包、串行训练、记录）；长任务在 WSL 里用
+   `setsid nohup` 脱离会话运行，GPU 队列运行时用 `code/keep_awake.ps1` 防睡眠；新会话收不到旧会话的后台通知，只能看日志文件。
+9. **打分脚本**：仿照 `code/score_k45.py`，覆盖 3.4 的全部比较、"不放大"测试和 k6 方向检查，结果拷回仓库 `outputs/`。
+
+## 4. 这次会话（2026-12-21 下午到 12-22 凌晨）做过的事
+- 第 16–22 节：B3s 上 GPU；B3h；`drift_trans`（定义、定标、C0–C3 初筛、C1g）；两步版初筛（第 19 节不通过）；
+  `e1q` 在 GPU 上测纯抖动的代价（20.1 不采用）；21 / 21.1 / 21.2（最终：所有抖动都用 B3s）；回环交叉验证（22.1 不通过）。
+- 事后诊断：`drift_only_diag`（只修抖动 / 只修漂移 / 都修）。
+- 调研报告（`reports/`，笔记在 `research_notes/`）：`位姿修正效果与文献对比`（客观水平：轨迹在完整 RGB-D SLAM 的区间；
+  同样严格的协议下，几何修正比光度联合优化高一个量级；协议本身让修回比例差一个数量级）、`抖动与漂移的区分和联合修正`
+  （文献都把两者放进同一个模型联合估计；只靠 RGB-D 分不开 1–2 cm 的漂移；需要 IMU、轮式里程计等独立参照）。
+- 报告草稿：方法（4.2）和实验设置（4.3）写好了，见 §6。
+
+## 5. 环境
+- WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；训练每次 7.5–8.5 分钟。
+- 代码：`code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；
+  最新的是 **`wp4v4p_bundle_20261221i`**（含 `e1q`、`drift_trans`、B3s、B3h、`e1t`）。
+- 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存）；WP2 条件在 `~/wp2_local/data/<scene>/`；
+  带 `drift_trans` 的生成器在 `~/wp2_local/scripts_v4p`（旧副本 `scripts_v4p_bundle_e`）。
+- WSL 从 PowerShell 调：把命令写进脚本文件，再 `wsl.exe -e bash <脚本>`（复杂引号会被改写）。
+- 现成的驱动：`code/formal_b3s_k45.sh`、`formal_dtrans_k45.sh`、`formal_e1q_k45.sh`（解算、检查、打包、训练）；
+  `code/score_k45.sh <bundle> score table`（打分，结果在 `~/wp4v4p/outputs/formal/interim_k45.md`，拷到仓库
+  `outputs/formal_interim/`）；CPU 初筛脚本在 `scripts/`。
+- 电源：插电 60 分钟空闲会睡眠，跑 GPU 时用 `code/keep_awake.ps1`。
+
+## 6. 报告草稿（`report_wp4/`，本地，git 忽略）
+- `wp4.html`：Overleaf 里 WP4 一节的本地镜像（自动编号、交叉引用、TODO 计数、注释开关；公式用 MathJax，需要联网）。
+  用户指挥着逐段改。`python html2tex.py wp4.html wp4.tex` 生成 LaTeX，用户整段替换 Overleaf 里的 WP4
+  （需要 `xcolor`、`amsmath`、`cleveref`；章节编号和标签与框架一致，4.2.3 的标签是 `sec:wp4-photometric-modules`）。
+- 写法（也在自动记忆里）：红字 = 理由不明显、有篇幅就留；蓝字 = 按最终结果改；绿字 = 写给组员的括注、提交前删；
+  第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
+- 已写：4.1（改成第三人称）、4.2 开头、4.2.1 Method A、4.2.2 Method B（公式 1–3）、4.2.3 曝光和模糊（公式 4–5）、
+  4.3 实验设置（只写和 WP2 不同的地方）。字数等最后再压（用户 2026-12-22）。
+- 待改：Results 各节（RQ1–RQ3 的表格还是旧的四组配置）、消融、Control、Beyond Pose、Discussion、Limitations
+  （"Method B 没有回环"已过时；加上抖动 + 漂移只修抖动、平移漂移只修线性部分、尺度漂移不处理）。
+
+## 7. 坑
+- 规则写完先拿已知格子检查能不能满足；方法内部不能读参考位姿；事后的东西标"事后"。
+- `tests.test_v4p_units` 会被 site-packages 里的 `tests` 包遮住，用 `python tests/test_v4p_units.py`。
+- 草稿目录里只读的文件要先 `chmod -R u+w` 再删。
+- 不要在 bash 脚本运行时编辑它。
+- 宿主侧打分要先激活 conda（nvcc、CUDA_HOME），并把 `TORCH_EXTENSIONS_DIR` 指到校验过的只读副本（`score_k45.sh` 已做）。
+- 工作区文件是 CRLF；拷到 WSL 时转 LF（`build_bundle.sh` 已做）；`code/`、`*.sh` 用 `.gitattributes` 固定为 LF。
+- 同一个格子重训一次会有约 0.26 dB 的波动（GPU 不确定性）。
+
+## 8. 关键文件
+- `FROZEN_RULES_v4_pose.md`：规则和结果（1–22.1 节；下一节是 23）。
 - `EXPERIMENTS.md`：每一步的记录（只追加）。
-- `README_METHODS.md`：B3、E1、E1-dz 和对照方法的实现说明（算法、代码路径、数据路径、怎么跑、中期结果），给组员看。
-- `outputs/gpu_pilot/`：试点的判定（`decision_P1/P2/P3a.{json,md}`）、`cpu_check.json`、`repro_check.json`、每次运行的小结果文件。
-- `outputs/formal_baseline/`：k4、k5 基线 32 次训练的记录（`run_meta`、`cost`、`record_check`、`access_check`）和队列日志；没有打分文件。
-- `outputs/formal_prep_k45/`：k4、k5 的 B3、Robust、Frozen 32 次训练和 44 次解算的记录、`cpu_check_k45.json`（抖动判断逐格结果）、日志；没有打分文件。
-- `code/`：overlay、构建、条件生成、缓存、试点驱动（overlay 里的 `formal_v4p/pilot.py`）、检查脚本。
-- `reports/`、`research_notes/`：三份调研报告和笔记（上一轮会话）。
+- `README_METHODS.md`：给组员的方法实现说明。
+- `outputs/formal_interim/`：k4、k5 的中期打分表；`outputs/drift_trans/`、`combo_screen/`、`cv_drift_screen/`、
+  `e1q_k45/`、`drift_only_diag/`、`expo_probe/`、`b3_prior_screen/`：各次初筛和诊断。
+- `reports/`、`research_notes/`（仓库根目录）：调研报告和笔记。

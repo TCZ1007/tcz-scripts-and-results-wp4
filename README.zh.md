@@ -8,8 +8,9 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 - **WP1** 在标定好的 RGB-D 序列（TUM RGB-D）上做基线重建，固定 train/test 划分，渲染指标和深度指标；
 - **WP2** 对训练帧施加强度递增的受控扰动；
 - **WP3** 失效分析（PSNR、SSIM、LPIPS、深度误差、轨迹误差、伪影），写在 WP2 的结果文档里；
-- **WP4** 一种轻量校正及其代价，分三轮：第一轮测试每帧位姿校正（学习率更高）加每帧线性曝光增益；第二轮拆开它的位姿部分，尝试更好的位姿
-  优化；第三轮在给定测试位姿上直接渲染、不做任何对齐，比较建图前的几何纠偏和光度联合优化。
+- **WP4** 一种轻量校正及其代价，分四轮：第一轮测试每帧位姿校正（学习率更高）加每帧线性曝光增益；第二轮拆开它的位姿部分，尝试更好的位姿
+  优化；第三轮在给定测试位姿上直接渲染、不做任何对齐，比较建图前的几何纠偏和光度联合优化；第四轮让几何纠偏不改动准确的输入，
+  加上用回环修漂移，以及评测视角的曝光预测。
 
 文档里的每个数字都来自真实的 run，每张表都写明它从哪个文件算出来。英文文档为准，技术网站的中文页面是译文。
 
@@ -37,7 +38,7 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 第一轮：一种轻量校正能否减小 WP2 的损失、有没有副作用、代价多大 | WP2 v2 环境 + WP4 代码包 | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 第二轮：第一轮的图像增益从哪来；更好的位姿优化（旋转/平移分开的学习率、极线损失）对建图有没有用 | WP2 v2 环境 + WP4 v2 代码包 | 116 次训练 + 56 次重新打分 |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 第三轮：在给定测试位姿上直接渲染、不做对齐时，建图前的几何纠偏（`Robust`）是否好于光度联合优化 | WP2 v2 环境 + WP4 v3 代码包 | 84 + 48 次训练，72 个模型重新打分 |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | 第三轮之后的诊断（准备中，只用 CPU）：旋转为什么没修好；trust region 值不值得试。计划见 `PLAN.md`；第三轮的输入已拉到本地，诊断脚本还没写 | WP4 v3 代码（位姿图） | 0 |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 第四轮：抖动判断、按分量的位姿图先验、用回环修漂移、渲染测光预测曝光。方法已定；完整实验（3 个种子、L3 到 L5、单独和组合退化）的设计见 `HANDOFF.md` | WP4 v4 代码包 | 试点和中期（种子 k3 到 k5）；完整实验计划约 620 次训练 |
 
 主要数字和每个结果的局限见英文 README 的 [Results at a glance](README.md#results-at-a-glance) 和各实验的 `docs/results.md`、`docs/discussion.md`。
 
