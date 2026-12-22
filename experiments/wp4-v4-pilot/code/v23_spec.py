@@ -46,6 +46,7 @@ A_SET = ["clean"] + L5_JITTER                                   # A, A+D, Frozen
 EXT_SET = A_SET + ["yaw4", "dtr4"]                              # external pipeline, TTO
 PLAIN_SET = A_SET + ["exp5"]                                    # plain, e1s_plain, robust_plain
 PLAIN_FROZEN_EXTRA = ["mix5+exp5", "yaw5+exp5"]                 # plain only
+PLAIN_EXPO_EXTRA = ["exp3", "exp4"]                             # plain only, phase 2 (23.12)
 B3_SET = ["rot3", "rot4", "rot5"]
 
 

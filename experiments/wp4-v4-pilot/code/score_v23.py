@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Scoring of the final experiment, validation views only (FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12).  The test split is
+never rendered here.  Run through code/score_v23.sh (bundle environment; pauses the GPU queue while it renders).
+
+    python score_v23.py score --subs 1a[,1c,...]   official val scoring (score_v3: N, SSIM, LPIPS, depth MAE) of every
+                                                   trained run of the sub-phases, then P (scripts/expo_metering_probe.py,
+                                                   section 13, unchanged) for the configurations with the exposure gain
+    python score_v23.py table [--subs ...]         comparisons of 23.7 on the cells that have all three seeds; partial
+                                                   cells are listed with their deltas and "pending"
+                                                   -> outputs/final_v23/tables/final_v23.{json,md}
+
+PSNR used for verdicts: P for configurations with the per-frame gain (frozen, e1s, e1qs, b3, nf, nf_depth, frozen_depth,
+robust, ext), N for plain, e1s_plain, robust_plain (section 15).  Trajectory metrics are computed here from the training
+input poses of each run (Y or X) against the reference (the Clean condition's X, which equals the reference bitwise).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(os.environ.get("V23_SPEC_DIR", HERE))))
+import final_v23 as FV  # noqa: E402
+import v23_spec as SP  # noqa: E402
+
+GAIN = {"frozen", "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"}
+PLAIN = {"plain", "e1s_plain", "robust_plain"}
+PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
+EXPOP = FV.FINAL / "expoP"
+TABLES = FV.FINAL / "tables"
+ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "3"]
+
+
+# ------------------------------------------------------------------------------------------------ run inventory
+def resolve(k: int, s: str, cid: str, m: str, depth: int = 0):
+    """run dir of (seed, scene, condition, config), following reuse (23.4); None if not trained yet"""
+    if depth > 3:
+        raise RuntimeError("reuse chain too long")
+    try:
+        st, _, rd = FV.row_state(s, cid, k, m)
+    except Exception:                                          # noqa: BLE001  (package not built yet)
+        return None
+    if st == "done":
+        return rd
+    if st.startswith("reuse:"):
+        return resolve(k, s, cid, st.split(":", 1)[1], depth + 1)
+    return None
+
+
+def cells(subs):
+    out = []
+    for sub in subs:
+        for cid, m in FV.plan_rows(sub):
+            if (cid, m) not in out:
+                out.append((cid, m))
+    return out
+
+
+def official_ok(rd: Path) -> bool:
+    p = rd / "eval_v3" / "val_summary.json"
+    return p.exists() and FV.rj(p).get("checks_pass") is True
+
+
+# ------------------------------------------------------------------------------------------------ scoring (GPU)
+def pause_queue() -> None:
+    FV.PAUSE.write_text("score_v23 %s\n" % time.strftime("%Y-%m-%dT%H:%M:%S"))
+    while subprocess.run(["pgrep", "-f", "robust3dgs.v3.train_v3"], stdout=subprocess.DEVNULL).returncode == 0:
+        time.sleep(15)
+
+
+def cmd_score(subs) -> None:
+    todo_off, todo_p = [], []
+    for cid, m in cells(subs):
+        for k in SP.SEEDS:
+            for s in SP.SCENES:
+                rd = resolve(k, s, cid, m)
+                if rd is None:
+                    continue
+                if not official_ok(rd) and rd not in todo_off:
+                    todo_off.append(rd)
+                if m in GAIN and not (EXPOP / ("%s.json" % rd.name)).exists() and rd not in todo_p:
+                    todo_p.append(rd)
+    print("official to score: %d; P to compute: %d" % (len(todo_off), len(todo_p)), flush=True)
+    if not todo_off and not todo_p:
+        return
+    pause_queue()
+    try:
+        for rd in todo_off:
+            s = rd.parent.parent.name
+            FV.sh([FV.PY, "-m", "robust3dgs.v3.score_v3", "run", "--run-dir", rd, "--pkg-root", FV.PKG,
+                   "--wp2-scene-dir", FV.sd(s), "--split", "val", "--extra-exposure"], "score_%s" % rd.name)
+            if not official_ok(rd):
+                raise SystemExit("STOP: official scoring of %s did not pass its checks" % rd.name)
+        EXPOP.mkdir(parents=True, exist_ok=True)
+        for i in range(0, len(todo_p), 8):
+            batch = todo_p[i:i + 8]
+            FV.sh([FV.PY, PROBE, "--pkg-root", FV.PKG, "--wp2-data", FV.WP2, "--out", EXPOP] + batch,
+                  "expoP_%s" % batch[0].name)
+    finally:
+        if FV.PAUSE.exists():
+            FV.PAUSE.unlink()
+
+
+# ------------------------------------------------------------------------------------------------ metrics
+def so3_angle_deg(R: np.ndarray) -> np.ndarray:
+    c = np.clip((np.trace(R, axis1=1, axis2=2) - 1.0) / 2.0, -1.0, 1.0)
+    return np.degrees(np.arccos(c))
+
+
+def umeyama_se3(src: np.ndarray, dst: np.ndarray):
+    mu_s, mu_d = src.mean(0), dst.mean(0)
+    H = (src - mu_s).T @ (dst - mu_d)
+    U, _, Vt = np.linalg.svd(H)
+    D = np.eye(3)
+    D[2, 2] = np.sign(np.linalg.det(Vt.T @ U.T))
+    R = Vt.T @ D @ U.T
+    return R, mu_d - R @ mu_s
+
+
+_G = {}
+
+
+def reference(s: str):
+    if s not in _G:
+        n = np.load(str(FV.PKG / s / ("%s_clean" % s) / "train" / "X.npz"), allow_pickle=False)
+        _G[s] = (np.asarray(n["X"], dtype=np.float64), [str(x) for x in n["names"]])
+    return _G[s]
+
+
+def input_poses(rd: Path):
+    """training input poses of a run (Y of its Y package, else X of its N package) and their names"""
+    man = FV.rj(rd / "run_meta.json")
+    s = rd.parent.parent.name
+    pkg = man.get("pkg") or man.get("package")
+    n = np.load(str(FV.PKG / s / pkg / "train" / "X.npz"), allow_pickle=False)
+    names = [str(x) for x in n["names"]]
+    pm = FV.rj(FV.PKG / s / pkg / "train" / "PKG_MANIFEST.json")
+    if pm["kind"] == "Y":
+        y = np.load(str(FV.PKG / s / pkg / "train" / "Y.npz"), allow_pickle=False) \
+            if (FV.PKG / s / pkg / "train" / "Y.npz").exists() else None
+        P = np.asarray(y["Y"], dtype=np.float64) if y is not None else np.asarray(n["X"], dtype=np.float64)
+    else:
+        P = np.asarray(n["X"], dtype=np.float64)
+    return P, names
+
+
+def traj_metrics(rd: Path) -> dict:
+    s = rd.parent.parent.name
+    G, gn = reference(s)
+    P, pn = input_poses(rd)
+    if pn != gn:
+        raise RuntimeError("%s: training frame names differ from the reference" % rd.name)
+    dC = np.linalg.norm(P[:, :3, 3] - G[:, :3, 3], axis=1) * 100.0
+    ang = so3_angle_deg(np.einsum("nji,njk->nik", G[:, :3, :3], P[:, :3, :3]))
+    R, t = umeyama_se3(P[:, :3, 3], G[:, :3, 3])
+    ate = np.linalg.norm((P[:, :3, 3] @ R.T + t) - G[:, :3, 3], axis=1) * 100.0
+    return {"centre_rmse_cm": float(np.sqrt((dC ** 2).mean())), "rot_rms_deg": float(np.sqrt((ang ** 2).mean())),
+            "ate_se3_cm": float(np.sqrt((ate ** 2).mean()))}
+
+
+def metrics(rd: Path, m: str) -> dict | None:
+    if not official_ok(rd):
+        return None
+    off = FV.rj(rd / "eval_v3" / "val_summary.json")["U"]
+    out = {"run": rd.name, "N_psnr": off["psnr"], "N_ssim": off["ssim"], "N_lpips": off["lpips"],
+           "depth_mae_m": off.get("depth_mae_mean_own")}
+    if m in GAIN:
+        p = EXPOP / ("%s.json" % rd.name)
+        if not p.exists():
+            return None
+        v = FV.rj(p)["val"]["P"]
+        out.update(psnr=v["psnr"], ssim=v["ssim"], lpips=v["lpips"], score="P")
+    else:
+        out.update(psnr=off["psnr"], ssim=off["ssim"], lpips=off["lpips"], score="N")
+    try:
+        out.update(traj_metrics(rd))
+    except Exception as e:                                    # noqa: BLE001
+        out["traj_error"] = str(e)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ verdicts (23.7)
+def verdict(d: dict) -> dict:
+    """d = {scene: {k: delta}} -> 23.7 wording; needs all 3 seeds in both scenes"""
+    full = all(len(d.get(s, {})) == len(SP.SEEDS) for s in SP.SCENES)
+    med = {s: float(np.median(list(d[s].values()))) for s in SP.SCENES if d.get(s)}
+    out = {"median": med, "complete": full}
+    if not full:
+        out["verdict"] = "pending"
+        return out
+    vals = [v for s in SP.SCENES for v in d[s].values()]
+    if all(v > 0 for v in vals) and all(med[s] >= 0.3 for s in SP.SCENES):
+        v = "holds"
+    elif all(v < 0 for v in vals) and all(med[s] <= -0.3 for s in SP.SCENES):
+        v = "holds in reverse"
+    elif all(med[s] >= -0.2 for s in SP.SCENES):
+        v = "maintained"
+    else:
+        v = "undecided"
+    k6 = max(SP.SEEDS)
+    if v == "maintained":
+        out["k6_confirms"] = all(d[s][k6] >= -0.2 for s in SP.SCENES)
+    elif v in ("holds", "holds in reverse"):
+        out["k6_confirms"] = True
+    else:
+        mean45 = {s: float(np.mean([d[s][k] for k in SP.SEEDS if k != k6])) for s in SP.SCENES}
+        out["k6_confirms"] = all(np.sign(d[s][k6]) == np.sign(mean45[s]) for s in SP.SCENES)
+    out["verdict"] = v
+    return out
+
+
+def deltas(M: dict, a: tuple, b: tuple, key: str = "psnr") -> dict:
+    """M[(cid, cfg, scene, k)] -> metrics; a, b = (cid, cfg); delta = a - b"""
+    d = {}
+    for s in SP.SCENES:
+        for k in SP.SEEDS:
+            ma, mb = M.get((a[0], a[1], s, k)), M.get((b[0], b[1], s, k))
+            if ma and mb and ma.get(key) is not None and mb.get(key) is not None:
+                d.setdefault(s, {})[k] = ma[key] - mb[key]
+    return d
+
+
+def cmd_table(subs) -> None:
+    M, runs = {}, {}
+    for cid, m in cells(ALL_SUBS):
+        for k in SP.SEEDS:
+            for s in SP.SCENES:
+                rd = resolve(k, s, cid, m)
+                if rd is None:
+                    continue
+                mm = metrics(rd, m)
+                if mm:
+                    M[(cid, m, s, k)] = mm
+    comps = []
+
+    def add(group, name, a, b, rule=True):
+        d = deltas(M, a, b)
+        if not any(d.values()):
+            return
+        r = {"group": group, "name": name, "a": a, "b": b, "deltas": d}
+        r.update(verdict(d) if rule else {"verdict": "report only", "median": {s: float(np.median(list(v.values())))
+                                                                               for s, v in d.items() if v}})
+        comps.append(r)
+
+    for cid in SP.ALL33:
+        add("1 B vs Frozen", cid, (cid, "e1s"), (cid, "frozen"))
+    for cid in SP.A_SET:
+        for o in ("nf", "nf_depth", "robust"):
+            add("2 B vs other pose methods", "%s: B - %s" % (cid, o), (cid, "e1s"), (cid, o))
+        add("3 depth loss", "%s: A+D - A" % cid, (cid, "nf_depth"), (cid, "nf"))
+        add("3 depth loss", "%s: A+D - Frozen+D" % cid, (cid, "nf_depth"), (cid, "frozen_depth"))
+        add("3 depth loss", "%s: Frozen+D - Frozen" % cid, (cid, "frozen_depth"), (cid, "frozen"))
+    for cid in SP.EXT_SET:
+        add("2 B vs other pose methods", "%s: B - external" % cid, (cid, "e1s"), (cid, "ext"))
+    for cid in ("exp3", "exp4", "exp5", "clean"):
+        add("4 exposure", "%s: Frozen (gain, P) - plain (N)" % cid, (cid, "frozen"), (cid, "plain"))
+    for cid in SP.PLAIN_SET:
+        add("4 exposure (report)", "%s: B - B plain" % cid, (cid, "e1s"), (cid, "e1s_plain"), rule=False)
+        add("4 exposure (report)", "%s: Robust - Robust plain" % cid, (cid, "robust"), (cid, "robust_plain"), rule=False)
+    add("5 blur", "blur6 Frozen - clean Frozen", ("blur6", "frozen"), ("clean", "frozen"), rule=False)
+    for cid in SP.ALL33:
+        if SP.has_jitter(cid):
+            add("7 analysis arm (report)", "%s: e1qs - B" % cid, (cid, "e1qs"), (cid, "e1s"), rule=False)
+    for cid in SP.B3_SET:
+        add("7 B3s vs B3 (report)", "%s: B - B3" % cid, (cid, "e1s"), (cid, "b3"), rule=False)
+    # 6. no-amplification test (23.7 item 6)
+    amp = []
+    for combo, pose, photo in (("mix5+exp5", "mix5", "exp5"), ("mix5+blur6", "mix5", "blur6"),
+                               ("yaw5+exp5", "yaw5", "exp5"), ("yaw5+blur6", "yaw5", "blur6")):
+        g_combo, g_pose = deltas(M, (combo, "e1s"), (combo, "frozen")), deltas(M, (pose, "e1s"), (pose, "frozen"))
+        c1 = {s: float(np.median([g_combo[s][k] - g_pose[s][k] for k in SP.SEEDS if k in g_combo.get(s, {}) and
+                                  k in g_pose.get(s, {})])) for s in SP.SCENES
+              if any(k in g_combo.get(s, {}) and k in g_pose.get(s, {}) for k in SP.SEEDS)}
+        row = {"combo": combo, "c1_pose_gain_diff_median": c1}
+        if photo == "exp5":
+            e_combo, e_only = deltas(M, (combo, "frozen"), (combo, "plain")), deltas(M, (photo, "frozen"), (photo, "plain"))
+            row["c2_expo_gain_diff_median"] = {s: float(np.median([e_combo[s][k] - e_only[s][k] for k in SP.SEEDS
+                                                                   if k in e_combo.get(s, {}) and k in e_only.get(s, {})]))
+                                               for s in SP.SCENES if any(k in e_combo.get(s, {}) and k in e_only.get(s, {})
+                                                                         for k in SP.SEEDS)}
+        tc = {}
+        for key in ("centre_rmse_cm", "rot_rms_deg"):
+            dd = deltas(M, (combo, "e1s"), (pose, "e1s"), key)
+            tc[key] = {s: float(np.median(list(v.values()))) for s, v in dd.items() if v}
+        row["c3_traj_diff_median"] = tc
+        complete = all(len(g_combo.get(s, {})) == 3 and len(g_pose.get(s, {})) == 3 for s in SP.SCENES)
+        ok1 = complete and all(abs(v) <= 0.3 for v in c1.values())
+        ok2 = photo != "exp5" or (complete and len(row.get("c2_expo_gain_diff_median", {})) == 2 and
+                                  all(abs(v) <= 0.3 for v in row["c2_expo_gain_diff_median"].values()))
+        ok3 = complete and all(abs(v) <= 0.1 for v in tc.get("centre_rmse_cm", {}).values()) and \
+            all(abs(v) <= 0.1 for v in tc.get("rot_rms_deg", {}).values()) and len(tc.get("centre_rmse_cm", {})) == 2
+        row["verdict"] = ("pending" if not complete else ("not amplified" if ok1 and ok2 and ok3 else "amplified"))
+        amp.append(row)
+    # jitter decisions (23.7 item 8)
+    jd = []
+    for p in sorted(FV.CELLCHK.glob("*_e1s.json")):
+        r = FV.rj(p)
+        cs = SP.comps("fr1", r["cid"])
+        inj = {"rot": any(c[0] == "pose_rot" for c in cs), "trans": any(c[0] == "pose_trans" for c in cs)}
+        det = {"rot": (r["ratio_rot"] or 0) > 4.0, "trans": (r["ratio_trans"] or 0) > 4.0}
+        jd.append({"cell": r["cell"], "cid": r["cid"], "k": r["k"], "injected": inj, "detected": det,
+                   "ratio_rot": r["ratio_rot"], "ratio_trans": r["ratio_trans"], "correct": inj == det,
+                   "drift_branch": r["drift_branch"]})
+    TABLES.mkdir(parents=True, exist_ok=True)
+    doc = {"rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
+           "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
+           "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd}
+    json.dump(doc, open(TABLES / "final_v23.json", "w"), indent=1)
+    write_md(doc, M)
+    print("tables written: %d metric rows, %d comparisons" % (len(M), len(comps)))
+
+
+def fmt(x, nd=2):
+    return "–" if x is None else ("%+.*f" % (nd, x))
+
+
+def write_md(doc, M) -> None:
+    L = ["# Final experiment (rules section 23), validation, %s" % doc["written"], "",
+         "PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both "
+         "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).", ""]
+    group = None
+    for c in doc["comparisons"]:
+        if c["group"] != group:
+            group = c["group"]
+            L += ["", "## " + group, "", "| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |",
+                  "|---|---|---|---|---|"]
+        cells_ = []
+        for s in SP.SCENES:
+            cells_.append(" / ".join(fmt(c["deltas"].get(s, {}).get(k)) for k in SP.SEEDS))
+        med = " / ".join(fmt(c["median"].get(s)) for s in SP.SCENES)
+        v = c["verdict"] + ("" if "k6_confirms" not in c else (", k6 ok" if c["k6_confirms"] else ", k6 NOT ok"))
+        L.append("| %s | %s | %s | %s | %s |" % (c["name"], cells_[0], cells_[1], med, v))
+    L += ["", "## 6 no-amplification test (L5)", "", "| combination | pose gain diff (median fr1 / fr3) | exposure gain diff | "
+          "trajectory diff cm / deg | verdict |", "|---|---|---|---|---|"]
+    for a in doc["no_amplification"]:
+        c1 = " / ".join(fmt(a["c1_pose_gain_diff_median"].get(s)) for s in SP.SCENES)
+        c2 = " / ".join(fmt(a.get("c2_expo_gain_diff_median", {}).get(s)) for s in SP.SCENES) if "c2_expo_gain_diff_median" in a else "n/a"
+        tc = a["c3_traj_diff_median"]
+        c3 = " / ".join("%s cm, %s deg" % (fmt(tc.get("centre_rmse_cm", {}).get(s)), fmt(tc.get("rot_rms_deg", {}).get(s)))
+                        for s in SP.SCENES)
+        L.append("| %s | %s | %s | %s | %s |" % (a["combo"], c1, c2, c3, a["verdict"]))
+    L += ["", "## Per-run metrics", "", "| condition | config | scene | k | PSNR | score | N | SSIM | LPIPS | depth MAE mm | "
+          "centre RMSE cm | rot RMS deg | ATE SE(3) cm |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for (cid, m, s, k), v in sorted(M.items(), key=lambda kv: (SP.ALL33.index(kv[0][0]) if kv[0][0] in SP.ALL33 else 99,
+                                                                 kv[0][1], kv[0][2], kv[0][3])):
+        L.append("| %s | %s | %s | %d | %.2f | %s | %.2f | %.3f | %.3f | %s | %s | %s | %s |" % (
+            cid, m, s, k, v["psnr"], v["score"], v["N_psnr"], v["ssim"], v["lpips"],
+            "–" if v.get("depth_mae_m") is None else "%.1f" % (1000 * v["depth_mae_m"]),
+            "%.2f" % v["centre_rmse_cm"] if "centre_rmse_cm" in v else "–",
+            "%.2f" % v["rot_rms_deg"] if "rot_rms_deg" in v else "–", "%.2f" % v["ate_se3_cm"] if "ate_se3_cm" in v else "–"))
+    jd = doc["jitter_decisions"]
+    L += ["", "## Jitter decisions (e1s solves)", "", "%d cells, %d correct; wrong cells:" % (len(jd), sum(r["correct"] for r in jd)), ""]
+    for r in jd:
+        if not r["correct"]:
+            L.append("- %s: injected %s, detected %s (ratio rot %.2f, trans %.2f)" % (
+                r["cell"], r["injected"], r["detected"], r["ratio_rot"] or 0, r["ratio_trans"] or 0))
+    (TABLES / "final_v23.md").write_text("\n".join(L) + "\n")
+
+
+def main(argv) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["score", "table"])
+    ap.add_argument("--subs", default=",".join(ALL_SUBS))
+    a = ap.parse_args(argv)
+    subs = a.subs.split(",")
+    if a.cmd == "score":
+        cmd_score(subs)
+    else:
+        cmd_table(subs)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

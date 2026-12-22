@@ -76,7 +76,7 @@ def plan_rows(sub: str):
         return ([(c, "e1qs") for c in P["1a"] + P["1c"] if SP.has_jitter(c)] + [("rot5", "b3")])
     if sub == "2":
         return ([(c, m) for c in P["2"] for m in ("frozen", "e1s")] + [(c, "e1qs") for c in P["2"] if SP.has_jitter(c)] +
-                [(c, "b3") for c in ("rot3", "rot4")])
+                [(c, "b3") for c in ("rot3", "rot4")] + [(c, "plain") for c in SP.PLAIN_EXPO_EXTRA])
     if sub == "3":
         return [("show4", m) for m in ("frozen", "e1s", "e1qs")]
     raise SystemExit("unknown sub-phase %r" % sub)
@@ -361,6 +361,12 @@ def row_state(s: str, cid: str, k: int, m: str):
     r = rj(CELLCHK / ("%s.json" % d.name))
     if not r["own_training"]:
         return "reuse:%s" % REUSE[m][1], None, None
+    if m == "e1s_plain":
+        # 23.4 / 23.12: an existing b3s_plain run counts as e1s_plain when e1s's output equals b3s's bitwise
+        db = traj_dir(s, cid, k, "b3s")
+        rb = run_dir(s, db.name, k, "b3s_plain") if (PKG / s / db.name).exists() else None
+        if rb is not None and trained(rb) and solve_ok(db) and np.array_equal(load_Y(d), load_Y(db)):
+            return "done", db.name, rb
     if not (PKG / s / r["ypkg"]).exists():
         return "wait", None, None
     rd = run_dir(s, r["ypkg"], k, m)
