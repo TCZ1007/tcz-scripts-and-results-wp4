@@ -200,7 +200,12 @@ def reference(s: str):
 
 
 def input_poses(rd: Path):
-    """training input poses of a run (Y of its Y package, else X of its N package) and their names"""
+    """the run's final training poses (delivery/cameras_final.npz: after pose optimisation for A / A+D, the input
+    otherwise); fallback: Y of its Y package, else X of its N package"""
+    cf = rd / "delivery" / "cameras_final.npz"
+    if cf.exists():
+        z = np.load(str(cf), allow_pickle=False)
+        return np.asarray(z["c2w_metric_cv"], dtype=np.float64), [str(x) for x in z["names"]]
     man = FV.rj(rd / "run_meta.json")
     s = rd.parent.parent.name
     pkg = man.get("pkg") or man.get("package")
