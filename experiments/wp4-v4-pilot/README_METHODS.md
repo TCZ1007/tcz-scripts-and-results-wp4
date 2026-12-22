@@ -121,6 +121,18 @@ PSNR 涨在 B3 留下较大旋转误差的地方（Translation L5 的旋转误�
   - 第 15 节规定曝光组按 Frozen-P 对 X-N 判定，同时报告 N。
 - 第四轮新增的方法项在 [`configs/wp4v3/methods.yaml`](code/overlay/Towards_Robuster_3DGS/configs/wp4v3/methods.yaml)：`plain`、`robust_plain`、`b3`、`b3_plain`、`e1`、`e1_plain`（不带 `_plain` 的版本带线性曝光增益，正式实验不用）。
 
+## 6b. 完整实验新增的部分（规则第 23 节，2026-12-22）
+
+- **最终方法 Method B** = 解算模式 `e1s`（任何抖动用 B3s，没有抖动且回环 ≥ 10 条用 C1g），建图带每帧曝光增益，评测用 P。分析组 `e1qs` = B3s 之后再做 C1g。
+- **A+D、Frozen+D**（`nf_depth`、`frozen_depth`）：在 Method A（`nf`）和 Frozen 上加深度 L1 损失，权重 0.2，前 1000 步线性升上去（第一轮的默认值，没有调）。Frozen+D 用来分开"深度损失让地图变好"和"修位姿"。
+- **外部 RGB-D 流程**（`ext`）：ORB-SLAM3 v1.0 RGB-D（[`code/ext/build_orbslam3.sh`](code/ext/build_orbslam3.sh) 编译，去掉查看器）。
+  1. 输入序列（[`robust3dgs/v4p/ext_slam.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_slam.py) `seq`）：场景时间窗口里的全部原始 30 Hz 帧，按 TUM 的 associate 规则配深度，去掉所有验证帧和测试帧；内参和畸变与 WP2 一致，深度系数 5000。比我们的方法用的帧多（fr3 的训练帧只有约 2 Hz），报告里要写明。
+  2. ORB-SLAM3 在同一个 bwrap 沙箱里运行，同样做访问检查（`ext_slam run`）；每个场景、每个种子跑一次，同一场景同一种子的条件共用这条轨迹。
+  3. 解算模式 `ext`（[`ext_place.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_place.py)，沙箱里）：取训练帧时间戳上的位姿（个别缺失的按时间插值），用一次 SE(3) 刚体拟合（只用相机中心，不带尺度）放进输入位姿 X 的坐标系，之后像其他 Y 一样建图。只读输入位姿，不读参考位姿。
+  - fr1 Clean 上的冒烟：215 / 215 训练帧有位姿，1 张地图，拟合残差 1.91 cm。
+- **文献协议的测试时位姿优化（TTO）**（[`scripts/tto_v23.py`](scripts/tto_v23.py)，只报告）：每个验证视角从参考位姿出发，地图冻结，只优化这个视角的 6 自由度位姿（Adam，学习率 1e-3，300 步，RGB 的 L1），带增益的配置用该视角的 P。
+- **驱动和打分**：[`code/v23_spec.py`](code/v23_spec.py)（33 个条件、档位、阶段），[`code/final_v23.py`](code/final_v23.py)（生成条件、N 包、缓存、解算、逐格检查、Y 包、串行 GPU 队列），[`code/score_v23.py`](code/score_v23.py)（官方打分加 P、第 23.7 节的全部比较、"不放大"测试、轨迹误差、对齐 ATE、TTO、各阶段用时）。
+
 ## 7. 流程、沙箱和代码位置
 
 第四轮的代码是在第三轮代码包 bundle d（[`../wp4-v3-direct/code/wp4v3_bundle_20261216d/`](../wp4-v3-direct/code/wp4v3_bundle_20261216d/)）上叠加改动。改动放在 [`code/overlay/`](code/overlay/)，由 [`code/build_bundle.sh`](code/build_bundle.sh) 组装成只读的 bundle（带 sha256 清单），放到 WSL 的 `~/wp4v4p/code/<名字>`。B3s 之前的全部运行都用 `wp4v4p_bundle_20261220e`；B3s 用 `wp4v4p_bundle_20261221f`（= e 加上 `splitprior.py`、模式 `b3s`、方法 `b3s_plain`，其余代码相同）。
