@@ -22,6 +22,10 @@
 - **已完成的检查**：`check_e1s_k45` 36/36 通过（23.10 第 2 条）；生成器自检全部通过（`outputs/gen_v23_selftest/`）；`drift_trans` 定标
   fr1 L3 0.461、L5 8.37 cm，fr3 L3 0.762、L5 13.6 cm（`outputs/drift_trans_v23/`）；A+D、Frozen+D 冒烟通过（深度损失非零）；
   P 在 bundle l 上复现 fr1 Clean k4 Frozen（逐位），**其余 7 个 k4、k5 Frozen 还没复核**（CPU 太忙时探针慢 30 倍，见 §7）。
+- **03:00 之后加的**：代码包 **m**（= l + 外部流程；1a 之后的所有阶段用 m）。外部流程（ORB-SLAM3，沙箱、访问检查 PASS）已经跑通（EXPERIMENTS `ext-pipeline-test`）。
+  无人值守的接续已启动：`chain_cpu.log`（1a 准备结束 → 1b、1c、1d 的准备）、`chain_gpu.log`（1a 队列结束 → 1a 打分和中期表
+  `outputs/final_v23/final_v23.md` 拷回仓库 → P 复核 → 1b、1c、1d 的队列）、`trajwait.log`（CPU 接续结束 → `traj` 的准备）。
+  TTO 脚本 `scripts/tto_v23.py` 已冒烟，正式运行（第一阶段的 Frozen 和 B，6 个条件 × 2 场景 × 3 种子）还没排进去，要在 1d 前后暂停队列跑。
 - **还要做的（按顺序）**：① 复核其余 7 个 P（暂停队列，CPU 空一些时）；② 1a 训练完后 `bash code/score_v23.sh <包> score --subs 1a`、
   `... table`，把 `outputs/final_v23/tables/` 拷回仓库，给用户看中期结果；③ 外部流程（ORB-SLAM3，依赖已用 `wsl -u root` 装好；
   用户允许以后缺包自己用 `wsl -u root` 装）；④ 文献协议的 TTO（ATE 已在 `score_v23.py`）；⑤ 计时汇总；⑥ `b3`、`robust` 带增益配置的核对；

@@ -88,6 +88,8 @@ def plan_rows(sub: str):
                 [(c, "b3") for c in ("rot3", "rot4")] + [(c, "plain") for c in SP.PLAIN_EXPO_EXTRA])
     if sub == "3":
         return [("show4", m) for m in ("frozen", "e1s", "e1qs")]
+    if sub == "traj":                           # 23.3: CPU-only part of the staggered 3 x 3; prep only, never queued
+        return [(c, "e1s") for c in SP.TRAJ_ONLY]
     raise SystemExit("unknown sub-phase %r" % sub)
 
 

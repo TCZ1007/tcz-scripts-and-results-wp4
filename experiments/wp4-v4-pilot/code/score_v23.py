@@ -309,10 +309,33 @@ def cmd_table(subs) -> None:
         jd.append({"cell": r["cell"], "cid": r["cid"], "k": r["k"], "injected": inj, "detected": det,
                    "ratio_rot": r["ratio_rot"], "ratio_trans": r["ratio_trans"], "correct": inj == det,
                    "drift_branch": r["drift_branch"]})
+    # staggered 3 x 3 at the trajectory level (23.3 / 23.7 item 7): e1s solve output, no training
+    stag = []
+    for lr in (3, 4, 5):
+        for lt in (3, 4, 5):
+            cid = "mix%d" % lr if lr == lt else "rot%d+trans%d" % (lr, lt)
+            for s in SP.SCENES:
+                for k in SP.SEEDS:
+                    try:
+                        d = FV.traj_dir(s, cid, k, "e1s")
+                    except Exception:                          # noqa: BLE001  (package not built yet)
+                        continue
+                    if not FV.solve_ok(d):
+                        continue
+                    G, gn = reference(s)
+                    Y = FV.load_Y(d)
+                    rec = FV.rj(d / "solve_record.json")
+                    jt = rec["jitter_test"]
+                    dC = np.linalg.norm(Y[:, :3, 3] - G[:, :3, 3], axis=1) * 100.0
+                    ang = so3_angle_deg(np.einsum("nji,njk->nik", G[:, :3, :3], Y[:, :3, :3]))
+                    stag.append({"rot_level": lr, "trans_level": lt, "scene": s, "k": k, "ratio_rot": jt["ratio_rot"],
+                                 "ratio_trans": jt["ratio_trans"], "jitter_rot": jt["ratio_rot"] > 4.0,
+                                 "jitter_trans": jt["ratio_trans"] > 4.0, "centre_rmse_cm": float(np.sqrt((dC ** 2).mean())),
+                                 "rot_rms_deg": float(np.sqrt((ang ** 2).mean()))})
     TABLES.mkdir(parents=True, exist_ok=True)
     doc = {"rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
-           "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd}
+           "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "staggered_3x3": stag}
     json.dump(doc, open(TABLES / "final_v23.json", "w"), indent=1)
     write_md(doc, M)
     print("tables written: %d metric rows, %d comparisons" % (len(M), len(comps)))
@@ -362,6 +385,14 @@ def write_md(doc, M) -> None:
         if not r["correct"]:
             L.append("- %s: injected %s, detected %s (ratio rot %.2f, trans %.2f)" % (
                 r["cell"], r["injected"], r["detected"], r["ratio_rot"] or 0, r["ratio_trans"] or 0))
+    if doc.get("staggered_3x3"):
+        L += ["", "## Staggered jitter 3 x 3 (trajectory level, e1s solves)", "",
+              "| rot level | trans level | scene | k | ratio rot / trans | detected rot / trans | centre RMSE cm | rot RMS deg |",
+              "|---|---|---|---|---|---|---|---|"]
+        for r in doc["staggered_3x3"]:
+            L.append("| L%d | L%d | %s | %d | %.2f / %.2f | %s / %s | %.2f | %.2f |" % (
+                r["rot_level"], r["trans_level"], r["scene"], r["k"], r["ratio_rot"], r["ratio_trans"], r["jitter_rot"],
+                r["jitter_trans"], r["centre_rmse_cm"], r["rot_rms_deg"]))
     (TABLES / "final_v23.md").write_text("\n".join(L) + "\n")
 
 
