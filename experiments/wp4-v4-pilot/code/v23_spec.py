@@ -54,6 +54,10 @@ EPI_CONFIGS = set(A_VARIANTS)
 # 23.17: phase 4 (at the very end): the 2 x 2 on H at L3 / L4 jitter
 A_L34 = ["rot3", "rot4", "trans3", "trans4", "mix3", "mix4"]
 A_L34_CONFIGS = ["nf", "nf_depth", "nf_e", "nf_depth_e"]
+# queue order (user 2026-12-22 17:00): in 1b, configuration by configuration (both scenes, all seeds), external comparison
+# first, so that each comparison is complete as early as possible; configurations not listed keep their plan order
+CONFIG_MAJOR = {"1b": ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "nf_e", "robust",
+                       "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]}
 
 
 def comps(scene: str, cid: str):

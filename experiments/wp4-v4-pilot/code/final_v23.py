@@ -500,7 +500,14 @@ def row_state(s: str, cid: str, k: int, m: str):
 
 
 def all_rows(subs, seeds):
-    return [(sub, k, s, cid, m) for sub in subs for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub)]
+    out = []
+    for sub in subs:
+        rows = [(sub, k, s, cid, m) for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub)]
+        pr = SP.CONFIG_MAJOR.get(sub)
+        if pr:                                    # stable sort: within a configuration the seed / scene / condition order
+            rows.sort(key=lambda r: pr.index(r[4]) if r[4] in pr else len(pr))
+        out += rows
+    return out
 
 
 def cmd_plan(subs, seeds) -> None:

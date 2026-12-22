@@ -58,9 +58,11 @@ elif [ "$WHAT" = gpu-resume ]; then
   CPU_SUBS=${4:-1b 1d}
   while pgrep -f "score_v23.sh .* score --subs 1a" > /dev/null; do sleep 60; done
   log "scoring 1a has ended"
-  nice -n 19 bash "$HERE/run_final_chain.sh" cpu "$B" "$CPU_SUBS" > "$F/chain_cpu4.log" 2>&1 &
-  sleep 5
-  log "cpu chain started for $CPU_SUBS (chain_cpu4.log)"
+  if [ "$CPU_SUBS" != "-" ]; then                         # "-": the CPU prep is already running elsewhere
+    nice -n 19 bash "$HERE/run_final_chain.sh" cpu "$B" "$CPU_SUBS" > "$F/chain_cpu4.log" 2>&1 &
+    sleep 5
+    log "cpu chain started for $CPU_SUBS (chain_cpu4.log)"
+  fi
   bash "$HERE/score_v23.sh" "$B" table > "$F/table_1a.log" 2>&1 || log "table failed (see table_1a.log)"
   mkdir -p "$REPO/outputs/final_v23" && cp "$F"/tables/final_v23.* "$REPO/outputs/final_v23/" && log "tables copied to the repository"
   python3 - "$REPO/outputs/expo_probe" "$F/expoP" > "$F/p_repro_frozen_k45.txt" 2>&1 <<'PY'
