@@ -26,6 +26,12 @@
   无人值守的接续已启动：`chain_cpu.log`（1a 准备结束 → 1b、1c、1d 的准备）、`chain_gpu.log`（1a 队列结束 → 1a 打分和中期表
   `outputs/final_v23/final_v23.md` 拷回仓库 → P 复核 → 1b、1c、1d 的队列）、`trajwait.log`（CPU 接续结束 → `traj` 的准备）。
   TTO 脚本 `scripts/tto_v23.py` 已冒烟，正式运行（第一阶段的 Frozen 和 B，6 个条件 × 2 场景 × 3 种子）还没排进去，要在 1d 前后暂停队列跑。
+- **03:20 的状态**：1a 的 k4 解算和逐格检查完成（14 个 Y 包），k5、k6 在解算；GPU 队列在训练 k4 的 Frozen（每次约 8.5 分钟）。
+  1a 约 94 次训练，预计 12-22 16:00 左右训完，GPU 接续随后打分并把中期表拷到仓库 `outputs/final_v23/final_v23.md`。
+  CPU 阶段的观察（不是分数）：fr3 `drift_trans` L5（13.6 cm 随机游走）被抖动判断判为有抖动，走了 B3s 分支；按 23.7 第 8 条报告，不改方法。
+  `score_v23.py` 的轨迹误差读 `delivery/cameras_final.npz`（训练结束时的位姿），所以 A、A+D 计的是优化后的位姿。
+  **测试集打分还没写**：`scripts/expo_metering_probe.py` 和 `score_v23.py` 只做验证集；`heldout.npz` 里有 `G_test`、`names_test`，
+  给探针加 `--split test`（默认 val，验证集行为不变）和 `score_v23.py test` 即可，放到全部训练完之后。
 - **还要做的（按顺序）**：① 复核其余 7 个 P（暂停队列，CPU 空一些时）；② 1a 训练完后 `bash code/score_v23.sh <包> score --subs 1a`、
   `... table`，把 `outputs/final_v23/tables/` 拷回仓库，给用户看中期结果；③ 外部流程（ORB-SLAM3，依赖已用 `wsl -u root` 装好；
   用户允许以后缺包自己用 `wsl -u root` 装）；④ 文献协议的 TTO（ATE 已在 `score_v23.py`）；⑤ 计时汇总；⑥ `b3`、`robust` 带增益配置的核对；
