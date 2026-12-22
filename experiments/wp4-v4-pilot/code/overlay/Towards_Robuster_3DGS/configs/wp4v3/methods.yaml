@@ -45,3 +45,6 @@ methods:
   # of the depth loss on the map from the pose correction.  The P-map sandbox must expose the depth images: smoke-test first.
   nf_depth:      {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
   frozen_depth:  {flags: {exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
+  # External RGB-D pipeline (final experiment, section 23.5): ORB-SLAM3 RGB-D on the non-evaluation raw frames, placed onto
+  # X by one SE(3) fit (P-solve mode ext); mapping as Frozen (per-frame exposure gain, poses fixed).
+  ext:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: ext, cloud: Y}

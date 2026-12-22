@@ -199,6 +199,43 @@ class TestCheckerPilotRules(unittest.TestCase):
         self.assertTrue(any("groundtruth" in v.get("reason", "") for v in r["violations"]))
 
 
+class TestExternal(unittest.TestCase):
+    """final experiment 23.5: robust3dgs.v4p.ext_place (placement, interpolation) and ext_slam.associate."""
+
+    def test_placement_recovers_rigid_transform(self):
+        from robust3dgs.v4p import ext_place as EP
+        G = trajectory(40)
+        T0 = np.eye(4)
+        T0[:3, :3] = F.so3_exp(np.array([0.3, -0.2, 0.5]))
+        T0[:3, 3] = [1.0, -2.0, 0.5]
+        E = np.einsum("ij,njk->nik", np.linalg.inv(T0), G)          # the external frame: G seen through T0^-1
+        t = 1000.0 + np.arange(40) / 15.0
+        keep = np.ones(40, dtype=bool)
+        keep[[0, 7, 8, 39]] = False                                    # untracked: one interior gap, both ends
+        Y, info = EP.place(G, t, t[keep], E[keep])
+        self.assertEqual(info["n_tracked"], 36)
+        self.assertEqual(info["n_interpolated"], 2)
+        self.assertEqual(info["n_held_at_ends"], 2)
+        self.assertTrue(np.allclose(Y[keep], G[keep], atol=1e-9))
+        self.assertLess(info["fit_residual_rms_cm"], 1e-6)
+        # interpolated frame between tracked neighbours: centre on the segment
+        u = (t[7] - t[6]) / (t[9] - t[6])
+        self.assertTrue(np.allclose(Y[7, :3, 3], (1 - u) * G[6, :3, 3] + u * G[9, :3, 3], atol=1e-9))
+
+    def test_timestamps_must_match(self):
+        from robust3dgs.v4p import ext_place as EP
+        G = trajectory(10)
+        t = 1000.0 + np.arange(10) / 15.0
+        with self.assertRaises(RuntimeError):
+            EP.place(G, t, t + 0.01, G)                                # no external timestamp within tolerance
+
+    def test_tum_associate_one_to_one(self):
+        from robust3dgs.v4p import ext_slam as ES
+        rgb = [("1.000", "rgb/a.png"), ("1.033", "rgb/b.png"), ("1.066", "rgb/c.png")]
+        depth = [("1.005", "depth/a.png"), ("1.030", "depth/b.png"), ("1.100", "depth/c.png")]
+        self.assertEqual(ES.associate(rgb, depth), [(0, 0), (1, 1)])    # c: nearest depth 0.034 s away > 0.02 s
+
+
 class TestSplitPrior(unittest.TestCase):
     """robust3dgs.v4p.splitprior (B3s, FROZEN_RULES_v4_pose.md section 16), synthetic data."""
 

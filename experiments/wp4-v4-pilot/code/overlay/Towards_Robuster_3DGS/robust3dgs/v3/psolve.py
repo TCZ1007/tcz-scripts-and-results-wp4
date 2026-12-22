@@ -100,7 +100,7 @@ def cmd_solve(a) -> int:
     if not scan["pass"]:
         raise SystemExit("refused: package scan %s" % scan["problems"][:5])
     man = PR.read_json(train / "PKG_MANIFEST.json")
-    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",), "b3h": ("N",), "e1t": ("N",), "e1q": ("N",), "e1s": ("N",), "e1qs": ("N",)}[a.mode]
+    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",), "b3h": ("N",), "e1t": ("N",), "e1q": ("N",), "e1s": ("N",), "e1qs": ("N",), "ext": ("N",)}[a.mode]
     if man["kind"] not in want:
         raise SystemExit("refused: mode %s needs a package of kind %s, not %s" % (a.mode, want, man["kind"]))
     if a.mode == "robust_ks" and man["kind"] == "N" and TV.c_sibling(a.pkg_root, a.scene, man, a.k).exists():
@@ -112,7 +112,16 @@ def cmd_solve(a) -> int:
     out = (a.out / a.scene / "traj" / (traj_name(a) + a.suffix)).resolve()
     py = str(Path(sys.prefix) / "bin" / "python")
     ro = SV.profile_binds("psolve", train, pool, cache_ro=cache)
-    if a.mode in ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs"):  # round-4 back ends (robust3dgs.v4p)
+    if a.mode == "ext":                                              # final experiment 23.5: external trajectory placement
+        if a.ext_root is None:
+            raise SystemExit("ext needs --ext-root")
+        ext = (a.ext_root / a.scene / ("ext_orbslam3_k%d" % a.k) / "result").resolve()
+        if not (ext / "ext_record.json").exists():
+            raise SystemExit("external result %s missing" % ext)
+        cmd = [py, "-m", "robust3dgs.v4p.ext_place", "solve", "--scene", a.scene, "--k", str(a.k), "--pkg", str(train),
+               "--pool", str(pool), "--ext", str(ext), "--out", str(out)]
+        ro = ro + [(ext, "input")]
+    elif a.mode in ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs"):  # round-4 back ends (robust3dgs.v4p)
         from robust3dgs.v4p import solve_v4p as V4
 
         cmd = [py, "-m", "robust3dgs.v4p.solve_v4p", "solve", "--mode", a.mode, "--scene", a.scene, "--k", str(a.k),
@@ -154,7 +163,8 @@ def main(argv=None) -> int:
         p.add_argument("--cache-root", required=True, type=Path)
         p.add_argument("--wp2-scene-dir", required=True, type=Path)
     s.add_argument("--k", type=int, required=True)
-    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs"])
+    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "ext"])
+    s.add_argument("--ext-root", type=Path, default=None, help="ext: root of the external runs (<root>/<scene>/ext_orbslam3_k<k>/result)")
     s.add_argument("--out", required=True, type=Path)
     s.add_argument("--loop-cache-root", type=Path, default=None, help="e1: root of the loop-match caches")
     s.add_argument("--suffix", default="", help="scratch / test runs only")

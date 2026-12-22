@@ -56,8 +56,16 @@ GEN_FILES = ("s03_60_make_condition.py", "s03_70_check_condition.py", "v2_cond.p
 CONFIG = {
     "frozen": ("N", None), "plain": ("N", None), "nf": ("N", None), "nf_depth": ("N", None), "frozen_depth": ("N", None),
     "e1s": ("Y", "e1s"), "e1s_plain": ("Y", "e1s"), "e1qs": ("Y", "e1qs"), "b3": ("Y", "b3"),
-    "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"),
+    "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"), "ext": ("Y", "ext"),
 }
+# external pipeline (23.5): raw sequences, the harness-built input sequences, ORB-SLAM3 runs (one per scene and seed)
+EXT_RAW = {"fr1": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg1_desk",
+           "fr3": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg3_long_office_household"}
+EXT_SEQ = Path.home() / "wp4v4p" / "data" / "ext_seq"
+EXT_RUNS = OUT / "ext"
+ORB = Path.home() / "ext" / "ORB_SLAM3"
+PANGOLIN = Path.home() / "ext" / "pangolin_install"
+EXT_MIN_TRACKED = 0.95
 REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
 
 
@@ -67,7 +75,8 @@ def plan_rows(sub: str):
     if sub == "1a":
         return [(c, m) for c in P["1a"] for m in ("frozen", "e1s")]
     if sub == "1b":
-        return [(c, m) for c in SP.A_SET for m in ("nf", "nf_depth", "frozen_depth", "robust")]
+        return ([(c, m) for c in SP.A_SET for m in ("nf", "nf_depth", "frozen_depth", "robust")] +
+                [(c, "ext") for c in SP.EXT_SET])
     if sub == "1c":
         return ([(c, m) for c in P["1c"] for m in ("frozen", "e1s")] +
                 [(c, m) for c in SP.PLAIN_SET for m in ("plain", "e1s_plain", "robust_plain")] +
@@ -255,6 +264,22 @@ def prep_caches(s: str, cid: str, k: int) -> None:
     done.write_text(time.strftime("%Y-%m-%dT%H:%M:%S\n"))
 
 
+def prep_ext(s: str, k: int) -> None:
+    """23.5: the input sequence of the scene and the ORB-SLAM3 run of (scene, seed); stops on the fallback criteria"""
+    seq = EXT_SEQ / s
+    if not seq.exists():
+        sh([PY, "-m", "robust3dgs.v4p.ext_slam", "seq", "--scene", s, "--raw", EXT_RAW[s], "--wp2-scene-dir", sd(s),
+            "--out", EXT_SEQ], "extseq_%s" % s)
+    res = EXT_RUNS / s / ("ext_orbslam3_k%d" % k) / "result"
+    if not (res / "ext_record.json").exists():
+        sh([PY, "-m", "robust3dgs.v4p.ext_slam", "run", "--scene", s, "--k", k, "--seq", seq, "--orb", ORB,
+            "--pangolin", PANGOLIN, "--wp2-scene-dir", sd(s), "--out", EXT_RUNS], "extrun_%s_k%d" % (s, k))
+    rec = rj(res / "ext_record.json")
+    if rec["n_maps_created"] > 1:
+        raise SystemExit("STOP (23.5 fallback): ORB-SLAM3 created %d maps on %s k%d; switch to the Open3D pipeline"
+                         % (rec["n_maps_created"], s, k))
+
+
 def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
     """per-cell record: does this solve need its own training?"""
     d = traj_dir(s, cid, k, mode)
@@ -274,6 +299,11 @@ def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
          "v_cm": dt.get("v_norm_cm"), "n_loops": rec.get("n_loops", dt.get("n_loops"))}
     if mode == "e1qs":
         r["Y_equals_e1s"] = bool(np.array_equal(Y, load_Y(traj_dir(s, cid, k, "e1s"))))
+    if mode == "ext":
+        r["placement"] = rec["placement"]
+        if rec["placement"]["tracked_fraction"] < EXT_MIN_TRACKED:
+            raise SystemExit("STOP (23.5 fallback): ORB-SLAM3 tracked %.1f %% of the training frames of %s k%d (< 95 %%); "
+                             "switch to the Open3D pipeline" % (100 * rec["placement"]["tracked_fraction"], s, k))
     if mode in REUSE:
         ref, _ = REUSE[mode]
         r["own_training"] = not (r["Y_equals_X"] if ref == "X" else r["Y_equals_e1s"])
@@ -309,8 +339,10 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                     for cid in cids:
                         if mode == "e1qs" and not SP.has_jitter(cid):
                             continue
-                        if mode in ("b3", "robust") and cid not in {c for c, m in plan_rows(sub) if CONFIG[m][1] == mode}:
+                        if mode in ("b3", "robust", "ext") and cid not in {c for c, m in plan_rows(sub) if CONFIG[m][1] == mode}:
                             continue
+                        if mode == "ext":
+                            prep_ext(s, k)
                         d = traj_dir(s, cid, k, mode)
                         if solve_ok(d):
                             continue
@@ -323,12 +355,15 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                         items.append(("solve_%s" % d.name,
                                       [PY, "-m", "robust3dgs.v3.psolve", "solve", "--pkg-root", PKG, "--scene", s, "--pkg",
                                        cname(s, cid, k), "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s),
-                                       "--k", k, "--mode", mode, "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"]))
+                                       "--k", k, "--mode", mode, "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"] +
+                                      (["--ext-root", EXT_RUNS] if mode == "ext" else [])))
                 print("solves %s k%d: %d to run (%d at a time)" % (mode, k, len(items), jobs), flush=True)
                 run_parallel(items, jobs)
                 for s in SP.SCENES:
                     for cid in cids:
                         if mode == "e1qs" and not SP.has_jitter(cid):
+                            continue
+                        if mode in ("b3", "robust", "ext") and cid not in {c for c, m in plan_rows(sub) if CONFIG[m][1] == mode}:
                             continue
                         d = traj_dir(s, cid, k, mode)
                         if not d.exists():
