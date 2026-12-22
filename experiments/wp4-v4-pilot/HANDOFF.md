@@ -25,6 +25,9 @@
 - CPU 链（`chain_cpu2.log`，副本 `outputs/final_v23/chain_20261222T092832/`）：1b 的 Robust 已完成，现在 1c，然后 1d；**nice 19**
   （负载曾到 80，训练从 8 分钟拖到 15 分钟）。
 - 1a：10:12 时 55 次训练完成，还剩约 39 次；中期表预计 17:00 前后（GPU 链自动打分，拷到仓库 `outputs/final_v23/`）。
+- 13:48：1c 的准备 10:01 曾停在打包（打包程序拒绝"图像退化加位姿改动"的组合），13:46 才发现；代码包 p 放开了这条限制，
+  1c、1d 的准备用 p 重新启动（`chain_cpu3.log`，nice 19）；k4 的 8 个组合包交叉核对全部通过（`check_combo_pkgs_v23.py`）。
+  **各条链要定时看**（`chain_cpu*.log`、`prep_*.log` 的最后几行），停了不会有人提醒。
 - 坑：沙箱启动脚本的 `exec N>&-` 在 dash 下只认一位数描述符，启动沙箱前不能先 `import open3d`（会打开设备文件把描述符推到 14）；
   Open3D 0.20.0 的 `register_fragments.py` 多进程分支有 NameError；ORB-SLAM3 跟丢期间在轨迹文件里重复写最后一行占位，数位姿要数不同的时间戳。
 

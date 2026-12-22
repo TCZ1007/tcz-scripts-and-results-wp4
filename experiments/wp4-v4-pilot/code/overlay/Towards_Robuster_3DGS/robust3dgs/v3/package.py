@@ -253,7 +253,8 @@ def check_pool(pool: Path, split: Dict) -> Dict:
 
 # ------------------------------------------------------------------------------------------------ cell (N)
 def read_condition(cond_dir: Path, split: Dict) -> Dict:
-    """X (time order), names, timestamps, clean training poses of a WP2-format condition folder (pose kinds only)."""
+    """X (time order), names, timestamps, clean training poses of a WP2-format condition folder (pose kinds, image kinds
+    with their own RGB, and since the final experiment their combinations)."""
     tf = PR.read_json(cond_dir / "transforms.json")
     pert = np.load(str(cond_dir / "pert.npz"), allow_pickle=False)
     tr = train_frames(split)
@@ -281,8 +282,8 @@ def read_condition(cond_dir: Path, split: Dict) -> Dict:
     ts = np.array([float(f["rgb_ts"]) for f in tr], dtype=np.float64)
     if not np.all(np.diff(ts) > 0) or names != sorted(names):
         raise RuntimeError("%s: training frames are not in time order" % cond_dir)
-    if image_kind and not np.array_equal(X, Gtr):
-        raise RuntimeError("%s: image kind with changed poses (joint image + pose kinds are not packaged)" % cond_dir)
+    # final experiment (FROZEN_RULES_v4_pose.md 23.3): pose x photometric combinations are image kinds with changed poses;
+    # their package is the cell's own RGB pool (build_image_pool) with the condition's input poses X, like any pose cell
     return {"X": X, "names": names, "timestamps": ts, "G_train": Gtr, "intr": intrinsics_of(tf),
             "kinds": [str(x) for x in pert["kinds"]], "levels": [float(x) for x in pert["levels"]], "k": int(pert["k"]),
             "manifest_sha256": PR.sha256_file(cond_dir / "CONDITION_MANIFEST.json"), "cond_dir": str(cond_dir),
