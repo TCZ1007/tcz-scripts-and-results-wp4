@@ -133,9 +133,19 @@ PSNR 涨在 B3 留下较大旋转误差的地方（Translation L5 的旋转误�
   4. 解算模式 `ext`（[`ext_place.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_place.py)，沙箱里）：取训练帧时间戳上的位姿，缺的按时间插值（中心线性、旋转 SLERP，两端取最近的位姿），用一次 SE(3) 刚体拟合（只用相机中心，不带尺度）放进输入位姿 X 的坐标系，之后像其他 Y 一样建图。只读输入位姿，不读参考位姿。
   5. 覆盖率：每次运行的训练帧覆盖率写进报告；低于 80 % 时准备停下来，由用户决定（23.15）。实际：fr1 k4 85.1 %、k5 100 %、k6 85.1 %（k4、k6 缺的是同一段，约 2.9 s），fr3 的三次都是 100 %（[`outputs/ext_v23/`](outputs/ext_v23/README.md)）。
   - 备选 Open3D（[`ext_o3d.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_o3d.py)）：Open3D 0.19.0 自带的重建流程（片段内 RGB-D 里程计，片段间配准和回环，位姿图优化），默认参数；0.20.0 的 `ScalableTSDFVolume` 提取不出表面，所以用 `wp2-replica-cpu` 环境里的 0.19.0。现在不用（23.15），主实验跑完后再决定。
+- **Method A 的变体**（规则 23.16、23.17）：在 Method A（H，`nf`）和 A+D（`nf_depth`）之外加 H+E（`nf_e`）、H+Depth+E（`nf_depth_e`），
+  以及 L、S、D 三种步长各加 Depth+E（`nfL_depth_e`、`nfS_depth_e`、`nfD_depth_e`），在 Clean 和三种 L5 抖动上；H 上的 2 × 2 另在 L3、L4
+  抖动上跑（阶段 4，放在全部实验最后）。步长沿用第二轮的定义（`configs/wp4v2`），+E 是第二轮的单对对称对极损失，λ 用第二轮冻结的
+  1.41 × 10⁻⁴，权重日程不变（3000 步前为 1，9000 步降到 0）。
+  - 对极损失要的 SIFT 匹配缓存由 [`robust3dgs/v4p/epi_cache.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/epi_cache.py) 在 P-solve
+    沙箱里构建（第二轮的 `robust3dgs.v2.matches` 不改，访问检查 PASS）。WP2 的 frames 文件夹是指向 Windows 盘的符号链接，过不了
+    "输入绑定里不能有符号链接"，所以从训练包自己的图像池构建，先核对键值与 WP2 条件的键值相同。同一场景的位姿条件图像相同，共用一个缓存。
+  - [`train_v3.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v3/train_v3.py) 对 +E 方法按第二轮加 5 个训练选项，并把缓存只读绑定进训练沙箱。
+    开跑前核对过：9 个现有配置的训练命令逐字不变；5 个变体各 600 步冒烟，访问 PASS，对极损失 591 / 600 步非零。
 - **文献协议的测试时位姿优化（TTO）**（[`scripts/tto_v23.py`](scripts/tto_v23.py)，只报告）：每个验证视角从参考位姿出发，地图冻结，只优化这个视角的 6 自由度位姿（Adam，学习率 1e-3，300 步，RGB 的 L1），带增益的配置用该视角的 P。
 - **驱动和打分**：[`code/v23_spec.py`](code/v23_spec.py)（33 个条件、档位、阶段），[`code/final_v23.py`](code/final_v23.py)（生成条件、N 包、缓存、解算、逐格检查、Y 包、串行 GPU 队列；`prep --sub <段> [--modes …]`、`train --subs …`、`status`），[`code/run_final_prep.sh`](code/run_final_prep.sh)（一段的 CPU 准备，期间保留 `prep_running` 标记让 GPU 队列等它），[`code/run_final_chain.sh`](code/run_final_chain.sh)（无人值守的接续：准备链；GPU 队列结束后打中期分、拷表、再开下一段队列），[`code/score_v23.py`](code/score_v23.py)（官方打分加 P、第 23.7 节的全部比较、"不放大"测试、轨迹误差、对齐 ATE、TTO、各阶段用时）。
-- **代码包**：`wp4v4p_bundle_20261222l`（1a：j 加新配置、生成器扩展、访问检查修正）、`m`（加外部流程）、`n`（加 ORB-SLAM3 最大地图的封装和 Open3D 备选）、`o`（Open3D 改用 0.19.0 的环境）。Method B 和其他已有解算模式、训练的代码从 j 起没有变，外部流程是新加的。单元测试 31 项。
+- **代码包**：`wp4v4p_bundle_20261222l`（1a：j 加新配置、生成器扩展、访问检查修正）、`m`（加外部流程）、`n`（加 ORB-SLAM3 最大地图的封装和 Open3D 备选）、`o`（Open3D 改用 0.19.0 的环境）、`p`（打包程序支持位姿 × 光度的组合条件；24 个组合包交叉核对逐位通过）、`q`（Method A 的变体：对极缓存、+E 训练选项、5 个配置；1b 之后的队列都用 q）。Method B 和其他已有解算模式、训练的代码从 j 起没有变。单元测试 31 项。
+- **队列顺序**：1b 按配置依次训练（外部对照 → Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust → 步长变体，每种配置两个场景、三个种子连着训，`v23_spec.CONFIG_MAJOR`），每种配置训完就能出判定。
 
 ## 7. 流程、沙箱和代码位置
 
@@ -237,7 +247,25 @@ bash code/score_v23.sh wp4v4p_bundle_20261222o table
 
 每个驱动都会跳过已经完成且检查通过的输出，在第一个失败处停下。驱动先拷一份到 `~/wp4v4p/outputs/formal/driver/` 再运行，sha256 记在 `commands.log` 里。
 
-## 10. 当前结果（中期：k4、k5 两个种子的平均，验证集，N 分数，fr1 / fr3）
+## 10. 当前结果
+
+### 10.1 完整实验 1a（k4、k5、k6，验证集，带增益的配置用 P，中位数，fr1 / fr3，dB）
+
+| 条件 | Frozen − Clean | B − Frozen（配对差的中位数） | B − Clean | 判定 |
+|---|---|---|---|---|
+| 旋转抖动 L5 | −9.75 / −9.40 | +3.68 / +4.61 | −6.05 / −4.34 | 成立，k6 同向 |
+| 平移抖动 L5 | −7.14 / −8.46 | +3.22 / +4.09 | −3.92 / −4.58 | 成立，k6 同向 |
+| 混合抖动 L5（同档） | −10.78 / −10.17 | +4.44 / +4.32 | −6.34 / −6.05 | 成立，k6 同向 |
+| 航向漂移 L4 / L5 | −3.70 / −5.42，−8.93 / −9.84 | +3.39 / +4.38，+8.53 / +8.29 | −0.31 / −1.01，−0.40 / −1.55 | 成立，k6 同向 |
+| 平移漂移 L4 / L5 | −5.84 / −6.39，−10.22 / −10.67 | +0.90 / +0.57，+0.67 / +0.09 | −5.00 / −5.82，−9.55 / −10.29 | L4 成立，L5 保持 |
+| Clean、曝光 L5、模糊 L6 | – | 0（B 原样返回输入） | – | 保持 |
+| 曝光 L5：Frozen（增益，P）− plain（N） | | +0.97 / +2.28（k4、k5） | | k6 的 plain 在 1c |
+| 模糊 L6：Frozen − Clean Frozen | | +0.13 / +0.15 | | 不需要修正 |
+
+完整表（逐 run 的 P、N、SSIM、LPIPS、深度 MAE）：[`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)。轨迹误差列暂缺：
+`score_v23.py table` 比对帧名时报 "training frame names differ from the reference"，待修，不影响 PSNR。
+
+### 10.2 试点阶段（k4、k5 两个种子的平均，验证集，N 分数，fr1 / fr3）
 
 | 比较 | 条件 | Δ（dB） |
 |---|---|---|
@@ -266,5 +294,7 @@ bash code/score_v23.sh wp4v4p_bundle_20261222o table
 - [`EXPERIMENTS.md`](EXPERIMENTS.md)：每一步的记录（只追加）。
 - [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)：完整实验一览（场景、种子、档位、33 种条件、配置、判定、顺序）。
 - [`outputs/ext_v23/`](outputs/ext_v23/README.md)：外部流程（ORB-SLAM3）每次运行的记录和覆盖率。
+- [`outputs/final_v23/`](outputs/final_v23/final_v23.md)：完整实验的中期表（验证集）。
+- [`outputs/checks/combo_pkg_check_v23.json`](outputs/checks/combo_pkg_check_v23.json)：24 个位姿 × 光度组合包的交叉核对。
 - [`HANDOFF.md`](HANDOFF.md)：当前状态、自行做的决定、待定问题、环境和踩过的坑。
 - [`../../reports/`](../../reports/)：调研报告；对应笔记在 [`../../research_notes/`](../../research_notes/)。

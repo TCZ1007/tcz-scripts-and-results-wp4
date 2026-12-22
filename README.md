@@ -44,7 +44,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot and interim runs (seeds k3 to k5); final experiment about 610 to 640 trainings, phase 1 running |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, phase 1a done and scored, phase 1b running |
 
 ## Results at a glance
 
@@ -92,14 +92,19 @@ Mixed (+0.899 to +4.053 dB), but loses to `Frozen` on Clean (−3.142 / −2.588
 transform, `Robust` stays better only on Rotation L5. Locking a correct first frame is a coordinate fix only (e.g.
 Clean +0.409 / +0.526 dB). Test, scored once: all 52 comparisons that hold on validation keep their sign.
 
-**WP4 round 4** (validation, interim: seeds k4 and k5 only, post-hoc): the final method first tests the input poses
-for per-frame jitter. With jitter it solves a pose graph on RGB-D edges whose prior keeps clean components at the input
-(B3s); without jitter it fits a rotation drift and a constant translation drift rate to loop closures (C1g). Gains over
-the uncorrected map (fr1 / fr3): rotation jitter L5 +4.04 / +4.53 dB, translation jitter L5 +3.26 / +4.08 dB, mixed
-jitter +2.38 / +2.86 dB, yaw drift L4 +3.33 / +4.18 dB, translation drift L4 +0.71 / +1.54 dB; exposure L5 about
-+0.97 / +2.28 dB with a per-frame gain and a rendered exposure prediction. When jitter and drift occur together only the
-jitter is corrected. The final numbers will come from the final experiment, which adds the unseen seed k6 and has been
-running since 2026-12-22.
+**WP4 round 4** (validation, interim: phase 1a of the final experiment, seeds k4, k5 and the unseen k6, PSNR with the
+rendered exposure prediction, medians fr1 / fr3): the final method (Method B) first tests the input poses for per-frame
+jitter. With jitter it solves a pose graph on RGB-D edges whose prior keeps clean components at the input (B3s); without
+jitter it fits a rotation drift and a constant translation drift rate to loop closures (C1g). Against the uncorrected
+map it gains rotation jitter L5 +3.68 / +4.61 dB, translation jitter L5 +3.22 / +4.09 dB, mixed jitter L5 +4.44 /
++4.32 dB, yaw drift L4 +3.39 / +4.38 dB and L5 +8.53 / +8.29 dB, translation drift L4 +0.90 / +0.57 dB and L5
++0.67 / +0.09 dB; every one holds with k6 in the same direction except translation drift L5 (maintained). The remaining
+gap to Clean is 3.9 to 6.3 dB for L5 jitter, 0.3 to 1.6 dB for yaw drift and 5 to 10 dB for translation drift, which
+is a random walk that the constant-rate drift model does not capture. On Clean, exposure and blur the method returns
+the input unchanged (exactly 0 dB). A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
+exposure L5 (k4, k5), and blur L6 costs nothing (+0.13 / +0.15 dB against Clean). Phases 1b to 4 (Method A and its
+variants, the external ORB-SLAM3 comparison, combinations, levels L3 and L4) follow; the test set is scored once at the
+end.
 
 Limits and caveats of each result are in the experiment's `docs/results.md` and `docs/discussion.md`.
 

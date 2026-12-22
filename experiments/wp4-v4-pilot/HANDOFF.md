@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-22 上午（第一阶段 1a 运行中；外部流程按 23.15 用 ORB-SLAM3 准备）
+# Handoff：WP4 第四轮，2026-12-22 晚（1a 完成并打分；1b 训练中）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,7 +7,24 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，10:30 补充）
 
-**16:50 补充（最新；10:30 那段之后的变化）**
+**19:10 补充（最新）**
+- **1a 完成**：102 次训练加 18 个沿用；16:48 打完分，P 逐位复现 8 / 8；中期表 `outputs/final_v23/final_v23.md`，摘要在 `README.md`。
+- **正在跑**：接续链 `chain_20261222T170306_resume2`（`run_final_chain.sh gpu-resume q 1b,1c,1d -`，日志 `chain_gpu3.log`）。
+  队列 `queue_1bcd.log`：1b 按配置依次（外部对照 → `nf` → `nf_depth_e` → `nf_depth` → `frozen_depth` → `nf_e` → `robust` →
+  `nfL/nfS/nfD_depth_e`），然后 1c、1d。队列结束后接续链自己做第一阶段打分（1a–1d）、TTO、出表、拷进仓库。旧的 TTO 等待脚本已停。
+  1c、1d 的准备都已完成（15:23、17:37）。19:08 时 1b 完成 15 个（外部对照 14 / 36），没有失败。
+- **接下来手动做的**（按顺序）：
+  1. 外部对照 36 次训完（约 22:00）后给它单独打一次中期分（`score_v23.sh q score --subs 1b`，只打已训完的），**打分时不要跑解算类准备**
+     （P 探针在 CPU 超额订阅下会慢几十倍）；之后每种配置训完都这样打一次。
+  2. 然后启动第二阶段的准备（`run_final_prep.sh q 2`，nice 19），再准备 3 和 4（4 只需要对极缓存标记）。
+  3. 修 `score_v23.py table` 的轨迹误差（报 "training frame names differ from the reference"），重新出表。
+  4. 写测试集打分（做法见下面 03:00 那段）。
+  5. 第一阶段队列结束后核对接续链的打分和 TTO，再依次开 2、3、4 的队列（4 最后），最后测试集只评一次。
+- **报告**：Methods 开头加了 A、B 对比的流程图（`report_wp4/figures/make_wp4_pipeline.py` → `wp4_pipeline.pdf`，本地、git 忽略；
+  图注在 `wp4.html`，`wp4.tex` 已重新生成），用户自己上传到 Overleaf。
+- 今天用户定的：规则 23.13–23.17（外部对照 ORB-SLAM3、Method A 的变体和阶段 4）、1b 按配置排、流程图。
+
+**16:50 补充（10:30 那段之后的变化）**
 - 1a 的 95 次训练 15:35 全部完成；1a 打分在跑（旧链 `chain_20261222T025658` 的 `score_v23.sh m score --subs 1a` 进程，旧链外壳已停）。
   P 探针怕 CPU 超额订阅（多线程在别的重 CPU 任务旁会慢几十倍）：**打分和 TTO 时不要同时跑解算类的准备**。
 - 接续链 `chain_20261222T164724_resume`（`run_final_chain.sh gpu-resume q`，日志 `chain_gpu2.log`）：等 1a 打分结束 → 低优先级启动 1b（对极缓存标记）

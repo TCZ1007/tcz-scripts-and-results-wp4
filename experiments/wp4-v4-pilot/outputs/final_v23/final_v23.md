@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-22T16:48:32
+# Final experiment (rules section 23), validation, 2026-12-22T17:03:07
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).
 
@@ -262,19 +262,19 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | back end (b3s) | 0.0 | 32 |
 | back end (e1) | 178.4 | 32 |
 | back end (e1q) | 226.4 | 36 |
-| back end (e1qs) | 460.3 | 56 |
+| back end (e1qs) | 469.6 | 61 |
 | back end (e1s) | 208.0 | 140 |
 | back end (e1t) | 172.4 | 36 |
 | external ORB-SLAM3 run (fr1) | 27.4 | 3 |
 | external ORB-SLAM3 run (fr3) | 111.6 | 3 |
-| gap edges (matching + RANSAC) | 34.8 | 374 |
+| gap edges (matching + RANSAC) | 34.6 | 379 |
 | loop match cache build | 46.8 | 12 |
 | match cache build | 9.6 | 12 |
 | solve total (b3) | 28.6 | 42 |
 | solve total (b3s) | 141.4 | 32 |
 | solve total (e1) | 223.6 | 32 |
 | solve total (e1q) | 270.0 | 36 |
-| solve total (e1qs) | 552.5 | 56 |
+| solve total (e1qs) | 560.6 | 61 |
 | solve total (e1s) | 272.2 | 140 |
 | solve total (e1t) | 225.3 | 36 |
 | solve total (ext) | 16.3 | 36 |
@@ -286,6 +286,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | training (e1s) | 445.3 | 42 |
 | training (e1t_plain) | 484.8 | 4 |
 | training (frozen) | 450.9 | 64 |
+| training (nf) | 861.7 | 1 |
 | training (plain) | 403.5 | 40 |
 | training (robust_plain) | 416.6 | 18 |
 
