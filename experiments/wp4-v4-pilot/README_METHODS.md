@@ -14,11 +14,14 @@
 | **E1**（`e1_plain`） | 同 B3；没有抖动、且接受的回环边 ≥ 10 条时，拟合一个只含旋转的漂移模型来修正输入 | `psolve.py solve --mode e1` | 作为"代价和收益"报告 |
 | **E1-dz** | E1 加一个门槛：拟合出的累计旋转漂移 \|ω\| < 0.5° 时原样返回输入 | 目前只在选 run 时实现（`code/score_k45.py`），见 §5 | 被 C1g 取代（第 18.5 节；C1g 的只修旋转分支就是 E1-dz） |
 | **C1g**（`e1t` 的漂移分支） | 没有抖动、回环 ≥ 10 条时，拟合旋转漂移 ω 和恒定平移漂移率 v：‖v‖ ≥ 1.40 cm 用联合修正，否则 \|ω\| ≥ 0.5° 只修旋转，否则原样返回 | `robust3dgs/v4p/drift_t.py`（`c1g`），`psolve.py solve --mode e1t` | **最终方法的漂移分支**（第 18.5 节） |
-| **e1q**（两步版） | 有抖动时先修抖动，再对结果做 C1g | `psolve.py solve --mode e1q` | 不采用（第 20.1 节）；完整实验里作为分析组（B3s 版） |
+| **e1q**（两步版） | 有抖动时先修抖动（B3h 的分支），再对结果做 C1g | `psolve.py solve --mode e1q` | 不采用（第 20.1 节） |
+| **e1s**（最终方法） | 有抖动用 B3s（任何抖动），没有抖动、回环 ≥ 10 条时用 C1g | `psolve.py solve --mode e1s`；配置 `e1s`（带曝光增益）、`e1s_plain` | **完整实验的主方法**（代码包 j；用前跑 `code/check_e1s_k45.sh` 核对） |
+| **e1qs**（分析组） | 同 e1s，但有抖动时修完再对结果做 C1g | `psolve.py solve --mode e1qs`；配置 `e1qs`、`e1qs_plain` | 完整实验里的分析组 |
+| **A+D**、**Frozen+D** | Method A（`nf`）和 Frozen 加传感器深度 L1 损失（权重 0.2，前 1000 步线性升到 0.2） | 配置 `nf_depth`、`frozen_depth` | 完整实验里的变体（事后加入） |
 | **Robust**（`robust_plain`） | 第三轮方法：Kabsch 边加逐相机先验的位姿图，总是修正 | 第三轮 `robust3dgs/v3/solve.py` | 对照 |
 | **Frozen**（`frozen`） | 每张图一个线性光照增益（对数增益零均值惩罚），相机冻结；验证视角的曝光用渲染测光 P 推测（§6） | `methods.yaml` 的 `frozen`；P：`scripts/expo_metering_probe.py` | 曝光组（第 15 节按 P 判定，同时报告 N） |
 
-**最终方法**（第 21.2 节）：有抖动用 B3s，没有抖动用 C1g，曝光用每帧增益加渲染测光 P。完整实验要用的解算模式 `e1s`（B3s + C1g）还没写，设计见 [`HANDOFF.md`](HANDOFF.md) §3。
+**最终方法**（第 21.2 节）：有抖动用 B3s，没有抖动用 C1g，曝光用每帧增益加渲染测光 P。完整实验的主方法是解算模式 `e1s`（B3s + C1g，已实现，代码包 `wp4v4p_bundle_20261222j`），配置是带曝光增益的 `e1s`；用前先跑 `code/check_e1s_k45.sh` 核对。完整实验的设计见 [`HANDOFF.md`](HANDOFF.md) §3。
 
 所有方法内部都不读参考位姿：解算和训练在沙箱里进行，沙箱只挂载训练包、帧池、缓存和代码（§7）。
 

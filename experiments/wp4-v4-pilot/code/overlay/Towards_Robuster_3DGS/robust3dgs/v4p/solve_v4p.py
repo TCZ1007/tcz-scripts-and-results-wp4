@@ -1,7 +1,7 @@
 """P-solve inside the sandbox for the round-4 pilot back ends B3, E1 and B3s (FROZEN_RULES_v4_pose.md sections 3, 8, 9, 16).
 
     python -m robust3dgs.v4p.solve_v4p loopmatch --scene fr1 --pkg <pkg>/train --pool <pool> --out <loop cache root>/<key>
-    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
+    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q|e1s|e1qs --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
         --cache <match cache root>/<key> [--loop-cache <loop cache root>/<key>] --out <traj dir>
 
 Reads only the training package (X.npz, transforms.json, norm_cell.json, PKG_MANIFEST.json), its frame pool and the
@@ -16,6 +16,9 @@ B3h (section 17): B1 when the jitter test finds jitter in rotation only, B1s for
 E1t (section 18.5): jitter -> as B3h; no jitter and >= 10 loops -> C1g (robust3dgs.v4p.drift_t): joint rotation and
     constant translation drift when |v| >= 1.40 cm, else E1-dz (rotation only when |w| >= 0.5 deg, else Y = X).
 E1q (section 20): as E1t, but after the jitter branch C1g is also run on its output (jitter first, then the drift check).
+E1s (section 21.2, the final method): jitter -> B1s for every kind of jitter (as B3s); no jitter and >= 10 loops -> C1g
+    (as E1t); fewer loops -> Y = X.
+E1qs (analysis arm of the final experiment): as E1s, but after the jitter branch C1g is also run on its output.
 Writes Y.npz, sparse_pc_Y.ply (cloud from Y, as round 3's Robust), edges_v4p.npz, solve_record.json, cost.json.
 """
 from __future__ import annotations
@@ -34,7 +37,7 @@ from robust3dgs.v4p import edges as ED
 from robust3dgs.v4p import drift_t as DT
 from robust3dgs.v4p import splitprior as SP
 
-MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q")
+MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs")
 LOOP_CACHE_KIND = "v4p_loop_matches"
 
 
@@ -121,7 +124,7 @@ def cmd_solve(a) -> int:
     t1 = time.time()
     if jt["jitter"]:
         rot_only = jt["ratio_rot"] > BE.JIT_THR and not jt["ratio_trans"] > BE.JIT_THR
-        if a.mode == "b3s" or (a.mode in ("b3h", "e1t", "e1q") and not rot_only):
+        if a.mode in ("b3s", "e1s", "e1qs") or (a.mode in ("b3h", "e1t", "e1q") and not rot_only):
             Y, prec = SP.b1s(X, Er, jt)
             branch = "jitter: B1s (gap edges + component-aware split prior to X)"
         else:
@@ -129,9 +132,9 @@ def cmd_solve(a) -> int:
             branch = "jitter: B1 (gap edges + prior to X)"
         rec["pose_graph"] = {k: v for k, v in prec.items() if k != "edge_residuals"}
         end_state = prec["end_state"]
-        if a.mode == "e1q":                                    # section 20: then the drift check on the output
+        if a.mode in ("e1q", "e1qs"):                          # sections 20 / 23: then the drift check on the output
             if not a.loop_cache:
-                raise SystemExit("e1q needs --loop-cache")
+                raise SystemExit("e1q / e1qs need --loop-cache")
             loop_meta, zl = load_loop_cache(Path(a.loop_cache), pkg, pool, a.scene)
             loops, loop_summary = ED.loop_edges(zl, rep, K, sid, a.k, len(X))
             if len(loops) >= BE.MIN_LOOPS:
@@ -147,7 +150,7 @@ def cmd_solve(a) -> int:
             raise SystemExit("e1 needs --loop-cache")
         loop_meta, zl = load_loop_cache(Path(a.loop_cache), pkg, pool, a.scene)
         loops, loop_summary = ED.loop_edges(zl, rep, K, sid, a.k, len(X))
-        if len(loops) >= BE.MIN_LOOPS and a.mode in ("e1t", "e1q"):
+        if len(loops) >= BE.MIN_LOOPS and a.mode in ("e1t", "e1q", "e1s", "e1qs"):
             Y, drift_rec = DT.c1g(X, Er + ED.as_list(loops))
             w = np.radians(np.array(drift_rec["w_e1_deg"]))
             branch, end_state = "no jitter, %d loops: C1g %s" % (len(loops), drift_rec["branch"]), "drift_fit"
@@ -172,7 +175,7 @@ def cmd_solve(a) -> int:
     rec.update({"branch": branch, "end_state": end_state, "Y_equals_X": bool(np.array_equal(Y, X)),
                 "n_loops_accepted": len(loops), "loops": loop_summary,
                 "omega_deg": None if w is None else [float(x) for x in np.degrees(w)],
-                "kappa": 0.0 if a.mode in ("e1", "e1t", "e1q") else None, "drift_t": drift_rec,
+                "kappa": 0.0 if a.mode in ("e1", "e1t", "e1q", "e1s", "e1qs") else None, "drift_t": drift_rec,
                 "n_package_sha256": PR.sha256_file(pkg / "PKG_MANIFEST.json"), "package_kind": man["kind"],
                 "package_cell": man["cell"], "X_sha256": PR.arr_sha(X), "Y_sha256": PR.arr_sha(Y),
                 "cache_key": meta["key"], "cache_npz_sha256": meta["npz_sha256"],
@@ -182,8 +185,8 @@ def cmd_solve(a) -> int:
                            "edge_sigma": [float(x) for x in BE.F.EDGE_SIGMA], "prior_sigma": [float(x) for x in BE.F.PRIOR_SIGMA],
                            "huber_delta": BE.F.HUBER_DELTA, "lm_max_iters": BE.F.MAX_ITERS,
                            "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)],
-                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q") else None,
-                           "drift_t": DT.params() if a.mode in ("e1t", "e1q") else None},
+                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q", "e1s", "e1qs") else None,
+                           "drift_t": DT.params() if a.mode in ("e1t", "e1q", "e1s", "e1qs") else None},
                 "seeds": {"ransac": "SeedSequence([%d, %d, k=%d, i, j])" % (PR.ENTROPY_V3, sid, a.k)},
                 "cloud": dict(crec, poses="Y (%s)" % a.mode),
                 "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in

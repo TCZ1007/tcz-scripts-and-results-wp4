@@ -74,11 +74,11 @@
 | 配置 | 跑哪些条件 | 说明 |
 |---|---|---|
 | **Frozen**（输入位姿，固定） | 全部 | 基线 |
-| **Method B**（最终方法，新解算模式，建议名 `e1s`） | 全部；输出与 Frozen 逐位相同的格子沿用 Frozen 的 run | 主方法 |
-| **"两者都修"**（B3s 后再做 C1g，建议名 `e1qs`） | 所有含抖动的条件（组合、纯抖动、错开、交互、展示）；只训练输出与 B 不同的格子 | 分析组：组合上看收益，纯抖动上看误触发的代价 |
+| **Method B**（最终方法，解算模式 `e1s`，已实现；配置 `e1s`） | 全部；输出与 Frozen 逐位相同的格子沿用 Frozen 的 run | 主方法 |
+| **"两者都修"**（B3s 后再做 C1g，解算模式 `e1qs`，已实现；配置 `e1qs`） | 所有含抖动的条件（组合、纯抖动、错开、交互、展示）；只训练输出与 B 不同的格子 | 分析组：组合上看收益，纯抖动上看误触发的代价 |
 | **B3**（统一先验） | 只抖旋转的 L3–L5 | 第 21 节要求逐档报告 B3s − B3 |
 | **Method A（H）** | Clean、三种 L5 抖动 | RGB 的标准做法（nerfstudio 相机优化，位姿学习率 1e-3） |
-| **A+D**、**Frozen+D** | 同上 | 深度 L1 损失，权重 0.2、前 1000 步预热（第一轮代码的默认值，事后加入，不调）；Frozen+D 用来分开"深度损失改善地图"和"修位姿" |
+| **A+D**、**Frozen+D**（配置 `nf_depth`、`frozen_depth`，已加） | 同上 | 深度 L1 损失，权重 0.2、前 1000 步预热（第一轮代码的默认值，事后加入，不调）；Frozen+D 用来分开"深度损失改善地图"和"修位姿" |
 | **Robust**（第三轮） | Clean、三种 L5 抖动 | Method B 的消融 |
 | **外部 RGB-D 流程**：ORB-SLAM3 RGB-D（编译不顺或跟丢严重则退回 Open3D 重建流程） | Clean、三种 L5 抖动、两种 L4 漂移 | 用别人的方法做直接对照。喂**除评测帧以外的全部原始帧（30 Hz）**，因为训练帧在 fr3 只有约 2 Hz；评测帧图像一律不用。取训练帧上的位姿，用一次 SE(3) 刚体拟合放进输入位姿的坐标系，再像其他配置一样建图。报告里写明它用的帧比我们多 |
 | **不带增益的对照**（plain，评测用 N） | Frozen、B、Robust 在 Clean、三种 L5 抖动、曝光 L5；Frozen 在两个"…+ 曝光 L5"交互条件 | 报告 Control 一节；k4、k5 已有的 plain run 若条件相同则沿用 |
@@ -110,10 +110,18 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 2. **生成器**（bundle 的 `wp2gen/` 副本，同步到 `~/wp2_local/scripts_v4p`）：同档混合抖动；最多四种成分的组合（按
    `STACK_ORDER`）；`drift_trans` L3、L5 定标；所有条件的 k6，以及 k4、k5 缺的新条件；检查（`s03_70_check_condition.py`）
    全部 PASS；重新生成一个已有条件，必须逐位相同（同第 18.1 节）。
-3. **解算模式** `e1s`（最终）和 `e1qs`（分析组），加在 `solve_v4p.py`；单元测试（`python tests/test_v4p_units.py`，
-   不要用 `-m`）；逐位核对：`e1s` 在 k4、k5 抖动格子上等于已存的 `b3s`，在无抖动格子上等于 `e1t` 的 C1g 分支。
-4. **方法配置**（`configs/wp4v3/methods.yaml`）：所有配置的带增益版本、A+D、Frozen+D；**P 并进正式打分**，
-   必须在 k4、k5 的 Frozen run 上逐位复现 `outputs/expo_probe/` 里探针算出的 P。
+3. **解算模式 `e1s`（最终方法）和 `e1qs`（分析组）已实现**（2026-12-22：overlay 的 `robust3dgs/v4p/solve_v4p.py`、
+   `robust3dgs/v3/psolve.py`、`robust3dgs/v3/package.py`；代码包 **`wp4v4p_bundle_20261222j`**；单元测试 23/23 通过，
+   运行 `python tests/test_v4p_units.py`，不要用 `-m`）。**用之前先核对**：
+   `bash code/check_e1s_k45.sh wp4v4p_bundle_20261222j`（k4、k5 的 36 格 × 2 个模式，8 个并行，约 30–40 分钟，
+   之后本地重算 12 个抖动格子的 C1g，再 5–15 分钟）。逐位核对：无抖动时 `e1s` = `e1qs` = `e1t`；有抖动时
+   `e1s` = `b3s`，`e1qs` = C1g(`b3s` 的输出)，不是只抖旋转的格子上还要 `e1qs` = `e1q`。上次启动后按用户决定停掉了，
+   留下 3 个已完成且通过的 `e1s` 解算（脚本会跳过），没完成的已删除。
+4. **方法配置**（`configs/wp4v3/methods.yaml`）：已加 `e1s`、`e1qs`（带增益）和 `e1s_plain`、`e1qs_plain`，以及
+   `nf_depth`（A+D）、`frozen_depth`（Frozen+D）；这几项在 overlay 里，**不在代码包 j 里**，下一个代码包会带上。
+   `frozen`、`nf`、`robust` 的带增益版本本来就有。还要做：B3 和 Robust 的带增益版本核对；A+D、Frozen+D 训练时要读深度图，
+   先做一次冒烟训练，确认训练沙箱放开了深度图；**P 并进正式打分**，必须在 k4、k5 的 Frozen run 上逐位复现
+   `outputs/expo_probe/` 里探针算出的 P。
 5. **外部流程**：在 WSL 编译 ORB-SLAM3（Pangolin、OpenCV、Eigen）；按 TUM 的 associate 规则喂全部非评测帧
    （深度系数 5000，内参与我们的流程一致）；刚体放置；失败就退回 Open3D（pip）。轨迹只用 CPU。
 6. **文献协议**：对齐 ATE（Umeyama SE(3)）；测试时位姿优化（每个评测视角固定步数，地图冻结）。
@@ -134,7 +142,8 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 ## 5. 环境
 - WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；训练每次 7.5–8.5 分钟。
 - 代码：`code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；
-  最新的是 **`wp4v4p_bundle_20261221i`**（含 `e1q`、`drift_trans`、B3s、B3h、`e1t`）。
+  最新的是 **`wp4v4p_bundle_20261222j`**（在 i 的基础上加了 `e1s`、`e1qs`；i 含 `e1q`、`drift_trans`、B3s、B3h、`e1t`）。
+  `methods.yaml` 里后加的 `nf_depth`、`frozen_depth` 等不在 j 里，生成器改完后打下一个代码包。
 - 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存）；WP2 条件在 `~/wp2_local/data/<scene>/`；
   带 `drift_trans` 的生成器在 `~/wp2_local/scripts_v4p`（旧副本 `scripts_v4p_bundle_e`）。
 - WSL 从 PowerShell 调：把命令写进脚本文件，再 `wsl.exe -e bash <脚本>`（复杂引号会被改写）。
