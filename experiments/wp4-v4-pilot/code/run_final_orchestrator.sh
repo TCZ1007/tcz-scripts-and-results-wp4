@@ -6,6 +6,9 @@
 # shell was stopped, and its steps after the queue (phase-1 scoring, TTO, tables) are done here, with the fixed P.
 # 0. Rule 23.19: the probe must still reproduce outputs/expo_probe/ bitwise on the 8 k4, k5 Frozen runs (else STOP);
 #    then the P records metered at the input poses move to expoP_v1_input_poses/ and are recomputed (with 1a, 1b).
+#    Skipped when already done (v2 did it 2026-12-22 23:59).
+# Version 3 (2026-12-23 00:15): the same steps; the copy carries score_v23.py with rule 23.20 (TTO also for Method A
+# and the external pipeline).
 # 1. 1b, configuration by configuration: as soon as a configuration's 24 runs are trained, score them on validation
 #    (official + P; the scorer pauses the GPU queue while it renders), write the tables, copy them into the repository.
 # 2. After the first three configurations: the CPU prep of phases 2, 3 and 4 (nice 19).  No scoring while a prep runs
@@ -51,13 +54,17 @@ score() {           # $1 sub-phases, $2 tag [, "tto"]: official + P (+ TTO), the
 }
 
 # ---- 0. rule 23.19
-log "orchestrator v2 started (bundle $B, code $HERE)"
-bash "$HERE/score_v23.sh" "$B" p_check --ref "$REPO/outputs/expo_probe" > "$F/p_check_23_19.log" 2>&1 || {
-  log "STOP: P re-check failed (p_check_23_19.log)"; exit 1; }
-log "23.19 P re-check: $(grep 'P reproduced' "$F/p_check_23_19.log")"
-bash "$HERE/score_v23.sh" "$B" migrate_p > "$F/migrate_p.log" 2>&1 || { log "STOP: migrate_p failed (migrate_p.log)"; exit 1; }
-log "$(grep '^23.19' "$F/migrate_p.log")"
-score 1a,1b "23_19_recompute"
+log "orchestrator v3 started (bundle $B, code $HERE)"
+if grep -q "P reproduced bitwise: 8 / 8" "$F/p_check_23_19.log" 2>/dev/null && [ -f "$F/expoP_v1_input_poses/MOVED.json" ]; then
+  log "23.19 check, move and recompute already done (p_check_23_19.log, migrate_p.log, score_23_19_recompute.log)"
+else
+  bash "$HERE/score_v23.sh" "$B" p_check --ref "$REPO/outputs/expo_probe" > "$F/p_check_23_19.log" 2>&1 || {
+    log "STOP: P re-check failed (p_check_23_19.log)"; exit 1; }
+  log "23.19 P re-check: $(grep 'P reproduced' "$F/p_check_23_19.log")"
+  bash "$HERE/score_v23.sh" "$B" migrate_p > "$F/migrate_p.log" 2>&1 || { log "STOP: migrate_p failed (migrate_p.log)"; exit 1; }
+  log "$(grep '^23.19' "$F/migrate_p.log")"
+  score 1a,1b "23_19_recompute"
+fi
 
 # ---- 1. the first three configurations of 1b
 for cfg in nf nf_depth_e nf_depth; do
