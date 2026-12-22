@@ -31,14 +31,14 @@ sys.path.insert(0, str(Path(os.environ.get("V23_SPEC_DIR", HERE))))
 import final_v23 as FV  # noqa: E402
 import v23_spec as SP  # noqa: E402
 
-GAIN = {"frozen", "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"}
+GAIN = {"frozen", "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
 PLAIN = {"plain", "e1s_plain", "robust_plain"}
 PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
 TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))
 TTO_DIR = FV.FINAL / "tto"
 EXPOP = FV.FINAL / "expoP"
 TABLES = FV.FINAL / "tables"
-ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "3"]
+ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "3", "4"]
 
 
 # ------------------------------------------------------------------------------------------------ run inventory
@@ -225,8 +225,13 @@ def traj_metrics(rd: Path) -> dict:
     s = rd.parent.parent.name
     G, gn = reference(s)
     P, pn = input_poses(rd)
-    if pn != gn:
+    # cameras_final.npz names the frames by their full pool path, the reference by rgb/<ts>.png: compare the last two
+    # path parts (the frame's own name), and put the run's poses in the reference order
+    key = lambda n: "/".join(str(n).replace("\\", "/").split("/")[-2:])  # noqa: E731
+    pos = {key(n): i for i, n in enumerate(pn)}
+    if sorted(pos) != sorted(key(n) for n in gn) or len(pos) != len(pn):
         raise RuntimeError("%s: training frame names differ from the reference" % rd.name)
+    P = P[[pos[key(n)] for n in gn]]
     dC = np.linalg.norm(P[:, :3, 3] - G[:, :3, 3], axis=1) * 100.0
     ang = so3_angle_deg(np.einsum("nji,njk->nik", G[:, :3, :3], P[:, :3, :3]))
     R, t = umeyama_se3(P[:, :3, 3], G[:, :3, 3])
@@ -329,6 +334,21 @@ def cmd_table(subs) -> None:
         add("3 depth loss", "%s: Frozen+D - Frozen" % cid, (cid, "frozen_depth"), (cid, "frozen"))
     for cid in SP.EXT_SET:
         add("2 B vs other pose methods", "%s: B - external" % cid, (cid, "e1s"), (cid, "ext"))
+    # 23.16 / 23.17: the strongest Method A (H+Depth+E), and Method A at L3 / L4
+    for cid in SP.A_SET + SP.A_L34:
+        add("2 B vs other pose methods", "%s: B - A (H+Depth+E)" % cid, (cid, "e1s"), (cid, "nf_depth_e"))
+    for cid in SP.A_L34:
+        add("2 B vs other pose methods", "%s: B - A" % cid, (cid, "e1s"), (cid, "nf"))
+    for cid in SP.A_SET + SP.A_L34:
+        rep = "8 Method A variants (report)"
+        add(rep, "%s: A+D - A" % cid, (cid, "nf_depth"), (cid, "nf"), rule=False) if cid in SP.A_L34 else None
+        add(rep, "%s: H+Depth+E - H+E" % cid, (cid, "nf_depth_e"), (cid, "nf_e"), rule=False)
+        add(rep, "%s: H+E - H" % cid, (cid, "nf_e"), (cid, "nf"), rule=False)
+        add(rep, "%s: H+Depth+E - H+Depth" % cid, (cid, "nf_depth_e"), (cid, "nf_depth"), rule=False)
+    for cid in SP.A_SET:
+        for v, nm in (("nfL_depth_e", "L"), ("nfS_depth_e", "S"), ("nfD_depth_e", "D")):
+            add("8 Method A variants (report)", "%s: %s+Depth+E - H+Depth+E" % (cid, nm), (cid, v), (cid, "nf_depth_e"),
+                rule=False)
     for cid in ("exp3", "exp4", "exp5", "clean"):
         add("4 exposure", "%s: Frozen (gain, P) - plain (N)" % cid, (cid, "frozen"), (cid, "plain"))
     for cid in SP.PLAIN_SET:

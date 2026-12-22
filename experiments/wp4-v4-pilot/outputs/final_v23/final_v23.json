@@ -2,12 +2,12 @@
  "tto": [],
  "timing": {
   "P (metering + GP, val render)": {
-   "median_s": 6.05,
-   "n": 102
+   "median_s": 5.8,
+   "n": 139
   },
   "back end (b3)": {
    "median_s": 0.0,
-   "n": 42
+   "n": 44
   },
   "back end (b3s)": {
    "median_s": 0.0,
@@ -22,8 +22,8 @@
    "n": 36
   },
   "back end (e1qs)": {
-   "median_s": 469.572,
-   "n": 61
+   "median_s": 467.7445,
+   "n": 82
   },
   "back end (e1s)": {
    "median_s": 207.989,
@@ -42,8 +42,8 @@
    "n": 3
   },
   "gap edges (matching + RANSAC)": {
-   "median_s": 34.585,
-   "n": 379
+   "median_s": 34.846000000000004,
+   "n": 402
   },
   "loop match cache build": {
    "median_s": 46.755,
@@ -54,8 +54,8 @@
    "n": 12
   },
   "solve total (b3)": {
-   "median_s": 28.58,
-   "n": 42
+   "median_s": 29.085,
+   "n": 44
   },
   "solve total (b3s)": {
    "median_s": 141.36,
@@ -70,8 +70,8 @@
    "n": 36
   },
   "solve total (e1qs)": {
-   "median_s": 560.6,
-   "n": 61
+   "median_s": 559.625,
+   "n": 82
   },
   "solve total (e1s)": {
    "median_s": 272.24,
@@ -113,13 +113,17 @@
    "median_s": 484.75,
    "n": 4
   },
+  "training (ext)": {
+   "median_s": 491.85,
+   "n": 36
+  },
   "training (frozen)": {
    "median_s": 450.95,
    "n": 64
   },
   "training (nf)": {
-   "median_s": 861.7,
-   "n": 1
+   "median_s": 722.85,
+   "n": 2
   },
   "training (plain)": {
    "median_s": 403.5,
@@ -131,7 +135,7 @@
   }
  },
  "rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
- "written": "2026-12-22T17:03:07",
+ "written": "2026-12-22T22:24:00",
  "metrics": {
   "clean|frozen|fr1|4": {
    "run": "fr1_clean_k4_frozen",
@@ -143,7 +147,9 @@
    "ssim": 0.7855954931841956,
    "lpips": 0.19008470823367438,
    "score": "P",
-   "traj_error": "fr1_clean_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|frozen|fr3|4": {
    "run": "fr3_clean_k4_frozen",
@@ -155,7 +161,9 @@
    "ssim": 0.8022090138927582,
    "lpips": 0.18301362640434696,
    "score": "P",
-   "traj_error": "fr3_clean_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|frozen|fr1|5": {
    "run": "fr1_clean_k5_frozen",
@@ -167,7 +175,9 @@
    "ssim": 0.7869274351331923,
    "lpips": 0.19100694296260676,
    "score": "P",
-   "traj_error": "fr1_clean_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|frozen|fr3|5": {
    "run": "fr3_clean_k5_frozen",
@@ -179,7 +189,9 @@
    "ssim": 0.8010590653265676,
    "lpips": 0.18557596879620705,
    "score": "P",
-   "traj_error": "fr3_clean_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|frozen|fr1|6": {
    "run": "fr1_clean_k6_frozen",
@@ -191,7 +203,9 @@
    "ssim": 0.7854944533771939,
    "lpips": 0.1903921285023292,
    "score": "P",
-   "traj_error": "fr1_clean_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|frozen|fr3|6": {
    "run": "fr3_clean_k6_frozen",
@@ -203,7 +217,9 @@
    "ssim": 0.8022281739019579,
    "lpips": 0.18338967379062407,
    "score": "P",
-   "traj_error": "fr3_clean_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|e1s|fr1|4": {
    "run": "fr1_clean_k4_frozen",
@@ -215,7 +231,9 @@
    "ssim": 0.7855954931841956,
    "lpips": 0.19008470823367438,
    "score": "P",
-   "traj_error": "fr1_clean_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|e1s|fr3|4": {
    "run": "fr3_clean_k4_frozen",
@@ -227,7 +245,9 @@
    "ssim": 0.8022090138927582,
    "lpips": 0.18301362640434696,
    "score": "P",
-   "traj_error": "fr3_clean_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|e1s|fr1|5": {
    "run": "fr1_clean_k5_frozen",
@@ -239,7 +259,9 @@
    "ssim": 0.7869274351331923,
    "lpips": 0.19100694296260676,
    "score": "P",
-   "traj_error": "fr1_clean_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|e1s|fr3|5": {
    "run": "fr3_clean_k5_frozen",
@@ -251,7 +273,9 @@
    "ssim": 0.8010590653265676,
    "lpips": 0.18557596879620705,
    "score": "P",
-   "traj_error": "fr3_clean_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|e1s|fr1|6": {
    "run": "fr1_clean_k6_frozen",
@@ -263,7 +287,9 @@
    "ssim": 0.7854944533771939,
    "lpips": 0.1903921285023292,
    "score": "P",
-   "traj_error": "fr1_clean_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|e1s|fr3|6": {
    "run": "fr3_clean_k6_frozen",
@@ -275,7 +301,9 @@
    "ssim": 0.8022281739019579,
    "lpips": 0.18338967379062407,
    "score": "P",
-   "traj_error": "fr3_clean_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "rot5|frozen|fr1|4": {
    "run": "fr1_pose_rot_7p34deg_k4_frozen",
@@ -287,7 +315,9 @@
    "ssim": 0.5066459344493018,
    "lpips": 0.5840800669458177,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 9.130337376293009e-06,
+   "rot_rms_deg": 7.040773350825169,
+   "ate_se3_cm": 8.753999907921479e-06
   },
   "rot5|frozen|fr3|4": {
    "run": "fr3_pose_rot_4p44deg_k4_frozen",
@@ -299,7 +329,9 @@
    "ssim": 0.5179582555447856,
    "lpips": 0.602357356779037,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.6335341257745466e-05,
+   "rot_rms_deg": 4.521013317798913,
+   "ate_se3_cm": 1.628014905716282e-05
   },
   "rot5|frozen|fr1|5": {
    "run": "fr1_pose_rot_7p34deg_k5_frozen",
@@ -311,7 +343,9 @@
    "ssim": 0.5003623051775826,
    "lpips": 0.5836106075180901,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 9.91428537762276e-06,
+   "rot_rms_deg": 7.500591112201209,
+   "ate_se3_cm": 9.11968770019449e-06
   },
   "rot5|frozen|fr3|5": {
    "run": "fr3_pose_rot_4p44deg_k5_frozen",
@@ -323,7 +357,9 @@
    "ssim": 0.5333997761049578,
    "lpips": 0.592237857080275,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8978920964910382e-05,
+   "rot_rms_deg": 4.470274957309103,
+   "ate_se3_cm": 1.8651970049331543e-05
   },
   "rot5|frozen|fr1|6": {
    "run": "fr1_pose_rot_7p34deg_k6_frozen",
@@ -335,7 +371,9 @@
    "ssim": 0.5143856431047121,
    "lpips": 0.6003379457526736,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.0838361409321563e-05,
+   "rot_rms_deg": 7.125125350956079,
+   "ate_se3_cm": 9.545224173056185e-06
   },
   "rot5|frozen|fr3|6": {
    "run": "fr3_pose_rot_4p44deg_k6_frozen",
@@ -347,7 +385,9 @@
    "ssim": 0.5145035924450043,
    "lpips": 0.6091826673476927,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 2.1608962182074125e-05,
+   "rot_rms_deg": 4.222485439106857,
+   "ate_se3_cm": 2.124083028017693e-05
   },
   "rot5|e1s|fr1|4": {
    "run": "fr1_pose_rot_7p34deg_k4_e1s",
@@ -359,7 +399,9 @@
    "ssim": 0.6097537395026948,
    "lpips": 0.3476025217937099,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0022337447762549464,
+   "rot_rms_deg": 1.5063166838075108,
+   "ate_se3_cm": 0.0022307480649641186
   },
   "rot5|e1s|fr3|4": {
    "run": "fr3_pose_rot_4p44deg_k4_e1s",
@@ -371,7 +413,9 @@
    "ssim": 0.647007159648403,
    "lpips": 0.24951589395923,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0013070952792829024,
+   "rot_rms_deg": 0.7487200073995727,
+   "ate_se3_cm": 0.0013070454626051438
   },
   "rot5|e1s|fr1|5": {
    "run": "fr1_pose_rot_7p34deg_k5_e1s",
@@ -383,7 +427,9 @@
    "ssim": 0.6024414930078719,
    "lpips": 0.3496066795455085,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.002223986768173445,
+   "rot_rms_deg": 1.4432823854029648,
+   "ate_se3_cm": 0.002223145829661712
   },
   "rot5|e1s|fr3|5": {
    "run": "fr3_pose_rot_4p44deg_k5_e1s",
@@ -395,7 +441,9 @@
    "ssim": 0.6599585500455671,
    "lpips": 0.24114811853055032,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0013176124358546368,
+   "rot_rms_deg": 0.7170616687699914,
+   "ate_se3_cm": 0.0013175642086439387
   },
   "rot5|e1s|fr1|6": {
    "run": "fr1_pose_rot_7p34deg_k6_e1s",
@@ -407,7 +455,9 @@
    "ssim": 0.600746811264091,
    "lpips": 0.32804824370476937,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.002206055203837753,
+   "rot_rms_deg": 1.4019162382104629,
+   "ate_se3_cm": 0.0022058991081005492
   },
   "rot5|e1s|fr3|6": {
    "run": "fr3_pose_rot_4p44deg_k6_e1s",
@@ -419,7 +469,9 @@
    "ssim": 0.6756302522074792,
    "lpips": 0.24058795792441215,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0012995648398553966,
+   "rot_rms_deg": 0.7253005966491679,
+   "ate_se3_cm": 0.0012995340636830686
   },
   "trans5|frozen|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_frozen",
@@ -431,7 +483,9 @@
    "ssim": 0.5882702403598361,
    "lpips": 0.48130683104197186,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.183914248411898,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 7.17617363514333
   },
   "trans5|frozen|fr3|4": {
    "run": "fr3_pose_trans_12p6cm_k4_frozen",
@@ -443,7 +497,9 @@
    "ssim": 0.5537389045761477,
    "lpips": 0.5614639866736627,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 11.688035437058602,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 11.620769648574134
   },
   "trans5|frozen|fr1|5": {
    "run": "fr1_pose_trans_7p46cm_k5_frozen",
@@ -455,7 +511,9 @@
    "ssim": 0.5910512838098738,
    "lpips": 0.48253855688704383,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.4483683092450015,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 7.390425171040945
   },
   "trans5|frozen|fr3|5": {
    "run": "fr3_pose_trans_12p6cm_k5_frozen",
@@ -467,7 +525,9 @@
    "ssim": 0.535113924934018,
    "lpips": 0.5674837058590304,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 12.55638979446007,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 12.446785181783854
   },
   "trans5|frozen|fr1|6": {
    "run": "fr1_pose_trans_7p46cm_k6_frozen",
@@ -479,7 +539,9 @@
    "ssim": 0.5760199021961954,
    "lpips": 0.49268848366207546,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.620914652211865,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 7.595650079900118
   },
   "trans5|frozen|fr3|6": {
    "run": "fr3_pose_trans_12p6cm_k6_frozen",
@@ -491,7 +553,9 @@
    "ssim": 0.545058096608808,
    "lpips": 0.5584429185236653,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 12.213234316740346,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 12.041100499746197
   },
   "trans5|e1s|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_e1s",
@@ -503,7 +567,9 @@
    "ssim": 0.6686424911022186,
    "lpips": 0.30250848540001446,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.848710158113094,
+   "rot_rms_deg": 0.005385535476275969,
+   "ate_se3_cm": 1.8199569341306825
   },
   "trans5|e1s|fr3|4": {
    "run": "fr3_pose_trans_12p6cm_k4_e1s",
@@ -515,7 +581,9 @@
    "ssim": 0.6742419735077889,
    "lpips": 0.2532423816380962,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.0753724078720333,
+   "rot_rms_deg": 0.00810876300117582,
+   "ate_se3_cm": 1.6740906689951458
   },
   "trans5|e1s|fr1|5": {
    "run": "fr1_pose_trans_7p46cm_k5_e1s",
@@ -527,7 +595,9 @@
    "ssim": 0.6676306227842966,
    "lpips": 0.3045285952587922,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8579409327116776,
+   "rot_rms_deg": 0.004768534326050676,
+   "ate_se3_cm": 1.6260705191169056
   },
   "trans5|e1s|fr3|5": {
    "run": "fr3_pose_trans_12p6cm_k5_e1s",
@@ -539,7 +609,9 @@
    "ssim": 0.6631421177617965,
    "lpips": 0.27526506829646324,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.560171299494556,
+   "rot_rms_deg": 0.0088440353079043,
+   "ate_se3_cm": 2.060828019093547
   },
   "trans5|e1s|fr1|6": {
    "run": "fr1_pose_trans_7p46cm_k6_e1s",
@@ -551,7 +623,9 @@
    "ssim": 0.652752117978202,
    "lpips": 0.31592355999681687,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8925372269101923,
+   "rot_rms_deg": 0.005080439152610499,
+   "ate_se3_cm": 1.779004920240959
   },
   "trans5|e1s|fr3|6": {
    "run": "fr3_pose_trans_12p6cm_k6_e1s",
@@ -563,7 +637,9 @@
    "ssim": 0.6439806905484968,
    "lpips": 0.2848572490676757,
    "score": "P",
-   "traj_error": "fr3_pose_trans_12p6cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.6399756365304197,
+   "rot_rms_deg": 0.008062885457374673,
+   "ate_se3_cm": 1.8357868698349662
   },
   "mix5|frozen|fr1|4": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k4_frozen",
@@ -575,7 +651,9 @@
    "ssim": 0.48962116407023537,
    "lpips": 0.5898488536477089,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.183914319968274,
+   "rot_rms_deg": 7.040773350825169,
+   "ate_se3_cm": 7.176173717944104
   },
   "mix5|frozen|fr3|4": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k4_frozen",
@@ -587,7 +665,9 @@
    "ssim": 0.5069236736143788,
    "lpips": 0.6219968843844629,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 11.688035918828893,
+   "rot_rms_deg": 4.521013317798913,
+   "ate_se3_cm": 11.620769856583712
   },
   "mix5|frozen|fr1|5": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k5_frozen",
@@ -599,7 +679,9 @@
    "ssim": 0.4649702111879985,
    "lpips": 0.6240973712669479,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.448369084138228,
+   "rot_rms_deg": 7.500591112201209,
+   "ate_se3_cm": 7.390425687226632
   },
   "mix5|frozen|fr3|5": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k5_frozen",
@@ -611,7 +693,9 @@
    "ssim": 0.48610877221630466,
    "lpips": 0.6442141513670644,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 12.556390661327221,
+   "rot_rms_deg": 4.470274957309103,
+   "ate_se3_cm": 12.446786161708816
   },
   "mix5|frozen|fr1|6": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k6_frozen",
@@ -623,7 +707,9 @@
    "ssim": 0.47747570276260376,
    "lpips": 0.6240014971958266,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 7.6209140210644595,
+   "rot_rms_deg": 7.125125350956079,
+   "ate_se3_cm": 7.59564981883724
   },
   "mix5|frozen|fr3|6": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k6_frozen",
@@ -635,7 +721,9 @@
    "ssim": 0.47517493271058603,
    "lpips": 0.6619703462046962,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 12.21323329500035,
+   "rot_rms_deg": 4.222485439106857,
+   "ate_se3_cm": 12.041099360745124
   },
   "mix5|e1s|fr1|4": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k4_e1s",
@@ -647,7 +735,9 @@
    "ssim": 0.5911006389392747,
    "lpips": 0.3076502937409613,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.963216975317183,
+   "rot_rms_deg": 1.6152098381889837,
+   "ate_se3_cm": 1.8841807437755527
   },
   "mix5|e1s|fr3|4": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k4_e1s",
@@ -659,7 +749,9 @@
    "ssim": 0.6295760446979154,
    "lpips": 0.2631131160643793,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.2681750932046927,
+   "rot_rms_deg": 0.8534388146799037,
+   "ate_se3_cm": 1.8653321839215367
   },
   "mix5|e1s|fr1|5": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k5_e1s",
@@ -671,7 +763,9 @@
    "ssim": 0.5889100689027045,
    "lpips": 0.335515128241645,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.9239332119014627,
+   "rot_rms_deg": 1.502933809483884,
+   "ate_se3_cm": 1.672918436821049
   },
   "mix5|e1s|fr3|5": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k5_e1s",
@@ -683,7 +777,9 @@
    "ssim": 0.6026130597437581,
    "lpips": 0.2831493846831783,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.6199914185389126,
+   "rot_rms_deg": 0.8941347851443335,
+   "ate_se3_cm": 2.1363577811850707
   },
   "mix5|e1s|fr1|6": {
    "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k6_e1s",
@@ -695,7 +791,9 @@
    "ssim": 0.5853464802106222,
    "lpips": 0.3018408351474338,
    "score": "P",
-   "traj_error": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.941589925911038,
+   "rot_rms_deg": 1.4368964797497865,
+   "ate_se3_cm": 1.8409284396998524
   },
   "mix5|e1s|fr3|6": {
    "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k6_e1s",
@@ -707,7 +805,9 @@
    "ssim": 0.6190876191662203,
    "lpips": 0.2783856108303993,
    "score": "P",
-   "traj_error": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.825965171662197,
+   "rot_rms_deg": 0.8324162896030728,
+   "ate_se3_cm": 2.0992946055348516
   },
   "yaw4|frozen|fr1|4": {
    "run": "fr1_drift_yaw_0p165degpm_k4_frozen",
@@ -719,7 +819,9 @@
    "ssim": 0.6769884940650728,
    "lpips": 0.24477656723724472,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.385789419249175,
+   "rot_rms_deg": 0.9518601411432308,
+   "ate_se3_cm": 0.7331837840549418
   },
   "yaw4|frozen|fr3|4": {
    "run": "fr3_drift_yaw_0p0981degpm_k4_frozen",
@@ -731,7 +833,9 @@
    "ssim": 0.6479747141561201,
    "lpips": 0.2676325334656623,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 4.8230857356779575,
+   "rot_rms_deg": 1.269085338095394,
+   "ate_se3_cm": 2.439416947276905
   },
   "yaw4|frozen|fr1|5": {
    "run": "fr1_drift_yaw_0p165degpm_k5_frozen",
@@ -743,7 +847,9 @@
    "ssim": 0.679112916191419,
    "lpips": 0.24433481610483593,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.385789419249175,
+   "rot_rms_deg": 0.9518601411432308,
+   "ate_se3_cm": 0.7331837840549418
   },
   "yaw4|frozen|fr3|5": {
    "run": "fr3_drift_yaw_0p0981degpm_k5_frozen",
@@ -755,7 +861,9 @@
    "ssim": 0.6482847909773549,
    "lpips": 0.2683687772481672,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 4.8230857356779575,
+   "rot_rms_deg": 1.269085338095394,
+   "ate_se3_cm": 2.439416947276905
   },
   "yaw4|frozen|fr1|6": {
    "run": "fr1_drift_yaw_0p165degpm_k6_frozen",
@@ -767,7 +875,9 @@
    "ssim": 0.6766612678766251,
    "lpips": 0.2452692836523056,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.385789419249175,
+   "rot_rms_deg": 0.9518601411432308,
+   "ate_se3_cm": 0.7331837840549418
   },
   "yaw4|frozen|fr3|6": {
    "run": "fr3_drift_yaw_0p0981degpm_k6_frozen",
@@ -779,7 +889,9 @@
    "ssim": 0.6499869506205281,
    "lpips": 0.2678164897426482,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 4.8230857356779575,
+   "rot_rms_deg": 1.269085338095394,
+   "ate_se3_cm": 2.439416947276905
   },
   "yaw4|e1s|fr1|4": {
    "run": "fr1_drift_yaw_0p165degpm_k4_e1s",
@@ -791,7 +903,9 @@
    "ssim": 0.7768947730461756,
    "lpips": 0.19215814189778435,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.17852434464833117,
+   "rot_rms_deg": 0.11312941399006331,
+   "ate_se3_cm": 0.08956678259765571
   },
   "yaw4|e1s|fr3|4": {
    "run": "fr3_drift_yaw_0p0981degpm_k4_e1s",
@@ -803,7 +917,9 @@
    "ssim": 0.7756300895444809,
    "lpips": 0.19024618258399348,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6622073343065445,
+   "rot_rms_deg": 0.18038567032404002,
+   "ate_se3_cm": 0.346488439065216
   },
   "yaw4|e1s|fr1|5": {
    "run": "fr1_drift_yaw_0p165degpm_k5_e1s",
@@ -815,7 +931,9 @@
    "ssim": 0.7785872966051102,
    "lpips": 0.19159609658850563,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.18010114027175583,
+   "rot_rms_deg": 0.1143953592183853,
+   "ate_se3_cm": 0.09042072640726298
   },
   "yaw4|e1s|fr3|5": {
    "run": "fr3_drift_yaw_0p0981degpm_k5_e1s",
@@ -827,7 +945,9 @@
    "ssim": 0.7730360300310196,
    "lpips": 0.19210043453401135,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6648471554249182,
+   "rot_rms_deg": 0.18132085539356174,
+   "ate_se3_cm": 0.3472249454262502
   },
   "yaw4|e1s|fr1|6": {
    "run": "fr1_drift_yaw_0p165degpm_k6_e1s",
@@ -839,7 +959,9 @@
    "ssim": 0.7774351139863332,
    "lpips": 0.19147721864283085,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p165degpm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.17650616807997493,
+   "rot_rms_deg": 0.11181100804792524,
+   "ate_se3_cm": 0.08870059493201428
   },
   "yaw4|e1s|fr3|6": {
    "run": "fr3_drift_yaw_0p0981degpm_k6_e1s",
@@ -851,7 +973,9 @@
    "ssim": 0.7750453987429219,
    "lpips": 0.189418155820139,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p0981degpm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6563120934448188,
+   "rot_rms_deg": 0.17844548896493154,
+   "ate_se3_cm": 0.3434095766663183
   },
   "yaw5|frozen|fr1|4": {
    "run": "fr1_drift_yaw_0p683degpm_k4_frozen",
@@ -863,7 +987,9 @@
    "ssim": 0.5278300899598334,
    "lpips": 0.43322470660010975,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 5.72175802091421,
+   "rot_rms_deg": 3.9403797954019186,
+   "ate_se3_cm": 3.0312035800679737
   },
   "yaw5|frozen|fr3|4": {
    "run": "fr3_drift_yaw_0p406degpm_k4_frozen",
@@ -875,7 +1001,9 @@
    "ssim": 0.5219310714352515,
    "lpips": 0.4842881223847789,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 20.187049559046077,
+   "rot_rms_deg": 5.252295518973231,
+   "ate_se3_cm": 10.145755267145828
   },
   "yaw5|frozen|fr1|5": {
    "run": "fr1_drift_yaw_0p683degpm_k5_frozen",
@@ -887,7 +1015,9 @@
    "ssim": 0.5294860535197787,
    "lpips": 0.4326095688674185,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 5.72175802091421,
+   "rot_rms_deg": 3.9403797954019186,
+   "ate_se3_cm": 3.0312035800679737
   },
   "yaw5|frozen|fr3|5": {
    "run": "fr3_drift_yaw_0p406degpm_k5_frozen",
@@ -899,7 +1029,9 @@
    "ssim": 0.5228546934743081,
    "lpips": 0.48280614422213647,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 20.187049559046077,
+   "rot_rms_deg": 5.252295518973231,
+   "ate_se3_cm": 10.145755267145828
   },
   "yaw5|frozen|fr1|6": {
    "run": "fr1_drift_yaw_0p683degpm_k6_frozen",
@@ -911,7 +1043,9 @@
    "ssim": 0.5278425622317526,
    "lpips": 0.4327539809876018,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 5.72175802091421,
+   "rot_rms_deg": 3.9403797954019186,
+   "ate_se3_cm": 3.0312035800679737
   },
   "yaw5|frozen|fr3|6": {
    "run": "fr3_drift_yaw_0p406degpm_k6_frozen",
@@ -923,7 +1057,9 @@
    "ssim": 0.5251955639931464,
    "lpips": 0.48200576584185323,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 20.187049559046077,
+   "rot_rms_deg": 5.252295518973231,
+   "ate_se3_cm": 10.145755267145828
   },
   "yaw5|e1s|fr1|4": {
    "run": "fr1_drift_yaw_0p683degpm_k4_e1s",
@@ -935,7 +1071,9 @@
    "ssim": 0.7783372617430158,
    "lpips": 0.19013076979253027,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.220792082528378,
+   "rot_rms_deg": 0.11118790250593265,
+   "ate_se3_cm": 0.09265005686079371
   },
   "yaw5|e1s|fr3|4": {
    "run": "fr3_drift_yaw_0p406degpm_k4_e1s",
@@ -947,7 +1085,9 @@
    "ssim": 0.7649725829401324,
    "lpips": 0.19358661194001475,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6684190141633548,
+   "rot_rms_deg": 0.1699788723640513,
+   "ate_se3_cm": 0.33201388906956486
   },
   "yaw5|e1s|fr1|5": {
    "run": "fr1_drift_yaw_0p683degpm_k5_e1s",
@@ -959,7 +1099,9 @@
    "ssim": 0.7793893118699392,
    "lpips": 0.19123582355678082,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.222266757207342,
+   "rot_rms_deg": 0.1124318772130269,
+   "ate_se3_cm": 0.09348201184977174
   },
   "yaw5|e1s|fr3|5": {
    "run": "fr3_drift_yaw_0p406degpm_k5_e1s",
@@ -971,7 +1113,9 @@
    "ssim": 0.7608955617873899,
    "lpips": 0.1951004672915705,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6706478781438395,
+   "rot_rms_deg": 0.1708432503171845,
+   "ate_se3_cm": 0.3328324973216674
   },
   "yaw5|e1s|fr1|6": {
    "run": "fr1_drift_yaw_0p683degpm_k6_e1s",
@@ -983,7 +1127,9 @@
    "ssim": 0.7783883843157027,
    "lpips": 0.1912856445544296,
    "score": "P",
-   "traj_error": "fr1_drift_yaw_0p683degpm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.21894934360938612,
+   "rot_rms_deg": 0.1101522686252512,
+   "ate_se3_cm": 0.09177813126531442
   },
   "yaw5|e1s|fr3|6": {
    "run": "fr3_drift_yaw_0p406degpm_k6_e1s",
@@ -995,7 +1141,9 @@
    "ssim": 0.7637647544184039,
    "lpips": 0.19490597373054874,
    "score": "P",
-   "traj_error": "fr3_drift_yaw_0p406degpm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.663170333170494,
+   "rot_rms_deg": 0.1680392453179477,
+   "ate_se3_cm": 0.32891569358958633
   },
   "dtr4|frozen|fr1|4": {
    "run": "fr1_drift_trans_1p98cm_k4_frozen",
@@ -1007,7 +1155,9 @@
    "ssim": 0.605002396636539,
    "lpips": 0.28981422094835174,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.9799990430822416,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.122187732319592
   },
   "dtr4|frozen|fr3|4": {
    "run": "fr3_drift_trans_3p25cm_k4_frozen",
@@ -1019,7 +1169,9 @@
    "ssim": 0.6209850368961212,
    "lpips": 0.30266176308355025,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 3.2500018657119862,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 2.07899552782414
   },
   "dtr4|frozen|fr1|5": {
    "run": "fr1_drift_trans_1p98cm_k5_frozen",
@@ -1031,7 +1183,9 @@
    "ssim": 0.6054210488994917,
    "lpips": 0.3069521908958753,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.9799990533839638,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.056114256657764
   },
   "dtr4|frozen|fr3|5": {
    "run": "fr3_drift_trans_3p25cm_k5_frozen",
@@ -1043,7 +1197,9 @@
    "ssim": 0.6061962900623199,
    "lpips": 0.31744296992978743,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 3.2499986611259777,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.6280659885696116
   },
   "dtr4|frozen|fr1|6": {
    "run": "fr1_drift_trans_1p98cm_k6_frozen",
@@ -1055,7 +1211,9 @@
    "ssim": 0.669608097937372,
    "lpips": 0.24766199621889326,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.9800019742047972,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 0.8290333124142295
   },
   "dtr4|frozen|fr3|6": {
    "run": "fr3_drift_trans_3p25cm_k6_frozen",
@@ -1067,7 +1225,9 @@
    "ssim": 0.6147405687839754,
    "lpips": 0.29829259553263265,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 3.250001027186249,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.7397660898936784
   },
   "dtr4|e1s|fr1|4": {
    "run": "fr1_drift_trans_1p98cm_k4_e1s",
@@ -1079,7 +1239,9 @@
    "ssim": 0.625162113043997,
    "lpips": 0.26802823568383854,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.9645834396853348,
+   "rot_rms_deg": 0.07829989472589917,
+   "ate_se3_cm": 1.1187262439205032
   },
   "dtr4|e1s|fr3|4": {
    "run": "fr3_drift_trans_3p25cm_k4_e1s",
@@ -1091,7 +1253,9 @@
    "ssim": 0.6332473524155156,
    "lpips": 0.2872941369010556,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.5396665118014172,
+   "rot_rms_deg": 0.30884051871265583,
+   "ate_se3_cm": 1.58781712178939
   },
   "dtr4|e1s|fr1|5": {
    "run": "fr1_drift_trans_1p98cm_k5_e1s",
@@ -1103,7 +1267,9 @@
    "ssim": 0.6309433099296358,
    "lpips": 0.2691229258974393,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.6458526837100491,
+   "rot_rms_deg": 0.0558728332867353,
+   "ate_se3_cm": 0.7188216916997455
   },
   "dtr4|e1s|fr3|5": {
    "run": "fr3_drift_trans_3p25cm_k5_e1s",
@@ -1115,7 +1281,9 @@
    "ssim": 0.676179874327875,
    "lpips": 0.2541519614957994,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.0066505372986945,
+   "rot_rms_deg": 0.23148768511134352,
+   "ate_se3_cm": 1.1764303146240547
   },
   "dtr4|e1s|fr1|6": {
    "run": "fr1_drift_trans_1p98cm_k6_e1s",
@@ -1127,7 +1295,9 @@
    "ssim": 0.7279735273785062,
    "lpips": 0.20969256800081995,
    "score": "P",
-   "traj_error": "fr1_drift_trans_1p98cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 0.6636816517221298,
+   "rot_rms_deg": 0.11365163278950116,
+   "ate_se3_cm": 0.3570482033252159
   },
   "dtr4|e1s|fr3|6": {
    "run": "fr3_drift_trans_3p25cm_k6_e1s",
@@ -1139,7 +1309,9 @@
    "ssim": 0.6187708887361711,
    "lpips": 0.29462926570446263,
    "score": "P",
-   "traj_error": "fr3_drift_trans_3p25cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 3.26638527793235,
+   "rot_rms_deg": 0.1983053248374499,
+   "ate_se3_cm": 1.640364446667163
   },
   "dtr5|frozen|fr1|4": {
    "run": "fr1_drift_trans_8p37cm_k4_frozen",
@@ -1151,7 +1323,9 @@
    "ssim": 0.48686202532715267,
    "lpips": 0.5291696472300423,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 8.369998740107308,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 4.741611403300797
   },
   "dtr5|frozen|fr3|4": {
    "run": "fr3_drift_trans_13p6cm_k4_frozen",
@@ -1163,7 +1337,9 @@
    "ssim": 0.5003230600587784,
    "lpips": 0.5712121821218922,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 13.600000566882706,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 8.69975857830835
   },
   "dtr5|frozen|fr1|5": {
    "run": "fr1_drift_trans_8p37cm_k5_frozen",
@@ -1175,7 +1351,9 @@
    "ssim": 0.5011142003867362,
    "lpips": 0.5232310216459963,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 8.369999613265447,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 4.457125489817055
   },
   "dtr5|frozen|fr3|5": {
    "run": "fr3_drift_trans_13p6cm_k5_frozen",
@@ -1187,7 +1365,9 @@
    "ssim": 0.5036315946809707,
    "lpips": 0.5624207585088669,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 13.59999875030856,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 6.806732181966317
   },
   "dtr5|frozen|fr1|6": {
    "run": "fr1_drift_trans_8p37cm_k6_frozen",
@@ -1199,7 +1379,9 @@
    "ssim": 0.5375231810741954,
    "lpips": 0.45081040677097106,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 8.370001792320993,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 3.508378461956507
   },
   "dtr5|frozen|fr3|6": {
    "run": "fr3_drift_trans_13p6cm_k6_frozen",
@@ -1211,7 +1393,9 @@
    "ssim": 0.5023223757743835,
    "lpips": 0.5552369183109652,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 13.600001204099835,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 7.273500477085269
   },
   "dtr5|e1s|fr1|4": {
    "run": "fr1_drift_trans_8p37cm_k4_e1s",
@@ -1223,7 +1407,9 @@
    "ssim": 0.49916768156819874,
    "lpips": 0.5043516895837254,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 8.17053089025936,
+   "rot_rms_deg": 0.2015661086636293,
+   "ate_se3_cm": 4.55701092226418
   },
   "dtr5|e1s|fr3|4": {
    "run": "fr3_drift_trans_13p6cm_k4_e1s",
@@ -1235,7 +1421,9 @@
    "ssim": 0.504565114936521,
    "lpips": 0.5485626891736062,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 13.384479221189235,
+   "rot_rms_deg": 0.008216403732662053,
+   "ate_se3_cm": 8.358915984143577
   },
   "dtr5|e1s|fr1|5": {
    "run": "fr1_drift_trans_8p37cm_k5_e1s",
@@ -1247,7 +1435,9 @@
    "ssim": 0.5193130332562659,
    "lpips": 0.48699896906812984,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 6.693983201067379,
+   "rot_rms_deg": 0.10175489154436367,
+   "ate_se3_cm": 2.8930435695221504
   },
   "dtr5|e1s|fr3|5": {
    "run": "fr3_drift_trans_13p6cm_k5_e1s",
@@ -1259,7 +1449,9 @@
    "ssim": 0.5554663010181919,
    "lpips": 0.46278647165144643,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k5_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 8.387601538506264,
+   "rot_rms_deg": 0.40923219277527334,
+   "ate_se3_cm": 4.948720570589145
   },
   "dtr5|e1s|fr1|6": {
    "run": "fr1_drift_trans_8p37cm_k6_e1s",
@@ -1271,7 +1463,9 @@
    "ssim": 0.6046968276302019,
    "lpips": 0.3227874193754461,
    "score": "P",
-   "traj_error": "fr1_drift_trans_8p37cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 2.9383319387501934,
+   "rot_rms_deg": 0.34152693023339986,
+   "ate_se3_cm": 1.4085629885885942
   },
   "dtr5|e1s|fr3|6": {
    "run": "fr3_drift_trans_13p6cm_k6_e1s",
@@ -1283,7 +1477,9 @@
    "ssim": 0.49940366898813554,
    "lpips": 0.5504219387808154,
    "score": "P",
-   "traj_error": "fr3_drift_trans_13p6cm_k6_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 13.649785223098542,
+   "rot_rms_deg": 0.6410120803406848,
+   "ate_se3_cm": 6.576848061631817
   },
   "exp5|frozen|fr1|4": {
    "run": "fr1_exposure_1p27ev_k4_frozen",
@@ -1295,7 +1491,9 @@
    "ssim": 0.7762300256225798,
    "lpips": 0.19812059154113135,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|frozen|fr3|4": {
    "run": "fr3_exposure_1p19ev_k4_frozen",
@@ -1307,7 +1505,9 @@
    "ssim": 0.7875467634970142,
    "lpips": 0.1983190587451381,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|frozen|fr1|5": {
    "run": "fr1_exposure_1p27ev_k5_frozen",
@@ -1319,7 +1519,9 @@
    "ssim": 0.7758744872278638,
    "lpips": 0.19865382400651774,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|frozen|fr3|5": {
    "run": "fr3_exposure_1p19ev_k5_frozen",
@@ -1331,7 +1533,9 @@
    "ssim": 0.7931776219798673,
    "lpips": 0.1881645336266487,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|frozen|fr1|6": {
    "run": "fr1_exposure_1p27ev_k6_frozen",
@@ -1343,7 +1547,9 @@
    "ssim": 0.7718107518222597,
    "lpips": 0.20295012411144045,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|frozen|fr3|6": {
    "run": "fr3_exposure_1p19ev_k6_frozen",
@@ -1355,7 +1561,9 @@
    "ssim": 0.7977672200049123,
    "lpips": 0.18538205109296307,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|e1s|fr1|4": {
    "run": "fr1_exposure_1p27ev_k4_frozen",
@@ -1367,7 +1575,9 @@
    "ssim": 0.7762300256225798,
    "lpips": 0.19812059154113135,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|e1s|fr3|4": {
    "run": "fr3_exposure_1p19ev_k4_frozen",
@@ -1379,7 +1589,9 @@
    "ssim": 0.7875467634970142,
    "lpips": 0.1983190587451381,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|e1s|fr1|5": {
    "run": "fr1_exposure_1p27ev_k5_frozen",
@@ -1391,7 +1603,9 @@
    "ssim": 0.7758744872278638,
    "lpips": 0.19865382400651774,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|e1s|fr3|5": {
    "run": "fr3_exposure_1p19ev_k5_frozen",
@@ -1403,7 +1617,9 @@
    "ssim": 0.7931776219798673,
    "lpips": 0.1881645336266487,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|e1s|fr1|6": {
    "run": "fr1_exposure_1p27ev_k6_frozen",
@@ -1415,7 +1631,9 @@
    "ssim": 0.7718107518222597,
    "lpips": 0.20295012411144045,
    "score": "P",
-   "traj_error": "fr1_exposure_1p27ev_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|e1s|fr3|6": {
    "run": "fr3_exposure_1p19ev_k6_frozen",
@@ -1427,7 +1645,9 @@
    "ssim": 0.7977672200049123,
    "lpips": 0.18538205109296307,
    "score": "P",
-   "traj_error": "fr3_exposure_1p19ev_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|frozen|fr1|4": {
    "run": "fr1_blur_0p032s_k4_frozen",
@@ -1439,7 +1659,9 @@
    "ssim": 0.7820636630058289,
    "lpips": 0.23158117425110605,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|frozen|fr3|4": {
    "run": "fr3_blur_0p0321s_k4_frozen",
@@ -1451,7 +1673,9 @@
    "ssim": 0.8025957999690887,
    "lpips": 0.21441271660789366,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|frozen|fr1|5": {
    "run": "fr1_blur_0p032s_k5_frozen",
@@ -1463,7 +1687,9 @@
    "ssim": 0.7820185754034255,
    "lpips": 0.2350089800440603,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|frozen|fr3|5": {
    "run": "fr3_blur_0p0321s_k5_frozen",
@@ -1475,7 +1701,9 @@
    "ssim": 0.8029452735377897,
    "lpips": 0.21369606785235867,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|frozen|fr1|6": {
    "run": "fr1_blur_0p032s_k6_frozen",
@@ -1487,7 +1715,9 @@
    "ssim": 0.7821610271930695,
    "lpips": 0.2315665299279822,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|frozen|fr3|6": {
    "run": "fr3_blur_0p0321s_k6_frozen",
@@ -1499,7 +1729,9 @@
    "ssim": 0.8038663921817657,
    "lpips": 0.21241105516110698,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|e1s|fr1|4": {
    "run": "fr1_blur_0p032s_k4_frozen",
@@ -1511,7 +1743,9 @@
    "ssim": 0.7820636630058289,
    "lpips": 0.23158117425110605,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|e1s|fr3|4": {
    "run": "fr3_blur_0p0321s_k4_frozen",
@@ -1523,7 +1757,9 @@
    "ssim": 0.8025957999690887,
    "lpips": 0.21441271660789366,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k4_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|e1s|fr1|5": {
    "run": "fr1_blur_0p032s_k5_frozen",
@@ -1535,7 +1771,9 @@
    "ssim": 0.7820185754034255,
    "lpips": 0.2350089800440603,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|e1s|fr3|5": {
    "run": "fr3_blur_0p0321s_k5_frozen",
@@ -1547,7 +1785,9 @@
    "ssim": 0.8029452735377897,
    "lpips": 0.21369606785235867,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k5_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "blur6|e1s|fr1|6": {
    "run": "fr1_blur_0p032s_k6_frozen",
@@ -1559,7 +1799,9 @@
    "ssim": 0.7821610271930695,
    "lpips": 0.2315665299279822,
    "score": "P",
-   "traj_error": "fr1_blur_0p032s_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "blur6|e1s|fr3|6": {
    "run": "fr3_blur_0p0321s_k6_frozen",
@@ -1571,7 +1813,527 @@
    "ssim": 0.8038663921817657,
    "lpips": 0.21241105516110698,
    "score": "P",
-   "traj_error": "fr3_blur_0p0321s_k6_frozen: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
+  },
+  "clean|nf|fr1|4": {
+   "run": "fr1_clean_k4_nf",
+   "N_psnr": 15.885890775256687,
+   "N_ssim": 0.5947451227241092,
+   "N_lpips": 0.24975587965713608,
+   "depth_mae_m": 0.08739736363159271,
+   "psnr": 16.495469331741333,
+   "ssim": 0.6004636370473437,
+   "lpips": 0.24283000040385458,
+   "score": "P",
+   "centre_rmse_cm": 2.0192456893017523,
+   "rot_rms_deg": 0.8041015962091969,
+   "ate_se3_cm": 1.1320489208880016
+  },
+  "clean|ext|fr1|4": {
+   "run": "fr1_clean_k4_ext",
+   "N_psnr": 12.725340578291151,
+   "N_ssim": 0.47822461194462246,
+   "N_lpips": 0.4275873510373963,
+   "depth_mae_m": 0.10775529850066394,
+   "psnr": 12.958650483025444,
+   "ssim": 0.4826950886183315,
+   "lpips": 0.4232809634672271,
+   "score": "P",
+   "centre_rmse_cm": 12.484146526638789,
+   "rot_rms_deg": 8.623722109333166,
+   "ate_se3_cm": 10.818760893904548
+  },
+  "clean|ext|fr3|4": {
+   "run": "fr3_clean_k4_ext",
+   "N_psnr": 18.150576622255386,
+   "N_ssim": 0.6615841600202745,
+   "N_lpips": 0.21218913168676437,
+   "depth_mae_m": 0.17948200643726167,
+   "psnr": 19.31690246828141,
+   "ssim": 0.6711865701983052,
+   "lpips": 0.205330706892475,
+   "score": "P",
+   "centre_rmse_cm": 1.241357176271695,
+   "rot_rms_deg": 0.6191590558151724,
+   "ate_se3_cm": 1.2413571762701834
+  },
+  "clean|ext|fr1|5": {
+   "run": "fr1_clean_k5_ext",
+   "N_psnr": 13.098160346349081,
+   "N_ssim": 0.5027297404077318,
+   "N_lpips": 0.38831906475954586,
+   "depth_mae_m": 0.09217835334095158,
+   "psnr": 13.432421737247044,
+   "ssim": 0.5074270061320729,
+   "lpips": 0.3830080988506476,
+   "score": "P",
+   "centre_rmse_cm": 1.9665880405224254,
+   "rot_rms_deg": 1.8993916550193843,
+   "ate_se3_cm": 1.9665880405174836
+  },
+  "clean|ext|fr3|5": {
+   "run": "fr3_clean_k5_ext",
+   "N_psnr": 18.540191035116873,
+   "N_ssim": 0.6607480625952443,
+   "N_lpips": 0.203816756606102,
+   "depth_mae_m": 0.17952697452922256,
+   "psnr": 19.449369215196178,
+   "ssim": 0.6673751511881428,
+   "lpips": 0.19899602907319222,
+   "score": "P",
+   "centre_rmse_cm": 1.0414282296882182,
+   "rot_rms_deg": 0.6032876330114296,
+   "ate_se3_cm": 1.0414282296851494
+  },
+  "clean|ext|fr1|6": {
+   "run": "fr1_clean_k6_ext",
+   "N_psnr": 12.962627463870579,
+   "N_ssim": 0.482929108871354,
+   "N_lpips": 0.4119965732097626,
+   "depth_mae_m": 0.10684827785515721,
+   "psnr": 13.219993776745266,
+   "ssim": 0.4868815334306823,
+   "lpips": 0.40754344314336777,
+   "score": "P",
+   "centre_rmse_cm": 12.026603542979263,
+   "rot_rms_deg": 8.529508650517595,
+   "ate_se3_cm": 10.496398997298147
+  },
+  "clean|ext|fr3|6": {
+   "run": "fr3_clean_k6_ext",
+   "N_psnr": 18.206040813076882,
+   "N_ssim": 0.6490193759241412,
+   "N_lpips": 0.21068791131819448,
+   "depth_mae_m": 0.17786826153377827,
+   "psnr": 19.06705105689264,
+   "ssim": 0.6553595739026223,
+   "lpips": 0.20589698274289409,
+   "score": "P",
+   "centre_rmse_cm": 0.9988876818651657,
+   "rot_rms_deg": 0.647048679696771,
+   "ate_se3_cm": 0.9988876818642116
+  },
+  "rot5|ext|fr1|4": {
+   "run": "fr1_pose_rot_7p34deg_k4_ext",
+   "N_psnr": 12.762710836198595,
+   "N_ssim": 0.47893800255325103,
+   "N_lpips": 0.4279150027367804,
+   "depth_mae_m": 0.1176136765983994,
+   "psnr": 12.99125689930386,
+   "ssim": 0.4830937840872341,
+   "lpips": 0.4236421634753545,
+   "score": "P",
+   "centre_rmse_cm": 12.484146770319844,
+   "rot_rms_deg": 8.623731249515444,
+   "ate_se3_cm": 10.818760530153057
+  },
+  "rot5|ext|fr3|4": {
+   "run": "fr3_pose_rot_4p44deg_k4_ext",
+   "N_psnr": 18.62335180467175,
+   "N_ssim": 0.6658365553425204,
+   "N_lpips": 0.20222579375390085,
+   "depth_mae_m": 0.17348857301549475,
+   "psnr": 19.51517135866227,
+   "ssim": 0.6722680945550242,
+   "lpips": 0.19773151461155183,
+   "score": "P",
+   "centre_rmse_cm": 1.2413525885347114,
+   "rot_rms_deg": 0.6191536080775827,
+   "ate_se3_cm": 1.2413525885311627
+  },
+  "rot5|ext|fr1|5": {
+   "run": "fr1_pose_rot_7p34deg_k5_ext",
+   "N_psnr": 13.108478175269234,
+   "N_ssim": 0.50264044602712,
+   "N_lpips": 0.3884541657235887,
+   "depth_mae_m": 0.08909926321132088,
+   "psnr": 13.436811261706882,
+   "ssim": 0.5073432334595256,
+   "lpips": 0.38360084262159133,
+   "score": "P",
+   "centre_rmse_cm": 1.9665929115521061,
+   "rot_rms_deg": 1.8994487452246545,
+   "ate_se3_cm": 1.9665929115483456
+  },
+  "rot5|ext|fr3|5": {
+   "run": "fr3_pose_rot_4p44deg_k5_ext",
+   "N_psnr": 18.48093500444966,
+   "N_ssim": 0.659987501559719,
+   "N_lpips": 0.20352001536277034,
+   "depth_mae_m": 0.16985305332379658,
+   "psnr": 19.381779886061146,
+   "ssim": 0.6667324669899479,
+   "lpips": 0.19879489944827172,
+   "score": "P",
+   "centre_rmse_cm": 1.041425356812131,
+   "rot_rms_deg": 0.6032685956882683,
+   "ate_se3_cm": 1.0414253568107557
+  },
+  "rot5|ext|fr1|6": {
+   "run": "fr1_pose_rot_7p34deg_k6_ext",
+   "N_psnr": 12.968306329515245,
+   "N_ssim": 0.48327140510082245,
+   "N_lpips": 0.41122233619292575,
+   "depth_mae_m": 0.1126723819907873,
+   "psnr": 13.201690249972874,
+   "ssim": 0.4875812687807613,
+   "lpips": 0.4069493951068984,
+   "score": "P",
+   "centre_rmse_cm": 12.026602447464043,
+   "rot_rms_deg": 8.52950403185243,
+   "ate_se3_cm": 10.496397285150175
+  },
+  "rot5|ext|fr3|6": {
+   "run": "fr3_pose_rot_4p44deg_k6_ext",
+   "N_psnr": 18.205062927738314,
+   "N_ssim": 0.64919307731813,
+   "N_lpips": 0.20993614196777344,
+   "depth_mae_m": 0.17803498791809017,
+   "psnr": 19.048867687102288,
+   "ssim": 0.6556244338712385,
+   "lpips": 0.205045981753257,
+   "score": "P",
+   "centre_rmse_cm": 0.9988812995011382,
+   "rot_rms_deg": 0.6470617757111089,
+   "ate_se3_cm": 0.9988812994909212
+  },
+  "trans5|ext|fr1|4": {
+   "run": "fr1_pose_trans_7p46cm_k4_ext",
+   "N_psnr": 13.05383128590054,
+   "N_ssim": 0.4863244651092423,
+   "N_lpips": 0.40917303495936924,
+   "depth_mae_m": 0.11164025563187556,
+   "psnr": 13.293736510806614,
+   "ssim": 0.4912010199493832,
+   "lpips": 0.4047485151224666,
+   "score": "P",
+   "centre_rmse_cm": 12.235378490375487,
+   "rot_rms_deg": 8.539842705237621,
+   "ate_se3_cm": 10.818761112635375
+  },
+  "trans5|ext|fr3|4": {
+   "run": "fr3_pose_trans_12p6cm_k4_ext",
+   "N_psnr": 16.52858451104933,
+   "N_ssim": 0.588687575632526,
+   "N_lpips": 0.26264913428214287,
+   "depth_mae_m": 0.19208804538788843,
+   "psnr": 17.100021146958873,
+   "ssim": 0.5945473495990999,
+   "lpips": 0.2586007012474921,
+   "score": "P",
+   "centre_rmse_cm": 1.7626141767645531,
+   "rot_rms_deg": 0.6794269372310499,
+   "ate_se3_cm": 1.2413540860366945
+  },
+  "trans5|ext|fr1|5": {
+   "run": "fr1_pose_trans_7p46cm_k5_ext",
+   "N_psnr": 12.66897964477539,
+   "N_ssim": 0.48971060001187855,
+   "N_lpips": 0.4176718642314275,
+   "depth_mae_m": 0.097565739965735,
+   "psnr": 12.95346082581414,
+   "ssim": 0.49415190683470833,
+   "lpips": 0.41297218451897305,
+   "score": "P",
+   "centre_rmse_cm": 2.1716752153372227,
+   "rot_rms_deg": 2.140914567434158,
+   "ate_se3_cm": 1.9665884953448
+  },
+  "trans5|ext|fr3|5": {
+   "run": "fr3_pose_trans_12p6cm_k5_ext",
+   "N_psnr": 17.5877014283211,
+   "N_ssim": 0.6288105143654731,
+   "N_lpips": 0.23471076209698954,
+   "depth_mae_m": 0.18664966214614184,
+   "psnr": 18.31061347838371,
+   "ssim": 0.6351226241357865,
+   "lpips": 0.23007607267748925,
+   "score": "P",
+   "centre_rmse_cm": 1.9574050499802667,
+   "rot_rms_deg": 0.6631234805437382,
+   "ate_se3_cm": 1.0414253565966944
+  },
+  "trans5|ext|fr1|6": {
+   "run": "fr1_pose_trans_7p46cm_k6_ext",
+   "N_psnr": 13.878242095311483,
+   "N_ssim": 0.5088245305750105,
+   "N_lpips": 0.370652443004979,
+   "depth_mae_m": 0.10178056226381575,
+   "psnr": 14.18621399667528,
+   "ssim": 0.5134160336520937,
+   "lpips": 0.36565163855751354,
+   "score": "P",
+   "centre_rmse_cm": 11.752938527444257,
+   "rot_rms_deg": 8.45869653269276,
+   "ate_se3_cm": 10.4963968471965
+  },
+  "trans5|ext|fr3|6": {
+   "run": "fr3_pose_trans_12p6cm_k6_ext",
+   "N_psnr": 19.320632288532874,
+   "N_ssim": 0.6987892831525495,
+   "N_lpips": 0.19376029747147713,
+   "depth_mae_m": 0.1568788229274115,
+   "psnr": 20.45288215144988,
+   "ssim": 0.7066871850721298,
+   "lpips": 0.188675761703522,
+   "score": "P",
+   "centre_rmse_cm": 2.275510687521914,
+   "rot_rms_deg": 0.7643733284155975,
+   "ate_se3_cm": 0.998886029763674
+  },
+  "mix5|ext|fr1|4": {
+   "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k4_ext",
+   "N_psnr": 13.054655075073242,
+   "N_ssim": 0.48727984643644756,
+   "N_lpips": 0.40852900180551743,
+   "depth_mae_m": 0.10544259391912406,
+   "psnr": 13.299518876605564,
+   "ssim": 0.49185273465183044,
+   "lpips": 0.40407930894030464,
+   "score": "P",
+   "centre_rmse_cm": 12.23537906052275,
+   "rot_rms_deg": 8.53985312620271,
+   "ate_se3_cm": 10.81876126369247
+  },
+  "mix5|ext|fr3|4": {
+   "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k4_ext",
+   "N_psnr": 16.52026330271075,
+   "N_ssim": 0.5893092088160976,
+   "N_lpips": 0.26114148670627224,
+   "depth_mae_m": 0.18250475676087632,
+   "psnr": 17.103100376744425,
+   "ssim": 0.5953474294754767,
+   "lpips": 0.25691640088635104,
+   "score": "P",
+   "centre_rmse_cm": 1.762616274576384,
+   "rot_rms_deg": 0.6793956509620146,
+   "ate_se3_cm": 1.2413555155198441
+  },
+  "mix5|ext|fr1|5": {
+   "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k5_ext",
+   "N_psnr": 12.668888012568155,
+   "N_ssim": 0.48939340975549483,
+   "N_lpips": 0.4175654922922452,
+   "depth_mae_m": 0.10139615935104598,
+   "psnr": 12.955969121721056,
+   "ssim": 0.49396133257283104,
+   "lpips": 0.4130341452029016,
+   "score": "P",
+   "centre_rmse_cm": 2.1716802624397946,
+   "rot_rms_deg": 2.1409698677698166,
+   "ate_se3_cm": 1.9665933295884257
+  },
+  "mix5|ext|fr3|5": {
+   "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k5_ext",
+   "N_psnr": 17.625333324555427,
+   "N_ssim": 0.6293211310140548,
+   "N_lpips": 0.23413638410068327,
+   "depth_mae_m": 0.19056882559828558,
+   "psnr": 18.263140032368323,
+   "ssim": 0.6348160082294095,
+   "lpips": 0.23013532353985694,
+   "score": "P",
+   "centre_rmse_cm": 1.957407124320356,
+   "rot_rms_deg": 0.6631363255501307,
+   "ate_se3_cm": 1.04142530053585
+  },
+  "mix5|ext|fr1|6": {
+   "run": "fr1_pose_rot_7p34deg__pose_trans_7p46cm_k6_ext",
+   "N_psnr": 13.90368882815043,
+   "N_ssim": 0.5089516879783736,
+   "N_lpips": 0.36991897390948403,
+   "depth_mae_m": 0.09226684400569625,
+   "psnr": 14.201019869910347,
+   "ssim": 0.513557568192482,
+   "lpips": 0.36487729599078494,
+   "score": "P",
+   "centre_rmse_cm": 11.752938280623454,
+   "rot_rms_deg": 8.45869380383953,
+   "ate_se3_cm": 10.496396948910093
+  },
+  "mix5|ext|fr3|6": {
+   "run": "fr3_pose_rot_4p44deg__pose_trans_12p6cm_k6_ext",
+   "N_psnr": 19.304268467810846,
+   "N_ssim": 0.6983138553557857,
+   "N_lpips": 0.19537035399867642,
+   "depth_mae_m": 0.167175036565115,
+   "psnr": 20.416225617931737,
+   "ssim": 0.7060951744356463,
+   "lpips": 0.19054683754521032,
+   "score": "P",
+   "centre_rmse_cm": 2.275510532679098,
+   "rot_rms_deg": 0.7643784349743536,
+   "ate_se3_cm": 0.9988833128016535
+  },
+  "yaw4|ext|fr1|4": {
+   "run": "fr1_drift_yaw_0p165degpm_k4_ext",
+   "N_psnr": 13.50298998090956,
+   "N_ssim": 0.49135170214706,
+   "N_lpips": 0.3943781736824248,
+   "depth_mae_m": 0.11019834970970864,
+   "psnr": 13.773402531941732,
+   "ssim": 0.49566245824098587,
+   "lpips": 0.3894372772839334,
+   "score": "P",
+   "centre_rmse_cm": 12.670543289549189,
+   "rot_rms_deg": 8.85893064762803,
+   "ate_se3_cm": 10.818760026262828
+  },
+  "yaw4|ext|fr3|4": {
+   "run": "fr3_drift_yaw_0p0981degpm_k4_ext",
+   "N_psnr": 16.878667462256647,
+   "N_ssim": 0.6095663578279557,
+   "N_lpips": 0.25880669538051854,
+   "depth_mae_m": 0.18572989521526195,
+   "psnr": 17.521232912617346,
+   "ssim": 0.6165356482228925,
+   "lpips": 0.2543972514329418,
+   "score": "P",
+   "centre_rmse_cm": 4.337247038518162,
+   "rot_rms_deg": 1.2433816658612045,
+   "ate_se3_cm": 1.24135748396362
+  },
+  "yaw4|ext|fr1|5": {
+   "run": "fr1_drift_yaw_0p165degpm_k5_ext",
+   "N_psnr": 13.555877870983547,
+   "N_ssim": 0.5122187245223258,
+   "N_lpips": 0.36849544362889397,
+   "depth_mae_m": 0.08680508127775112,
+   "psnr": 13.896351337432861,
+   "ssim": 0.5168704763054848,
+   "lpips": 0.3629017968972524,
+   "score": "P",
+   "centre_rmse_cm": 2.294869809735488,
+   "rot_rms_deg": 1.9049116570146263,
+   "ate_se3_cm": 1.9665930046621687
+  },
+  "yaw4|ext|fr3|5": {
+   "run": "fr3_drift_yaw_0p0981degpm_k5_ext",
+   "N_psnr": 16.78765106201172,
+   "N_ssim": 0.606789638919215,
+   "N_lpips": 0.26047698816945475,
+   "depth_mae_m": 0.18410031785724468,
+   "psnr": 17.449520910939864,
+   "ssim": 0.6141328811645508,
+   "lpips": 0.25566730287767225,
+   "score": "P",
+   "centre_rmse_cm": 4.283368640506307,
+   "rot_rms_deg": 1.2369065703864324,
+   "ate_se3_cm": 1.0414286021496966
+  },
+  "yaw4|ext|fr1|6": {
+   "run": "fr1_drift_yaw_0p165degpm_k6_ext",
+   "N_psnr": 13.810845984352959,
+   "N_ssim": 0.5029760135544671,
+   "N_lpips": 0.3846299702094661,
+   "depth_mae_m": 0.11296548608083566,
+   "psnr": 14.117973301145765,
+   "ssim": 0.5072048248516189,
+   "lpips": 0.3795344154867861,
+   "score": "P",
+   "centre_rmse_cm": 12.19264308011634,
+   "rot_rms_deg": 8.79218267288751,
+   "ate_se3_cm": 10.496397808454436
+  },
+  "yaw4|ext|fr3|6": {
+   "run": "fr3_drift_yaw_0p0981degpm_k6_ext",
+   "N_psnr": 16.654388581552812,
+   "N_ssim": 0.6015698775168388,
+   "N_lpips": 0.26549368183459005,
+   "depth_mae_m": 0.19013257698979527,
+   "psnr": 17.287029112538985,
+   "ssim": 0.6084199682358773,
+   "lpips": 0.26093480904256144,
+   "score": "P",
+   "centre_rmse_cm": 4.274320464741114,
+   "rot_rms_deg": 1.2573912352311094,
+   "ate_se3_cm": 0.9988882573483487
+  },
+  "dtr4|ext|fr1|4": {
+   "run": "fr1_drift_trans_1p98cm_k4_ext",
+   "N_psnr": 12.09953769048055,
+   "N_ssim": 0.4627818995051914,
+   "N_lpips": 0.4691147514515453,
+   "depth_mae_m": 0.13494787717317142,
+   "psnr": 12.29366487926907,
+   "ssim": 0.46705922732750577,
+   "lpips": 0.4653675730029742,
+   "score": "P",
+   "centre_rmse_cm": 12.950064729104886,
+   "rot_rms_deg": 8.695990010767483,
+   "ate_se3_cm": 10.818760502854174
+  },
+  "dtr4|ext|fr3|4": {
+   "run": "fr3_drift_trans_3p25cm_k4_ext",
+   "N_psnr": 17.819926292665542,
+   "N_ssim": 0.6451312284315786,
+   "N_lpips": 0.2254615911552983,
+   "depth_mae_m": 0.1649245849038152,
+   "psnr": 18.49435818579889,
+   "ssim": 0.6519674408820367,
+   "lpips": 0.22086366193909798,
+   "score": "P",
+   "centre_rmse_cm": 2.789557762285118,
+   "rot_rms_deg": 0.6131001778012592,
+   "ate_se3_cm": 1.2413565163708298
+  },
+  "dtr4|ext|fr1|5": {
+   "run": "fr1_drift_trans_1p98cm_k5_ext",
+   "N_psnr": 12.660501612557304,
+   "N_ssim": 0.49041878349251217,
+   "N_lpips": 0.41119636015759575,
+   "depth_mae_m": 0.09451255142608601,
+   "psnr": 13.026008420520359,
+   "ssim": 0.4952684673998091,
+   "lpips": 0.4061110214226776,
+   "score": "P",
+   "centre_rmse_cm": 2.5842837541781423,
+   "rot_rms_deg": 2.0422064002025837,
+   "ate_se3_cm": 1.966591683397252
+  },
+  "dtr4|ext|fr3|5": {
+   "run": "fr3_drift_trans_3p25cm_k5_ext",
+   "N_psnr": 15.885623070501513,
+   "N_ssim": 0.5759115440230216,
+   "N_lpips": 0.29242109819766016,
+   "depth_mae_m": 0.20603272247047522,
+   "psnr": 16.36640828655612,
+   "ssim": 0.5819220264111796,
+   "lpips": 0.28843842542940573,
+   "score": "P",
+   "centre_rmse_cm": 2.999739895795889,
+   "rot_rms_deg": 0.7125287315144291,
+   "ate_se3_cm": 1.0414241250218261
+  },
+  "dtr4|ext|fr1|6": {
+   "run": "fr1_drift_trans_1p98cm_k6_ext",
+   "N_psnr": 12.061261150572035,
+   "N_ssim": 0.4644068264298969,
+   "N_lpips": 0.46278563969665104,
+   "depth_mae_m": 0.1148811150698863,
+   "psnr": 12.282519499460856,
+   "ssim": 0.4687642935249541,
+   "lpips": 0.45863985932535595,
+   "score": "P",
+   "centre_rmse_cm": 12.503206331249608,
+   "rot_rms_deg": 8.645003746459206,
+   "ate_se3_cm": 10.496398149163308
+  },
+  "dtr4|ext|fr3|6": {
+   "run": "fr3_drift_trans_3p25cm_k6_ext",
+   "N_psnr": 17.344851801472327,
+   "N_ssim": 0.6220810355678681,
+   "N_lpips": 0.2395412234529372,
+   "depth_mae_m": 0.16642838962873843,
+   "psnr": 17.99999846181562,
+   "ssim": 0.6269836310417422,
+   "lpips": 0.2353977224519176,
+   "score": "P",
+   "centre_rmse_cm": 2.921554526246657,
+   "rot_rms_deg": 0.7267401451036147,
+   "ate_se3_cm": 0.9988855584428812
   },
   "clean|plain|fr1|4": {
    "run": "fr1_clean_k4_plain",
@@ -1583,7 +2345,9 @@
    "ssim": 0.7828804850578308,
    "lpips": 0.19554410502314568,
    "score": "N",
-   "traj_error": "fr1_clean_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|plain|fr3|4": {
    "run": "fr3_clean_k4_plain",
@@ -1595,7 +2359,9 @@
    "ssim": 0.7997821550215444,
    "lpips": 0.18944094426208927,
    "score": "N",
-   "traj_error": "fr3_clean_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|plain|fr1|5": {
    "run": "fr1_clean_k5_plain",
@@ -1607,7 +2373,9 @@
    "ssim": 0.7846526900927225,
    "lpips": 0.19658496789634228,
    "score": "N",
-   "traj_error": "fr1_clean_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|plain|fr3|5": {
    "run": "fr3_clean_k5_plain",
@@ -1619,7 +2387,9 @@
    "ssim": 0.8002291514027503,
    "lpips": 0.18737020223371445,
    "score": "N",
-   "traj_error": "fr3_clean_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|e1s_plain|fr1|4": {
    "run": "fr1_clean_k4_plain",
@@ -1631,7 +2401,9 @@
    "ssim": 0.7828804850578308,
    "lpips": 0.19554410502314568,
    "score": "N",
-   "traj_error": "fr1_clean_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|e1s_plain|fr3|4": {
    "run": "fr3_clean_k4_plain",
@@ -1643,7 +2415,9 @@
    "ssim": 0.7997821550215444,
    "lpips": 0.18944094426208927,
    "score": "N",
-   "traj_error": "fr3_clean_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|e1s_plain|fr1|5": {
    "run": "fr1_clean_k5_plain",
@@ -1655,7 +2429,9 @@
    "ssim": 0.7846526900927225,
    "lpips": 0.19658496789634228,
    "score": "N",
-   "traj_error": "fr1_clean_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "clean|e1s_plain|fr3|5": {
    "run": "fr3_clean_k5_plain",
@@ -1667,7 +2443,9 @@
    "ssim": 0.8002291514027503,
    "lpips": 0.18737020223371445,
    "score": "N",
-   "traj_error": "fr3_clean_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "clean|robust_plain|fr1|4": {
    "run": "fr1_clean_k4_robust_plain",
@@ -1679,7 +2457,9 @@
    "ssim": 0.6542340401146147,
    "lpips": 0.23066983309884867,
    "score": "N",
-   "traj_error": "fr1_clean_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.3889847038590872,
+   "rot_rms_deg": 1.2912157716001371,
+   "ate_se3_cm": 2.3069789841445574
   },
   "clean|robust_plain|fr3|4": {
    "run": "fr3_clean_k4_robust_plain",
@@ -1691,7 +2471,9 @@
    "ssim": 0.695113351268153,
    "lpips": 0.22105365895455883,
    "score": "N",
-   "traj_error": "fr3_clean_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8541966565104222,
+   "rot_rms_deg": 0.7681252151653847,
+   "ate_se3_cm": 1.8515234738246316
   },
   "clean|robust_plain|fr1|5": {
    "run": "fr1_clean_k5_robust_plain",
@@ -1703,7 +2485,9 @@
    "ssim": 0.6553313061594963,
    "lpips": 0.23385223911868203,
    "score": "N",
-   "traj_error": "fr1_clean_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.4374967207468314,
+   "rot_rms_deg": 1.3200739347748747,
+   "ate_se3_cm": 2.3446103380822234
   },
   "clean|robust_plain|fr3|5": {
    "run": "fr3_clean_k5_robust_plain",
@@ -1715,7 +2499,9 @@
    "ssim": 0.698434708579894,
    "lpips": 0.21928690950716695,
    "score": "N",
-   "traj_error": "fr3_clean_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8258369611608172,
+   "rot_rms_deg": 0.765691358784701,
+   "ate_se3_cm": 1.8217815505245634
   },
   "rot5|plain|fr1|4": {
    "run": "fr1_pose_rot_7p34deg_k4_plain",
@@ -1727,7 +2513,9 @@
    "ssim": 0.5015375531382031,
    "lpips": 0.6022262026866277,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 9.130337376293009e-06,
+   "rot_rms_deg": 7.040773350825169,
+   "ate_se3_cm": 8.753999907921479e-06
   },
   "rot5|plain|fr3|4": {
    "run": "fr3_pose_rot_4p44deg_k4_plain",
@@ -1739,7 +2527,9 @@
    "ssim": 0.5375754390993426,
    "lpips": 0.6029306813593833,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.6335341257745466e-05,
+   "rot_rms_deg": 4.521013317798913,
+   "ate_se3_cm": 1.628014905716282e-05
   },
   "rot5|plain|fr1|5": {
    "run": "fr1_pose_rot_7p34deg_k5_plain",
@@ -1751,7 +2541,9 @@
    "ssim": 0.4895144709282451,
    "lpips": 0.606846465004815,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 9.91428537762276e-06,
+   "rot_rms_deg": 7.500591112201209,
+   "ate_se3_cm": 9.11968770019449e-06
   },
   "rot5|plain|fr3|5": {
    "run": "fr3_pose_rot_4p44deg_k5_plain",
@@ -1763,7 +2555,9 @@
    "ssim": 0.5265488470754316,
    "lpips": 0.605762864312818,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8978920964910382e-05,
+   "rot_rms_deg": 4.470274957309103,
+   "ate_se3_cm": 1.8651970049331543e-05
   },
   "rot5|e1s_plain|fr1|4": {
    "run": "fr1_pose_rot_7p34deg_k4_b3s_plain",
@@ -1775,7 +2569,9 @@
    "ssim": 0.608934530781375,
    "lpips": 0.35300614684820175,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k4_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0022337447762549464,
+   "rot_rms_deg": 1.5063166838075108,
+   "ate_se3_cm": 0.0022307480649641186
   },
   "rot5|e1s_plain|fr3|4": {
    "run": "fr3_pose_rot_4p44deg_k4_b3s_plain",
@@ -1787,7 +2583,9 @@
    "ssim": 0.647257303037951,
    "lpips": 0.25323144899260613,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k4_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0013070952792829024,
+   "rot_rms_deg": 0.7487200073995727,
+   "ate_se3_cm": 0.0013070454626051438
   },
   "rot5|e1s_plain|fr1|5": {
    "run": "fr1_pose_rot_7p34deg_k5_b3s_plain",
@@ -1799,7 +2597,9 @@
    "ssim": 0.6015258630116781,
    "lpips": 0.3547911163833406,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k5_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 0.002223986768173445,
+   "rot_rms_deg": 1.4432823854029648,
+   "ate_se3_cm": 0.002223145829661712
   },
   "rot5|e1s_plain|fr3|5": {
    "run": "fr3_pose_rot_4p44deg_k5_b3s_plain",
@@ -1811,7 +2611,9 @@
    "ssim": 0.6589583619948356,
    "lpips": 0.24690800039998947,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k5_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 0.0013176124358546368,
+   "rot_rms_deg": 0.7170616687699914,
+   "ate_se3_cm": 0.0013175642086439387
   },
   "rot5|robust_plain|fr1|4": {
    "run": "fr1_pose_rot_7p34deg_k4_robust_plain",
@@ -1823,7 +2625,9 @@
    "ssim": 0.5989917947186364,
    "lpips": 0.289610186798705,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.5015327865580153,
+   "rot_rms_deg": 1.607264924870531,
+   "ate_se3_cm": 2.2882601702974177
   },
   "rot5|robust_plain|fr3|4": {
    "run": "fr3_pose_rot_4p44deg_k4_robust_plain",
@@ -1835,7 +2639,9 @@
    "ssim": 0.6692251639981424,
    "lpips": 0.23508732838015403,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.953268000380759,
+   "rot_rms_deg": 0.8946682494339626,
+   "ate_se3_cm": 1.9436705653724067
   },
   "rot5|robust_plain|fr1|5": {
    "run": "fr1_pose_rot_7p34deg_k5_robust_plain",
@@ -1847,7 +2653,9 @@
    "ssim": 0.592095452050368,
    "lpips": 0.29263926959700054,
    "score": "N",
-   "traj_error": "fr1_pose_rot_7p34deg_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.4763667392435735,
+   "rot_rms_deg": 1.6727178410520351,
+   "ate_se3_cm": 2.3622142922891984
   },
   "rot5|robust_plain|fr3|5": {
    "run": "fr3_pose_rot_4p44deg_k5_robust_plain",
@@ -1859,7 +2667,9 @@
    "ssim": 0.6761535598385718,
    "lpips": 0.2395113072087688,
    "score": "N",
-   "traj_error": "fr3_pose_rot_4p44deg_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8821314275921168,
+   "rot_rms_deg": 0.9014383878660676,
+   "ate_se3_cm": 1.8759984139464896
   },
   "trans5|plain|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_plain",
@@ -1871,7 +2681,9 @@
    "ssim": 0.5861247695154614,
    "lpips": 0.49170225279198754,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 7.183914248411898,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 7.17617363514333
   },
   "trans5|plain|fr3|4": {
    "run": "fr3_pose_trans_12p6cm_k4_plain",
@@ -1883,7 +2695,9 @@
    "ssim": 0.5501593870501365,
    "lpips": 0.5538931690877483,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 11.688035437058602,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 11.620769648574134
   },
   "trans5|plain|fr1|5": {
    "run": "fr1_pose_trans_7p46cm_k5_plain",
@@ -1895,7 +2709,9 @@
    "ssim": 0.586335757540332,
    "lpips": 0.4939781195587582,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 7.4483683092450015,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 7.390425171040945
   },
   "trans5|plain|fr3|5": {
    "run": "fr3_pose_trans_12p6cm_k5_plain",
@@ -1907,7 +2723,9 @@
    "ssim": 0.5368485681472286,
    "lpips": 0.5784524919525269,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 12.55638979446007,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 12.446785181783854
   },
   "trans5|e1s_plain|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_b3s_plain",
@@ -1919,7 +2737,9 @@
    "ssim": 0.6665085338883929,
    "lpips": 0.3079166490998533,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.848710158113094,
+   "rot_rms_deg": 0.005385535476275969,
+   "ate_se3_cm": 1.8199569341306825
   },
   "trans5|e1s_plain|fr3|4": {
    "run": "fr3_pose_trans_12p6cm_k4_b3s_plain",
@@ -1931,7 +2751,9 @@
    "ssim": 0.6723343133926392,
    "lpips": 0.2583703552522967,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k4_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.0753724078720333,
+   "rot_rms_deg": 0.00810876300117582,
+   "ate_se3_cm": 1.6740906689951458
   },
   "trans5|e1s_plain|fr1|5": {
    "run": "fr1_pose_trans_7p46cm_k5_b3s_plain",
@@ -1943,7 +2765,9 @@
    "ssim": 0.6650614672236972,
    "lpips": 0.31161024504237705,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k5_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.8579409327116776,
+   "rot_rms_deg": 0.004768534326050676,
+   "ate_se3_cm": 1.6260705191169056
   },
   "trans5|e1s_plain|fr3|5": {
    "run": "fr3_pose_trans_12p6cm_k5_b3s_plain",
@@ -1955,7 +2779,9 @@
    "ssim": 0.6624035104628532,
    "lpips": 0.28030654547675965,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k5_b3s_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.560171299494556,
+   "rot_rms_deg": 0.0088440353079043,
+   "ate_se3_cm": 2.060828019093547
   },
   "trans5|robust_plain|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_robust_plain",
@@ -1967,7 +2793,9 @@
    "ssim": 0.648761129213704,
    "lpips": 0.24049223338564238,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.434347894788667,
+   "rot_rms_deg": 1.301721762760162,
+   "ate_se3_cm": 2.393340605408025
   },
   "trans5|robust_plain|fr3|4": {
    "run": "fr3_pose_trans_12p6cm_k4_robust_plain",
@@ -1979,7 +2807,9 @@
    "ssim": 0.6448159333198301,
    "lpips": 0.25656484115508293,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k4_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.5888544864249727,
+   "rot_rms_deg": 0.8292130672557849,
+   "ate_se3_cm": 2.2838196343209844
   },
   "trans5|robust_plain|fr1|5": {
    "run": "fr1_pose_trans_7p46cm_k5_robust_plain",
@@ -1991,7 +2821,9 @@
    "ssim": 0.6279251923163732,
    "lpips": 0.2595171957380242,
    "score": "N",
-   "traj_error": "fr1_pose_trans_7p46cm_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.6046745712574952,
+   "rot_rms_deg": 1.3165429176138719,
+   "ate_se3_cm": 2.3952987396530974
   },
   "trans5|robust_plain|fr3|5": {
    "run": "fr3_pose_trans_12p6cm_k5_robust_plain",
@@ -2003,7 +2835,9 @@
    "ssim": 0.627783429238104,
    "lpips": 0.2701899668862743,
    "score": "N",
-   "traj_error": "fr3_pose_trans_12p6cm_k5_robust_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 2.845218814987409,
+   "rot_rms_deg": 0.7987251926909711,
+   "ate_se3_cm": 2.3710000376842566
   },
   "exp5|plain|fr1|4": {
    "run": "fr1_exposure_1p27ev_k4_plain",
@@ -2015,7 +2849,9 @@
    "ssim": 0.7640155454476675,
    "lpips": 0.23757517793112332,
    "score": "N",
-   "traj_error": "fr1_exposure_1p27ev_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|plain|fr3|4": {
    "run": "fr3_exposure_1p19ev_k4_plain",
@@ -2027,7 +2863,9 @@
    "ssim": 0.7636578390675206,
    "lpips": 0.23518590340691228,
    "score": "N",
-   "traj_error": "fr3_exposure_1p19ev_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|plain|fr1|5": {
    "run": "fr1_exposure_1p27ev_k5_plain",
@@ -2039,7 +2877,9 @@
    "ssim": 0.7572144816319147,
    "lpips": 0.2408016057064136,
    "score": "N",
-   "traj_error": "fr1_exposure_1p27ev_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|plain|fr3|5": {
    "run": "fr3_exposure_1p19ev_k5_plain",
@@ -2051,7 +2891,9 @@
    "ssim": 0.7675504492175195,
    "lpips": 0.23706543205245847,
    "score": "N",
-   "traj_error": "fr3_exposure_1p19ev_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|e1s_plain|fr1|4": {
    "run": "fr1_exposure_1p27ev_k4_plain",
@@ -2063,7 +2905,9 @@
    "ssim": 0.7640155454476675,
    "lpips": 0.23757517793112332,
    "score": "N",
-   "traj_error": "fr1_exposure_1p27ev_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|e1s_plain|fr3|4": {
    "run": "fr3_exposure_1p19ev_k4_plain",
@@ -2075,7 +2919,9 @@
    "ssim": 0.7636578390675206,
    "lpips": 0.23518590340691228,
    "score": "N",
-   "traj_error": "fr3_exposure_1p19ev_k4_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "exp5|e1s_plain|fr1|5": {
    "run": "fr1_exposure_1p27ev_k5_plain",
@@ -2087,7 +2933,9 @@
    "ssim": 0.7572144816319147,
    "lpips": 0.2408016057064136,
    "score": "N",
-   "traj_error": "fr1_exposure_1p27ev_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.1145642140249051e-05,
+   "rot_rms_deg": 0.005729304833779208,
+   "ate_se3_cm": 1.033178019064645e-05
   },
   "exp5|e1s_plain|fr3|5": {
    "run": "fr3_exposure_1p19ev_k5_plain",
@@ -2099,7 +2947,9 @@
    "ssim": 0.7675504492175195,
    "lpips": 0.23706543205245847,
    "score": "N",
-   "traj_error": "fr3_exposure_1p19ev_k5_plain: training frame names differ from the reference"
+   "centre_rmse_cm": 1.5645068891562106e-05,
+   "rot_rms_deg": 0.009194394191051952,
+   "ate_se3_cm": 1.5557252018312323e-05
   },
   "trans5|e1qs|fr1|4": {
    "run": "fr1_pose_trans_7p46cm_k4_e1s",
@@ -2111,7 +2961,37 @@
    "ssim": 0.6686424911022186,
    "lpips": 0.30250848540001446,
    "score": "P",
-   "traj_error": "fr1_pose_trans_7p46cm_k4_e1s: training frame names differ from the reference"
+   "centre_rmse_cm": 1.848710158113094,
+   "rot_rms_deg": 0.005385535476275969,
+   "ate_se3_cm": 1.8199569341306825
+  },
+  "trans5|e1qs|fr1|5": {
+   "run": "fr1_pose_trans_7p46cm_k5_e1s",
+   "N_psnr": 17.852473735809326,
+   "N_ssim": 0.6619913809829288,
+   "N_lpips": 0.31081351306703353,
+   "depth_mae_m": 0.09675308527584095,
+   "psnr": 18.658919705284966,
+   "ssim": 0.6676306227842966,
+   "lpips": 0.3045285952587922,
+   "score": "P",
+   "centre_rmse_cm": 1.8579409327116776,
+   "rot_rms_deg": 0.004768534326050676,
+   "ate_se3_cm": 1.6260705191169056
+  },
+  "trans5|e1qs|fr1|6": {
+   "run": "fr1_pose_trans_7p46cm_k6_e1s",
+   "N_psnr": 17.114139556884766,
+   "N_ssim": 0.6465207719140582,
+   "N_lpips": 0.32265513721439576,
+   "depth_mae_m": 0.1060986669026912,
+   "psnr": 17.950902673933243,
+   "ssim": 0.652752117978202,
+   "lpips": 0.31592355999681687,
+   "score": "P",
+   "centre_rmse_cm": 1.8925372269101923,
+   "rot_rms_deg": 0.005080439152610499,
+   "ate_se3_cm": 1.779004920240959
   }
  },
  "comparisons": [
@@ -2426,6 +3306,214 @@
    "verdict": "maintained"
   },
   {
+   "group": "2 B vs other pose methods",
+   "name": "clean: B - nf",
+   "a": [
+    "clean",
+    "e1s"
+   ],
+   "b": [
+    "clean",
+    "nf"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 6.07689552836948
+    }
+   },
+   "median": {
+    "fr1": 6.07689552836948
+   },
+   "complete": false,
+   "verdict": "pending"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "clean: B - external",
+   "a": [
+    "clean",
+    "e1s"
+   ],
+   "b": [
+    "clean",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 9.613714377085369,
+     "5": 9.125666777292889,
+     "6": 9.3358354833391
+    },
+    "fr3": {
+     "4": 4.343951502153949,
+     "5": 4.130744534154093,
+     "6": 4.556882981331118
+    }
+   },
+   "median": {
+    "fr1": 9.3358354833391,
+    "fr3": 4.343951502153949
+   },
+   "complete": true,
+   "k6_confirms": true,
+   "verdict": "holds"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "rot5: B - external",
+   "a": [
+    "rot5",
+    "e1s"
+   ],
+   "b": [
+    "rot5",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 3.5747600661383743,
+     "5": 3.0741775565677223,
+     "6": 3.286877128813
+    },
+    "fr3": {
+     "4": -0.6373264558853649,
+     "5": -0.14417983639624765,
+     "6": 0.6221306708551211
+    }
+   },
+   "median": {
+    "fr1": 3.286877128813,
+    "fr3": -0.14417983639624765
+   },
+   "complete": true,
+   "k6_confirms": true,
+   "verdict": "maintained"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "trans5: B - external",
+   "a": [
+    "trans5",
+    "e1s"
+   ],
+   "b": [
+    "trans5",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 5.3603524631924095,
+     "5": 5.705458879470825,
+     "6": 3.764688677257963
+    },
+    "fr3": {
+     "4": 2.3337015644196555,
+     "5": 0.6916461144724195,
+     "6": -2.194016887295632
+    }
+   },
+   "median": {
+    "fr1": 5.3603524631924095,
+    "fr3": 0.6916461144724195
+   },
+   "complete": true,
+   "k6_confirms": false,
+   "verdict": "maintained"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "mix5: B - external",
+   "a": [
+    "mix5",
+    "e1s"
+   ],
+   "b": [
+    "mix5",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 2.8260611693064384,
+     "5": 3.264997243881224,
+     "6": 2.0231410132514114
+    },
+    "fr3": {
+     "4": 1.0417900700722953,
+     "5": -1.1011942586591168,
+     "6": -2.846206203583751
+    }
+   },
+   "median": {
+    "fr1": 2.8260611693064384,
+    "fr3": -1.1011942586591168
+   },
+   "complete": true,
+   "k6_confirms": true,
+   "verdict": "undecided"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "yaw4: B - external",
+   "a": [
+    "yaw4",
+    "e1s"
+   ],
+   "b": [
+    "yaw4",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 8.478218661414251,
+     "5": 8.399868912167019,
+     "6": 8.131648408042059
+    },
+    "fr3": {
+     "4": 5.132627671764741,
+     "5": 5.05566935385427,
+     "6": 5.327381964652769
+    }
+   },
+   "median": {
+    "fr1": 8.399868912167019,
+    "fr3": 5.132627671764741
+   },
+   "complete": true,
+   "k6_confirms": true,
+   "verdict": "holds"
+  },
+  {
+   "group": "2 B vs other pose methods",
+   "name": "dtr4: B - external",
+   "a": [
+    "dtr4",
+    "e1s"
+   ],
+   "b": [
+    "dtr4",
+    "ext"
+   ],
+   "deltas": {
+    "fr1": {
+     "4": 5.004632605446709,
+     "5": 4.533906804190742,
+     "6": 8.505687607659235
+    },
+    "fr3": {
+     "4": -0.6589969819591879,
+     "5": 3.0210746334445098,
+     "6": -0.4146079401816074
+    }
+   },
+   "median": {
+    "fr1": 5.004632605446709,
+    "fr3": -0.4146079401816074
+   },
+   "complete": true,
+   "k6_confirms": false,
+   "verdict": "undecided"
+  },
+  {
    "group": "4 exposure",
    "name": "exp5: Frozen (gain, P) - plain (N)",
    "a": [
@@ -2631,7 +3719,9 @@
    ],
    "deltas": {
     "fr1": {
-     "4": 0.0
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0
     }
    },
    "verdict": "report only",
