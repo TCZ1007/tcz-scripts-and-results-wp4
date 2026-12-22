@@ -1,9 +1,33 @@
-# Handoff：WP4 第四轮，2026-12-22 凌晨（方法已定；下一步是完整实验）
+# Handoff：WP4 第四轮，2026-12-22 清晨（完整实验第一阶段 1a 运行中）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
 每次提交后推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
-`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。上一版交接在提交 `fd7c0216`。
+`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。上一版交接在提交 `9d3f3362`。
+
+## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新）
+
+- **规则第 23 节已写定**（提交 `7f235984`），另有 **23.12 补正**（plain 加曝光 L3、L4；`b3s_plain` 作为 `e1s_plain`）。
+  用户 2026-12-22 改了两点并写进 23.8、23.9：**先跑最强档**；**每个小段跑完就在验证集上打中期分**（测试集仍最后只评一次）。
+- **代码包 `wp4v4p_bundle_20261222l`**（= j + `methods.yaml` 新配置 + 第 23.3 节生成器扩展 + 访问检查修正；单元测试 26/26）。
+  所有新训练、解算、打分都用 l。生成器已同步到 `~/wp2_local/scripts_v4p`（旧文件在 `scripts_v4p_bundle_j`）。
+- **WSL 里正在跑**（`ps aux | grep -E "final_v23|run_final_prep"`）：
+  - CPU：`run_final_prep.sh l 1a`（日志 `~/wp4v4p/outputs/final_v23/prep_1a.log`）：三个种子的 1a 条件、N 包、缓存，然后 `e1s` 解算（6 个并行）、
+    逐格检查（`outputs/final_v23/cellcheck/`）、Y 包。
+  - GPU：`final_v23.sh l train --subs 1a`（日志 `queue_1a.log`，逐次记录在 `final_v23_log.tsv`）：串行，哪格准备好就训练哪格；
+    要用 GPU 时 `touch ~/wp4v4p/outputs/final_v23/PAUSE`（当前这次训练结束后停住），删掉文件就继续。
+  - 两者都从 `outputs/final_v23/launch_<时间>/` 的副本运行，仓库里的脚本可以随便改。
+- Windows 侧 `keep_awake.ps1`（最多 120 小时；停止文件 `F:\Temp\claude\s\068991146999\scratchpad\keep_awake_final_v23.stop`）；
+  WSL 实例靠 `Start-Process wsl.exe -e sleep infinity` 保持（若 WSL 重启，后台任务会没，需重新启动 1a 的两个脚本，它们会跳过已完成的部分）。
+- **已完成的检查**：`check_e1s_k45` 36/36 通过（23.10 第 2 条）；生成器自检全部通过（`outputs/gen_v23_selftest/`）；`drift_trans` 定标
+  fr1 L3 0.461、L5 8.37 cm，fr3 L3 0.762、L5 13.6 cm（`outputs/drift_trans_v23/`）；A+D、Frozen+D 冒烟通过（深度损失非零）；
+  P 在 bundle l 上复现 fr1 Clean k4 Frozen（逐位），**其余 7 个 k4、k5 Frozen 还没复核**（CPU 太忙时探针慢 30 倍，见 §7）。
+- **还要做的（按顺序）**：① 复核其余 7 个 P（暂停队列，CPU 空一些时）；② 1a 训练完后 `bash code/score_v23.sh <包> score --subs 1a`、
+  `... table`，把 `outputs/final_v23/tables/` 拷回仓库，给用户看中期结果；③ 外部流程（ORB-SLAM3，依赖已用 `wsl -u root` 装好；
+  用户允许以后缺包自己用 `wsl -u root` 装）；④ 文献协议的 TTO（ATE 已在 `score_v23.py`）；⑤ 计时汇总；⑥ `b3`、`robust` 带增益配置的核对；
+  ⑦ 1a 之后依次 `run_final_prep.sh <包> 1b|1c|1d|2|3` 和 `final_v23.sh <包> train --subs ...`（1b 的 `ext` 行还没进 `plan_rows`）；
+  ⑧ 轨迹层面的错开 3 × 3（`v23_spec.TRAJ_ONLY`，只解算不训练）。
+- **用户看不到对话中途消息里的代码块**：要用户运行的命令写成行内文字，或做成可双击的 `.cmd` 文件。
 
 ## 1. 目标、截止、用户的工作方式
 
@@ -171,6 +195,13 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 - 宿主侧打分要先激活 conda（nvcc、CUDA_HOME），并把 `TORCH_EXTENSIONS_DIR` 指到校验过的只读副本（`score_k45.sh` 已做）。
 - 工作区文件是 CRLF；拷到 WSL 时转 LF（`build_bundle.sh` 已做）；`code/`、`*.sh` 用 `.gitattributes` 固定为 LF。
 - 同一个格子重训一次会有约 0.26 dB 的波动（GPU 不确定性）。
+- （2026-12-22）WSL 后台任务：`setsid nohup ... &` 之后要 `sleep` 几秒再退出启动脚本，否则进程还没脱离就被带走；
+  WSL 实例本身要有一个常驻的 `wsl.exe`（`Start-Process wsl.exe -e sleep infinity`）。
+- （2026-12-22）CPU 超额订阅（负载 > 40）时 P 探针从约 10 s 变成 7 分钟（torch CPU 线程互相抢）；打分最好在 CPU 解算不多时做。
+  解算的线程数不要改（BLAS 线程数可能影响逐位复现）。
+- （2026-12-22）strace 会把多线程里的一次调用拆成 `<unfinished ...>` 和 `<... resumed>` 两行；bundle l 的访问检查已把续行的返回值写回前半行，
+  所以编译器探测构建时路径（ENOENT）不再误报。
+- （2026-12-22）组合条件里位姿分量先加漂移、再叠加抖动（`GEOM_APPLY_ORDER`），否则漂移按抖动后的路程累积，强几倍（规则 23.3）。
 
 ## 8. 关键文件
 - `FROZEN_RULES_v4_pose.md`：规则和结果（1–22.1 节；下一节是 23）。
