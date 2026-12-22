@@ -66,11 +66,12 @@ EXT_SEQ_O3D = Path.home() / "wp4v4p" / "data" / "ext_seq_o3d"
 EXT_RUNS = OUT / "ext"
 ORB = Path.home() / "ext" / "ORB_SLAM3"
 PANGOLIN = Path.home() / "ext" / "pangolin_install"
-EXT_MIN_TRACKED = 0.95
+EXT_MIN_TRACKED = 0.80          # 23.15: below this the prep stops and the user decides (was 0.95, the 23.13 fallback)
 # 23.13: ORB-SLAM3's trajectory is the biggest map's at the end; Open3D if a run covers < 95 % of the training frames.
-# 23.14: ORB-SLAM3 fr1 k4 covered 85.1 %, so every cell uses Open3D, run with Open3D 0.19.0 (0.20.0's ScalableTSDFVolume
-# extracts no surface)
-EXT_ENGINE = "open3d"
+# 23.14: ORB-SLAM3 fr1 k4 covered 85.1 %, so every cell would use Open3D (0.19.0; 0.20.0's ScalableTSDFVolume extracts
+# no surface).  23.15 (user): the external comparison is ORB-SLAM3 after all; missing training frames are interpolated
+# (23.5), coverage is reported; the Open3D runs are kept for a decision after the main experiment
+EXT_ENGINE = "orbslam3"
 O3D_ENV = Path.home() / "miniforge3" / "envs" / "wp2-replica-cpu"
 REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
 
@@ -358,8 +359,8 @@ def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
     if mode == "ext":
         r["placement"] = rec["placement"]
         if rec["placement"]["tracked_fraction"] < EXT_MIN_TRACKED:
-            raise SystemExit("STOP (23.5): the external run tracked %.1f %% of the training frames of %s k%d (< 95 %%)"
-                             % (100 * rec["placement"]["tracked_fraction"], s, k))
+            raise SystemExit("STOP (23.15): the external run tracked %.1f %% of the training frames of %s k%d (< %.0f %%); "
+                             "ask the user" % (100 * rec["placement"]["tracked_fraction"], s, k, 100 * EXT_MIN_TRACKED))
     if mode in REUSE:
         ref, _ = REUSE[mode]
         r["own_training"] = not (r["Y_equals_X"] if ref == "X" else r["Y_equals_e1s"])
