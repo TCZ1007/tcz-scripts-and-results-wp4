@@ -7,7 +7,20 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**23:40 补充（最新；用户去睡了，让我自己跑、自己定）**
+**23:55 补充（最新）：P 的测光位姿修正（规则 23.19），编排换成 v2**
+- **发现**：P 探针给训练视角测光时一律用训练包的 `X.npz`。Y 包（B、分析组、B3、Robust、外部流程）的 `X.npz` 存的是输入位姿，
+  训练用的是 `Y.npz`；Method A 训练时还会移动位姿。所以这些配置的 P 一直是在错的位姿上测光（L5 上 X 与 Y 最多差 0.22 到 0.40）。
+  Frozen、plain 不受影响。
+- **规则 23.19（事后）**：探针改为在每个 run 的训练位姿上测光（Y 包用 `Y.npz`，带位姿优化的用 `delivery/cameras_final.npz`，其余照旧用
+  `X.npz`）；判定用修正后的 P，旧值移到 `expoP_v1_input_poses/` 保留，表里另有一节列出修正前后的中位数和判定。
+  23:48 的核对：两个 Frozen run 的 P 逐位不变，B 和 Method A 的 run 写明了新的测光位姿。
+- **编排 v2**（`orch_20261222T235045_v2/`，日志仍是 `orchestrator.log`）：开头按 23.19 先核对 8 个 Frozen 的 P 逐位复现
+  （`p_check_23_19.log`，不通过就停），再移走 79 条受影响的 P 记录（B 42、外部对照 36、Method A 1）并马上重算（`score_1a,1b`）。
+  之后同 v1。接续链的外壳 23:50 已停（`chain_gpu3.log` 末行有记录），它的队列（1b、1c、1d）照常在训；
+  队列结束后的第一阶段打分、TTO、出表由 v2 做，所以 TTO 用的是修正后的 P。
+- 打分脚本另加了 `p_check --ref <outputs/expo_probe>`（8 个 Frozen 的 P 逐位复核）和 `migrate_p`（一次性移走旧记录）。
+
+**23:40 补充（用户去睡了，让我自己跑、自己定）**
 - **无人值守的编排**：`code/run_final_orchestrator.sh`，23:36 从副本 `~/wp4v4p/outputs/final_v23/orch_20261222T233637/` 启动，
   日志 `orchestrator.log`。它和接续链并行；接续链的队列照旧训 1b、1c、1d，结束后自己做第一阶段打分、TTO、出表。编排做三件事：
   1. 1b 每种配置训满 24 次就打一次中期分（官方打分加 P），出表，拷进仓库 `outputs/final_v23/`（日志 `score_1b_<配置>.log`）。
@@ -33,7 +46,7 @@
 - **新会话先看**：`orchestrator.log`、`chain_gpu3.log`、`queue_1bcd.log` 的最后几行；`prep_*.log`、`noamp.log` 里有没有 STOP。
 - **还要手动做的**：
   - 测试集打分已写好（00:10）：`score_v23.sh <包> test --final`（先加 `--dry-run` 看清单）。它在有队列或准备在跑、或还有可训练的行时拒绝执行；每个 run 只评一次（官方打分写 `sealed_v3/`，P 写 `outputs/final_v23/expoP_test/`），表格是 `tables/final_v23_test.{json,md}`，判定仍以验证集为准。
-    **评之前先核对**：新探针（加了 `--split`）在验证集上对 k4、k5 的 8 个 Frozen run 重算 P，与 `expoP/` 逐位相同（同 `run_final_chain.sh` 里那段 P 复核，输出放临时目录）。
+    **评之前先核对**：`score_v23.sh <包> p_check --ref <仓库>/outputs/expo_probe`（8 个 Frozen run 的 P 逐位复现）。
   - 新的中期表摘要随时写进 README。
   - Open3D 要不要跑、外部对照的 TTO（事后，只报告），等主实验跑完再定。
 

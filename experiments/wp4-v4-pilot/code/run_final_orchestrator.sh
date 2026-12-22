@@ -1,15 +1,19 @@
 #!/bin/bash
-# Unattended continuation of the final experiment (FROZEN_RULES_v4_pose.md 23.8, 23.9, 23.16-23.18), started
-# 2026-12-22 night, inside WSL, next to the resume chain (run_final_chain.sh gpu-resume, whose queue trains 1b, 1c, 1d);
-# run from a copy (the launcher copies the code folder):
+# Unattended continuation of the final experiment (FROZEN_RULES_v4_pose.md 23.8, 23.9, 23.16-23.19), inside WSL, run from
+# a copy (the launcher copies the code folder):
 #   bash run_final_orchestrator.sh <bundle name>
+# Version 2 (2026-12-22 23:55): the GPU queue of 1b, 1c, 1d started by the resume chain keeps running; the resume chain's
+# shell was stopped, and its steps after the queue (phase-1 scoring, TTO, tables) are done here, with the fixed P.
+# 0. Rule 23.19: the probe must still reproduce outputs/expo_probe/ bitwise on the 8 k4, k5 Frozen runs (else STOP);
+#    then the P records metered at the input poses move to expoP_v1_input_poses/ and are recomputed (with 1a, 1b).
 # 1. 1b, configuration by configuration: as soon as a configuration's 24 runs are trained, score them on validation
 #    (official + P; the scorer pauses the GPU queue while it renders), write the tables, copy them into the repository.
 # 2. After the first three configurations: the CPU prep of phases 2, 3 and 4 (nice 19).  No scoring while a prep runs
 #    (the P probe slows down by tens of times next to multi-threaded solves); configurations finished meanwhile are
 #    scored after it.
-# 3. When the resume chain has ended (phase-1 scoring, TTO, tables): the no-amplification follow-up list from the table
-#    (23.18) and its prep in the background; then the queues of phase 2 (+ follow-up), 3 and 4, each scored when it ends.
+# 3. When the queue of 1b, 1c, 1d has ended: phase-1 scoring, TTO and tables; the no-amplification follow-up list from
+#    the table (23.18) and its prep in the background; then the queues of phase 2 (+ follow-up), 3 and 4, each scored
+#    when it ends.
 #    Every queue also lists the earlier sub-phases, so a row left untrained by an operational failure is picked up first.
 # The test set is not scored here (once, at the very end, by hand).
 set -uo pipefail
@@ -18,6 +22,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 F="$HOME/wp4v4p/outputs/final_v23"
 REPO="/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot"
 ALL="1a,1b,1c,1d,2,2x,3,4"
+OLDQ="final_v23.py train --subs 1b,1c,1d"     # the queue the resume chain started
 log() { echo "$(date -Is) $*"; }
 
 queue_alive() { pgrep -f "final_v23.py train" > /dev/null; }
@@ -45,11 +50,19 @@ score() {           # $1 sub-phases, $2 tag [, "tto"]: official + P (+ TTO), the
   mkdir -p "$REPO/outputs/final_v23" && cp "$F"/tables/final_v23.* "$REPO/outputs/final_v23/" && log "tables copied ($2)"
 }
 
+# ---- 0. rule 23.19
+log "orchestrator v2 started (bundle $B, code $HERE)"
+bash "$HERE/score_v23.sh" "$B" p_check --ref "$REPO/outputs/expo_probe" > "$F/p_check_23_19.log" 2>&1 || {
+  log "STOP: P re-check failed (p_check_23_19.log)"; exit 1; }
+log "23.19 P re-check: $(grep 'P reproduced' "$F/p_check_23_19.log")"
+bash "$HERE/score_v23.sh" "$B" migrate_p > "$F/migrate_p.log" 2>&1 || { log "STOP: migrate_p failed (migrate_p.log)"; exit 1; }
+log "$(grep '^23.19' "$F/migrate_p.log")"
+score 1a,1b "23_19_recompute"
+
 # ---- 1. the first three configurations of 1b
-log "orchestrator started (bundle $B, code $HERE)"
 for cfg in nf nf_depth_e nf_depth; do
   wait_block "$cfg"
-  score 1b "1b_$cfg"
+  score 1a,1b "1b_$cfg"
 done
 
 # ---- 2. prep of phases 2, 3 and 4 (CPU, nice 19), then the configurations finished meanwhile
@@ -58,16 +71,17 @@ nice -n 19 bash "$HERE/run_final_chain.sh" cpu "$B" "2 3 4" > "$F/chain_cpu5.log
 log "prep 2 3 4 ended: $(tail -1 "$F/chain_cpu5.log")"
 for cfg in frozen_depth nf_e robust; do
   wait_block "$cfg"
-  score 1b "1b_$cfg"
+  score 1a,1b "1b_$cfg"
 done
 for cfg in nfL_depth_e nfS_depth_e nfD_depth_e; do
   wait_block "$cfg"
 done
-score 1b "1b_schedules"
+score 1a,1b "1b_schedules"
 
-# ---- 3. after the resume chain (queue 1b, 1c, 1d; phase-1 scoring, TTO, tables)
-while pgrep -f "run_final_chain.sh gpu-resume" > /dev/null; do sleep 600; done
-log "resume chain ended: $(tail -1 "$F/chain_gpu3.log")"
+# ---- 3. after the queue of 1b, 1c, 1d: phase-1 scoring, TTO, tables (what the resume chain would have done)
+while pgrep -f "$OLDQ" > /dev/null; do sleep 600; done
+log "queue 1b,1c,1d ended: $(tail -2 "$F/queue_1bcd.log" | head -1)"
+score "$ALL" "phase1" tto
 if bash "$HERE/final_v23.sh" "$B" noamp --table "$F/tables/final_v23.json" > "$F/noamp.log" 2>&1; then
   n=$(bash "$HERE/final_v23.sh" "$B" plan --subs 2x 2>/dev/null | awk '$1 == "2x"' | wc -l)
   log "no-amplification follow-up (23.18): $n rows (noamp.log)"

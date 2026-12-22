@@ -42,6 +42,7 @@ TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.p
 TTO_DIR = FV.FINAL / "tto"
 EXPOP = FV.FINAL / "expoP"
 EXPOP_TEST = FV.FINAL / "expoP_test"         # 23.2: test views, written once at the very end
+EXPOP_V1 = FV.FINAL / "expoP_v1_input_poses"  # 23.19: P metered at the input poses X (before the fix), kept for the record
 TABLES = FV.FINAL / "tables"
 ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
 
@@ -114,6 +115,73 @@ def cmd_score(subs) -> None:
     finally:
         if FV.PAUSE.exists():
             FV.PAUSE.unlink()
+
+
+def p_metering_changes(rd: Path) -> bool:
+    """23.19: True when the fixed probe meters this run elsewhere than X.npz (Y package, or a pose optimiser)"""
+    m = FV.rj(rd / "run_meta.json")
+    a = m["argv"]
+    mode = a[a.index("--pipeline.model.camera-optimizer.mode") + 1] if "--pipeline.model.camera-optimizer.mode" in a else "off"
+    return m.get("package_kind") == "Y" or mode != "off"
+
+
+def cmd_migrate_p() -> None:
+    """23.19, once: move the P records metered at the input poses of the runs the fix changes to expoP_v1_input_poses/
+    (kept, reported next to the fixed values); `score` then recomputes them with the fixed probe"""
+    EXPOP_V1.mkdir(parents=True, exist_ok=True)
+    moved, kept = [], 0
+    for p in sorted(EXPOP.glob("*.json")):
+        if p.name == "probe_summary.json":
+            continue
+        doc = FV.rj(p)
+        if "metering_poses" in doc:                            # already from the fixed probe
+            kept += 1
+            continue
+        rd = FV.OUT / doc["scene"] / "runs" / doc["run"]
+        if not p_metering_changes(rd):
+            kept += 1
+            continue
+        dest = EXPOP_V1 / p.name
+        if dest.exists():
+            raise SystemExit("STOP: %s exists already" % dest)
+        p.rename(dest)
+        moved.append(doc["run"])
+    rec = EXPOP_V1 / "MOVED.json"
+    old = FV.rj(rec)["moved"] if rec.exists() else []
+    json.dump({"rule": "FROZEN_RULES_v4_pose.md 23.19", "moved": old + [{"run": r, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                                                                       for r in moved]}, open(rec, "w"), indent=1)
+    print("23.19: moved %d P records metered at X to %s; %d unchanged" % (len(moved), EXPOP_V1, kept))
+
+
+def cmd_p_check(ref: Path) -> None:
+    """23.10 item 5 / 23.19: the probe as it is now must reproduce ref (outputs/expo_probe/) bitwise on the 8 k4, k5 Frozen
+    runs (pauses the GPU queue); STOP otherwise"""
+    refs = sorted(ref.glob("k[45]/fr*_k[45]_frozen.json"))
+    if len(refs) != 8:
+        raise SystemExit("STOP: expected 8 Frozen reference records under %s, found %d" % (ref, len(refs)))
+    runs = [FV.OUT / f.stem[:3] / "runs" / f.stem for f in refs]
+    tmp = FV.FINAL / "p_check" / time.strftime("%Y%m%dT%H%M%S")
+    tmp.mkdir(parents=True)
+    pause_queue()
+    try:
+        FV.sh([FV.PY, PROBE, "--pkg-root", FV.PKG, "--wp2-data", FV.WP2, "--out", tmp] + runs, "pcheck_%s" % tmp.name)
+    finally:
+        if FV.PAUSE.exists():
+            FV.PAUSE.unlink()
+    rows, bad = [], 0
+    for f in refs:
+        a, b = FV.rj(f), FV.rj(tmp / f.name)
+        same = a["val"] == b["val"] and a["C"] == b["C"] and all(
+            a["per_view"][v]["gain_P"] == b["per_view"][v]["gain_P"] and a["per_view"][v]["P"] == b["per_view"][v]["P"]
+            for v in a["per_view"])
+        bad += not same
+        rows.append({"run": f.stem, "bitwise": same, "metering_poses": b.get("metering_poses")})
+        print("%-40s bitwise %s  (%s)" % (f.stem, same, b.get("metering_poses")))
+    json.dump({"rule": "FROZEN_RULES_v4_pose.md 23.10 item 5, 23.19", "ref": str(ref), "rows": rows, "failed": bad},
+              open(tmp / "p_check.json", "w"), indent=1)
+    print("P reproduced bitwise: %d / %d" % (len(refs) - bad, len(refs)))
+    if bad:
+        raise SystemExit("STOP: the probe no longer reproduces %d of the reference P records" % bad)
 
 
 def cmd_test(final: bool, dry_run: bool) -> None:
@@ -315,8 +383,11 @@ def metrics(rd: Path, m: str, split: str = "val") -> dict | None:
             return None
         v = FV.rj(p)[split]["P"]
         out.update(psnr=v["psnr"], ssim=v["ssim"], lpips=v["lpips"], score="P")
+        p1 = EXPOP_V1 / ("%s.json" % rd.name)                  # 23.19: the value before the fix, where it differs
+        out["psnr_v1"] = FV.rj(p1)["val"]["P"]["psnr"] if (split == "val" and p1.exists()) else out["psnr"]
     else:
         out.update(psnr=off["psnr"], ssim=off["ssim"], lpips=off["lpips"], score="N")
+        out["psnr_v1"] = out["psnr"]
     try:
         out.update(traj_metrics(rd))
     except Exception as e:                                    # noqa: BLE001
@@ -413,6 +484,11 @@ def cmd_table(subs, split: str = "val") -> None:
         r = {"group": group, "name": name, "a": a, "b": b, "deltas": d}
         r.update(verdict(d) if rule else {"verdict": "report only", "median": {s: float(np.median(list(v.values())))
                                                                                for s, v in d.items() if v}})
+        d1 = deltas(M, a, b, "psnr_v1")                        # 23.19: P before the fix (input-pose metering)
+        if d1 != d:
+            v1 = verdict(d1) if rule else {"verdict": "report only"}
+            r["before_23_19"] = {"deltas": d1, "median": {s: float(np.median(list(v.values()))) for s, v in d1.items() if v},
+                                 "verdict": v1["verdict"], "k6_confirms": v1.get("k6_confirms")}
         comps.append(r)
 
     for cid in SP.ALL33 + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
@@ -537,6 +613,18 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
         med = " / ".join(fmt(c["median"].get(s)) for s in SP.SCENES)
         v = c["verdict"] + ("" if "k6_confirms" not in c else (", k6 ok" if c["k6_confirms"] else ", k6 NOT ok"))
         L.append("| %s | %s | %s | %s | %s |" % (c["name"], cells_[0], cells_[1], med, v))
+    ch = [c for c in doc["comparisons"] if "before_23_19" in c]
+    if ch:
+        L += ["", "## P before and after the metering fix (rule 23.19, post hoc)", "",
+              "Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust, external) and of Method A were "
+              "metered at the input poses X instead of the poses the model was trained with. Verdicts above use the fixed P.", "",
+              "| comparison | median before fr1 / fr3 | verdict before | median after fr1 / fr3 | verdict after |", "|---|---|---|---|---|"]
+        for c in ch:
+            b = c["before_23_19"]
+            vb = b["verdict"] + ("" if b.get("k6_confirms") is None else (", k6 ok" if b["k6_confirms"] else ", k6 NOT ok"))
+            va = c["verdict"] + ("" if "k6_confirms" not in c else (", k6 ok" if c["k6_confirms"] else ", k6 NOT ok"))
+            L.append("| %s | %s | %s | %s | %s |" % (c["name"], " / ".join(fmt(b["median"].get(s)) for s in SP.SCENES), vb,
+                                                    " / ".join(fmt(c["median"].get(s)) for s in SP.SCENES), va))
     L += ["", "## 6 no-amplification test (L5)", "", "| combination | pose gain diff (median fr1 / fr3) | exposure gain diff | "
           "trajectory diff cm / deg | verdict |", "|---|---|---|---|---|"]
     for a in doc["no_amplification"]:
@@ -587,7 +675,8 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["score", "table", "tto", "test"])
+    ap.add_argument("cmd", choices=["score", "table", "tto", "test", "migrate_p", "p_check"])
+    ap.add_argument("--ref", default=None, help="p_check only: the reference folder (outputs/expo_probe)")
     ap.add_argument("--subs", default=",".join(ALL_SUBS))
     ap.add_argument("--final", action="store_true", help="test only: confirms that every training and verdict is final")
     ap.add_argument("--dry-run", action="store_true", help="test only: list what would be scored, render nothing")
@@ -599,6 +688,10 @@ def main(argv) -> int:
         cmd_tto()
     elif a.cmd == "test":
         cmd_test(a.final, a.dry_run)
+    elif a.cmd == "migrate_p":
+        cmd_migrate_p()
+    elif a.cmd == "p_check":
+        cmd_p_check(Path(a.ref))
     else:
         cmd_table(subs)
     return 0

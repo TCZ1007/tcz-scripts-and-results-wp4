@@ -81,6 +81,16 @@ def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path, split: str = "val") ->
     nx = np.load(str(pkg / "X.npz"), allow_pickle=False)
     X = np.asarray(nx["X"], dtype=np.float64)
     names_t = [str(x) for x in nx["names"]]
+    # FROZEN_RULES_v4_pose.md 23.19: meter each training view where the model was trained, i.e. at its training pose.
+    # X.npz of a Y package keeps the input poses (record only); its training poses are Y.npz.  A run with a pose
+    # optimiser (Method A) ends at the poses of delivery/cameras_final.npz.  Everything else: X.npz, as before.
+    metering = "X (package X.npz)"
+    if (pkg / "Y.npz").exists():
+        ny = np.load(str(pkg / "Y.npz"), allow_pickle=False)
+        if [str(x) for x in ny["names"]] != names_t:
+            raise RuntimeError("%s: Y.npz names differ from X.npz" % rdir.name)
+        X = np.asarray(ny["Y"], dtype=np.float64)
+        metering = "Y (package Y.npz)"
     t_tr = np.asarray(nx["timestamps"], dtype=np.float64)
     fr = {f["rgb"]: f for f in split_doc["frames"]}
     t_v = np.array([float(fr[n]["rgb_ts"]) for n in names_v], dtype=np.float64)
@@ -90,6 +100,17 @@ def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path, split: str = "val") ->
     if float(pipeline.datamanager.train_dataset._dataparser_outputs.dataparser_scale) != float(s):
         raise RuntimeError("%s: dataparser scale differs from s_cell" % rdir.name)
     model = pipeline.model
+    co = getattr(getattr(model, "config", None), "camera_optimizer", None)
+    if co is not None and str(getattr(co, "mode", "off")) != "off":
+        if metering != "X (package X.npz)":
+            raise RuntimeError("%s: a pose optimiser on a Y package is not expected" % rdir.name)
+        cf = np.load(str(rdir / "delivery" / "cameras_final.npz"), allow_pickle=False)
+        key = lambda n: "/".join(str(n).replace("\\", "/").split("/")[-2:])  # noqa: E731
+        pos = {key(n): i for i, n in enumerate(cf["names"])}
+        if sorted(pos) != sorted(key(n) for n in names_t):
+            raise RuntimeError("%s: cameras_final.npz names differ from X.npz" % rdir.name)
+        X = np.asarray(cf["c2w_metric_cv"], dtype=np.float64)[[pos[key(n)] for n in names_t]]
+        metering = "final training cameras (delivery/cameras_final.npz; pose optimiser %s)" % getattr(co, "mode", "?")
     g = getattr(model, "exposure_log_gain", None)
     if g is not None and getattr(model.config, "exposure", None) == "linear":
         a_ds = g.detach().cpu().numpy().astype(np.float64)[:, 0]
@@ -161,7 +182,7 @@ def probe_run(rdir: Path, pkg_root: Path, wp2_data: Path, split: str = "val") ->
         rows[n] = row
     mean = lambda md, k: float(np.mean([rows[n][md][k] for n in names_v]))
     res = {"run": rdir.name, "scene": scene, "kind": kind, "step": step, "n_train": len(names_t), "n_%s" % split: len(names_v),
-           "C": C, "gp": gp,
+           "C": C, "gp": gp, "metering_poses": metering,
            "loo_train_ev": {"metering_only_rms": float(np.sqrt(np.mean(e0 ** 2)) / LN2),
                             "metering_plus_gp_rms": float(np.sqrt(np.mean(e1 ** 2)) / LN2),
                             "neutral_rms": float(np.sqrt(np.mean((a - a.mean()) ** 2)) / LN2)},
