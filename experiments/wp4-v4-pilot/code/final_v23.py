@@ -455,7 +455,7 @@ def main(argv) -> int:
     ap.add_argument("--sub", default=None)
     ap.add_argument("--subs", default=None)
     ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
-    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--steps", default="conds,pkgs,caches,solves", help="prep only: subset of conds,pkgs,caches,solves")
     a = ap.parse_args(argv)
     seeds = [int(x) for x in a.seeds.split(",")]
