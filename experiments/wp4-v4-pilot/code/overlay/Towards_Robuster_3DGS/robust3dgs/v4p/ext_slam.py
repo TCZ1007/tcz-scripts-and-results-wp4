@@ -209,6 +209,9 @@ def cmd_run(a) -> int:
            "n_maps_created": count_maps(text), "map_stats": map_stats(text), "biggest_map_saved": big.exists(),
            "trajectory_source": "SaveTrajectoryEuRoC: frames of the biggest map at the end (23.13)",
            "n_trajectory_poses": n_traj, "n_poses_tum_save": n_tum,
+           # lines are not frames: while tracking is lost ORB-SLAM3 repeats the last good frame's line as a placeholder
+           "n_distinct_timestamps": len({ln.split()[0] for ln in open(res / "CameraTrajectory.txt") if ln.strip()})
+           if (res / "CameraTrajectory.txt").exists() else 0,
            "loadavg_before": [round(x, 2) for x in load0], "loadavg_after": [round(x, 2) for x in load1],
            "seq_manifest_sha256": PR.sha256_file(seq / "SEQ_MANIFEST.json"),
            "orbslam3_versions": (orb.parent / "VERSIONS.txt").read_text() if (orb.parent / "VERSIONS.txt").exists() else None,

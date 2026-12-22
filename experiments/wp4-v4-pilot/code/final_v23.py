@@ -67,9 +67,11 @@ EXT_RUNS = OUT / "ext"
 ORB = Path.home() / "ext" / "ORB_SLAM3"
 PANGOLIN = Path.home() / "ext" / "pangolin_install"
 EXT_MIN_TRACKED = 0.95
-# 23.13: ORB-SLAM3 stays; its trajectory is the biggest map's at the end; Open3D only if a run covers < 95 % of the
-# training frames (cellcheck) or the build fails
-EXT_ENGINE = "orbslam3"
+# 23.13: ORB-SLAM3's trajectory is the biggest map's at the end; Open3D if a run covers < 95 % of the training frames.
+# 23.14: ORB-SLAM3 fr1 k4 covered 85.1 %, so every cell uses Open3D, run with Open3D 0.19.0 (0.20.0's ScalableTSDFVolume
+# extracts no surface)
+EXT_ENGINE = "open3d"
+O3D_ENV = Path.home() / "miniforge3" / "envs" / "wp2-replica-cpu"
 REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
 
 
@@ -284,7 +286,7 @@ def prep_ext(s: str, k: int) -> None:
         res = EXT_RUNS / s / ("ext_open3d_k%d" % k) / "result"
         if not (res / "ext_record.json").exists():
             sh([PY, "-m", "robust3dgs.v4p.ext_o3d", "run", "--scene", s, "--k", k, "--seq", so, "--wp2-scene-dir", sd(s),
-                "--out", EXT_RUNS], "exto3d_%s_k%d" % (s, k))
+                "--out", EXT_RUNS, "--o3d-env", O3D_ENV], "exto3d_%s_k%d" % (s, k))
         if not rj(res / "ext_record.json").get("all_frames_have_a_pose"):
             raise SystemExit("STOP: the Open3D run of %s k%d did not give every frame a pose" % (s, k))
         return
@@ -311,6 +313,27 @@ def prep_ext(s: str, k: int) -> None:
         print("  ORB-SLAM3 %s k%d: %s" % (s, k, why), flush=True)
     if not rj(note)["use"]:
         raise SystemExit("STOP (23.13): no biggest-map trajectory for %s k%d" % (s, k))
+
+
+def prep_ext_o3d_all(seeds, jobs: int) -> None:
+    """23.14: the Open3D runs of all (scene, seed) are independent and slow (one process each): run them side by side
+    before the per-seed loop, which then finds them done"""
+    items = []
+    for s in SP.SCENES:
+        seq, so = EXT_SEQ / s, EXT_SEQ_O3D / s
+        if not seq.exists():
+            sh([PY, "-m", "robust3dgs.v4p.ext_slam", "seq", "--scene", s, "--raw", EXT_RAW[s], "--wp2-scene-dir", sd(s),
+                "--out", EXT_SEQ], "extseq_%s" % s)
+        if not so.exists():
+            sh([PY, "-m", "robust3dgs.v4p.ext_o3d", "seq", "--scene", s, "--seq", seq, "--wp2-scene-dir", sd(s),
+                "--out", EXT_SEQ_O3D], "exto3dseq_%s" % s)
+        for k in seeds:
+            if not (EXT_RUNS / s / ("ext_open3d_k%d" % k) / "result" / "ext_record.json").exists():
+                items.append(("exto3d_%s_k%d" % (s, k), [PY, "-m", "robust3dgs.v4p.ext_o3d", "run", "--scene", s, "--k", k,
+                                                         "--seq", so, "--wp2-scene-dir", sd(s), "--out", EXT_RUNS,
+                                                         "--o3d-env", O3D_ENV]))
+    print("Open3D runs: %d to run (%d at a time)" % (len(items), jobs), flush=True)
+    run_parallel(items, jobs)
 
 
 def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
@@ -356,6 +379,8 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
     FINAL.mkdir(parents=True, exist_ok=True)
     PREP_RUNNING.write_text("%s %s pid %d\n" % (sub, time.strftime("%Y-%m-%dT%H:%M:%S"), os.getpid()))
     try:
+        if "ext" in modes and "solves" in steps and EXT_ENGINE == "open3d":
+            prep_ext_o3d_all(seeds, jobs)
         for k in seeds:
             print("=== prep %s k%d: %d conditions, modes %s" % (sub, k, len(cids), modes), flush=True)
             for s in SP.SCENES:
