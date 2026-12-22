@@ -51,6 +51,9 @@ B3_SET = ["rot3", "rot4", "rot5"]
 # 23.16: Method A variants on A_SET (H+E, H+Depth+E, L / S / D + Depth + E); +E needs the epipolar match cache
 A_VARIANTS = ["nf_e", "nf_depth_e", "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]
 EPI_CONFIGS = set(A_VARIANTS)
+# 23.17: phase 4 (at the very end): the 2 x 2 on H at L3 / L4 jitter
+A_L34 = ["rot3", "rot4", "trans3", "trans4", "mix3", "mix4"]
+A_L34_CONFIGS = ["nf", "nf_depth", "nf_e", "nf_depth_e"]
 
 
 def comps(scene: str, cid: str):
