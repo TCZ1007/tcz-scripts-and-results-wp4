@@ -1,7 +1,8 @@
 # wp4-v4-pilot：WP4 第四轮（位姿和曝光的修正）
 
-**现状（2026-12-22）**：方法已定，下一步是完整实验（3 个种子、多档位、单独和组合退化）。接手先读
-[`HANDOFF.md`](HANDOFF.md)；方法的实现说明见 [`README_METHODS.md`](README_METHODS.md)；规则和每一步的结果见
+**现状（2026-12-22 上午）**：方法已定，完整实验在跑。第一阶段（最强档）的 1a（Frozen 和 B）正在训练，1b 的准备已完成。
+设计一览见 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)。接手先读 [`HANDOFF.md`](HANDOFF.md) 第 0 节；
+方法的实现说明见 [`README_METHODS.md`](README_METHODS.md)；规则和每一步的结果见
 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md)。
 
 **最终方法（Method B）**：
@@ -12,13 +13,17 @@
 - 抖动和漂移同时出现时只修抖动（两种同时修的尝试都没有通过，第 20.1、22.1 节）。
 - 曝光：每帧学一个线性增益；评测视角的增益用重建地图在该视角的渲染亮度预测（渲染测光 **P**）。
 - 方法内部任何一步都不读参考位姿。
-- 代码：解算模式 `e1s`（`robust3dgs/v4p/solve_v4p.py`，代码包 `wp4v4p_bundle_20261222j`），配置 `e1s`（带曝光增益）。
+- 代码：解算模式 `e1s`（`robust3dgs/v4p/solve_v4p.py`，从代码包 `wp4v4p_bundle_20261222j` 起没有变），配置 `e1s`
+  （带曝光增益）。完整实验用的代码包见 [`README_METHODS.md`](README_METHODS.md) §6b。
 
 **中期结果**（k4、k5，验证集，相对不修正的 PSNR 增益，fr1 / fr3）：旋转抖动 L5 +4.04 / +4.53 dB，平移抖动 L5
 +3.26 / +4.08 dB，混合抖动 +2.38 / +2.86 dB，航向漂移 L4 +3.33 / +4.18 dB，平移漂移 L4 +0.71 / +1.54 dB，
 曝光 L5 约 +0.97 / +2.28 dB。剩下的损失基本是 RGB-D 自身相对动捕参考的误差下限。最终数字以完整实验为准。
 
-**完整实验的设计**：[`HANDOFF.md`](HANDOFF.md) §3（场景、种子、33 种条件、配置、判定、规模和顺序）。
+**完整实验**：一览（场景、种子、档位、33 种条件、配置、判定、顺序）见
+[`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)，规则是 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)
+第 23 节。外部对照用 ORB-SLAM3（规则 23.13–23.15）：fr1 的 3 次运行里有 2 次在同一段跟丢约 2.9 s，训练帧覆盖 85.1 %
+（缺的帧插值）；fr3 的 3 次都完整。记录在 [`outputs/ext_v23/`](outputs/ext_v23/README.md)。
 
 ---
 

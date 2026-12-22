@@ -44,7 +44,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations) is planned in `HANDOFF.md` (Chinese) | WP4 v4 code bundles | pilot and interim runs (seeds k3 to k5); about 620 trainings planned |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot and interim runs (seeds k3 to k5); final experiment about 610 to 640 trainings, phase 1 running |
 
 ## Results at a glance
 
@@ -98,7 +98,8 @@ for per-frame jitter. With jitter it solves a pose graph on RGB-D edges whose pr
 the uncorrected map (fr1 / fr3): rotation jitter L5 +4.04 / +4.53 dB, translation jitter L5 +3.26 / +4.08 dB, mixed
 jitter +2.38 / +2.86 dB, yaw drift L4 +3.33 / +4.18 dB, translation drift L4 +0.71 / +1.54 dB; exposure L5 about
 +0.97 / +2.28 dB with a per-frame gain and a rendered exposure prediction. When jitter and drift occur together only the
-jitter is corrected. The final numbers will come from the planned final experiment, which adds the unseen seed k6.
+jitter is corrected. The final numbers will come from the final experiment, which adds the unseen seed k6 and has been
+running since 2026-12-22.
 
 Limits and caveats of each result are in the experiment's `docs/results.md` and `docs/discussion.md`.
 

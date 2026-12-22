@@ -125,13 +125,17 @@ PSNR 涨在 B3 留下较大旋转误差的地方（Translation L5 的旋转误�
 
 - **最终方法 Method B** = 解算模式 `e1s`（任何抖动用 B3s，没有抖动且回环 ≥ 10 条用 C1g），建图带每帧曝光增益，评测用 P。分析组 `e1qs` = B3s 之后再做 C1g。
 - **A+D、Frozen+D**（`nf_depth`、`frozen_depth`）：在 Method A（`nf`）和 Frozen 上加深度 L1 损失，权重 0.2，前 1000 步线性升上去（第一轮的默认值，没有调）。Frozen+D 用来分开"深度损失让地图变好"和"修位姿"。
-- **外部 RGB-D 流程**（`ext`）：ORB-SLAM3 v1.0 RGB-D（[`code/ext/build_orbslam3.sh`](code/ext/build_orbslam3.sh) 编译，去掉查看器）。
+- **不带增益的对照**：`plain` 另加曝光 L3、L4（规则 23.12），这样曝光修正能按 23.7 第 4 条逐档判定。
+- **外部 RGB-D 流程**（`ext`，ORB-SLAM3；规则 23.5、23.13–23.15）：ORB-SLAM3 v1.0 RGB-D（[`code/ext/build_orbslam3.sh`](code/ext/build_orbslam3.sh) 编译，去掉查看器；示例程序另外用 `SaveTrajectoryEuRoC` 保存结束时最大那张地图的轨迹，库本身不变）。
   1. 输入序列（[`robust3dgs/v4p/ext_slam.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_slam.py) `seq`）：场景时间窗口里的全部原始 30 Hz 帧，按 TUM 的 associate 规则配深度，去掉所有验证帧和测试帧；内参和畸变与 WP2 一致，深度系数 5000。比我们的方法用的帧多（fr3 的训练帧只有约 2 Hz），报告里要写明。
-  2. ORB-SLAM3 在同一个 bwrap 沙箱里运行，同样做访问检查（`ext_slam run`）；每个场景、每个种子跑一次，同一场景同一种子的条件共用这条轨迹。
-  3. 解算模式 `ext`（[`ext_place.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_place.py)，沙箱里）：取训练帧时间戳上的位姿（个别缺失的按时间插值），用一次 SE(3) 刚体拟合（只用相机中心，不带尺度）放进输入位姿 X 的坐标系，之后像其他 Y 一样建图。只读输入位姿，不读参考位姿。
-  - fr1 Clean 上的冒烟：215 / 215 训练帧有位姿，1 张地图，拟合残差 1.91 cm。
+  2. 运行（`ext_slam run`）：同一个 bwrap 沙箱，同样做访问检查。每个场景、每个种子只跑一次，不重跑；同一场景同一种子的条件共用这条轨迹。
+  3. 轨迹：取结束时关键帧最多的那张地图里的帧，这是 ORB-SLAM3 自带的多地图规则。跟丢后开新图、回到见过的地方再合并，是它设计好的行为，不算失败。跟丢期间它会在轨迹文件里重复写最后一行占位，所以有位姿的帧要数不同的时间戳。
+  4. 解算模式 `ext`（[`ext_place.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_place.py)，沙箱里）：取训练帧时间戳上的位姿，缺的按时间插值（中心线性、旋转 SLERP，两端取最近的位姿），用一次 SE(3) 刚体拟合（只用相机中心，不带尺度）放进输入位姿 X 的坐标系，之后像其他 Y 一样建图。只读输入位姿，不读参考位姿。
+  5. 覆盖率：每次运行的训练帧覆盖率写进报告；低于 80 % 时准备停下来，由用户决定（23.15）。实际：fr1 k4 85.1 %、k5 100 %、k6 85.1 %（k4、k6 缺的是同一段，约 2.9 s），fr3 的三次都是 100 %（[`outputs/ext_v23/`](outputs/ext_v23/README.md)）。
+  - 备选 Open3D（[`ext_o3d.py`](code/overlay/Towards_Robuster_3DGS/robust3dgs/v4p/ext_o3d.py)）：Open3D 0.19.0 自带的重建流程（片段内 RGB-D 里程计，片段间配准和回环，位姿图优化），默认参数；0.20.0 的 `ScalableTSDFVolume` 提取不出表面，所以用 `wp2-replica-cpu` 环境里的 0.19.0。现在不用（23.15），主实验跑完后再决定。
 - **文献协议的测试时位姿优化（TTO）**（[`scripts/tto_v23.py`](scripts/tto_v23.py)，只报告）：每个验证视角从参考位姿出发，地图冻结，只优化这个视角的 6 自由度位姿（Adam，学习率 1e-3，300 步，RGB 的 L1），带增益的配置用该视角的 P。
-- **驱动和打分**：[`code/v23_spec.py`](code/v23_spec.py)（33 个条件、档位、阶段），[`code/final_v23.py`](code/final_v23.py)（生成条件、N 包、缓存、解算、逐格检查、Y 包、串行 GPU 队列），[`code/score_v23.py`](code/score_v23.py)（官方打分加 P、第 23.7 节的全部比较、"不放大"测试、轨迹误差、对齐 ATE、TTO、各阶段用时）。
+- **驱动和打分**：[`code/v23_spec.py`](code/v23_spec.py)（33 个条件、档位、阶段），[`code/final_v23.py`](code/final_v23.py)（生成条件、N 包、缓存、解算、逐格检查、Y 包、串行 GPU 队列；`prep --sub <段> [--modes …]`、`train --subs …`、`status`），[`code/run_final_prep.sh`](code/run_final_prep.sh)（一段的 CPU 准备，期间保留 `prep_running` 标记让 GPU 队列等它），[`code/run_final_chain.sh`](code/run_final_chain.sh)（无人值守的接续：准备链；GPU 队列结束后打中期分、拷表、再开下一段队列），[`code/score_v23.py`](code/score_v23.py)（官方打分加 P、第 23.7 节的全部比较、"不放大"测试、轨迹误差、对齐 ATE、TTO、各阶段用时）。
+- **代码包**：`wp4v4p_bundle_20261222l`（1a：j 加新配置、生成器扩展、访问检查修正）、`m`（加外部流程）、`n`（加 ORB-SLAM3 最大地图的封装和 Open3D 备选）、`o`（Open3D 改用 0.19.0 的环境）。Method B 和其他已有解算模式、训练的代码从 j 起没有变，外部流程是新加的。单元测试 31 项。
 
 ## 7. 流程、沙箱和代码位置
 
@@ -150,7 +154,7 @@ overlay 里的文件：
 - `robust3dgs/v4p/`：第四轮新增（`edges.py`、`backend.py`、`fastpg.py`、`geom.py`、`solve_v4p.py`；B3s 的 `splitprior.py`）；前五个与 CPU 阶段脚本逐项对照过（`code/checks/check_v4p_port.py`），`splitprior.py` 的输出与初筛脚本逐位对照（`code/formal_b3s_k45.py cpucheck`）。
 - `robust3dgs/v3/`：对第三轮的改动，包括曝光和模糊条件的打包、b3 / e1 / b3s 解算模式、额外曝光打分、沙箱适配本机。
 - `formal_v4p/`：环境变量 `env.sh` 和试点驱动 `pilot.py`。
-- `tests/test_v4p_units.py`（20 项）和更新后的 `tests/test_v3_newproto.py`。
+- `tests/test_v4p_units.py`（31 项）和更新后的 `tests/test_v3_newproto.py`。
 
 运行驱动（都在 `code/` 下，WSL 里执行）：
 
@@ -220,6 +224,17 @@ bash code/formal_b3s_k45.sh        wp4v4p_bundle_20261221f [停止文件] [起�
 bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 ```
 
+完整实验（规则第 23 节）：
+
+```bash
+# 一段的 CPU 准备（条件、N 包、缓存，然后解算、逐格检查、Y 包），再开 GPU 队列；中期打分
+bash code/run_final_prep.sh wp4v4p_bundle_20261222o 1c
+bash code/final_v23.sh wp4v4p_bundle_20261222o train --subs 1b,1c,1d
+bash code/final_v23.sh wp4v4p_bundle_20261222o status
+bash code/score_v23.sh wp4v4p_bundle_20261222o score --subs 1a
+bash code/score_v23.sh wp4v4p_bundle_20261222o table
+```
+
 每个驱动都会跳过已经完成且检查通过的输出，在第一个失败处停下。驱动先拷一份到 `~/wp4v4p/outputs/formal/driver/` 再运行，sha256 记在 `commands.log` 里。
 
 ## 10. 当前结果（中期：k4、k5 两个种子的平均，验证集，N 分数，fr1 / fr3）
@@ -249,5 +264,7 @@ bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 
 - [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)：判定规则（第 1–6、8、9、11–16 节；第 13–16 节是事后补充，都在运行之前写定）和结果（第 7、10 节）。
 - [`EXPERIMENTS.md`](EXPERIMENTS.md)：每一步的记录（只追加）。
+- [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)：完整实验一览（场景、种子、档位、33 种条件、配置、判定、顺序）。
+- [`outputs/ext_v23/`](outputs/ext_v23/README.md)：外部流程（ORB-SLAM3）每次运行的记录和覆盖率。
 - [`HANDOFF.md`](HANDOFF.md)：当前状态、自行做的决定、待定问题、环境和踩过的坑。
 - [`../../reports/`](../../reports/)：调研报告；对应笔记在 [`../../research_notes/`](../../research_notes/)。
