@@ -16,5 +16,5 @@ export TORCH_EXTENSIONS_DIR="$WP4V4P_TORCH_EXT"
 # r3dgs-sfw's only editable install outside the env (nerfstudio plugin splatfacto-w; code only, bound read-only)
 export WP4V4P_EXTRA_CODE="$HOME/Towards_Robuster_3DGS/third_party/splatfacto-w"
 # build-time paths compiled into third-party binaries; failed (ENOENT) probes of them are waived by check_access, listed
-export WP4V4P_PROBE_ONLY_PREFIXES="/opt/open3d-cuda:/home/conda/feedstock_root"
+export WP4V4P_PROBE_ONLY_PREFIXES="/opt/open3d-cuda:/home/conda/feedstock_root:/var/lib/crypto-config"   # last: gnutls policy probe of ORB-SLAM3 (23.5), absent on this host
 export WP2_DATA="$HOME/wp2_local/data"
