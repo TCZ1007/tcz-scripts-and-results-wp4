@@ -182,8 +182,10 @@ def parse(log_text: str, cwd0: str):
         if um:
             if pid in pending:
                 problems.append((no, "second unfinished call of pid %s" % pid))
-            pending[pid] = (no, um.group(1), um.group(2))
-            # the arguments printed so far are checked now (the call may never resume)
+            # the arguments printed so far are checked now (the call may never resume); its return value is filled in
+            # when the call resumes (final experiment, 2026-12-22: a build-time path probe split across threads was
+            # otherwise never waivable, because the waiver needs the call's ENOENT; a call that never resumes keeps "")
+            pending[pid] = (no, um.group(1), um.group(2), len(events))
             events.append((no, pid, um.group(1), _paths(um.group(1), um.group(2), cwd0, cwd_known), ""))
             continue
         if rm:
@@ -197,6 +199,8 @@ def parse(log_text: str, cwd0: str):
                 problems.append((no, "unparsed resumed call"))
                 continue
             call, args, ret = cm.group(1), cm.group(2), cm.group(3)
+            e0 = events[st[3]]
+            events[st[3]] = (e0[0], e0[1], e0[2], e0[3], ret)
             events.append((no, pid, call, _paths(call, rm.group(2), cwd0, cwd_known), ret))
         else:
             cm = COMPLETE_RE.match(body)
@@ -207,7 +211,7 @@ def parse(log_text: str, cwd0: str):
             events.append((no, pid, call, _paths(call, args + ") = " + ret, cwd0, cwd_known), ret))
         if call in CWD_CHANGERS and ret.strip().startswith("0"):
             cwd_known = False                                        # per-pid cwd unknown from here on
-    for pid, (no, call, _) in pending.items():
+    for pid, (no, call, _, _) in pending.items():
         problems.append((no, "unfinished %s of pid %s never resumed and the pid did not exit" % (call, pid)))
     for pid in sorted(undecodable):
         problems.append((None, "undecodable unfinished call of pid %s not followed by its exit" % pid))

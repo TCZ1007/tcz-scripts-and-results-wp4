@@ -170,6 +170,28 @@ class TestCheckerPilotRules(unittest.TestCase):
                          prefixes=("/home/conda/feedstock_root",))
         self.assertFalse(r["pass"])
 
+    def test_split_enoent_probe_waived(self):
+        # final experiment (2026-12-22): the probe split across threads gets the resumed call's return value
+        lines = ('102 access("/home/conda/feedstock_root/build/x/specs", R_OK <unfinished ...>\n'
+                 '101 openat(AT_FDCWD, "/usr/x", O_RDONLY) = -1 ENOENT (No such file or directory)\n'
+                 '102 <... access resumed>) = -1 ENOENT (No such file or directory)\n')
+        r = self.run_log(lines, prefixes=("/home/conda/feedstock_root",))
+        self.assertTrue(r["pass"], r["violations"])
+        self.assertEqual(r["n_waived"], 1)
+        r = self.run_log(lines)
+        self.assertFalse(r["pass"])
+
+    def test_split_successful_access_not_waived(self):
+        lines = ('102 access("/home/conda/feedstock_root/build/x/specs", R_OK <unfinished ...>\n'
+                 '102 <... access resumed>) = 0\n')
+        r = self.run_log(lines, prefixes=("/home/conda/feedstock_root",))
+        self.assertFalse(r["pass"])
+
+    def test_split_never_resumed_not_waived(self):
+        lines = '102 access("/home/conda/feedstock_root/build/x/specs", R_OK <unfinished ...>\n'   # 102 exits in EXIT
+        r = self.run_log(lines, prefixes=("/home/conda/feedstock_root",))
+        self.assertFalse(r["pass"])
+
     def test_deny_pattern_still_applies(self):
         r = self.run_log('100 openat(AT_FDCWD, "/home/conda/feedstock_root/groundtruth.txt", O_RDONLY) = -1 ENOENT (No such file or directory)\n',
                          prefixes=("/home/conda/feedstock_root",))
