@@ -61,6 +61,8 @@ CONFIG = {
 CONFIG.update({m: ("N", None) for m in SP.A_VARIANTS})       # 23.16
 EPI_CACHE = OUT / "epi_cache_v23"
 EPI_OK = FINAL / "epi_ok"
+NOAMP_FILE = FINAL / "noamp_followup.json"     # 23.18: written from the phase-1 table by `final_v23.py noamp`
+COMBO_CHK = FINAL / "combo_check_2x"           # 23.18: package check of each follow-up cell (gates its training)
 # external pipeline (23.5): raw sequences, the harness-built input sequences, ORB-SLAM3 runs (one per scene and seed)
 EXT_RAW = {"fr1": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg1_desk",
            "fr3": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg3_long_office_household"}
@@ -96,6 +98,10 @@ def plan_rows(sub: str):
     if sub == "2":
         return ([(c, m) for c in P["2"] for m in ("frozen", "e1s")] + [(c, "e1qs") for c in P["2"] if SP.has_jitter(c)] +
                 [(c, "b3") for c in ("rot3", "rot4")] + [(c, "plain") for c in SP.PLAIN_EXPO_EXTRA])
+    if sub == "2x":                             # 23.18: L3 / L4 follow-up of the combinations that failed 23.7 item 6
+        return [(c, m) for c, _, _ in noamp_rows() for m in ("frozen", "e1s")]
+    if sub == "2xchk":                          # 23.18: photometric-only blur cells for the package check; prep only
+        return [(q, "frozen") for q in dict.fromkeys(q for _, _, q in noamp_rows() if q.startswith("blur"))]
     if sub == "3":
         return [("show4", m) for m in ("frozen", "e1s", "e1qs")]
     if sub == "4":                              # 23.17: Method A's 2 x 2 on H at L3 / L4 jitter, at the very end
@@ -121,6 +127,14 @@ def sub_modes(sub: str):
 # ------------------------------------------------------------------------------------------------ helpers
 def rj(p: Path):
     return json.load(open(p))
+
+
+def noamp_rows():
+    """23.18: [(follow-up condition, pose-only, photometric-only)] of the combinations judged amplified ([] before the
+    phase-1 table has been read)"""
+    if not NOAMP_FILE.exists():
+        return []
+    return [r for combo in rj(NOAMP_FILE)["amplified"] for r in SP.noamp_followup(combo)]
 
 
 def sd(s: str) -> Path:
@@ -422,6 +436,8 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                         prep_caches(s, cid, k)
                         if needs_epi(sub, cid):
                             prep_epi(s, cid, k)
+            if sub == "2x" and "pkgs" in steps:
+                check_followup_pkgs(k)
             for mode in (modes if "solves" in steps else []):
                 items = []
                 for s in SP.SCENES:
@@ -469,11 +485,71 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
     print("=== prep %s done" % sub, flush=True)
 
 
+def check_followup_pkgs(k: int) -> None:
+    """23.18 / 23.3 check 3 at the package level (as code/checks/check_combo_pkgs_v23.py): each follow-up cell's X.npz
+    equals the pose-only cell's, its pool's RGB the photometric-only cell's (sha256 per file), its depth the same; one
+    marker per cell, which the queue needs before it trains the cell.  Reads packages only (no reference pose)."""
+    COMBO_CHK.mkdir(parents=True, exist_ok=True)
+    bad = []
+    for s in SP.SCENES:
+        for cid, pose, photo in noamp_rows():
+            c, cp, cq = cname(s, cid, k), cname(s, pose, k), cname(s, photo, k)
+            pc, pp, pq = (PKG / s / n / "train" for n in (c, cp, cq))
+            for d in (pc, pp, pq):
+                if not (d / "PKG_MANIFEST.json").exists():
+                    raise SystemExit("STOP (23.18): %s is not packaged; the check of %s cannot run" % (d.parent.name, c))
+            xc, xp = (np.load(str(d / "X.npz"), allow_pickle=False) for d in (pc, pp))
+            x_ok = all(np.array_equal(xc[f], xp[f]) for f in ("X", "names", "timestamps"))
+            mc, mq = rj(pc / "PKG_MANIFEST.json"), rj(pq / "PKG_MANIFEST.json")
+            poolc, poolq = rj(PKG / s / mc["pool"] / "POOL_MANIFEST.json"), rj(PKG / s / mq["pool"] / "POOL_MANIFEST.json")
+            rgb_ok = [r["rgb_sha256"] for r in poolc["frames"]] == [r["rgb_sha256"] for r in poolq["frames"]]
+            dep_ok = [r["depth_sha256"] for r in poolc["frames"]] == [r["depth_sha256"] for r in poolq["frames"]]
+            cond_ok = bool(rj(CONDCHK / ("%s.json" % c)).get("ok"))
+            ok = bool(x_ok and rgb_ok and dep_ok and cond_ok and mc["pool"] != "frames_train")
+            json.dump({"cell": c, "pose_cell": cp, "photo_cell": cq, "X_equal": bool(x_ok), "rgb_equal": rgb_ok,
+                       "depth_equal": dep_ok, "condition_check_ok": cond_ok, "own_pool": mc["pool"], "ok": ok,
+                       "rule": "FROZEN_RULES_v4_pose.md 23.18 item 4", "written": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                      open(COMBO_CHK / ("%s.json" % c), "w"), indent=1)
+            print("  check %-62s X %-5s rgb %-5s depth %-5s %s" % (c, x_ok, rgb_ok, dep_ok, "OK" if ok else "FAIL"),
+                  flush=True)
+            if not ok:
+                bad.append(c)
+    if bad:
+        raise SystemExit("STOP (23.18): package check failed for %s; these cells are not trained" % bad)
+
+
+def cmd_noamp(table: Path) -> None:
+    """23.18: the follow-up list from the table's no-amplification verdicts (all four combinations must have one)"""
+    doc = rj(table)
+    v = {a["combo"]: a["verdict"] for a in doc["no_amplification"] if a["combo"] in {r[0] for r in SP.NOAMP}}
+    if set(v) != {r[0] for r in SP.NOAMP}:
+        raise SystemExit("STOP (23.18): the table does not have the four combinations of 23.7 item 6: %s" % sorted(v))
+    pend = [c for c, _, _ in SP.NOAMP if v[c] not in ("amplified", "not amplified")]
+    if pend:
+        raise SystemExit("STOP (23.18): no verdict yet (missing runs) for %s; nothing written" % pend)
+    amp = [c for c, _, _ in SP.NOAMP if v[c] == "amplified"]
+    rec = {"rule": "FROZEN_RULES_v4_pose.md 23.7 item 6, 23.18", "table": str(table), "table_written": doc["written"],
+           "verdicts": v, "amplified": amp, "followup": [list(r) for c in amp for r in SP.noamp_followup(c)],
+           "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    if NOAMP_FILE.exists():
+        old = rj(NOAMP_FILE)
+        if old["amplified"] != amp:
+            raise SystemExit("STOP (23.18): %s lists %s, the table now says %s" % (NOAMP_FILE, old["amplified"], amp))
+        print("unchanged: amplified %s" % amp)
+        return
+    json.dump(rec, open(NOAMP_FILE, "w"), indent=1)
+    print(json.dumps(rec, indent=1))
+
+
 # ------------------------------------------------------------------------------------------------ GPU queue
 def row_state(s: str, cid: str, k: int, m: str):
     """-> (state, package, run dir); state: done | reuse:<config> | ready | wait"""
     c = cname(s, cid, k)
     src, mode = CONFIG[m]
+    if "+" in cid and cid in {r[0] for r in noamp_rows()}:      # 23.18: trained only after its package check passed
+        mk = COMBO_CHK / ("%s.json" % c)
+        if not (mk.exists() and rj(mk).get("ok") is True):
+            return "wait", None, None
     if src == "N":
         if not (PKG / s / c).exists() or not pkg_ok(s, c):
             return "wait", None, None
@@ -577,7 +653,7 @@ def cmd_train(subs, seeds) -> None:
 
 
 def cmd_status() -> None:
-    subs = ["1a", "1b", "1c", "1d", "2", "3", "4"]
+    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
     for sub in subs:
         n = {}
         for _, k, s, cid, m in all_rows([sub], SP.SEEDS):
@@ -591,7 +667,8 @@ def cmd_status() -> None:
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "train", "plan", "status"])
+    ap.add_argument("cmd", choices=["prep", "train", "plan", "status", "noamp"])
+    ap.add_argument("--table", default=str(FINAL / "tables" / "final_v23.json"), help="noamp only")
     ap.add_argument("--sub", default=None)
     ap.add_argument("--subs", default=None)
     ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
@@ -606,6 +683,8 @@ def main(argv) -> int:
         cmd_train(a.subs.split(","), seeds)
     elif a.cmd == "plan":
         cmd_plan(a.subs.split(","), seeds)
+    elif a.cmd == "noamp":
+        cmd_noamp(Path(a.table))
     else:
         cmd_status()
     return 0

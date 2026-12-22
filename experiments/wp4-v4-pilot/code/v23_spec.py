@@ -14,13 +14,14 @@ SCENES = ("fr1", "fr3")
 SCENE_DIR = {"fr1": "fr1_desk", "fr3": "fr3_long_office_household"}
 SEEDS = (4, 5, 6)
 # Levels: WP2 levels.json (L3 / L4 / L5 = index 2 / 3 / 4, blur L6 = index 5); drift_trans: 18.1 (L4) and
-# outputs/drift_trans_v23/calibration_L3_L5.json (L3, L5; 23.3).
+# outputs/drift_trans_v23/calibration_L3_L5.json (L3, L5; 23.3).  Blur L3 (index 2) only for the no-amplification
+# follow-up (23.18).
 LV = {"fr1": {"rot": {3: 0.439, 4: 1.8, 5: 7.34}, "trans": {3: 0.406, 4: 1.74, 5: 7.46},
               "yaw": {3: 0.0398, 4: 0.165, 5: 0.683}, "dtr": {3: 0.461, 4: 1.98, 5: 8.37},
-              "exp": {3: 0.129, 4: 0.406, 5: 1.27}, "blur": {4: 0.00851, 6: 0.032}},
+              "exp": {3: 0.129, 4: 0.406, 5: 1.27}, "blur": {3: 0.00438, 4: 0.00851, 6: 0.032}},
       "fr3": {"rot": {3: 0.241, 4: 1.04, 5: 4.44}, "trans": {3: 0.683, 4: 2.93, 5: 12.6},
               "yaw": {3: 0.0237, 4: 0.0981, 5: 0.406}, "dtr": {3: 0.762, 4: 3.25, 5: 13.6},
-              "exp": {3: 0.105, 4: 0.354, 5: 1.19}, "blur": {4: 0.00913, 6: 0.0321}}}
+              "exp": {3: 0.105, 4: 0.354, 5: 1.19}, "blur": {3: 0.00486, 4: 0.00913, 6: 0.0321}}}
 KIND = {"rot": "pose_rot", "trans": "pose_trans", "yaw": "drift_yaw", "dtr": "drift_trans", "exp": "exposure",
         "blur": "blur"}
 # WP2 naming (v2_common: STACK_ORDER, UNIT, RANDOM_KINDS)
@@ -58,6 +59,17 @@ A_L34_CONFIGS = ["nf", "nf_depth", "nf_e", "nf_depth_e"]
 # first, so that each comparison is complete as early as possible; configurations not listed keep their plan order
 CONFIG_MAJOR = {"1b": ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "nf_e", "robust",
                        "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]}
+# 23.7 item 6: the four L5 combinations of the no-amplification test (combination, pose-only, photometric-only);
+# 23.18: a combination judged "amplified" is followed up at L3 and L4, both parts at the same level, Frozen and B
+NOAMP = [("mix5+exp5", "mix5", "exp5"), ("mix5+blur6", "mix5", "blur6"), ("yaw5+exp5", "yaw5", "exp5"),
+         ("yaw5+blur6", "yaw5", "blur6")]
+
+
+def noamp_followup(combo: str):
+    """23.18: combination -> [(follow-up condition, pose-only condition, photometric-only condition)] at L3, L4"""
+    _, pose, photo = next(r for r in NOAMP if r[0] == combo)
+    p, q = pose.rstrip("0123456789"), photo.rstrip("0123456789")
+    return [("%s%d+%s%d" % (p, lv, q, lv), "%s%d" % (p, lv), "%s%d" % (q, lv)) for lv in (3, 4)]
 
 
 def comps(scene: str, cid: str):

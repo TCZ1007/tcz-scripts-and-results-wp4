@@ -38,7 +38,7 @@ TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.p
 TTO_DIR = FV.FINAL / "tto"
 EXPOP = FV.FINAL / "expoP"
 TABLES = FV.FINAL / "tables"
-ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "3", "4"]
+ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
 
 
 # ------------------------------------------------------------------------------------------------ run inventory
@@ -302,6 +302,34 @@ def deltas(M: dict, a: tuple, b: tuple, key: str = "psnr") -> dict:
     return d
 
 
+def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
+    """23.7 item 6 for one combination (pose-only and photometric-only reference cells at the same level)"""
+    g_combo, g_pose = deltas(M, (combo, "e1s"), (combo, "frozen")), deltas(M, (pose, "e1s"), (pose, "frozen"))
+    c1 = {s: float(np.median([g_combo[s][k] - g_pose[s][k] for k in SP.SEEDS if k in g_combo.get(s, {}) and
+                              k in g_pose.get(s, {})])) for s in SP.SCENES
+          if any(k in g_combo.get(s, {}) and k in g_pose.get(s, {}) for k in SP.SEEDS)}
+    row = {"combo": combo, "c1_pose_gain_diff_median": c1}
+    if photo == "exp5":
+        e_combo, e_only = deltas(M, (combo, "frozen"), (combo, "plain")), deltas(M, (photo, "frozen"), (photo, "plain"))
+        row["c2_expo_gain_diff_median"] = {s: float(np.median([e_combo[s][k] - e_only[s][k] for k in SP.SEEDS
+                                                               if k in e_combo.get(s, {}) and k in e_only.get(s, {})]))
+                                           for s in SP.SCENES if any(k in e_combo.get(s, {}) and k in e_only.get(s, {})
+                                                                     for k in SP.SEEDS)}
+    tc = {}
+    for key in ("centre_rmse_cm", "rot_rms_deg"):
+        dd = deltas(M, (combo, "e1s"), (pose, "e1s"), key)
+        tc[key] = {s: float(np.median(list(v.values()))) for s, v in dd.items() if v}
+    row["c3_traj_diff_median"] = tc
+    complete = all(len(g_combo.get(s, {})) == 3 and len(g_pose.get(s, {})) == 3 for s in SP.SCENES)
+    ok1 = complete and all(abs(v) <= 0.3 for v in c1.values())
+    ok2 = photo != "exp5" or (complete and len(row.get("c2_expo_gain_diff_median", {})) == 2 and
+                              all(abs(v) <= 0.3 for v in row["c2_expo_gain_diff_median"].values()))
+    ok3 = complete and all(abs(v) <= 0.1 for v in tc.get("centre_rmse_cm", {}).values()) and \
+        all(abs(v) <= 0.1 for v in tc.get("rot_rms_deg", {}).values()) and len(tc.get("centre_rmse_cm", {})) == 2
+    row["verdict"] = ("pending" if not complete else ("not amplified" if ok1 and ok2 and ok3 else "amplified"))
+    return row
+
+
 def cmd_table(subs) -> None:
     M, runs = {}, {}
     for cid, m in cells(ALL_SUBS):
@@ -324,7 +352,7 @@ def cmd_table(subs) -> None:
                                                                                for s, v in d.items() if v}})
         comps.append(r)
 
-    for cid in SP.ALL33:
+    for cid in SP.ALL33 + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
         add("1 B vs Frozen", cid, (cid, "e1s"), (cid, "frozen"))
     for cid in SP.A_SET:
         for o in ("nf", "nf_depth", "robust"):
@@ -360,34 +388,12 @@ def cmd_table(subs) -> None:
             add("7 analysis arm (report)", "%s: e1qs - B" % cid, (cid, "e1qs"), (cid, "e1s"), rule=False)
     for cid in SP.B3_SET:
         add("7 B3s vs B3 (report)", "%s: B - B3" % cid, (cid, "e1s"), (cid, "b3"), rule=False)
-    # 6. no-amplification test (23.7 item 6)
-    amp = []
-    for combo, pose, photo in (("mix5+exp5", "mix5", "exp5"), ("mix5+blur6", "mix5", "blur6"),
-                               ("yaw5+exp5", "yaw5", "exp5"), ("yaw5+blur6", "yaw5", "blur6")):
-        g_combo, g_pose = deltas(M, (combo, "e1s"), (combo, "frozen")), deltas(M, (pose, "e1s"), (pose, "frozen"))
-        c1 = {s: float(np.median([g_combo[s][k] - g_pose[s][k] for k in SP.SEEDS if k in g_combo.get(s, {}) and
-                                  k in g_pose.get(s, {})])) for s in SP.SCENES
-              if any(k in g_combo.get(s, {}) and k in g_pose.get(s, {}) for k in SP.SEEDS)}
-        row = {"combo": combo, "c1_pose_gain_diff_median": c1}
-        if photo == "exp5":
-            e_combo, e_only = deltas(M, (combo, "frozen"), (combo, "plain")), deltas(M, (photo, "frozen"), (photo, "plain"))
-            row["c2_expo_gain_diff_median"] = {s: float(np.median([e_combo[s][k] - e_only[s][k] for k in SP.SEEDS
-                                                                   if k in e_combo.get(s, {}) and k in e_only.get(s, {})]))
-                                               for s in SP.SCENES if any(k in e_combo.get(s, {}) and k in e_only.get(s, {})
-                                                                         for k in SP.SEEDS)}
-        tc = {}
-        for key in ("centre_rmse_cm", "rot_rms_deg"):
-            dd = deltas(M, (combo, "e1s"), (pose, "e1s"), key)
-            tc[key] = {s: float(np.median(list(v.values()))) for s, v in dd.items() if v}
-        row["c3_traj_diff_median"] = tc
-        complete = all(len(g_combo.get(s, {})) == 3 and len(g_pose.get(s, {})) == 3 for s in SP.SCENES)
-        ok1 = complete and all(abs(v) <= 0.3 for v in c1.values())
-        ok2 = photo != "exp5" or (complete and len(row.get("c2_expo_gain_diff_median", {})) == 2 and
-                                  all(abs(v) <= 0.3 for v in row["c2_expo_gain_diff_median"].values()))
-        ok3 = complete and all(abs(v) <= 0.1 for v in tc.get("centre_rmse_cm", {}).values()) and \
-            all(abs(v) <= 0.1 for v in tc.get("rot_rms_deg", {}).values()) and len(tc.get("centre_rmse_cm", {})) == 2
-        row["verdict"] = ("pending" if not complete else ("not amplified" if ok1 and ok2 and ok3 else "amplified"))
-        amp.append(row)
+    # 6. no-amplification test (23.7 item 6); 23.18: the L3 / L4 follow-up of failed combinations, report only
+    amp = [noamp_row(M, combo, pose, photo) for combo, pose, photo in SP.NOAMP]
+    for cid, pose, photo in FV.noamp_rows():
+        r = noamp_row(M, cid, pose, photo)
+        r["verdict"] = "report only (23.18 follow-up)" if r["verdict"] != "pending" else "pending"
+        amp.append(r)
     # jitter decisions (23.7 item 8)
     jd = []
     for p in sorted(FV.CELLCHK.glob("*_e1s.json")):
