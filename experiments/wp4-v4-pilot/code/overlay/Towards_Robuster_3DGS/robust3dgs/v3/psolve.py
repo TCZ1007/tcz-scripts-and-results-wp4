@@ -115,7 +115,7 @@ def cmd_solve(a) -> int:
     if a.mode == "ext":                                              # final experiment 23.5: external trajectory placement
         if a.ext_root is None:
             raise SystemExit("ext needs --ext-root")
-        ext = (a.ext_root / a.scene / ("ext_orbslam3_k%d" % a.k) / "result").resolve()
+        ext = (a.ext_root / a.scene / ("ext_%s_k%d" % (a.ext_engine, a.k)) / "result").resolve()
         if not (ext / "ext_record.json").exists():
             raise SystemExit("external result %s missing" % ext)
         cmd = [py, "-m", "robust3dgs.v4p.ext_place", "solve", "--scene", a.scene, "--k", str(a.k), "--pkg", str(train),
@@ -164,7 +164,9 @@ def main(argv=None) -> int:
         p.add_argument("--wp2-scene-dir", required=True, type=Path)
     s.add_argument("--k", type=int, required=True)
     s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "ext"])
-    s.add_argument("--ext-root", type=Path, default=None, help="ext: root of the external runs (<root>/<scene>/ext_orbslam3_k<k>/result)")
+    s.add_argument("--ext-root", type=Path, default=None, help="ext: root of the external runs (<root>/<scene>/ext_<engine>_k<k>/result)")
+    s.add_argument("--ext-engine", default="orbslam3", choices=["orbslam3", "open3d"],
+                   help="ext: which external run (23.13: ORB-SLAM3; Open3D only as the 23.5 fallback)")
     s.add_argument("--out", required=True, type=Path)
     s.add_argument("--loop-cache-root", type=Path, default=None, help="e1: root of the loop-match caches")
     s.add_argument("--suffix", default="", help="scratch / test runs only")

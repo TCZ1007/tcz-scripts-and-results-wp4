@@ -32,6 +32,11 @@ cd ORB_SLAM3 || exit 1
 # headless (WSL): the RGB-D TUM example without the Pangolin viewer; real-time pacing kept
 sed -i 's/ORB_SLAM3::System::RGBD,true/ORB_SLAM3::System::RGBD,false/' Examples/RGB-D/rgbd_tum.cc
 sed -i 's/-std=c++11/-std=c++17/g; s/CXX_STANDARD 11/CXX_STANDARD 17/g' CMakeLists.txt
+# 23.13: also save the trajectory of the biggest map (ORB-SLAM3's own multi-map rule, SaveTrajectoryEuRoC) after the TUM
+# save; output only, the tracking and the library are unchanged
+grep -q 'CameraTrajectory_biggest_map.txt' Examples/RGB-D/rgbd_tum.cc || sed -i \
+  's|^\( *\)SLAM.SaveKeyFrameTrajectoryTUM("KeyFrameTrajectory.txt");.*$|&\n\1SLAM.SaveTrajectoryEuRoC("CameraTrajectory_biggest_map.txt");|' \
+  Examples/RGB-D/rgbd_tum.cc
 # C++17 forbids ++ on bool (LoopClosing::mnFullBAIdx is used as a counter): the usual fix, declare it int
 sed -i 's/bool mnFullBAIdx;/int mnFullBAIdx;/' include/LoopClosing.h
 sed -i 's/check_cxx_compiler_flag("-std=c++11" COMPILER_SUPPORTS_CXX11)/set(COMPILER_SUPPORTS_CXX11 TRUE)/' CMakeLists.txt

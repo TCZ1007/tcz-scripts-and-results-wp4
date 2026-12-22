@@ -10,9 +10,11 @@ with its depth frame by TUM's associate rule (greedy one-to-one on |t_rgb - t_de
 test frames (their RGB and their depth); files copied (no links), the ORB-SLAM3 settings written with WP2's intrinsics
 and distortion, depth factor 5000.  Reads rgb.txt / depth.txt and the split; never the ground truth.
 run: ORB-SLAM3 RGB-D (rgbd_tum, headless, real-time pacing) inside the N1 sandbox with the access check (binds: the
-ORB-SLAM3 tree and Pangolin as code, the sequence as input, the output folder); writes result/CameraTrajectory.txt,
-result/KeyFrameTrajectory.txt and result/ext_record.json (maps created, frames tracked).  ORB-SLAM3 has no seed; the
-run per (scene, k) is one run of a multi-threaded program.
+ORB-SLAM3 tree and Pangolin as code, the sequence as input, the output folder).  23.13: the trajectory used is the one of
+ORB-SLAM3's biggest map at the end (its own SaveTrajectoryEuRoC rule; frames of other maps get no pose), written as
+result/CameraTrajectory.txt in TUM format; the example's TUM save (current map's keyframes only) is kept as
+result/CameraTrajectory_tum_save.txt.  result/ext_record.json: maps created, merges, resets, maps and keyframes at the
+end, poses, load average.  ORB-SLAM3 has no seed; the run per (scene, k) is one run of a multi-threaded program.
 """
 from __future__ import annotations
 
@@ -143,6 +145,35 @@ def count_maps(text: str) -> int:
     return len(re.findall(r"New Map created", text))
 
 
+RESET_MESSAGES = ("Reseting current map", "Active map Reseting", "System Reseting", "Reseting active map")
+
+
+def map_stats(text: str) -> dict:
+    """ORB-SLAM3's own messages: maps created (Atlas), merges finished, resets, and the atlas at the end as printed by
+    SaveTrajectoryEuRoC ("There are N maps in the atlas", "Map i has n KFs"; absent when the binary did not call it)"""
+    n_at_end = re.findall(r"There are (\d+) maps in the atlas", text)
+    kfs = {int(m): int(n) for m, n in re.findall(r"Map (\d+) has (\d+) KFs", text)}
+    return {"n_maps_created": len(re.findall(r"Creation of new map with id:", text)),
+            "n_new_map_initialisations": count_maps(text),
+            "n_merges": text.count("Merge finished!"),
+            "n_resets": sum(text.count(m) for m in RESET_MESSAGES),
+            "n_fail_track_local_map": text.count("Fail to track local map!"),
+            "n_maps_at_end": int(n_at_end[-1]) if n_at_end else None, "keyframes_per_map_at_end": kfs or None}
+
+
+def euroc_to_tum(src: Path, dst: Path) -> int:
+    """SaveTrajectoryEuRoC (timestamp in ns, then tx ty tz qx qy qz qw) -> TUM (timestamp in s, 6 decimals)"""
+    n = 0
+    with open(src) as fi, open(dst, "w") as fo:
+        for line in fi:
+            v = line.split()
+            if len(v) != 8:
+                continue
+            fo.write("%.6f %s\n" % (float(v[0]) / 1e9, " ".join(v[1:])))
+            n += 1
+    return n
+
+
 def cmd_run(a) -> int:
     from robust3dgs.v3 import sandbox_v3 as SV
 
@@ -157,26 +188,37 @@ def cmd_run(a) -> int:
                                                          orb / "Thirdparty" / "g2o" / "lib", pang / "lib"))
     cmd = [str(exe), str(orb / "Vocabulary" / "ORBvoc.txt"), str(seq / "orbslam3_settings.yaml"), str(seq),
            str(seq / "associations.txt")]
+    load0 = os.getloadavg()
     t0 = time.time()
     r = SV.run("P-solve", [(orb, "code"), (pang, "code"), (seq, "input")], [out], out, env, cmd, out / "access",
                Path(a.wp2_scene_dir) / "split.json", extra_doc={"expected_exe": str(exe), "external": "ORB-SLAM3 RGB-D"},
                stdout_file=out / "orbslam3_stdout.txt")
     wall = time.time() - t0
+    load1 = os.getloadavg()
     res = out / "result"
     res.mkdir()
-    for f in ("CameraTrajectory.txt", "KeyFrameTrajectory.txt"):
+    for f, g in (("CameraTrajectory.txt", "CameraTrajectory_tum_save.txt"), ("KeyFrameTrajectory.txt", "KeyFrameTrajectory.txt"),
+                 ("CameraTrajectory_biggest_map.txt", "CameraTrajectory_biggest_map_euroc.txt")):
         if (out / f).exists():
-            shutil.move(str(out / f), str(res / f))
+            shutil.move(str(out / f), str(res / g))
+    n_tum = sum(1 for _ in open(res / "CameraTrajectory_tum_save.txt")) if (res / "CameraTrajectory_tum_save.txt").exists() else 0
+    big = res / "CameraTrajectory_biggest_map_euroc.txt"
+    n_traj = euroc_to_tum(big, res / "CameraTrajectory.txt") if big.exists() else 0
     text = (out / "orbslam3_stdout.txt").read_text(errors="replace")
-    n_traj = sum(1 for _ in open(res / "CameraTrajectory.txt")) if (res / "CameraTrajectory.txt").exists() else 0
     rec = {"scene": a.scene, "k": a.k, "exit": r["exit"], "access_check_pass": r["check"]["pass"], "wall_s": round(wall, 1),
-           "n_maps_created": count_maps(text), "n_trajectory_poses": n_traj,
+           "n_maps_created": count_maps(text), "map_stats": map_stats(text), "biggest_map_saved": big.exists(),
+           "trajectory_source": "SaveTrajectoryEuRoC: frames of the biggest map at the end (23.13)",
+           "n_trajectory_poses": n_traj, "n_poses_tum_save": n_tum,
+           "loadavg_before": [round(x, 2) for x in load0], "loadavg_after": [round(x, 2) for x in load1],
            "seq_manifest_sha256": PR.sha256_file(seq / "SEQ_MANIFEST.json"),
            "orbslam3_versions": (orb.parent / "VERSIONS.txt").read_text() if (orb.parent / "VERSIONS.txt").exists() else None,
            "exe_sha256": PR.sha256_file(exe)}
     PR.write_json(res / "ext_record.json", rec)
-    print("ORB-SLAM3 %s k%d: exit %d, access %s, %d maps, %d poses, %.0f s" % (
-        a.scene, a.k, r["exit"], "PASS" if r["check"]["pass"] else "FAIL", rec["n_maps_created"], n_traj, wall))
+    st = rec["map_stats"]
+    print("ORB-SLAM3 %s k%d: exit %d, access %s, maps created %d, merges %d, resets %d, maps at end %s %s, %d poses "
+          "(biggest map; TUM save %d), %.0f s, load %.1f -> %.1f" % (
+              a.scene, a.k, r["exit"], "PASS" if r["check"]["pass"] else "FAIL", st["n_maps_created"], st["n_merges"],
+              st["n_resets"], st["n_maps_at_end"], st["keyframes_per_map_at_end"], n_traj, n_tum, wall, load0[0], load1[0]))
     return 0 if (r["exit"] == 0 and r["check"]["pass"] and n_traj > 0) else 7
 
 

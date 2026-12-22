@@ -1,5 +1,5 @@
-"""P-solve mode `ext` (FROZEN_RULES_v4_pose.md 23.5), inside the sandbox: place an external RGB-D trajectory (ORB-SLAM3's
-CameraTrajectory.txt, TUM format, camera-to-world, OpenCV camera axes) into the input poses' frame.
+"""P-solve mode `ext` (FROZEN_RULES_v4_pose.md 23.5), inside the sandbox: place an external RGB-D trajectory (CameraTrajectory.txt
+of ORB-SLAM3 or of the Open3D fallback, TUM format, camera-to-world, OpenCV camera axes) into the input poses' frame.
 
     python -m robust3dgs.v4p.ext_place solve --scene fr1 --k 4 --pkg <pkg>/train --pool <pool> --ext <ext run>/result
         --out <traj dir>
@@ -32,15 +32,23 @@ def quat_to_R(q):
 
 
 def R_to_quat(R):
-    w = np.sqrt(max(0.0, 1 + R[0, 0] + R[1, 1] + R[2, 2])) / 2
-    x = np.sqrt(max(0.0, 1 + R[0, 0] - R[1, 1] - R[2, 2])) / 2
-    y = np.sqrt(max(0.0, 1 - R[0, 0] + R[1, 1] - R[2, 2])) / 2
-    z = np.sqrt(max(0.0, 1 - R[0, 0] - R[1, 1] + R[2, 2])) / 2
-    x = np.copysign(x, R[2, 1] - R[1, 2])
-    y = np.copysign(y, R[0, 2] - R[2, 0])
-    z = np.copysign(z, R[1, 0] - R[0, 1])
-    q = np.array([x, y, z, w])
-    return q / np.linalg.norm(q)
+    """(x, y, z, w), w >= 0; Shepperd's method (stable when a component is near zero)"""
+    tr = R[0, 0] + R[1, 1] + R[2, 2]
+    if tr > 0:
+        S = np.sqrt(tr + 1.0) * 2
+        q = [(R[2, 1] - R[1, 2]) / S, (R[0, 2] - R[2, 0]) / S, (R[1, 0] - R[0, 1]) / S, 0.25 * S]
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        S = np.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2]) * 2
+        q = [0.25 * S, (R[0, 1] + R[1, 0]) / S, (R[0, 2] + R[2, 0]) / S, (R[2, 1] - R[1, 2]) / S]
+    elif R[1, 1] > R[2, 2]:
+        S = np.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2]) * 2
+        q = [(R[0, 1] + R[1, 0]) / S, 0.25 * S, (R[1, 2] + R[2, 1]) / S, (R[0, 2] - R[2, 0]) / S]
+    else:
+        S = np.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1]) * 2
+        q = [(R[0, 2] + R[2, 0]) / S, (R[1, 2] + R[2, 1]) / S, 0.25 * S, (R[1, 0] - R[0, 1]) / S]
+    q = np.asarray(q, dtype=np.float64)
+    q = q / np.linalg.norm(q)
+    return -q if q[3] < 0 else q
 
 
 def slerp(q0, q1, u):
@@ -143,7 +151,7 @@ def cmd_solve(a) -> int:
     b, crec = PK.cloud_bytes(T, pool, names, Y, intr)
     with open(out / "sparse_pc_Y.ply", "wb") as fh:
         fh.write(b)
-    rec = {"mode": "ext", "scene": a.scene, "k": a.k, "branch": "external RGB-D trajectory (ORB-SLAM3), SE(3)-placed onto X",
+    rec = {"mode": "ext", "scene": a.scene, "k": a.k, "branch": "external RGB-D trajectory (%s), SE(3)-placed onto X" % erec.get("engine", "orbslam3"),
            "end_state": "external", "placement": info, "external_record": erec,
            "external_trajectory_sha256": PR.sha256_file(ext / "CameraTrajectory.txt"), "Y_equals_X": bool(np.array_equal(Y, X)),
            "n_package_sha256": PR.sha256_file(pkg / "PKG_MANIFEST.json"), "package_kind": man["kind"],

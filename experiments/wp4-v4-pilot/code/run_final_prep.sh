@@ -1,6 +1,7 @@
 #!/bin/bash
 # CPU side of one sub-phase of the final experiment (FROZEN_RULES_v4_pose.md 23.9), inside WSL:
 #   bash run_final_prep.sh <bundle name> <sub-phase> [wait-for file]
+#   PREP_MODES=robust bash run_final_prep.sh ...      only these solve modes in step 3 (default: all of the sub-phase)
 # 1. conditions, N packages and caches of all seeds (no solve);  2. if a wait-for file is given, wait until it exists and
 # starts with DONE (e.g. the e1s check's done file: its solves share the traj folders);  3. the full prep (solves,
 # per-cell checks, Y packages).  outputs/final_v23/prep_running is kept while this runs, so the GPU queue waits for it.
@@ -22,6 +23,6 @@ if [ -n "$WAITF" ]; then
   echo "wait-for file says DONE $(date -Is)"
 fi
 hold "solves"
-bash "$HERE/final_v23.sh" "$B" prep --sub "$SUB" || { rm -f "$FIN/prep_running"; echo "=== STOPPED (stage 2)"; exit 1; }
+bash "$HERE/final_v23.sh" "$B" prep --sub "$SUB" ${PREP_MODES:+--modes "$PREP_MODES"} || { rm -f "$FIN/prep_running"; echo "=== STOPPED (stage 2)"; exit 1; }
 rm -f "$FIN/prep_running"
 echo "=== prep $SUB DONE $(date -Is)"

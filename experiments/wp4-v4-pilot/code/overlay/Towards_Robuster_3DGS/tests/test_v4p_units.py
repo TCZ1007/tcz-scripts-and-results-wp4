@@ -2,6 +2,7 @@
 CPU only, synthetic data only:  python -m unittest tests.test_v4p_units"""
 import math
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -234,6 +235,47 @@ class TestExternal(unittest.TestCase):
         rgb = [("1.000", "rgb/a.png"), ("1.033", "rgb/b.png"), ("1.066", "rgb/c.png")]
         depth = [("1.005", "depth/a.png"), ("1.030", "depth/b.png"), ("1.100", "depth/c.png")]
         self.assertEqual(ES.associate(rgb, depth), [(0, 0), (1, 1)])    # c: nearest depth 0.034 s away > 0.02 s
+
+    def test_orbslam3_map_stats_and_biggest_map_conversion(self):
+        """23.13: ORB-SLAM3's own messages -> maps created / merges / resets / atlas at the end; EuRoC save -> TUM"""
+        import tempfile
+        from robust3dgs.v4p import ext_slam as ES
+        text = ("Creation of new map with id: 0\nCreation of new map with last KF id: 0\nNew Map created with 946 points\n"
+                "Fail to track local map!\nFail to track local map!\nTRACK_REF_KF: Less than 15 matches!!\n"
+                "Creation of new map with id: 1\nCreation of new map with last KF id: 48\nNew Map created with 773 points\n"
+                "*Merge detected\nMerge finished!\nThere are 1 maps in the atlas\n  Map 0 has 97 KFs\n")
+        st = ES.map_stats(text)
+        self.assertEqual((st["n_maps_created"], st["n_merges"], st["n_resets"], st["n_maps_at_end"]), (2, 1, 0, 1))
+        self.assertEqual((st["n_fail_track_local_map"], st["keyframes_per_map_at_end"]), (2, {0: 97}))
+        self.assertIsNone(ES.map_stats("Creation of new map with id: 0\n")["n_maps_at_end"])   # binary before 23.13
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d) / "e.txt", Path(d) / "t.txt"
+            src.write_text("%.6f 0.100000000 -0.2 0.3 0.0 0.0 0.0 1.0\n" % (1e9 * 1305031453.359684))
+            self.assertEqual(ES.euroc_to_tum(src, dst), 1)
+            self.assertEqual(dst.read_text().split(), ["1305031453.359684", "0.100000000", "-0.2", "0.3", "0.0", "0.0",
+                                                       "0.0", "1.0"])
+
+    def test_open3d_log_to_tum_round_trip(self):
+        """23.13: Open3D trajectory.log -> TUM CameraTrajectory.txt -> ext_place.read_tum gives the same poses"""
+        import tempfile
+        from robust3dgs.v4p import ext_o3d as EO, ext_place as EP
+        G = trajectory(12)
+        ts = ["%.6f" % (1305031453.359684 + i / 30.0) for i in range(12)]
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "trajectory.log"
+            with open(log, "w") as fh:                                 # open3d_example.write_poses_to_log format
+                for i, T in enumerate(G):
+                    fh.write("%d %d %d\n" % (i, i, i + 1))
+                    for r in range(4):
+                        fh.write("%.8f %.8f %.8f %.8f\n" % tuple(T[r]))
+            P = EO.log_poses(log)
+            self.assertEqual(P.shape, (12, 4, 4))
+            EO.write_tum(Path(d) / "CameraTrajectory.txt", ts, P)
+            t2, P2 = EP.read_tum(Path(d) / "CameraTrajectory.txt")
+        self.assertTrue(np.allclose(P2, G, atol=1e-7))
+        self.assertTrue(np.allclose(t2, [float(t) for t in ts], atol=1e-6))
+        self.assertEqual(EO.o3d_intrinsic({"fx": 1.0, "fy": 2.0, "cx": 3.0, "cy": 4.0, "w": 5, "h": 6})["intrinsic_matrix"],
+                         [1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 3.0, 4.0, 1.0])   # column-major
 
 
 class TestSplitPrior(unittest.TestCase):

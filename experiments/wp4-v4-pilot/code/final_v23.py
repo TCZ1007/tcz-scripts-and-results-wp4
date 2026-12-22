@@ -2,7 +2,7 @@
 """Final experiment (FROZEN_RULES_v4_pose.md section 23): conditions, packages, caches, solves, per-cell checks, Y
 packages and the serial GPU queue.  Nothing is scored here.  Run through code/final_v23.sh (bundle environment).
 
-    python final_v23.py prep  --sub 1a [--seeds 4,5,6] [--jobs 8] [--steps conds,pkgs,caches,solves]
+    python final_v23.py prep  --sub 1a [--seeds 4,5,6] [--jobs 8] [--steps conds,pkgs,caches,solves] [--modes robust,...]
                                 CPU, seed by seed: conditions (generate + check),
                                 N packages (+ verify), match / loop caches, solves of the sub-phase's modes, per-cell
                                 checks (Y vs X / Y vs e1s), Y packages of the cells that need their own training
@@ -62,10 +62,14 @@ CONFIG = {
 EXT_RAW = {"fr1": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg1_desk",
            "fr3": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg3_long_office_household"}
 EXT_SEQ = Path.home() / "wp4v4p" / "data" / "ext_seq"
+EXT_SEQ_O3D = Path.home() / "wp4v4p" / "data" / "ext_seq_o3d"
 EXT_RUNS = OUT / "ext"
 ORB = Path.home() / "ext" / "ORB_SLAM3"
 PANGOLIN = Path.home() / "ext" / "pangolin_install"
 EXT_MIN_TRACKED = 0.95
+# 23.13: ORB-SLAM3 stays; its trajectory is the biggest map's at the end; Open3D only if a run covers < 95 % of the
+# training frames (cellcheck) or the build fails
+EXT_ENGINE = "orbslam3"
 REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
 
 
@@ -267,19 +271,46 @@ def prep_caches(s: str, cid: str, k: int) -> None:
 
 
 def prep_ext(s: str, k: int) -> None:
-    """23.5: the input sequence of the scene and the ORB-SLAM3 run of (scene, seed); stops on the fallback criteria"""
+    """23.5 / 23.13: the input sequence of the scene and the external run of (scene, seed)"""
     seq = EXT_SEQ / s
     if not seq.exists():
         sh([PY, "-m", "robust3dgs.v4p.ext_slam", "seq", "--scene", s, "--raw", EXT_RAW[s], "--wp2-scene-dir", sd(s),
             "--out", EXT_SEQ], "extseq_%s" % s)
+    if EXT_ENGINE == "open3d":
+        so = EXT_SEQ_O3D / s
+        if not so.exists():
+            sh([PY, "-m", "robust3dgs.v4p.ext_o3d", "seq", "--scene", s, "--seq", seq, "--wp2-scene-dir", sd(s),
+                "--out", EXT_SEQ_O3D], "exto3dseq_%s" % s)
+        res = EXT_RUNS / s / ("ext_open3d_k%d" % k) / "result"
+        if not (res / "ext_record.json").exists():
+            sh([PY, "-m", "robust3dgs.v4p.ext_o3d", "run", "--scene", s, "--k", k, "--seq", so, "--wp2-scene-dir", sd(s),
+                "--out", EXT_RUNS], "exto3d_%s_k%d" % (s, k))
+        if not rj(res / "ext_record.json").get("all_frames_have_a_pose"):
+            raise SystemExit("STOP: the Open3D run of %s k%d did not give every frame a pose" % (s, k))
+        return
     res = EXT_RUNS / s / ("ext_orbslam3_k%d" % k) / "result"
     if not (res / "ext_record.json").exists():
         sh([PY, "-m", "robust3dgs.v4p.ext_slam", "run", "--scene", s, "--k", k, "--seq", seq, "--orb", ORB,
             "--pangolin", PANGOLIN, "--wp2-scene-dir", sd(s), "--out", EXT_RUNS], "extrun_%s_k%d" % (s, k))
-    rec = rj(res / "ext_record.json")
-    if rec["n_maps_created"] > 1:
-        raise SystemExit("STOP (23.5 fallback): ORB-SLAM3 created %d maps on %s k%d; switch to the Open3D pipeline"
-                         % (rec["n_maps_created"], s, k))
+    note = res.parent / "maps_23_13.json"
+    if not note.exists():
+        from robust3dgs.v4p import ext_slam as ES
+
+        rec = rj(res / "ext_record.json")
+        st = ES.map_stats((res.parent / "orbslam3_stdout.txt").read_text(errors="replace"))
+        if rec.get("biggest_map_saved"):
+            use, why = True, "CameraTrajectory.txt = SaveTrajectoryEuRoC (biggest map at the end)"
+        else:   # the 03:31 run of fr1 k4 (binary before 23.13): its TUM save is the biggest map iff every map was merged
+            use = st["n_maps_created"] - st["n_merges"] == 1 and st["n_resets"] == 0
+            why = ("binary before 23.13; maps created %d, merges %d, resets %d: one map at the end, so the TUM save "
+                   "(current map) is the biggest map" if use else "binary before 23.13 and more than one map at the end") % (
+                       st["n_maps_created"], st["n_merges"], st["n_resets"])
+        json.dump({"rule": "FROZEN_RULES_v4_pose.md 23.13", "scene": s, "k": k, "map_stats": st, "use": use, "why": why,
+                   "written": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(note, "w"), indent=1)
+        log_row("ext_maps", s, k, use, why)
+        print("  ORB-SLAM3 %s k%d: %s" % (s, k, why), flush=True)
+    if not rj(note)["use"]:
+        raise SystemExit("STOP (23.13): no biggest-map trajectory for %s k%d" % (s, k))
 
 
 def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
@@ -304,8 +335,8 @@ def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
     if mode == "ext":
         r["placement"] = rec["placement"]
         if rec["placement"]["tracked_fraction"] < EXT_MIN_TRACKED:
-            raise SystemExit("STOP (23.5 fallback): ORB-SLAM3 tracked %.1f %% of the training frames of %s k%d (< 95 %%); "
-                             "switch to the Open3D pipeline" % (100 * rec["placement"]["tracked_fraction"], s, k))
+            raise SystemExit("STOP (23.5): the external run tracked %.1f %% of the training frames of %s k%d (< 95 %%)"
+                             % (100 * rec["placement"]["tracked_fraction"], s, k))
     if mode in REUSE:
         ref, _ = REUSE[mode]
         r["own_training"] = not (r["Y_equals_X"] if ref == "X" else r["Y_equals_e1s"])
@@ -317,9 +348,11 @@ def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
     return r
 
 
-def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solves")) -> None:
+def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solves"), only_modes=None) -> None:
     check_generator()
     cids, modes = sub_cids(sub), sub_modes(sub)
+    if only_modes:
+        modes = [m for m in modes if m in only_modes]
     FINAL.mkdir(parents=True, exist_ok=True)
     PREP_RUNNING.write_text("%s %s pid %d\n" % (sub, time.strftime("%Y-%m-%dT%H:%M:%S"), os.getpid()))
     try:
@@ -358,7 +391,7 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                                       [PY, "-m", "robust3dgs.v3.psolve", "solve", "--pkg-root", PKG, "--scene", s, "--pkg",
                                        cname(s, cid, k), "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s),
                                        "--k", k, "--mode", mode, "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"] +
-                                      (["--ext-root", EXT_RUNS] if mode == "ext" else [])))
+                                      (["--ext-root", EXT_RUNS, "--ext-engine", EXT_ENGINE] if mode == "ext" else [])))
                 print("solves %s k%d: %d to run (%d at a time)" % (mode, k, len(items), jobs), flush=True)
                 run_parallel(items, jobs)
                 for s in SP.SCENES:
@@ -500,10 +533,11 @@ def main(argv) -> int:
     ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--steps", default="conds,pkgs,caches,solves", help="prep only: subset of conds,pkgs,caches,solves")
+    ap.add_argument("--modes", default="", help="prep only: run only these solve modes of the sub-phase (default all)")
     a = ap.parse_args(argv)
     seeds = [int(x) for x in a.seeds.split(",")]
     if a.cmd == "prep":
-        cmd_prep(a.sub, seeds, a.jobs, tuple(a.steps.split(",")))
+        cmd_prep(a.sub, seeds, a.jobs, tuple(a.steps.split(",")), [m for m in a.modes.split(",") if m])
     elif a.cmd == "train":
         cmd_train(a.subs.split(","), seeds)
     elif a.cmd == "plan":

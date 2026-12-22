@@ -13,13 +13,16 @@ F="$HOME/wp4v4p/outputs/final_v23"
 REPO="/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot"
 log() { echo "$(date -Is) $*"; }
 if [ "$WHAT" = cpu ]; then
+  # optional 3rd argument: the sub-phases to prep (default "1b 1c 1d"); PREP_MODES_1B limits 1b's solve modes
+  SUBS=${3:-1b 1c 1d}
   while pgrep -f "run_final_prep.sh .* 1a" > /dev/null; do sleep 120; done
   log "prep 1a has ended"
-  for sub in 1b 1c 1d; do
-    log "prep $sub"
-    bash "$HERE/run_final_prep.sh" "$B" "$sub" > "$F/prep_$sub.log" 2>&1 || { log "prep $sub STOPPED (see prep_$sub.log)"; exit 1; }
+  for sub in $SUBS; do
+    pm=""; [ "$sub" = 1b ] && pm="${PREP_MODES_1B:-}"
+    log "prep $sub ${pm:+(modes $pm)}"
+    PREP_MODES="$pm" bash "$HERE/run_final_prep.sh" "$B" "$sub" > "$F/prep_$sub.log" 2>&1 || { log "prep $sub STOPPED (see prep_$sub.log)"; exit 1; }
   done
-  log "prep 1b-1d DONE"
+  log "prep $SUBS DONE"
 elif [ "$WHAT" = gpu ]; then
   while pgrep -f "final_v23.py train --subs 1a" > /dev/null; do sleep 120; done
   log "queue 1a has ended"

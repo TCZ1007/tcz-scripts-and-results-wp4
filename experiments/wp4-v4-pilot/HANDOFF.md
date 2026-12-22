@@ -1,11 +1,25 @@
-# Handoff：WP4 第四轮，2026-12-22 清晨（完整实验第一阶段 1a 运行中）
+# Handoff：WP4 第四轮，2026-12-22 上午（第一阶段 1a 运行中；外部流程按 23.13 准备）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
 每次提交后推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。上一版交接在提交 `9d3f3362`。
 
-## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新）
+## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，10:10 补充）
+
+**10:10 补充（先看这一段，下面 03:00 的内容有些已过时）**
+- 03:31 ORB-SLAM3 在 fr1 k4 上跟丢一次、建了第二张图又合并回去，CPU 链按 23.5 字面停下，1c、1d 没准备。
+  用户同意改成 **规则 23.13**：开新图再合并是 ORB-SLAM3 的设计，不算失败；每格只跑一次不重跑；轨迹取结束时最大那张地图
+  （示例程序加了 `SaveTrajectoryEuRoC`，库不变）；只有最大那张图覆盖的训练帧不到 95 % 才退回 Open3D。
+  Open3D 备选（`ext_o3d.py`）在沙箱里能跑完，但只给出第一个片段的 100 个位姿，**触发时要先修**（片段点云没写出来）。
+- **代码包 n** = m + ORB-SLAM3 最大地图的封装 + Open3D 备选 + `R_to_quat` 改 Shepperd；31/31 测试。外部流程的准备用 n；
+  其余链仍用 m（解算和训练代码 m、n 相同）。
+- CPU 链重新接上（`chain_cpu2.log`，副本 `outputs/final_v23/chain_20261222T092832/`）：1b 的 Robust 已完成，现在 1c，然后 1d；
+  09:59 起 **nice 19**（负载曾到 80，训练从 8 分钟拖到 15 分钟）。外部流程的准备另起（`prep_1b_ext.log`），正常优先级。
+- 1a：09:40 时 60 个完成、18 个沿用、42 个待训；中期表预计 16:30–17:00（GPU 链自动打分，拷到仓库 `outputs/final_v23/`）。
+- 坑：沙箱启动脚本的 `exec N>&-` 在 dash 下只认一位数描述符，所以启动沙箱前不能先 `import open3d`（会打开设备文件把描述符推到 14）；
+  Open3D 0.20.0 的 `register_fragments.py` 多进程分支有 NameError，要关 `python_multi_threading`。
+
 
 - **规则第 23 节已写定**（提交 `7f235984`），另有 **23.12 补正**（plain 加曝光 L3、L4；`b3s_plain` 作为 `e1s_plain`）。
   用户 2026-12-22 改了两点并写进 23.8、23.9：**先跑最强档**；**每个小段跑完就在验证集上打中期分**（测试集仍最后只评一次）。
