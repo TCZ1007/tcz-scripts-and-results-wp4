@@ -45,6 +45,13 @@ methods:
   # of the depth loss on the map from the pose correction.  The P-map sandbox must expose the depth images: smoke-test first.
   nf_depth:      {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
   frozen_depth:  {flags: {exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
+  # final experiment 23.16: Method A variants.  Schedules as round 2 (configs/wp4v2: L, H, S, D); +Depth as nf_depth;
+  # +E = round 2's single-pair epipolar term with its frozen lambda (wp4-v2-pose/outputs/lambda.json, 2026-12-15)
+  nf_e:          {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nf_depth_e:    {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfL_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-4, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfS_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfD_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, pose_damp: true, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
   # External RGB-D pipeline (final experiment, section 23.5): ORB-SLAM3 RGB-D on the non-evaluation raw frames, placed onto
   # X by one SE(3) fit (P-solve mode ext); mapping as Frozen (per-frame exposure gain, poses fixed).
   ext:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: ext, cloud: Y}

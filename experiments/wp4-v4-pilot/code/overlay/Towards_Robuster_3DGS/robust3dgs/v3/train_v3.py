@@ -170,6 +170,25 @@ def pre_delivery_cost(man: dict) -> dict:
     return {"pre_delivery": c, "pre_delivery_source": str(Path(man["solve_dir"]) / "cost.json")}
 
 
+def epipolar_inputs(m: dict, a, n_man: dict) -> dict:
+    """final experiment 23.16: lambda (a number in methods.yaml; round 2's frozen value) and the epipolar match cache of
+    the package's WP2 condition folder (robust3dgs.v4p.epi_cache; built in the P-solve sandbox, checked here)."""
+    from robust3dgs.v4p import epi_cache as EC
+
+    lam = m["resolved"]["epi_lambda"]
+    if isinstance(lam, str) or not float(lam) > 0:
+        raise SystemExit("refused: epi_lambda must be a positive number here (round 2's frozen lambda), not %r" % (lam,))
+    if a.epi_cache_root is None:
+        raise SystemExit("refused: an epipolar method needs --epi-cache-root")
+    # the WP2 folder the package was built from (v4p first, as the driver looks it up), by its manifest's sha256
+    conds = [a.wp2_scene_dir / g / n_man["cell"] for g in ("v4p", "conditions")
+             if (a.wp2_scene_dir / g / n_man["cell"] / "CONDITION_MANIFEST.json").exists() and
+             PR.sha256_file(a.wp2_scene_dir / g / n_man["cell"] / "CONDITION_MANIFEST.json") == n_man["condition_manifest_sha256"]]
+    if not conds:
+        raise SystemExit("refused: no WP2 condition folder of %s matches the package's condition manifest" % n_man["cell"])
+    return dict(EC.locate(a.epi_cache_root, conds[0]), **{"lambda": float(lam)})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--pkg-root", required=True, type=Path)
@@ -182,6 +201,8 @@ def main(argv=None) -> int:
     ap.add_argument("--methods-file", type=Path, default=METHODS_FILE)
     ap.add_argument("--max-iters", type=int, default=MAX_ITERS)
     ap.add_argument("--run-suffix", default="")
+    ap.add_argument("--epi-cache-root", type=Path, default=None,
+                    help="final experiment 23.16: root of the epipolar match caches (methods with epipolar on)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     if a.max_iters != MAX_ITERS and not a.run_suffix:
@@ -207,6 +228,12 @@ def main(argv=None) -> int:
     rdir = (a.out / a.scene / "runs" / rid).resolve()
     lr_every = 100 if a.max_iters >= MAX_ITERS else 1
     cmd = ns_command(rdir, rid, train, s, a.k, m, a.max_iters, lr_every)
+    epi = epipolar_inputs(m, a, n_man) if m["resolved"]["epipolar"] else None
+    if epi is not None:                                       # round 2's options, before the dataparser subcommand
+        i = cmd.index("nerfstudio-data")
+        cmd[i:i] = ["--pipeline.model.epipolar", "True", "--pipeline.model.epipolar-weight", repr(float(epi["lambda"])),
+                    "--pipeline.model.epipolar-cache", epi["npz"], "--pipeline.model.epipolar-seed", str(int(a.k)),
+                    "--pipeline.datamanager.epipolar", "True"]
     if a.dry_run:
         print(" ".join(cmd))
         return 0
@@ -231,11 +258,12 @@ def main(argv=None) -> int:
             "package_scan": scan, "pkg_manifest_sha256": PR.sha256_file(train / "PKG_MANIFEST.json"),
             "norm_cell": {"T_float32_hex": T.tobytes().hex(), "scale_repr": repr(s)},
             "methods_file_sha256": PR.sha256_file(a.methods_file), "versions": host_versions(),
-            "start": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+            "start": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "epipolar": epi}
     ext = SV.verify_caches()
     py = str(Path(sys.prefix) / "bin" / "python")
     t0 = time.time()
-    r = SV.run("P-map", SV.profile_binds("pmap", train, pool), [rdir], rdir, SV.base_env(rdir, True),
+    binds = SV.profile_binds("pmap", train, pool) + ([(Path(epi["dir"]), "input")] if epi is not None else [])
+    r = SV.run("P-map", binds, [rdir], rdir, SV.base_env(rdir, True),
                [py, "-m", "robust3dgs.v3.pmap_inner", "--spec", str(rdir / "pmap_spec.json")], rdir / "access",
                a.wp2_scene_dir / "split.json", ext, stdout_file=rdir / "pmap_stdout.txt")
     meta["pmap_wall_s"] = round(time.time() - t0, 1)

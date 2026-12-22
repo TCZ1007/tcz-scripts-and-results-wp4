@@ -48,6 +48,9 @@ PLAIN_SET = A_SET + ["exp5"]                                    # plain, e1s_pla
 PLAIN_FROZEN_EXTRA = ["mix5+exp5", "yaw5+exp5"]                 # plain only
 PLAIN_EXPO_EXTRA = ["exp3", "exp4"]                             # plain only, phase 2 (23.12)
 B3_SET = ["rot3", "rot4", "rot5"]
+# 23.16: Method A variants on A_SET (H+E, H+Depth+E, L / S / D + Depth + E); +E needs the epipolar match cache
+A_VARIANTS = ["nf_e", "nf_depth_e", "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]
+EPI_CONFIGS = set(A_VARIANTS)
 
 
 def comps(scene: str, cid: str):

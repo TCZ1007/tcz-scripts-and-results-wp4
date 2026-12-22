@@ -58,6 +58,9 @@ CONFIG = {
     "e1s": ("Y", "e1s"), "e1s_plain": ("Y", "e1s"), "e1qs": ("Y", "e1qs"), "b3": ("Y", "b3"),
     "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"), "ext": ("Y", "ext"),
 }
+CONFIG.update({m: ("N", None) for m in SP.A_VARIANTS})       # 23.16
+EPI_CACHE = OUT / "epi_cache_v23"
+EPI_OK = FINAL / "epi_ok"
 # external pipeline (23.5): raw sequences, the harness-built input sequences, ORB-SLAM3 runs (one per scene and seed)
 EXT_RAW = {"fr1": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg1_desk",
            "fr3": Path.home() / "ext" / "raw" / "rgbd_dataset_freiburg3_long_office_household"}
@@ -82,7 +85,7 @@ def plan_rows(sub: str):
     if sub == "1a":
         return [(c, m) for c in P["1a"] for m in ("frozen", "e1s")]
     if sub == "1b":
-        return ([(c, m) for c in SP.A_SET for m in ("nf", "nf_depth", "frozen_depth", "robust")] +
+        return ([(c, m) for c in SP.A_SET for m in ["nf", "nf_depth", "frozen_depth", "robust"] + SP.A_VARIANTS] +
                 [(c, "ext") for c in SP.EXT_SET])
     if sub == "1c":
         return ([(c, m) for c in P["1c"] for m in ("frozen", "e1s")] +
@@ -273,6 +276,27 @@ def prep_caches(s: str, cid: str, k: int) -> None:
     done.write_text(time.strftime("%Y-%m-%dT%H:%M:%S\n"))
 
 
+def needs_epi(sub: str, cid: str) -> bool:
+    return any(c == cid and m in SP.EPI_CONFIGS for c, m in plan_rows(sub))
+
+
+def prep_epi(s: str, cid: str, k: int) -> None:
+    """23.16: the epipolar match cache of the cell's condition (P-solve sandbox), then a marker the queue can read"""
+    c = cname(s, cid, k)
+    mk = EPI_OK / ("%s.json" % c)
+    if mk.exists():
+        return
+    from robust3dgs.v4p import epi_cache as EC
+
+    d = cond_dir(s, cid, k)
+    pool = PKG / s / rj(PKG / s / c / "train" / "PKG_MANIFEST.json")["pool"]
+    sh([PY, "-m", "robust3dgs.v4p.epi_cache", "build", "--cond", d, "--pool", pool, "--wp2-scene-dir", sd(s),
+        "--cache-root", EPI_CACHE], "epicache_%s" % c)
+    loc = EC.locate(EPI_CACHE, d)
+    EPI_OK.mkdir(parents=True, exist_ok=True)
+    json.dump(dict(loc, cell=c, written=time.strftime("%Y-%m-%dT%H:%M:%S")), open(mk, "w"), indent=1)
+
+
 def prep_ext(s: str, k: int) -> None:
     """23.5 / 23.13: the input sequence of the scene and the external run of (scene, seed)"""
     seq = EXT_SEQ / s
@@ -394,6 +418,8 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                         prep_pkg(s, cid, k)
                     if "caches" in steps:
                         prep_caches(s, cid, k)
+                        if needs_epi(sub, cid):
+                            prep_epi(s, cid, k)
             for mode in (modes if "solves" in steps else []):
                 items = []
                 for s in SP.SCENES:
@@ -448,6 +474,8 @@ def row_state(s: str, cid: str, k: int, m: str):
     src, mode = CONFIG[m]
     if src == "N":
         if not (PKG / s / c).exists() or not pkg_ok(s, c):
+            return "wait", None, None
+        if m in SP.EPI_CONFIGS and not (EPI_OK / ("%s.json" % c)).exists():
             return "wait", None, None
         rd = run_dir(s, c, k, m)
         return ("done" if trained(rd) else "ready"), c, rd
@@ -519,7 +547,8 @@ def cmd_train(subs, seeds) -> None:
             log_row("moved", rd.name, dest)
         print("--- %s  %s k%d %s %s %s" % (time.strftime("%H:%M:%S"), sub, k, s, cid, m), flush=True)
         rc = sh([PY, "-m", "robust3dgs.v3.train_v3", "--pkg-root", PKG, "--scene", s, "--pkg", pkg, "--k", k,
-                 "--method", m, "--out", OUT, "--wp2-scene-dir", sd(s)], "train_%s" % rd.name, check=False)
+                 "--method", m, "--out", OUT, "--wp2-scene-dir", sd(s)] +
+                (["--epi-cache-root", EPI_CACHE] if m in SP.EPI_CONFIGS else []), "train_%s" % rd.name, check=False)
         subprocess.run(["sync"])
         if rc == 0 and trained(rd):
             fails_in_row = 0
