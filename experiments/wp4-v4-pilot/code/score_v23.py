@@ -242,16 +242,22 @@ def cmd_test(final: bool, dry_run: bool) -> None:
     cmd_table(ALL_SUBS, "test")
 
 
+TTO_SETS = [(SP.EXT_SET, ("frozen", "e1s")),                      # 23.6
+            (SP.EXT_SET, ("ext",)), (SP.A_SET, ("nf", "nf_depth", "nf_depth_e"))]   # 23.20 (report only)
+
+
 def tto_runs():
-    """23.6: Frozen and B on Clean, the three L5 jitters and the two L4 drifts (B equal to Frozen = the same run)"""
+    """23.6: Frozen and B on Clean, the three L5 jitters and the two L4 drifts (B equal to Frozen = the same run);
+    23.20: the external pipeline on its six conditions, Method A (H, H+Depth, H+Depth+E) on Clean and the L5 jitters"""
     out = []
-    for cid in SP.EXT_SET:
-        for m in ("frozen", "e1s"):
-            for k in SP.SEEDS:
-                for s in SP.SCENES:
-                    rd = resolve(k, s, cid, m)
-                    if rd is not None and rd not in out:
-                        out.append(rd)
+    for cids, cfgs in TTO_SETS:
+        for cid in cids:
+            for m in cfgs:
+                for k in SP.SEEDS:
+                    for s in SP.SCENES:
+                        rd = resolve(k, s, cid, m)
+                        if rd is not None and rd not in out:
+                            out.append(rd)
     return out
 
 
@@ -567,8 +573,8 @@ def cmd_table(subs, split: str = "val") -> None:
                                  "jitter_trans": jt["ratio_trans"] > 4.0, "centre_rmse_cm": float(np.sqrt((dC ** 2).mean())),
                                  "rot_rms_deg": float(np.sqrt((ang ** 2).mean()))})
     tto = []
-    for cid in SP.EXT_SET:
-        for m in ("frozen", "e1s"):
+    for cids, cfgs in TTO_SETS:
+        for cid, m in [(c, x) for c in cids for x in cfgs]:
             for s in SP.SCENES:
                 for k in SP.SEEDS:
                     rd = resolve(k, s, cid, m)
@@ -577,10 +583,23 @@ def cmd_table(subs, split: str = "val") -> None:
                         tto.append({"cid": cid, "config": m, "scene": s, "k": k, "run": rd.name, "before": t["before"],
                                     "after": t["after"], "median_rot_change_deg": t["median_rot_change_deg"],
                                     "median_trans_change_cm": t["median_trans_change_cm"]})
+    # 23.20: B minus each other method before and after TTO (paired by scene and seed; report only)
+    tto_b = []
+    by = {(r["cid"], r["config"], r["scene"], r["k"]): r for r in tto}
+    for cids, cfgs in TTO_SETS[1:] + [(SP.EXT_SET, ("frozen",))]:
+        for cid, m in [(c, x) for c in cids for x in cfgs]:
+            row = {"cid": cid, "other": m}
+            for when in ("before", "after"):
+                row[when] = {s: float(np.median(v)) for s in SP.SCENES
+                             if (v := [by[(cid, "e1s", s, k)][when]["psnr"] - by[(cid, m, s, k)][when]["psnr"] for k in SP.SEEDS
+                                       if (cid, "e1s", s, k) in by and (cid, m, s, k) in by])}
+                row["n_" + when] = sum(1 for s in SP.SCENES for k in SP.SEEDS if (cid, "e1s", s, k) in by and (cid, m, s, k) in by)
+            if row["n_before"]:
+                tto_b.append(row)
     TABLES.mkdir(parents=True, exist_ok=True)
     if split != "val":
         tto = []                                # TTO is a validation-only literature protocol (23.6)
-    doc = {"split": split, "tto": tto, "timing": timing(),
+    doc = {"split": split, "tto": tto, "tto_b_minus": tto_b if split == "val" else [], "timing": timing(),
            "rule": ("FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)"
                     if split == "val" else "FROZEN_RULES_v4_pose.md 23.2, 23.8 (test split, scored once after every "
                     "training and every verdict; reported, the verdicts stay those of the validation split)"),
@@ -657,6 +676,12 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
             L.append("| %s | %s | %s | %d | %.2f | %.2f | %.3f | %.3f | %.2f / %.2f |" % (
                 r["cid"], r["config"], r["scene"], r["k"], r["before"]["psnr"], r["after"]["psnr"], r["after"]["ssim"],
                 r["after"]["lpips"], r["median_rot_change_deg"], r["median_trans_change_cm"]))
+    if doc.get("tto_b_minus"):
+        L += ["", "## TTO: B minus each method, before and after (23.20, report only; median over seeds)", "",
+              "| condition | B minus | before fr1 / fr3 | after fr1 / fr3 | pairs |", "|---|---|---|---|---|"]
+        for r in doc["tto_b_minus"]:
+            L.append("| %s | %s | %s | %s | %d |" % (r["cid"], r["other"], " / ".join(fmt(r["before"].get(s)) for s in SP.SCENES),
+                                                   " / ".join(fmt(r["after"].get(s)) for s in SP.SCENES), r["n_after"]))
     if doc.get("timing"):
         L += ["", "## Wall time per stage (median, s; Intel Core Ultra 9 275HX, RTX 5070 Ti Laptop; CPU stages often ran "
               "in parallel with training)", "", "| stage | median s | n |", "|---|---|---|"]
