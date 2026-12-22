@@ -198,8 +198,32 @@ def run_checks(cdir, R, rep):
     R0, Ri = ctx["c2w_train"][:, :3, :3], c2w_in[:, :3, :3]
     if not has_geo:
         R.set("P02", np.array_equal(c2w_in, ctx["c2w_train"]), invariant="no geometric kind: input poses = clean")
-    mixed = tuple(kinds) == ("pose_rot", "pose_trans")
-    if mixed:
+    geo = [x for x in kinds if x in V.GEOM_KINDS]
+    mixed = tuple(geo) == ("pose_rot", "pose_trans")
+    drift_geo = [x for x in geo if x not in ("pose_rot", "pose_trans")]
+    staged = VC.is_v4p_combo(kinds) and bool(drift_geo) and len(geo) >= 2
+    if staged:
+        # WP4 v4 (FROZEN_RULES_v4_pose.md 23.3): drift on the clean trajectory first, jitter on top.  Joint invariant,
+        # recomputed here explicitly: input rotations = R_D Exp(r) and input centres = C_D + t (bitwise), where D is the
+        # drift-only chain (the same level's single-drift condition) and r, t are this condition's stored jitter draws.
+        lv = dict(comps)
+        D, _ = VC.pose_chain(ctx, [(x, lv[x]) for x in drift_geo], k)
+        RD, CD = D[:, :3, :3], D[:, :3, 3]
+        if "pose_rot" in geo:
+            r = npz["pose_rot__r_rad"]
+            R_exp = np.array([RD[j] @ V.exp_so3(r[j]) for j in range(len(RD))])
+        else:
+            R_exp = RD
+        C_exp = CD + npz["pose_trans__t_m"] if "pose_trans" in geo else CD
+        R.set("P02", np.array_equal(Ri, R_exp), invariant="v4p combo: rotations = drift chain, then rotation jitter (bitwise)")
+        R.set("P02", np.array_equal(Ci, C_exp), invariant="v4p combo: centres = drift chain, then translation jitter (bitwise)")
+        for x in drift_geo:
+            if x == "drift_yaw":
+                R.set("P02", np.array_equal(CD[0], C0[0]), invariant="v4p combo, drift part: first centre unchanged")
+            elif x == "drift_trans":
+                R.set("P02", np.array_equal(CD[0], C0[0]) and (len(drift_geo) > 1 or np.array_equal(RD, R0)),
+                      invariant="v4p combo, drift_trans part: first centre (and rotations) unchanged")
+    elif mixed:
         # WP4 v3 (DECISIONS K5, deviation DV1): for the Mixed pair the two single-kind invariants cannot both hold; they
         # are replaced by the joint invariant: rotations of c2w_input bitwise = the rot-only chain's (same scene, level,
         # k) and centres bitwise = the trans-only chain's.  Every other item is unchanged.
@@ -208,7 +232,7 @@ def run_checks(cdir, R, rep):
         trans_only, _ = VC.pose_chain(ctx, [("pose_trans", lv["pose_trans"])], k)
         R.set("P02", np.array_equal(Ri, rot_only[:, :3, :3]), invariant="mixed: rotations = rot-only chain (bitwise)")
         R.set("P02", np.array_equal(Ci, trans_only[:, :3, 3]), invariant="mixed: centres = trans-only chain (bitwise)")
-    for kind in ([] if mixed else kinds):
+    for kind in ([] if (mixed or staged) else geo):
         if kind == "pose_rot":
             R.set("P02", np.array_equal(Ci, C0), invariant="pose_rot: centres unchanged")
         elif kind in ("pose_trans", "drift_scale"):
@@ -221,7 +245,7 @@ def run_checks(cdir, R, rep):
     own_rgb_dir = os.path.join(cdir, "rgb")
     R.set("P02", os.path.isdir(own_rgb_dir) == has_img, own_rgb_dir=os.path.isdir(own_rgb_dir))
     # ---------------- P03
-    c2w_re, per_re = VC.pose_chain(ctx, comps, k)
+    c2w_re, per_re, stages_re = VC.pose_stages(ctx, comps, k)
     R.set("P03", np.array_equal(c2w_re, c2w_in), poses_regenerated_equal=bool(np.array_equal(c2w_re, c2w_in)))
     for kind, p in per_re.items():
         if "z" in p:
@@ -255,7 +279,8 @@ def run_checks(cdir, R, rep):
         st = stats["components"][kind]
         lh = st["l_hat"]
         if kind in V.GEOM_KINDS:
-            m = VP.measured_pose(kind, ctx["c2w_train"], c2w_in)
+            before, after = stages_re[kind]                  # own stage (WP4 v4, 23.3); = clean -> input for WP2 conditions
+            m = VP.measured_pose(kind, before, after)
             R.set("P05", rel_close(m["l_hat"], lh, 1e-12), kind=kind, recomputed=m["l_hat"], stored=lh)
             if kind in ("pose_rot", "pose_trans"):
                 z = npz["%s__z" % kind]

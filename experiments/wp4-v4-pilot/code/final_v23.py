@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""Final experiment (FROZEN_RULES_v4_pose.md section 23): conditions, packages, caches, solves, per-cell checks, Y
+packages and the serial GPU queue.  Nothing is scored here.  Run through code/final_v23.sh (bundle environment).
+
+    python final_v23.py prep  --sub 1a [--seeds 4,5,6] [--jobs 8] [--steps conds,pkgs,caches,solves]
+                                CPU, seed by seed: conditions (generate + check),
+                                N packages (+ verify), match / loop caches, solves of the sub-phase's modes, per-cell
+                                checks (Y vs X / Y vs e1s), Y packages of the cells that need their own training
+    python final_v23.py train --subs 1a[,1c,...] [--seeds 4,5,6]    GPU, serial, in plan order (seed, condition, config);
+                                rows whose inputs are not ready yet are deferred; waits while the PAUSE file exists;
+                                ends when every row is trained or reused, or when nothing is ready and no prep is running
+    python final_v23.py plan  --subs 1a [--seeds ...]               print the plan with each row's state
+    python final_v23.py status
+
+Reuse (23.4): B (e1s) whose output equals its input is the Frozen run; e1qs equal to e1s is the B run; B3 equal to the
+input is the Frozen run; e1s_plain equal to the input is the plain run.  Existing runs (same package, seed, config) are
+reused when their run_meta.json is ok.  A run folder left incomplete by an operational failure is moved to
+~/wp4v4p/attempts/final_v23/ with the reason, then retrained (23.4: never because of a score).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(os.environ.get("V23_SPEC_DIR", HERE))))
+import v23_spec as SP  # noqa: E402
+
+PY = os.environ.get("PY", sys.executable)
+PKG = Path(os.environ["PKG"])
+OUT = Path(os.environ["OUT"])
+WP2 = Path(os.environ["WP2_DATA"])
+BUNDLE = Path(os.environ["BUNDLE"])
+WS = Path.home() / "wp2_local"
+GEN = WS / "scripts_v4p"
+PYW = Path.home() / "miniforge3" / "envs" / "wp2-replica-cpu" / "bin" / "python"
+FINAL = OUT / "final_v23"
+LOGS = FINAL / "logs"
+CELLCHK = FINAL / "cellcheck"
+CONDCHK = OUT / "cond_checks"
+PAUSE = FINAL / "PAUSE"
+PREP_RUNNING = FINAL / "prep_running"
+ATTEMPTS = Path.home() / "wp4v4p" / "attempts" / "final_v23"
+GEN_FILES = ("s03_60_make_condition.py", "s03_70_check_condition.py", "v2_cond.py", "v2_pert.py", "v2_common.py", "tum_lib.py")
+
+# config -> (package source, solve mode or None, reuse-if-equal rule)
+#   pkg 'N' = the condition's N package; 'Y' = the solve's Y package
+CONFIG = {
+    "frozen": ("N", None), "plain": ("N", None), "nf": ("N", None), "nf_depth": ("N", None), "frozen_depth": ("N", None),
+    "e1s": ("Y", "e1s"), "e1s_plain": ("Y", "e1s"), "e1qs": ("Y", "e1qs"), "b3": ("Y", "b3"),
+    "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"),
+}
+REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
+
+
+def plan_rows(sub: str):
+    """23.9 sub-phase -> [(condition id, config)] in queue order within one seed"""
+    P = SP.PHASES
+    if sub == "1a":
+        return [(c, m) for c in P["1a"] for m in ("frozen", "e1s")]
+    if sub == "1b":
+        return [(c, m) for c in SP.A_SET for m in ("nf", "nf_depth", "frozen_depth", "robust")]
+    if sub == "1c":
+        return ([(c, m) for c in P["1c"] for m in ("frozen", "e1s")] +
+                [(c, m) for c in SP.PLAIN_SET for m in ("plain", "e1s_plain", "robust_plain")] +
+                [(c, "plain") for c in SP.PLAIN_FROZEN_EXTRA])
+    if sub == "1d":
+        return ([(c, "e1qs") for c in P["1a"] + P["1c"] if SP.has_jitter(c)] + [("rot5", "b3")])
+    if sub == "2":
+        return ([(c, m) for c in P["2"] for m in ("frozen", "e1s")] + [(c, "e1qs") for c in P["2"] if SP.has_jitter(c)] +
+                [(c, "b3") for c in ("rot3", "rot4")])
+    if sub == "3":
+        return [("show4", m) for m in ("frozen", "e1s", "e1qs")]
+    raise SystemExit("unknown sub-phase %r" % sub)
+
+
+def sub_cids(sub: str):
+    seen = []
+    for c, _ in plan_rows(sub):
+        if c not in seen:
+            seen.append(c)
+    return seen
+
+
+def sub_modes(sub: str):
+    return sorted({CONFIG[m][1] for _, m in plan_rows(sub) if CONFIG[m][1]} | ({"e1s"} if any(
+        m == "e1qs" for _, m in plan_rows(sub)) else set()))
+
+
+# ------------------------------------------------------------------------------------------------ helpers
+def rj(p: Path):
+    return json.load(open(p))
+
+
+def sd(s: str) -> Path:
+    return WP2 / SP.SCENE_DIR[s]
+
+
+def cname(s: str, cid: str, k: int) -> str:
+    return SP.cond_name(s, cid, k)
+
+
+def cond_dir(s: str, cid: str, k: int) -> Path:
+    n = cname(s, cid, k)
+    for g in ("v4p", "conditions"):
+        if (sd(s) / g / n).is_dir():
+            return sd(s) / g / n
+    return sd(s) / "v4p" / n
+
+
+def log_row(*cols) -> None:
+    FINAL.mkdir(parents=True, exist_ok=True)
+    with open(FINAL / "final_v23_log.tsv", "a") as fh:
+        fh.write("\t".join([time.strftime("%Y-%m-%dT%H:%M:%S")] + [str(c) for c in cols]) + "\n")
+
+
+def sh(args, tag: str, cwd=None, check=True) -> int:
+    LOGS.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    with open(LOGS / ("%s.log" % tag), "a") as fh:
+        fh.write("\n### %s  %s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), " ".join(str(a) for a in args)))
+        fh.flush()
+        rc = subprocess.run([str(a) for a in args], stdout=fh, stderr=subprocess.STDOUT, cwd=cwd).returncode
+    log_row(tag, rc, round(time.time() - t0, 1))
+    print("%-72s exit %d  (%.0f s)" % (tag, rc, time.time() - t0), flush=True)
+    if rc != 0 and check:
+        raise SystemExit("STOP: %s failed (exit %d); see %s" % (tag, rc, LOGS / ("%s.log" % tag)))
+    return rc
+
+
+def run_parallel(items, jobs: int) -> None:
+    """items [(tag, args)], at most `jobs` at once; no new job after a failure."""
+    LOGS.mkdir(parents=True, exist_ok=True)
+    pending, running, failed = list(items), [], []
+    while pending or running:
+        while pending and not failed and len(running) < jobs:
+            tag, args = pending.pop(0)
+            fh = open(LOGS / ("%s.log" % tag), "a")
+            fh.write("\n### %s  %s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), " ".join(str(a) for a in args)))
+            fh.flush()
+            running.append((tag, subprocess.Popen([str(a) for a in args], stdout=fh, stderr=subprocess.STDOUT), fh,
+                            time.time()))
+            print("%-72s started (%d running)" % (tag, len(running)), flush=True)
+        time.sleep(3)
+        for item in list(running):
+            tag, p, fh, t0 = item
+            rc = p.poll()
+            if rc is None:
+                continue
+            fh.close()
+            running.remove(item)
+            log_row(tag, rc, round(time.time() - t0, 1), "parallel x%d" % jobs)
+            print("%-72s exit %d  (%.0f s)" % (tag, rc, time.time() - t0), flush=True)
+            if rc != 0:
+                failed.append("%s (exit %d)" % (tag, rc))
+        if failed:
+            pending.clear()
+    if failed:
+        raise SystemExit("STOP: %s; see %s" % ("; ".join(failed), LOGS))
+
+
+def traj_dir(s: str, cid: str, k: int, mode: str) -> Path:
+    from robust3dgs.v3 import train_v3 as TV
+
+    return OUT / s / "traj" / TV.run_id(TV.root_cell(PKG, s, cname(s, cid, k)), k, mode)
+
+
+def run_dir(s: str, pkg: str, k: int, method: str) -> Path:
+    from robust3dgs.v3 import train_v3 as TV
+
+    return OUT / s / "runs" / TV.run_id(TV.root_cell(PKG, s, pkg), k, method)
+
+
+def solve_ok(d: Path) -> bool:
+    return (d / "psolve_meta.json").exists() and rj(d / "psolve_meta.json").get("exit") == 0 and \
+        rj(d / "psolve_meta.json").get("access_check_pass") is True
+
+
+def trained(rd: Path) -> bool:
+    return (rd / "run_meta.json").exists() and rj(rd / "run_meta.json").get("ok") is True
+
+
+def load_Y(d: Path) -> np.ndarray:
+    return np.asarray(np.load(str(d / "Y.npz"), allow_pickle=False)["Y"], dtype=np.float64)
+
+
+def load_X(s: str, c: str) -> np.ndarray:
+    return np.asarray(np.load(str(PKG / s / c / "train" / "X.npz"), allow_pickle=False)["X"], dtype=np.float64)
+
+
+def pkg_ok(s: str, c: str) -> bool:
+    return (PKG / s / c / "train" / "PKG_MANIFEST.json").exists() and (FINAL / "pkg_verify" / ("%s.ok" % c)).exists()
+
+
+# ------------------------------------------------------------------------------------------------ CPU prep
+def check_generator() -> None:
+    import filecmp
+
+    for f in GEN_FILES:
+        if not filecmp.cmp(GEN / f, BUNDLE / "wp2gen" / f, shallow=False):
+            raise SystemExit("STOP: %s differs from the bundle's wp2gen copy" % (GEN / f))
+
+
+def prep_conds(s: str, cid: str, k: int) -> None:
+    c = cname(s, cid, k)
+    d = cond_dir(s, cid, k)
+    if not d.exists():
+        args = [PYW, GEN / "s03_60_make_condition.py", s, "--k", k, "--group", "v4p"]
+        if cid == "clean":
+            args.append("--clean")
+        for kind, lv in SP.comps(s, cid):
+            args += ["--comp", "%s=%r" % (kind, lv)]
+        sh(args, "make_%s" % c, cwd=WS)
+        if not d.exists():
+            raise SystemExit("STOP: %s was not created under the expected name (naming rule mismatch)" % d)
+    CONDCHK.mkdir(parents=True, exist_ok=True)
+    chk = CONDCHK / ("%s.json" % c)
+    if not (chk.exists() and rj(chk).get("ok")):
+        sh([PYW, GEN / "s03_70_check_condition.py", d, "--out", chk], "check_%s" % c, cwd=WS)
+        if not rj(chk).get("ok"):
+            raise SystemExit("STOP: condition check failed for %s" % c)
+
+
+def prep_pkg(s: str, cid: str, k: int) -> None:
+    c = cname(s, cid, k)
+    if not (PKG / s / c).exists():
+        sh([PY, "-m", "robust3dgs.v3.package", "cell", "--scene", s, "--cond-dir", cond_dir(s, cid, k),
+            "--wp2-scene-dir", sd(s), "--pkg-root", PKG], "pkg_%s" % c)
+    ok = FINAL / "pkg_verify" / ("%s.ok" % c)
+    if not ok.exists():
+        ok.parent.mkdir(parents=True, exist_ok=True)
+        sh([PY, "-m", "robust3dgs.v3.package", "verify", "--pkg", PKG / s / c, "--wp2-scene-dir", sd(s),
+            "--out", FINAL / "pkg_verify" / ("%s.json" % c)], "verify_%s" % c)
+        ok.write_text(time.strftime("%Y-%m-%dT%H:%M:%S\n"))
+
+
+def prep_caches(s: str, cid: str, k: int) -> None:
+    c = cname(s, cid, k)
+    done = FINAL / "caches" / ("%s.ok" % c)
+    if done.exists():
+        return
+    sh([PY, "-m", "robust3dgs.v3.psolve", "match", "--pkg-root", PKG, "--scene", s, "--pkg", c,
+        "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s)], "match_%s" % c)
+    sh([PY, "-m", "robust3dgs.v3.psolve", "loopmatch", "--pkg-root", PKG, "--scene", s, "--pkg", c,
+        "--cache-root", OUT / "loop_cache_v4p", "--wp2-scene-dir", sd(s)], "loopmatch_%s" % c)
+    done.parent.mkdir(parents=True, exist_ok=True)
+    done.write_text(time.strftime("%Y-%m-%dT%H:%M:%S\n"))
+
+
+def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
+    """per-cell record: does this solve need its own training?"""
+    d = traj_dir(s, cid, k, mode)
+    p = CELLCHK / ("%s.json" % d.name)
+    if p.exists():
+        return rj(p)
+    if not solve_ok(d):
+        raise SystemExit("STOP: solve %s did not pass (exit / access check)" % d)
+    c = cname(s, cid, k)
+    Y, X = load_Y(d), load_X(s, c)
+    rec = rj(d / "solve_record.json")
+    jt = rec.get("jitter_test") or {}
+    dt = rec.get("drift_t") or {}
+    r = {"cell": c, "cid": cid, "k": k, "mode": mode, "traj": d.name, "Y_equals_X": bool(np.array_equal(Y, X)),
+         "jitter": jt.get("jitter"), "ratio_rot": jt.get("ratio_rot"), "ratio_trans": jt.get("ratio_trans"),
+         "branch": rec.get("branch"), "drift_branch": dt.get("branch"), "w_deg": dt.get("w_e1_norm_deg"),
+         "v_cm": dt.get("v_norm_cm"), "n_loops": rec.get("n_loops", dt.get("n_loops"))}
+    if mode == "e1qs":
+        r["Y_equals_e1s"] = bool(np.array_equal(Y, load_Y(traj_dir(s, cid, k, "e1s"))))
+    if mode in REUSE:
+        ref, _ = REUSE[mode]
+        r["own_training"] = not (r["Y_equals_X"] if ref == "X" else r["Y_equals_e1s"])
+    else:
+        r["own_training"] = True
+    r["ypkg"] = d.name if r["own_training"] else None
+    CELLCHK.mkdir(parents=True, exist_ok=True)
+    json.dump(r, open(p, "w"), indent=1)
+    return r
+
+
+def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solves")) -> None:
+    check_generator()
+    cids, modes = sub_cids(sub), sub_modes(sub)
+    FINAL.mkdir(parents=True, exist_ok=True)
+    PREP_RUNNING.write_text("%s %s pid %d\n" % (sub, time.strftime("%Y-%m-%dT%H:%M:%S"), os.getpid()))
+    try:
+        for k in seeds:
+            print("=== prep %s k%d: %d conditions, modes %s" % (sub, k, len(cids), modes), flush=True)
+            for s in SP.SCENES:
+                for cid in cids:
+                    if "conds" in steps:
+                        prep_conds(s, cid, k)
+            for s in SP.SCENES:
+                for cid in cids:
+                    if "pkgs" in steps:
+                        prep_pkg(s, cid, k)
+                    if "caches" in steps:
+                        prep_caches(s, cid, k)
+            for mode in (modes if "solves" in steps else []):
+                items = []
+                for s in SP.SCENES:
+                    for cid in cids:
+                        if mode == "e1qs" and not SP.has_jitter(cid):
+                            continue
+                        if mode in ("b3", "robust") and cid not in {c for c, m in plan_rows(sub) if CONFIG[m][1] == mode}:
+                            continue
+                        d = traj_dir(s, cid, k, mode)
+                        if solve_ok(d):
+                            continue
+                        if d.exists():
+                            dest = ATTEMPTS / ("%s__%s" % (d.name, time.strftime("%Y%m%dT%H%M%S")))
+                            dest.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.move(str(d), str(dest))
+                            (dest / "MOVED_REASON.txt").write_text("incomplete solve found by prep (operational)\n")
+                            log_row("moved", d.name, dest)
+                        items.append(("solve_%s" % d.name,
+                                      [PY, "-m", "robust3dgs.v3.psolve", "solve", "--pkg-root", PKG, "--scene", s, "--pkg",
+                                       cname(s, cid, k), "--cache-root", OUT / "match_cache_v3", "--wp2-scene-dir", sd(s),
+                                       "--k", k, "--mode", mode, "--out", OUT, "--loop-cache-root", OUT / "loop_cache_v4p"]))
+                print("solves %s k%d: %d to run (%d at a time)" % (mode, k, len(items), jobs), flush=True)
+                run_parallel(items, jobs)
+                for s in SP.SCENES:
+                    for cid in cids:
+                        if mode == "e1qs" and not SP.has_jitter(cid):
+                            continue
+                        d = traj_dir(s, cid, k, mode)
+                        if not d.exists():
+                            continue
+                        r = cellcheck(s, cid, k, mode)
+                        if r["own_training"] and not (PKG / s / r["ypkg"]).exists():
+                            sh([PY, "-m", "robust3dgs.v3.package", "ypkg", "--scene", s, "--pkg-root", PKG, "--n-cell",
+                                r["cell"], "--solve-dir", d, "--name", r["ypkg"]], "ypkg_%s" % r["ypkg"])
+                        print("  %-60s %-5s jitter %-5s branch %-10s drift %-12s own %s" % (
+                            r["traj"], mode, r["jitter"], r["branch"], r["drift_branch"], r["own_training"]), flush=True)
+    finally:
+        if PREP_RUNNING.exists():
+            PREP_RUNNING.unlink()
+    print("=== prep %s done" % sub, flush=True)
+
+
+# ------------------------------------------------------------------------------------------------ GPU queue
+def row_state(s: str, cid: str, k: int, m: str):
+    """-> (state, package, run dir); state: done | reuse:<config> | ready | wait"""
+    c = cname(s, cid, k)
+    src, mode = CONFIG[m]
+    if src == "N":
+        if not (PKG / s / c).exists() or not pkg_ok(s, c):
+            return "wait", None, None
+        rd = run_dir(s, c, k, m)
+        return ("done" if trained(rd) else "ready"), c, rd
+    d = traj_dir(s, cid, k, mode) if (PKG / s / c).exists() else None
+    if d is None or not (CELLCHK / ("%s.json" % d.name)).exists():
+        return "wait", None, None
+    r = rj(CELLCHK / ("%s.json" % d.name))
+    if not r["own_training"]:
+        return "reuse:%s" % REUSE[m][1], None, None
+    if not (PKG / s / r["ypkg"]).exists():
+        return "wait", None, None
+    rd = run_dir(s, r["ypkg"], k, m)
+    return ("done" if trained(rd) else "ready"), r["ypkg"], rd
+
+
+def all_rows(subs, seeds):
+    return [(sub, k, s, cid, m) for sub in subs for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub)]
+
+
+def cmd_plan(subs, seeds) -> None:
+    n = {}
+    for sub, k, s, cid, m in all_rows(subs, seeds):
+        st, pkg, rd = row_state(s, cid, k, m)
+        n[st.split(":")[0]] = n.get(st.split(":")[0], 0) + 1
+        print("%-3s k%d %s %-12s %-13s %-14s %s" % (sub, k, s, cid, m, st, rd.name if rd else ""))
+    print(n)
+
+
+def cmd_train(subs, seeds) -> None:
+    rows = all_rows(subs, seeds)
+    fails_in_row = 0
+    while True:
+        if PAUSE.exists():
+            print("paused (%s exists) %s" % (PAUSE, time.strftime("%H:%M:%S")), flush=True)
+            while PAUSE.exists():
+                time.sleep(30)
+        ready = None
+        n_wait = n_done = 0
+        for sub, k, s, cid, m in rows:
+            st, pkg, rd = row_state(s, cid, k, m)
+            if st == "ready" and ready is None:
+                ready = (sub, k, s, cid, m, pkg, rd)
+            elif st == "wait":
+                n_wait += 1
+            elif st != "ready":
+                n_done += 1
+        if ready is None:
+            if n_wait == 0:
+                print("=== queue: all %d rows done or reused" % len(rows), flush=True)
+                return
+            if not PREP_RUNNING.exists():
+                print("=== queue: %d rows wait for inputs and no prep is running; ending" % n_wait, flush=True)
+                return
+            time.sleep(60)
+            continue
+        sub, k, s, cid, m, pkg, rd = ready
+        if rd.exists():
+            dest = ATTEMPTS / ("%s__%s" % (rd.name, time.strftime("%Y%m%dT%H%M%S")))
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            os.system("chmod -R u+w '%s'" % rd)
+            shutil.move(str(rd), str(dest))
+            (dest / "MOVED_REASON.txt").write_text("incomplete run (no ok run_meta.json) found by the queue; operational\n")
+            log_row("moved", rd.name, dest)
+        print("--- %s  %s k%d %s %s %s" % (time.strftime("%H:%M:%S"), sub, k, s, cid, m), flush=True)
+        rc = sh([PY, "-m", "robust3dgs.v3.train_v3", "--pkg-root", PKG, "--scene", s, "--pkg", pkg, "--k", k,
+                 "--method", m, "--out", OUT, "--wp2-scene-dir", sd(s)], "train_%s" % rd.name, check=False)
+        subprocess.run(["sync"])
+        if rc == 0 and trained(rd):
+            fails_in_row = 0
+        else:
+            fails_in_row += 1
+            log_row("train_failed", rd.name, rc)
+            if fails_in_row >= 3:
+                raise SystemExit("STOP: three trainings in a row failed (last %s)" % rd.name)
+            # move the failed run aside so the queue does not retry it in a loop; retried once at the end of the plan
+            dest = ATTEMPTS / ("%s__failed_%s" % (rd.name, time.strftime("%Y%m%dT%H%M%S")))
+            if rd.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                os.system("chmod -R u+w '%s'" % rd)
+                shutil.move(str(rd), str(dest))
+                (dest / "MOVED_REASON.txt").write_text("training failed (exit %d); operational, see logs\n" % rc)
+            rows = [r for r in rows if r[1:] != (k, s, cid, m)] + [(sub, k, s, cid, m)]
+
+
+def cmd_status() -> None:
+    subs = ["1a", "1b", "1c", "1d", "2", "3"]
+    for sub in subs:
+        n = {}
+        for _, k, s, cid, m in all_rows([sub], SP.SEEDS):
+            try:
+                st = row_state(s, cid, k, m)[0].split(":")[0]
+            except Exception:                                  # noqa: BLE001  (package not built yet)
+                st = "wait"
+            n[st] = n.get(st, 0) + 1
+        print(sub, n)
+
+
+def main(argv) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["prep", "train", "plan", "status"])
+    ap.add_argument("--sub", default=None)
+    ap.add_argument("--subs", default=None)
+    ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
+    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--steps", default="conds,pkgs,caches,solves", help="prep only: subset of conds,pkgs,caches,solves")
+    a = ap.parse_args(argv)
+    seeds = [int(x) for x in a.seeds.split(",")]
+    if a.cmd == "prep":
+        cmd_prep(a.sub, seeds, a.jobs, tuple(a.steps.split(",")))
+    elif a.cmd == "train":
+        cmd_train(a.subs.split(","), seeds)
+    elif a.cmd == "plan":
+        cmd_plan(a.subs.split(","), seeds)
+    else:
+        cmd_status()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

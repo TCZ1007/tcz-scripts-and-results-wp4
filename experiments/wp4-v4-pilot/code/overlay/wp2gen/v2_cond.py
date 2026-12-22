@@ -125,9 +125,24 @@ def normalize_comps(comps):
     kinds = tuple(c[0] for c in out)
     if len(set(kinds)) != len(kinds):
         raise ValueError("kind repeated: %s" % (kinds,))
-    if len(kinds) > 2 or (len(kinds) == 2 and tuple(sorted(kinds)) not in [tuple(sorted(p)) for p in V.JOINT_PAIRS]):
-        raise ValueError("combination %s is not a plan §7.4 joint pair" % (kinds,))
+    if (len(kinds) > 2 or (len(kinds) == 2 and tuple(sorted(kinds)) not in [tuple(sorted(p)) for p in V.JOINT_PAIRS])) \
+            and not is_v4p_combo(kinds):
+        raise ValueError("combination %s is not a plan §7.4 joint pair nor a WP4 v4 combination" % (kinds,))
     return out
+
+
+def is_wp2_combo(kinds):
+    """a WP2 condition: at most one kind, or a plan §7.4 joint pair (incl. the WP4 v3 Mixed pair)"""
+    kinds = tuple(kinds)
+    return len(kinds) <= 1 or (len(kinds) == 2 and tuple(sorted(kinds)) in [tuple(sorted(p)) for p in V.JOINT_PAIRS])
+
+
+def is_v4p_combo(kinds):
+    """WP4 v4 (FROZEN_RULES_v4_pose.md section 23.3): 2..V4P_MAX_COMPS distinct kinds from V4P_COMBO_KINDS that are not
+    already a WP2 condition"""
+    kinds = tuple(kinds)
+    return (not is_wp2_combo(kinds) and 2 <= len(kinds) <= V.V4P_MAX_COMPS and len(set(kinds)) == len(kinds)
+            and all(x in V.V4P_COMBO_KINDS for x in kinds))
 
 
 def scene_context(scene):
@@ -218,18 +233,27 @@ def run_image_chain(scene, jobs, workers=None):
 def pose_chain(ctx, comps, k):
     """apply the geometric components to the clean training poses (full training list, time order).
     Returns (c2w_in (n,4,4) float64, {kind: per-frame dict incl. z})"""
+    c2w, per, _ = pose_stages(ctx, comps, k)
+    return c2w, per
+
+
+def pose_stages(ctx, comps, k):
+    """pose_chain plus, per geometric kind, the poses before and after its own stage: {kind: (c2w_before, c2w_after)}.
+    Order: V.GEOM_APPLY_ORDER (WP4 v4, FROZEN_RULES_v4_pose.md 23.3: drift first, jitter on top).  For one geometric kind
+    and for the Mixed pair this is the order WP2 used (STACK_ORDER), so those conditions are unchanged."""
     c2w = ctx["c2w_train"].copy()
-    per = {}
-    for kind, level in comps:
-        if kind not in V.GEOM_KINDS:
-            continue
+    per, stages = {}, {}
+    geo = sorted((c for c in comps if c[0] in V.GEOM_KINDS), key=lambda c: V.GEOM_APPLY_ORDER.index(c[0]))
+    for kind, level in geo:
         z = (V.draw_pose_z(ctx["scene"], kind, k, ctx["n_train"]) if kind in ("pose_rot", "pose_trans", "drift_trans")
              else None)                                                             # drift_trans: WP4 v4 (FROZEN_RULES_v4_pose.md section 18)
+        before = c2w
         c2w, p = VP.perturb_poses(kind, level, c2w, z)
         if z is not None:
             p["z"] = z
         per[kind] = p
-    return c2w, per
+        stages[kind] = (before, c2w)
+    return c2w, per, stages
 
 
 def kept_positions(ctx, comps, k):
@@ -292,7 +316,10 @@ def build_condition(scene, comps, k, group="conditions", hooks=None, log=print, 
     if hooks and not is_selftest_group(group):
         raise RuntimeError("hooks are only allowed in selftest_* groups")
     comps = normalize_comps(comps)
-    if len(comps) == 2 and scene != "fr1" and tuple(c[0] for c in comps) not in V.JOINT_PAIRS_ALL_SCENES:
+    v4p_combo = is_v4p_combo([c[0] for c in comps])
+    if v4p_combo and group != V.V4P_GROUP and not is_selftest_group(group):
+        raise ValueError("WP4 v4 combinations are generated only into group %r (FROZEN_RULES_v4_pose.md 23.3)" % V.V4P_GROUP)
+    if len(comps) == 2 and scene != "fr1" and tuple(c[0] for c in comps) not in V.JOINT_PAIRS_ALL_SCENES and not v4p_combo:
         # WP4 v3 (K5): the Mixed pair (pose_rot, pose_trans) is also allowed on fr3; every other joint stays fr1-only
         raise ValueError("joint conditions exist only for fr1 (plan §7.4)")
     for kind, level in comps:
@@ -340,7 +367,7 @@ def _build_into(ctx, comps, k, out, name, group, hooks, workers):
     keep = kept_positions(ctx, comps, k)
     if len(keep) < 2:
         raise RuntimeError("fewer than 2 training frames kept")
-    c2w_in, pose_per = pose_chain(ctx, comps, k)
+    c2w_in, pose_per, stages = pose_stages(ctx, comps, k)
     img_comps = [c for c in comps if c[0] in V.IMAGE_KINDS]
     own_rgb = set(keep) if img_comps else set()
     img_stats = {}
@@ -369,7 +396,7 @@ def _build_into(ctx, comps, k, out, name, group, hooks, workers):
         f.write(b1)
     tf = make_transforms(ctx, c2w_in, keep, own_rgb)
     V.write_json(os.path.join(out, "transforms.json"), tf)
-    stats = condition_stats(ctx, comps, k, c2w_in, pose_per, keep, img_stats)
+    stats = condition_stats(ctx, comps, k, c2w_in, pose_per, keep, img_stats, stages=stages)
     npz = {"kinds": np.array([c[0] for c in comps]), "levels": np.array([float(c[1]) for c in comps]), "k": np.array(k),
            "train_rgb": np.array([fr["rgb"] for fr in train]), "kept_positions": np.array(keep, dtype=np.int64),
            "c2w_clean": ctx["c2w_train"], "c2w_input": c2w_in}
@@ -435,15 +462,18 @@ def dataparser_option_list(scale):
 
 
 # ============================================================================================ statistics
-def condition_stats(ctx, comps, k, c2w_in, pose_per, keep, img_stats):
-    """pert_stats.json: per component the request l, the measured l_hat (plan §4.2) and the recorded extras"""
+def condition_stats(ctx, comps, k, c2w_in, pose_per, keep, img_stats, stages=None):
+    """pert_stats.json: per component the request l, the measured l_hat (plan §4.2) and the recorded extras.
+    stages (pose_stages): a geometric kind's l_hat is measured on its own stage (poses before -> after it; WP4 v4, 23.3).
+    For one geometric kind and for the Mixed pair this equals measuring clean -> input, bit for bit."""
     scene = ctx["scene"]
     out = {"scene": scene, "k": k, "n_train": ctx["n_train"], "n_kept": len(keep), "components": {}}
     clean = ctx["c2w_train"]
     for kind, level in comps:
         rec = {"request": level, "unit": V.UNIT_LONG[kind]}
         if kind in V.GEOM_KINDS:
-            m = VP.measured_pose(kind, clean, c2w_in)
+            before, after = stages[kind] if stages else (clean, c2w_in)
+            m = VP.measured_pose(kind, before, after)
             rec["l_hat"] = m["l_hat"]
             for key, val in m.items():
                 if key != "l_hat" and np.ndim(val) == 0:

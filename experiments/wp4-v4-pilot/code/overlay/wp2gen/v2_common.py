@@ -46,6 +46,15 @@ JOINT_PAIRS = (("pose_rot", "blur"), ("pose_trans", "blur"), ("exposure", "noise
 # Mixed = pose_rot + pose_trans, the only joint pair also allowed on fr3 (v2_cond.build_condition guard).
 JOINT_PAIRS = JOINT_PAIRS + (("pose_rot", "pose_trans"),)
 JOINT_PAIRS_ALL_SCENES = (("pose_rot", "pose_trans"),)
+# WP4 v4 final experiment (FROZEN_RULES_v4_pose.md section 23.3): combinations of up to five of these kinds (each at most
+# once), both scenes, generated only into the group V4P_GROUP.  Names keep STACK_ORDER; image kinds are applied in
+# STACK_ORDER; geometric kinds are applied in GEOM_APPLY_ORDER: drift on the clean trajectory first, jitter on top (drift
+# accumulates over path length, which jitter applied first would inflate).  pose_rot only changes rotations and
+# pose_trans only centres, so their relative order (unchanged) does not matter and every earlier condition is unchanged.
+V4P_COMBO_KINDS = ("blur", "exposure", "pose_rot", "pose_trans", "drift_yaw", "drift_trans")
+V4P_MAX_COMPS = 5
+V4P_GROUP = "v4p"
+GEOM_APPLY_ORDER = ("drift_scale", "drift_yaw", "drift_trans", "pose_rot", "pose_trans")
 NATIVE_CEIL = {"pose_rot": 30.0, "pose_trans": 100.0, "drift_scale": 50.0, "drift_yaw": 90.0, "exposure": 4.0,
                "noise": 127.5}                                         # plan §4.5; blur = median raw RGB interval (per scene)
 STRIDE_LEVELS = (2, 4, 8, 16, 32, 64)                                  # plan §4.5/§4.6
