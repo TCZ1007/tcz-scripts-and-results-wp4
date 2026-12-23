@@ -22,7 +22,7 @@
   - 备份：`wp4.html`、`make_results.py`、`make_wp4_pipeline.py` 的 `.bak_before_e1h`。
 - **2026-12-23 约 21:11 整机死机**（用户重启，21:14 开机）。当时在给 H+Depth 打分。没有蓝屏、转储、硬件报错、磁盘报错或内存耗尽的记录，原因没有查明。死机前约半分钟写的 10 个打分文件变成 0 字节，已删掉并重新算过；训练好的模型完好。
   - **再死机时**：WSL 里跑 `code/resume_after_crash.sh orch_20261223T195238_v6 wp4v4p_bundle_20261223s`（先列出坏文件，加 `--go` 才清理并重启打分、队列和缓存清理），之前先开一个 `wsl -e sleep infinity`。
-  - 查到的一个驱动问题：NVIDIA 驱动 621.14（2026-11-07 装）的 `NVDisplay.Container.exe` 一直写 C 盘，实测约 9 MB/s。驱动是否导致死机没有证据；系统日志里 7 条 NVIDIA 报错都在装它之后。换驱动要用户决定，换后先用 `score_v23.sh <bundle> p_check` 核对分数能否逐位重现。
+  - NVIDIA 驱动 621.14（2026-11-07 装）的 `NVDisplay.Container.exe` 开机后约 9 分钟内写了约 9 GB，之后几乎停止（21:29 实测 0.01 MB/s），不是持续写盘。驱动是否导致死机没有证据；系统日志里 7 条 NVIDIA 报错都在装它之后。换驱动要用户决定，换后先用 `score_v23.sh <bundle> p_check` 核对分数能否逐位重现。
   - 贴来的版本里和现在实验不一致的三处没有动，等用户决定：外部对照还写 Open3D（实际是 ORB-SLAM3）；Method A 写两个损失二选一、主比较是 H 和 H+Depth（实际主表是 H 和两个都加的 H+Depth+E）；"Additional metrics" 还在用挽回比例（用户已定用 dB）。
 
 **17:05 补充：不用固定阈值的判断，在另外 9 条录像上通过了检验**
