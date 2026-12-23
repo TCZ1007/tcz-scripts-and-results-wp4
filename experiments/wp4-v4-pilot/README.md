@@ -42,6 +42,10 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
   "原样返回"不能直接推广。在 9 条没用过的 TUM 序列上，准确位姿原样返回的只有 4 条；另外 4 条改动不超过 0.3 cm / 0.3°，fr2 dishes 改动 1.9 cm / 0.7°。
   强抖动（L5）81 / 81 次改善，航向漂移 L5 改善 18 / 27 次（其余先被判成抖动）。阈值没有因此调整。结果
   [`outputs/diagnostics/threshold_new_scenes.json`](outputs/diagnostics/threshold_new_scenes.json)，原因见规则 23.22。
+- **不用固定阈值的判断（规则 23.24，2026-12-23，方法、序列和标准都写于下载之前，只检验一次）**：先算出修正，再看它没用过的回环是否明显更一致，是才接受，否则原样返回。
+  在另外 9 条没参与设计的 TUM 序列上，准确位姿 9 / 9 条原样返回（其中 7 条有回环可以检查；固定阈值在同样 9 条上是 5 条）；有回环的 7 条上强抖动 63 / 63 次改善；
+  航向漂移 L5 改善 15 / 27（固定阈值 12），没有变坏。代价：没有回环就不修，朝向误差 0.6° 以下的航向漂移查不出来。完整实验仍用固定阈值；desk 和 office 已解的 140 个输入里，两种判断
+  134 个相同，所以上表的结论不受影响。结果 [`outputs/diagnostics/heldout_test.json`](outputs/diagnostics/heldout_test.json)，程序 [`scripts/heldout_decide.py`](scripts/heldout_decide.py)。
 - **P 的修正（规则 23.19，事后）**：探针原来给 B、外部对照、Method A 等配置的训练视角测光时，用的是输入位姿 X，而不是模型训练用的
   位姿。改正后 B 比 Frozen 的中位数变化 0.00 到 +0.21 dB（航向漂移 L5 最大），没有任何判定改变；修正前的数保留在完整表的一节里。
   Frozen 的 P 仍逐位复现 8 / 8。

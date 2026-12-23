@@ -104,7 +104,11 @@ is a random walk that the constant-rate drift model does not capture. On Clean, 
 the input unchanged (exactly 0 dB). The thresholds behind this were set on these two scenes and do not carry over to every
 recording: on nine further TUM recordings (trajectories only, criteria fixed beforehand, thresholds not changed afterwards)
 exact poses come back unchanged on four, move by at most 0.3 cm / 0.3° on four and by 1.9 cm / 0.7° on one, while
-strong jitter is reduced in 81 of 81 runs. A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
+strong jitter is reduced in 81 of 81 runs. A decision without such fixed limits, which accepts a correction only if loop closures
+that it did not use agree clearly better afterwards, was then tested once on nine more recordings (method, recordings and
+criteria committed before the download): exact poses come back unchanged on nine of nine (seven of them have loops to check
+with; the fixed limits manage five), and it takes the same decision on 134 of the 140 inputs of the two scenes solved so
+far. A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
 exposure L5 (k4, k5), and blur L6 costs nothing (+0.13 / +0.15 dB against Clean). Phases 1b to 4 (Method A and its
 variants, the external ORB-SLAM3 comparison, combinations, levels L3 and L4) follow; the test set is scored once at the
 end.
