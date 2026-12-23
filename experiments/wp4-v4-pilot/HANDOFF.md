@@ -15,7 +15,7 @@
 - **H+Depth+E 重训完成**（18:15 打分，24 / 24，深度单位已改正）：B 比它高 Clean +5.17 / +6.41，旋转 +1.85 / +3.83，位置 +2.89 / +3.55，混合 +2.08 / +2.28 dB，都成立。
 - **剩余 GPU 时间**（19:29 数的）：约 105 小时，不停机约 12 月 28 日上午跑完；23.18 的补做另加最多 12 小时；测试集打分约 5 小时。
 - **队列和编排 v6**（`orch_20261223T195238_v6/`，19:57 起）：队列 `1a,1b,1c,1d`，仍写 `queue_1bcd.log`；编排写 `orchestrator.log`。1a 只是为了核对 `e1h` 的行，不会真的训练。
-- **23:10 放进 Overleaf 的两个文件夹（最新，下面几条里的旧 .tex 都不再用）**：`report_wp4/overleaf/wp4/`（`wp4.tex`、`appendix.tex`、6 个表、1 条新文献）和 `report_wp4/overleaf/wp4_figures/`（5 张 PDF 图；用户不想把 PDF 和 tex 混着拖）。两个都传到项目最外层，主文件改成 `\input{wp4/wp4}` 和 `\input{wp4/appendix}`。图放进已有的 `figures/` 或最外层也找得到（`\wpfigures`、`\wptables`）。
+- **23:05 放进 Overleaf 的两个文件夹（最新，下面几条里的旧 .tex 都不再用）**：`report_wp4/overleaf/wp4/`（`wp4.tex`、`appendix.tex`、6 个表、1 条新文献）和 `report_wp4/overleaf/wp4_figures/`（5 张 PDF 图；用户不想把 PDF 和 tex 混着拖）。两个都传到项目最外层，主文件改成 `\input{wp4/wp4}` 和 `\input{wp4/appendix}`。图放进已有的 `figures/` 或最外层也找得到（`\wpfigures`、`\wptables`）。
   - 由 `report_wp4/make_overleaf.py` 生成：组员写的部分取自 `report_wp4/overleaf_base/{wp4,appendix}.tex`（用户 2026-12-23 22:40 左右贴来的原文），Method B、Setup 到 Limitations 和附录 C 取自 `wp4.html`。**每次打完分**：先 `make_results.py`，再 `make_overleaf.py`，都在 WSL 里用 `r3dgs-sfw` 的 Python。
   - **再次上传前**先要 Overleaf 上当前的两份 .tex，和 `overleaf_base/` 比较；组员改过就先换掉底稿再生成，否则会盖掉他们的改动。
   - 颜色：紫字已全部变黑（用户 22:40 说可以）；组员的黄底和红删除线按接受处理。还剩红 10、绿 1。**蓝字有两种**（用户 23:00 要求）：写着 pending 的等结果（`\wpblue`，html 的 `blue`）；其余是和 Overleaf 旧稿不同的地方，给组员看（`\wpedit`，html 的 `edit`），在 Method A 两句、Method B 的"修不修"及相关三句、Setup 的 ORB-SLAM3、dB 和种子三处、附录 A.3 一句、附录 B 两句、整节附录 C。定稿时把 `wp4.tex` 开头的 `\wpdrafttrue` 改成 `\wpdraftfalse`，红蓝变黑、绿字消失。
@@ -68,7 +68,7 @@
 **11:20 补充：报告初稿、提前的 TTO、有空再做的事**
 - **报告**：`report_wp4/wp4.html` 的 Results、Discussion、Limitations 已重写（本地，git 忽略）。表、图和正文里的数由
   `report_wp4/figures/make_results.py` 从 `outputs/final_v23/final_v23.json` 生成，每次打完分后在 WSL 用 `r3dgs-sfw` 的 Python 重跑一遍；
-  没有的数据是虚线占位和蓝色"–"。用户平时看 html（单栏）；转成 Overleaf 双栏用 `make_overleaf.py`（见最上面 23:10 一条）。
+  没有的数据是虚线占位和蓝色"–"。用户平时看 html（单栏）；转成 Overleaf 双栏用 `make_overleaf.py`（见最上面 23:05 一条）。
 - **提前跑 TTO**（规则 23.6、23.20 的清单，126 个已训完的模型，与训练同时跑，不暂停队列）：脚本和日志 `outputs/final_v23/tto_early.{sh,log}`，
   结果在 `outputs/final_v23/tto/`，编排第一阶段末尾的 TTO 会跳过已有的。**头三个结果（fr1 旋转 L5 k6，PSNR 前 → 后）**：
   A 13.80 → 24.52，ORB-SLAM3 13.22 → 24.10，B 16.50 → 23.19，消除错位后 A 和 ORB-SLAM3 都高于 B。出齐后要改报告的主线：
@@ -396,7 +396,7 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 ## 6. 报告草稿（`report_wp4/`，本地，git 忽略）
 - `wp4.html`：Overleaf 里 WP4 一节的本地镜像（自动编号、交叉引用、TODO 计数、注释开关；公式用 MathJax，需要联网）。
   用户指挥着逐段改。**组员也在 Overleaf 上改**：组员写的部分以 `overleaf_base/` 为底，
-  其余从 html 生成，两份合成 `overleaf/` 下的两个文件夹（`make_overleaf.py`，见最上面 23:10 一条），**不要手改生成的 .tex**。
+  其余从 html 生成，两份合成 `overleaf/` 下的两个文件夹（`make_overleaf.py`，见最上面 23:05 一条），**不要手改生成的 .tex**。
   新改的字在 html 里仍先标紫，等用户明确说才变黑（上一批 2026-12-23 22:40 已变黑）。标签与框架一致，4.2.3 的标签是 `sec:wp4-photometric-modules`。
 - 写法（也在自动记忆里）：**按论文写，不按实验日志写**：直接介绍最终的机制，不提先试过什么、早先的版本是什么，替代方案只在消融里比较；红字 = 理由不明显、有篇幅就留；蓝字 = 按最终结果改；绿字 = 写给组员的括注、提交前删；
   第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
