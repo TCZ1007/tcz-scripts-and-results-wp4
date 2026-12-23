@@ -1,6 +1,6 @@
 """P-solve host wrapper: run robust3dgs.v3.solve inside the N1 sandbox (CPU) and check its access log.
 
-Round-4 pilot additions: `loopmatch` (all-pairs loop-match cache, robust3dgs.v4p.solve_v4p) and the solve modes b3 / e1 / b3s / b3h / e1t / e1q / e1s / e1qs
+Round-4 pilot additions: `loopmatch` (all-pairs loop-match cache, robust3dgs.v4p.solve_v4p) and the solve modes b3 / e1 / b3s / b3h / e1t / e1q / e1s / e1qs / e1h / e1hqs
 (robust3dgs.v4p.solve_v4p; e1 also binds the package's loop cache read-only, --loop-cache-root); the package's own frame
 pool is bound (image-kind cells have one).
 
@@ -100,7 +100,7 @@ def cmd_solve(a) -> int:
     if not scan["pass"]:
         raise SystemExit("refused: package scan %s" % scan["problems"][:5])
     man = PR.read_json(train / "PKG_MANIFEST.json")
-    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",), "b3h": ("N",), "e1t": ("N",), "e1q": ("N",), "e1s": ("N",), "e1qs": ("N",), "ext": ("N",)}[a.mode]
+    want = {"robust": ("N",), "uniform": ("N",), "robust_ks": ("C", "N"), "b3": ("N",), "e1": ("N",), "b3s": ("N",), "b3h": ("N",), "e1t": ("N",), "e1q": ("N",), "e1s": ("N",), "e1qs": ("N",), "e1h": ("N",), "e1hqs": ("N",), "ext": ("N",)}[a.mode]
     if man["kind"] not in want:
         raise SystemExit("refused: mode %s needs a package of kind %s, not %s" % (a.mode, want, man["kind"]))
     if a.mode == "robust_ks" and man["kind"] == "N" and TV.c_sibling(a.pkg_root, a.scene, man, a.k).exists():
@@ -121,14 +121,14 @@ def cmd_solve(a) -> int:
         cmd = [py, "-m", "robust3dgs.v4p.ext_place", "solve", "--scene", a.scene, "--k", str(a.k), "--pkg", str(train),
                "--pool", str(pool), "--ext", str(ext), "--out", str(out)]
         ro = ro + [(ext, "input")]
-    elif a.mode in ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs"):  # round-4 back ends (robust3dgs.v4p)
+    elif a.mode in ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs"):  # round-4 back ends (robust3dgs.v4p)
         from robust3dgs.v4p import solve_v4p as V4
 
         cmd = [py, "-m", "robust3dgs.v4p.solve_v4p", "solve", "--mode", a.mode, "--scene", a.scene, "--k", str(a.k),
                "--pkg", str(train), "--pool", str(pool), "--cache", str(cache), "--out", str(out)]
-        if a.mode in ("e1", "e1t", "e1q", "e1s", "e1qs"):
+        if a.mode in ("e1", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs"):
             if a.loop_cache_root is None:
-                raise SystemExit("e1 / e1t / e1q / e1s / e1qs need --loop-cache-root")
+                raise SystemExit("e1 / e1t / e1q / e1s / e1qs / e1h / e1hqs need --loop-cache-root")
             lc = (a.loop_cache_root / MV.cache_key(V4.loop_cache_inputs(train, pool, a.scene))).resolve()
             if not PR.read_json(lc / "access" / "check.json").get("pass"):
                 raise SystemExit("loop cache %s: access check not PASS" % lc)
@@ -163,7 +163,7 @@ def main(argv=None) -> int:
         p.add_argument("--cache-root", required=True, type=Path)
         p.add_argument("--wp2-scene-dir", required=True, type=Path)
     s.add_argument("--k", type=int, required=True)
-    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "ext"])
+    s.add_argument("--mode", required=True, choices=["robust", "uniform", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs", "ext"])
     s.add_argument("--ext-root", type=Path, default=None, help="ext: root of the external runs (<root>/<scene>/ext_<engine>_k<k>/result)")
     s.add_argument("--ext-engine", default="orbslam3", choices=["orbslam3", "open3d"],
                    help="ext: which external run (23.13: ORB-SLAM3; Open3D only as the 23.5 fallback)")

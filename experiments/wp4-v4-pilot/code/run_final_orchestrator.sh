@@ -14,6 +14,8 @@
 # from the top is safe: steps already done are skipped or find nothing to do.
 # Version 5 (2026-12-23 10:29): rule 23.21, the configurations with the depth loss are retrained with the right depth
 # unit (bundle r); the voided runs were moved to attempts before the start.
+# Version 6 (2026-12-23 evening): rule 23.25, Method B = e1h, the decision by left-out loops (bundle s).  The queue also
+# lists 1a: its e1h rows are earlier runs (Frozen or e1s) unless a cell needs its own training.
 # 1. 1b, configuration by configuration: as soon as a configuration's 24 runs are trained, score them on validation
 #    (official + P; the scorer pauses the GPU queue while it renders), write the tables, copy them into the repository.
 # 2. After the first three configurations: the CPU prep of phases 2, 3 and 4 (nice 19).  No scoring while a prep runs
@@ -30,7 +32,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 F="$HOME/wp4v4p/outputs/final_v23"
 REPO="/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot"
 ALL="1a,1b,1c,1d,2,2x,3,4"
-OLDQ="final_v23.py train --subs 1b,1c,1d"     # the queue the resume chain started
+OLDQ="final_v23.py train --subs 1a,1b,1c,1d"  # the queue started next to this script
 log() { echo "$(date -Is) $*"; }
 
 queue_alive() { pgrep -f "final_v23.py train" > /dev/null; }
@@ -74,7 +76,7 @@ disk_guard() {      # F: hosts the WSL disk (F:\WSL\Ubuntu): pause the queue bel
 }
 
 # ---- 0. rule 23.19
-log "orchestrator v5 started (bundle $B, code $HERE)"
+log "orchestrator v6 started (bundle $B, code $HERE)"
 disk_guard &
 GUARD=$!
 trap 'kill $GUARD 2>/dev/null' EXIT
@@ -111,7 +113,7 @@ score 1a,1b "1b_schedules"
 
 # ---- 3. after the queue of 1b, 1c, 1d: phase-1 scoring, TTO, tables (what the resume chain would have done)
 while pgrep -f "$OLDQ" > /dev/null; do sleep 600; done
-log "queue 1b,1c,1d ended: $(tail -2 "$F/queue_1bcd.log" | head -1)"
+log "queue 1a,1b,1c,1d ended: $(tail -2 "$F/queue_1bcd.log" | head -1)"
 score "$ALL" "phase1" tto
 if bash "$HERE/final_v23.sh" "$B" noamp --table "$F/tables/final_v23.json" > "$F/noamp.log" 2>&1; then
   n=$(bash "$HERE/final_v23.sh" "$B" plan --subs 2x 2>/dev/null | awk '$1 == "2x"' | wc -l)
@@ -124,7 +126,7 @@ if bash "$HERE/final_v23.sh" "$B" noamp --table "$F/tables/final_v23.json" > "$F
 else
   log "no-amplification follow-up NOT decided (see noamp.log); phase 2 runs without it"
 fi
-prev="1b,1c,1d"
+prev="1a,1b,1c,1d"
 for sub in 2,2x 3 4; do
   log "queue $prev,$sub"
   bash "$HERE/final_v23.sh" "$B" train --subs "$prev,$sub" > "$F/queue_${sub/,/_}.log" 2>&1

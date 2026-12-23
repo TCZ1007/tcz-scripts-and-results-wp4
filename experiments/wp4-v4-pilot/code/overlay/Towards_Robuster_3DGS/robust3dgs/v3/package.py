@@ -450,8 +450,8 @@ def build_ypkg(scene: str, n_cell: str, solve_dir: Path, pkg_root: Path, name: s
     pm = PR.read_json(solve_dir / "psolve_meta.json")
     if not (pm.get("exit") == 0 and pm.get("access_check_pass") is True):
         raise RuntimeError("solve %s: P-solve exit %s / access check %s" % (solve_dir, pm.get("exit"), pm.get("access_check_pass")))
-    if rec.get("mode") not in ("robust", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "ext"):
-        raise RuntimeError("Y packages come from robust / robust_ks / b3 / e1 / b3s / b3h / e1t / e1q / e1s / e1qs / ext solves, not %r" % rec.get("mode"))
+    if rec.get("mode") not in ("robust", "robust_ks", "b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs", "ext"):
+        raise RuntimeError("Y packages come from robust / robust_ks / b3 / e1 / b3s / b3h / e1t / e1q / e1s / e1qs / e1h / e1hqs / ext solves, not %r" % rec.get("mode"))
     if rec.get("n_package_sha256") != PR.sha256_file(n_train / "PKG_MANIFEST.json"):
         raise RuntimeError("solve %s was not made from the package %s" % (solve_dir, n_train))
     T, s = load_norm_cell(n_train / "norm_cell.json")

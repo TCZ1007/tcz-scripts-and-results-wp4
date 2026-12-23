@@ -1,7 +1,7 @@
 """P-solve inside the sandbox for the round-4 pilot back ends B3, E1 and B3s (FROZEN_RULES_v4_pose.md sections 3, 8, 9, 16).
 
     python -m robust3dgs.v4p.solve_v4p loopmatch --scene fr1 --pkg <pkg>/train --pool <pool> --out <loop cache root>/<key>
-    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q|e1s|e1qs --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
+    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q|e1s|e1qs|e1h|e1hqs --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
         --cache <match cache root>/<key> [--loop-cache <loop cache root>/<key>] --out <traj dir>
 
 Reads only the training package (X.npz, transforms.json, norm_cell.json, PKG_MANIFEST.json), its frame pool and the
@@ -37,7 +37,7 @@ from robust3dgs.v4p import edges as ED
 from robust3dgs.v4p import drift_t as DT
 from robust3dgs.v4p import splitprior as SP
 
-MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs")
+MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs")
 LOOP_CACHE_KIND = "v4p_loop_matches"
 
 
@@ -122,7 +122,35 @@ def cmd_solve(a) -> int:
            "n_gap_edges": len(Er), "gap_edges_by_gap": {str(g): sum(1 for i, j, _ in Er if j - i == g) for g in (1, 3, 10)}}
     loops, loop_summary, loop_meta, w, drift_rec = {}, None, None, None, None
     t1 = time.time()
-    if jt["jitter"]:
+    held = None
+    if a.mode in ("e1h", "e1hqs"):                             # section 23.25: a correction counts only if loops that it did not use agree better
+        from robust3dgs.v4p import heldout_decide as HD
+
+        if not a.loop_cache:
+            raise SystemExit("e1h / e1hqs need --loop-cache")
+        loop_meta, zl = load_loop_cache(Path(a.loop_cache), pkg, pool, a.scene)
+        loops, loop_summary = ED.loop_edges(zl, rep, K, sid, a.k, len(X))
+        L = ED.as_list(loops)
+        dec, Yd, held = HD.decide(X, Er, L)
+        held = dict(held, decision=dec, limits={"jitter_gain": HD.JITTER_GAIN, "drift_gain": HD.DRIFT_GAIN, "min_loops": HD.MIN_LOOPS,
+                                                "max_loops": HD.MAX_LOOPS, "blocks": HD.BLOCKS})
+        if dec == "corrects jitter":                           # the same corrections as e1s, called again for their records
+            Y, prec = SP.b1s(X, Er, dict(jt, ratio_rot=99.0 if "r" in held["part"] else 1.0, ratio_trans=99.0 if "p" in held["part"] else 1.0))
+            branch, end_state = "left-out loops accept jitter (%s): B1s" % held["part"], prec["end_state"]
+            rec["pose_graph"] = {k: v for k, v in prec.items() if k != "edge_residuals"}
+        elif dec == "corrects drift":
+            Y, drift_rec = DT.c1g(X, Er + L)
+            w = np.radians(np.array(drift_rec["w_e1_deg"]))
+            branch, end_state = "left-out loops accept drift, %d loops: C1g %s" % (len(loops), drift_rec["branch"]), "drift_fit"
+        else:
+            Y, branch, end_state = X.copy(), "left-out loops accept nothing, %d loops: Y = X" % len(loops), "input"
+        if not np.array_equal(Y, Yd):
+            raise RuntimeError("e1h: the correction differs from the one that was judged")
+        if a.mode == "e1hqs" and dec == "corrects jitter":     # analysis arm: then the drift check on the output, as e1qs
+            Y, drift_rec = DT.c1g(Y, Er + L)
+            w = np.radians(np.array(drift_rec["w_e1_deg"]))
+            branch += "; then %d loops: C1g %s" % (len(loops), drift_rec["branch"])
+    elif jt["jitter"]:
         rot_only = jt["ratio_rot"] > BE.JIT_THR and not jt["ratio_trans"] > BE.JIT_THR
         if a.mode in ("b3s", "e1s", "e1qs") or (a.mode in ("b3h", "e1t", "e1q") and not rot_only):
             Y, prec = SP.b1s(X, Er, jt)
@@ -172,10 +200,12 @@ def cmd_solve(a) -> int:
     t_cloud = time.time() - t2
     with open(out / "sparse_pc_Y.ply", "wb") as fh:
         fh.write(b)
+    if held is not None:
+        rec["heldout"] = held
     rec.update({"branch": branch, "end_state": end_state, "Y_equals_X": bool(np.array_equal(Y, X)),
                 "n_loops_accepted": len(loops), "loops": loop_summary,
                 "omega_deg": None if w is None else [float(x) for x in np.degrees(w)],
-                "kappa": 0.0 if a.mode in ("e1", "e1t", "e1q", "e1s", "e1qs") else None, "drift_t": drift_rec,
+                "kappa": 0.0 if a.mode in ("e1", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs") else None, "drift_t": drift_rec,
                 "n_package_sha256": PR.sha256_file(pkg / "PKG_MANIFEST.json"), "package_kind": man["kind"],
                 "package_cell": man["cell"], "X_sha256": PR.arr_sha(X), "Y_sha256": PR.arr_sha(Y),
                 "cache_key": meta["key"], "cache_npz_sha256": meta["npz_sha256"],
@@ -185,13 +215,13 @@ def cmd_solve(a) -> int:
                            "edge_sigma": [float(x) for x in BE.F.EDGE_SIGMA], "prior_sigma": [float(x) for x in BE.F.PRIOR_SIGMA],
                            "huber_delta": BE.F.HUBER_DELTA, "lm_max_iters": BE.F.MAX_ITERS,
                            "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)],
-                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q", "e1s", "e1qs") else None,
-                           "drift_t": DT.params() if a.mode in ("e1t", "e1q", "e1s", "e1qs") else None},
+                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs") else None,
+                           "drift_t": DT.params() if a.mode in ("e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs") else None},
                 "seeds": {"ransac": "SeedSequence([%d, %d, k=%d, i, j])" % (PR.ENTROPY_V3, sid, a.k)},
                 "cloud": dict(crec, poses="Y (%s)" % a.mode),
                 "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in
                                 ("solve_v4p.py", "edges.py", "backend.py", "geom.py", "fastpg.py", "splitprior.py",
-                                 "drift_t.py")}})
+                                 "drift_t.py", "heldout_decide.py")}})
     PR.write_json(out / "solve_record.json", rec)
     cost = {"match_cache_first_build_s": meta.get("build_time_s"), "match_cache_first_build_cpu_s": meta.get("build_cpu_s"),
             "loop_cache_first_build_s": None if loop_meta is None else loop_meta.get("build_time_s"),

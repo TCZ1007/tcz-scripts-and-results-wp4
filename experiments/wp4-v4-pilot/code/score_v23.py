@@ -13,8 +13,8 @@ never rendered here.  Run through code/score_v23.sh (bundle environment; pauses 
                                                    scoring (sealed_v3/) and P on the test views of every trained run that
                                                    has no test score yet, then -> tables/final_v23_test.{json,md}
 
-PSNR used for verdicts: P for configurations with the per-frame gain (frozen, e1s, e1qs, b3, nf, nf_depth, frozen_depth,
-robust, ext), N for plain, e1s_plain, robust_plain (section 15).  Trajectory metrics are computed here from the training
+PSNR used for verdicts: P for configurations with the per-frame gain (frozen, e1h, e1hqs, e1s, e1qs, b3, nf, nf_depth,
+frozen_depth, robust, ext), N for plain, e1s_plain, robust_plain (section 15).  Trajectory metrics are computed here from the training
 input poses of each run (Y or X) against the reference (the Clean condition's X, which equals the reference bitwise).
 """
 from __future__ import annotations
@@ -35,7 +35,9 @@ sys.path.insert(0, str(Path(os.environ.get("V23_SPEC_DIR", HERE))))
 import final_v23 as FV  # noqa: E402
 import v23_spec as SP  # noqa: E402
 
-GAIN = {"frozen", "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
+B, BQ = "e1h", "e1hqs"                       # 23.25: Method B (decision by left-out loops) and its analysis arm; e1s = the
+#                                              fixed limits, trained on 1a before 23.25 and kept as the comparison
+GAIN = {"frozen", B, BQ, "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
 PLAIN = {"plain", "e1s_plain", "robust_plain"}
 PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
 TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))
@@ -242,7 +244,7 @@ def cmd_test(final: bool, dry_run: bool) -> None:
     cmd_table(ALL_SUBS, "test")
 
 
-TTO_SETS = [(SP.EXT_SET, ("frozen", "e1s")),                      # 23.6
+TTO_SETS = [(SP.EXT_SET, ("frozen", B)),                          # 23.6
             (SP.EXT_SET, ("ext",)), (SP.A_SET, ("nf", "nf_depth", "nf_depth_e"))]   # 23.20 (report only)
 
 
@@ -444,7 +446,7 @@ def deltas(M: dict, a: tuple, b: tuple, key: str = "psnr") -> dict:
 
 def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
     """23.7 item 6 for one combination (pose-only and photometric-only reference cells at the same level)"""
-    g_combo, g_pose = deltas(M, (combo, "e1s"), (combo, "frozen")), deltas(M, (pose, "e1s"), (pose, "frozen"))
+    g_combo, g_pose = deltas(M, (combo, B), (combo, "frozen")), deltas(M, (pose, B), (pose, "frozen"))
     c1 = {s: float(np.median([g_combo[s][k] - g_pose[s][k] for k in SP.SEEDS if k in g_combo.get(s, {}) and
                               k in g_pose.get(s, {})])) for s in SP.SCENES
           if any(k in g_combo.get(s, {}) and k in g_pose.get(s, {}) for k in SP.SEEDS)}
@@ -457,7 +459,7 @@ def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
                                                                      for k in SP.SEEDS)}
     tc = {}
     for key in ("centre_rmse_cm", "rot_rms_deg"):
-        dd = deltas(M, (combo, "e1s"), (pose, "e1s"), key)
+        dd = deltas(M, (combo, B), (pose, B), key)
         tc[key] = {s: float(np.median(list(v.values()))) for s, v in dd.items() if v}
     row["c3_traj_diff_median"] = tc
     complete = all(len(g_combo.get(s, {})) == 3 and len(g_pose.get(s, {})) == 3 for s in SP.SCENES)
@@ -498,20 +500,23 @@ def cmd_table(subs, split: str = "val") -> None:
         comps.append(r)
 
     for cid in SP.ALL33 + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
-        add("1 B vs Frozen", cid, (cid, "e1s"), (cid, "frozen"))
+        add("1 B vs Frozen", cid, (cid, B), (cid, "frozen"))
+    for cid in SP.PHASES["1a"]:                                # 23.25: what the fixed limits gave, and what the change of the decision does
+        add("1 fixed limits (report, 23.25)", "%s: fixed limits - Frozen" % cid, (cid, "e1s"), (cid, "frozen"), rule=False)
+        add("1 fixed limits (report, 23.25)", "%s: B - fixed limits" % cid, (cid, B), (cid, "e1s"), rule=False)
     for cid in SP.A_SET:
         for o in ("nf", "nf_depth", "robust"):
-            add("2 B vs other pose methods", "%s: B - %s" % (cid, o), (cid, "e1s"), (cid, o))
+            add("2 B vs other pose methods", "%s: B - %s" % (cid, o), (cid, B), (cid, o))
         add("3 depth loss", "%s: A+D - A" % cid, (cid, "nf_depth"), (cid, "nf"))
         add("3 depth loss", "%s: A+D - Frozen+D" % cid, (cid, "nf_depth"), (cid, "frozen_depth"))
         add("3 depth loss", "%s: Frozen+D - Frozen" % cid, (cid, "frozen_depth"), (cid, "frozen"))
     for cid in SP.EXT_SET:
-        add("2 B vs other pose methods", "%s: B - external" % cid, (cid, "e1s"), (cid, "ext"))
+        add("2 B vs other pose methods", "%s: B - external" % cid, (cid, B), (cid, "ext"))
     # 23.16 / 23.17: the strongest Method A (H+Depth+E), and Method A at L3 / L4
     for cid in SP.A_SET + SP.A_L34:
-        add("2 B vs other pose methods", "%s: B - A (H+Depth+E)" % cid, (cid, "e1s"), (cid, "nf_depth_e"))
+        add("2 B vs other pose methods", "%s: B - A (H+Depth+E)" % cid, (cid, B), (cid, "nf_depth_e"))
     for cid in SP.A_L34:
-        add("2 B vs other pose methods", "%s: B - A" % cid, (cid, "e1s"), (cid, "nf"))
+        add("2 B vs other pose methods", "%s: B - A" % cid, (cid, B), (cid, "nf"))
     for cid in SP.A_SET + SP.A_L34:
         rep = "8 Method A variants (report)"
         add(rep, "%s: A+D - A" % cid, (cid, "nf_depth"), (cid, "nf"), rule=False) if cid in SP.A_L34 else None
@@ -525,31 +530,39 @@ def cmd_table(subs, split: str = "val") -> None:
     for cid in ("exp3", "exp4", "exp5", "clean"):
         add("4 exposure", "%s: Frozen (gain, P) - plain (N)" % cid, (cid, "frozen"), (cid, "plain"))
     for cid in SP.PLAIN_SET:
-        add("4 exposure (report)", "%s: B - B plain" % cid, (cid, "e1s"), (cid, "e1s_plain"), rule=False)
+        add("4 exposure (report)", "%s: B - B plain" % cid, (cid, B), (cid, "e1s_plain"), rule=False)
         add("4 exposure (report)", "%s: Robust - Robust plain" % cid, (cid, "robust"), (cid, "robust_plain"), rule=False)
     add("5 blur", "blur6 Frozen - clean Frozen", ("blur6", "frozen"), ("clean", "frozen"), rule=False)
     for cid in SP.ALL33:
         if SP.has_jitter(cid):
-            add("7 analysis arm (report)", "%s: e1qs - B" % cid, (cid, "e1qs"), (cid, "e1s"), rule=False)
+            add("7 analysis arm (report)", "%s: e1hqs - B" % cid, (cid, BQ), (cid, B), rule=False)
     for cid in SP.B3_SET:
-        add("7 B3s vs B3 (report)", "%s: B - B3" % cid, (cid, "e1s"), (cid, "b3"), rule=False)
+        add("7 B3s vs B3 (report)", "%s: B - B3" % cid, (cid, B), (cid, "b3"), rule=False)
     # 6. no-amplification test (23.7 item 6); 23.18: the L3 / L4 follow-up of failed combinations, report only
     amp = [noamp_row(M, combo, pose, photo) for combo, pose, photo in SP.NOAMP]
     for cid, pose, photo in FV.noamp_rows():
         r = noamp_row(M, cid, pose, photo)
         r["verdict"] = "report only (23.18 follow-up)" if r["verdict"] != "pending" else "pending"
         amp.append(r)
-    # jitter decisions (23.7 item 8)
-    jd = []
-    for p in sorted(FV.CELLCHK.glob("*_e1s.json")):
-        r = FV.rj(p)
-        cs = SP.comps("fr1", r["cid"])
-        inj = {"rot": any(c[0] == "pose_rot" for c in cs), "trans": any(c[0] == "pose_trans" for c in cs)}
-        det = {"rot": (r["ratio_rot"] or 0) > 4.0, "trans": (r["ratio_trans"] or 0) > 4.0}
-        jd.append({"cell": r["cell"], "cid": r["cid"], "k": r["k"], "injected": inj, "detected": det,
-                   "ratio_rot": r["ratio_rot"], "ratio_trans": r["ratio_trans"], "correct": inj == det,
-                   "drift_branch": r["drift_branch"]})
-    # staggered 3 x 3 at the trajectory level (23.3 / 23.7 item 7): e1s solve output, no training
+    # jitter decisions (23.7 item 8): B's own (23.25), and the fixed limits' on the inputs that were solved with them
+    def decisions(mode):
+        out = []
+        for p in sorted(FV.CELLCHK.glob("*_%s.json" % mode)):
+            r = FV.rj(p)
+            cs = SP.comps("fr1", r["cid"])
+            inj = {"rot": any(c[0] == "pose_rot" for c in cs), "trans": any(c[0] == "pose_trans" for c in cs)}
+            row = {"cell": r["cell"], "cid": r["cid"], "k": r["k"], "injected": inj, "ratio_rot": r["ratio_rot"],
+                   "ratio_trans": r["ratio_trans"], "drift_branch": r["drift_branch"]}
+            if mode == B:
+                part = r["part"] if r["decision"] == "corrects jitter" else ""
+                det = {"rot": "r" in part, "trans": "p" in part}
+                row.update(decision=r["decision"], gain_rot=r["gains"]["jitter_rot"], gain_trans=r["gains"]["jitter_pos"])
+            else:
+                det = {"rot": (r["ratio_rot"] or 0) > 4.0, "trans": (r["ratio_trans"] or 0) > 4.0}
+            out.append(dict(row, detected=det, correct=inj == det))
+        return out
+    jd, jd_fixed = decisions(B), decisions("e1s")
+    # staggered 3 x 3 at the trajectory level (23.3 / 23.7 item 7): B's solve output, no training
     stag = []
     for lr in (3, 4, 5):
         for lt in (3, 4, 5):
@@ -557,7 +570,7 @@ def cmd_table(subs, split: str = "val") -> None:
             for s in SP.SCENES:
                 for k in SP.SEEDS:
                     try:
-                        d = FV.traj_dir(s, cid, k, "e1s")
+                        d = FV.traj_dir(s, cid, k, B)
                     except Exception:                          # noqa: BLE001  (package not built yet)
                         continue
                     if not FV.solve_ok(d):
@@ -565,12 +578,14 @@ def cmd_table(subs, split: str = "val") -> None:
                     G, gn = reference(s)
                     Y = FV.load_Y(d)
                     rec = FV.rj(d / "solve_record.json")
-                    jt = rec["jitter_test"]
+                    jt, held = rec["jitter_test"], rec["heldout"]
+                    part = held["part"] if held["decision"] == "corrects jitter" else ""
                     dC = np.linalg.norm(Y[:, :3, 3] - G[:, :3, 3], axis=1) * 100.0
                     ang = so3_angle_deg(np.einsum("nji,njk->nik", G[:, :3, :3], Y[:, :3, :3]))
                     stag.append({"rot_level": lr, "trans_level": lt, "scene": s, "k": k, "ratio_rot": jt["ratio_rot"],
-                                 "ratio_trans": jt["ratio_trans"], "jitter_rot": jt["ratio_rot"] > 4.0,
-                                 "jitter_trans": jt["ratio_trans"] > 4.0, "centre_rmse_cm": float(np.sqrt((dC ** 2).mean())),
+                                 "ratio_trans": jt["ratio_trans"], "gain_rot": held.get("jitter_rot"),
+                                 "gain_trans": held.get("jitter_pos"), "jitter_rot": "r" in part,
+                                 "jitter_trans": "p" in part, "centre_rmse_cm": float(np.sqrt((dC ** 2).mean())),
                                  "rot_rms_deg": float(np.sqrt((ang ** 2).mean()))})
     tto = []
     for cids, cfgs in TTO_SETS:
@@ -591,9 +606,9 @@ def cmd_table(subs, split: str = "val") -> None:
             row = {"cid": cid, "other": m}
             for when in ("before", "after"):
                 row[when] = {s: float(np.median(v)) for s in SP.SCENES
-                             if (v := [by[(cid, "e1s", s, k)][when]["psnr"] - by[(cid, m, s, k)][when]["psnr"] for k in SP.SEEDS
-                                       if (cid, "e1s", s, k) in by and (cid, m, s, k) in by])}
-                row["n_" + when] = sum(1 for s in SP.SCENES for k in SP.SEEDS if (cid, "e1s", s, k) in by and (cid, m, s, k) in by)
+                             if (v := [by[(cid, B, s, k)][when]["psnr"] - by[(cid, m, s, k)][when]["psnr"] for k in SP.SEEDS
+                                       if (cid, B, s, k) in by and (cid, m, s, k) in by])}
+                row["n_" + when] = sum(1 for s in SP.SCENES for k in SP.SEEDS if (cid, B, s, k) in by and (cid, m, s, k) in by)
             if row["n_before"]:
                 tto_b.append(row)
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -604,7 +619,8 @@ def cmd_table(subs, split: str = "val") -> None:
                     if split == "val" else "FROZEN_RULES_v4_pose.md 23.2, 23.8 (test split, scored once after every "
                     "training and every verdict; reported, the verdicts stay those of the validation split)"),
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
-           "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "staggered_3x3": stag}
+           "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "jitter_decisions_fixed_limits": jd_fixed,
+           "staggered_3x3": stag, "method_b": B}
     stem = "final_v23" if split == "val" else "final_v23_%s" % split
     json.dump(doc, open(TABLES / ("%s.json" % stem), "w"), indent=1)
     write_md(doc, M, stem)
@@ -619,7 +635,8 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
     L = ["# Final experiment (rules section 23), %s, %s" % ({"val": "validation", "test": "TEST split (scored once; the "
          "verdicts are those of the validation split)"}[doc.get("split", "val")], doc["written"]), "",
          "PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both "
-         "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).", ""]
+         "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the "
+         "decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.", ""]
     group = None
     for c in doc["comparisons"]:
         if c["group"] != group:
@@ -665,12 +682,16 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
     odd = [(k, v["depth_mae_m"]) for k, v in M.items() if (v.get("depth_mae_m") or 0) > 1.5]     # 23.21: wrong depth unit gave 4.5-7.6 m
     L += ["", "## Sanity check of the depth error (23.21)", "", "Runs with a depth MAE above 1.5 m: %s" % (
         "none" if not odd else "; ".join("%s %s %s k%d %.1f m" % (k[0], k[1], k[2], k[3], d) for k, d in sorted(odd)))]
-    jd = doc["jitter_decisions"]
-    L += ["", "## Jitter decisions (e1s solves)", "", "%d cells, %d correct; wrong cells:" % (len(jd), sum(r["correct"] for r in jd)), ""]
-    for r in jd:
-        if not r["correct"]:
-            L.append("- %s: injected %s, detected %s (ratio rot %.2f, trans %.2f)" % (
-                r["cell"], r["injected"], r["detected"], r["ratio_rot"] or 0, r["ratio_trans"] or 0))
+    for title, jd in (("B: left-out loops, rule 23.25; jitter below about L3.6 is not corrected on purpose", doc["jitter_decisions"]),
+                      ("fixed limits, e1s solves of phase 1", doc["jitter_decisions_fixed_limits"])):
+        L += ["", "## Jitter decisions (%s)" % title, "", "%d cells, decision = injected jitter in %d; the others:" % (
+            len(jd), sum(r["correct"] for r in jd)), ""]
+        for r in jd:
+            if not r["correct"]:
+                g = "" if r.get("gain_rot") is None else "; loops agree better by %.1f %% rot, %.1f %% trans" % (
+                    100 * r["gain_rot"], 100 * r["gain_trans"])
+                L.append("- %s: injected %s, detected %s (ratio rot %.2f, trans %.2f%s)" % (
+                    r["cell"], r["injected"], r["detected"], r["ratio_rot"] or 0, r["ratio_trans"] or 0, g))
     if doc.get("tto"):
         L += ["", "## Literature protocol: test-time pose optimisation (report only)", "",
               "| condition | config | scene | k | PSNR before | PSNR after | SSIM after | LPIPS after | median change deg / cm |",
@@ -691,7 +712,7 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
         for k, v in doc["timing"].items():
             L.append("| %s | %.1f | %d |" % (k, v["median_s"], v["n"]))
     if doc.get("staggered_3x3"):
-        L += ["", "## Staggered jitter 3 x 3 (trajectory level, e1s solves)", "",
+        L += ["", "## Staggered jitter 3 x 3 (trajectory level, B's solves)", "",
               "| rot level | trans level | scene | k | ratio rot / trans | detected rot / trans | centre RMSE cm | rot RMS deg |",
               "|---|---|---|---|---|---|---|---|"]
         for r in doc["staggered_3x3"]:

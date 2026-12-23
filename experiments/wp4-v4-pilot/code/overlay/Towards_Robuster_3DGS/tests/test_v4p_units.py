@@ -340,6 +340,80 @@ class TestDriftT(unittest.TestCase):
         self.assertTrue(np.array_equal(Y, X))
 
 
+class TestHeldoutDecide(unittest.TestCase):
+    """robust3dgs.v4p.heldout_decide (e1h, FROZEN_RULES_v4_pose.md 23.24 / 23.25), synthetic data with measurement noise."""
+
+    @staticmethod
+    def noisy(E, deg=0.2, m=0.003, seed=5):
+        rng = np.random.default_rng(seed)
+        out = []
+        for i, j, Z in E:
+            N = np.eye(4)
+            N[:3, :3] = F.so3_exp(np.radians(deg) * rng.standard_normal(3) / math.sqrt(3))
+            N[:3, 3] = m * rng.standard_normal(3) / math.sqrt(3)
+            out.append((i, j, N @ Z))
+        return out
+
+    def measured(self, G):
+        return self.noisy(edges_from(G)), self.noisy(edges_from(G, gaps=(15, 25, 40)), seed=6)
+
+    def test_file_is_the_tested_one(self):
+        import hashlib
+        from robust3dgs.v4p import heldout_decide as HD
+        self.assertEqual(hashlib.sha256(Path(HD.__file__).read_bytes()).hexdigest()[:16], "21d6c4fd7ff69883")
+        self.assertEqual((HD.JITTER_GAIN, HD.DRIFT_GAIN, HD.MIN_LOOPS, HD.MAX_LOOPS, HD.BLOCKS), (0.25, 0.15, 10, 1500, 10))
+
+    def test_exact_input_is_returned_bitwise(self):
+        from robust3dgs.v4p import heldout_decide as HD
+        G = trajectory(60)
+        gap, loops = self.measured(G)
+        d, Y, g = HD.decide(G, gap, loops)
+        self.assertEqual(d, "returns the input")
+        self.assertTrue(np.array_equal(Y, G))
+        self.assertEqual(g["loops"], len(loops))
+
+    def test_rotation_jitter_is_corrected_and_named(self):
+        from robust3dgs.v4p import heldout_decide as HD
+        G = trajectory(60)
+        rng = np.random.default_rng(2)
+        X = G.copy()
+        for i in range(len(X)):
+            X[i, :3, :3] = X[i, :3, :3] @ F.so3_exp(np.radians(5.0) * rng.standard_normal(3) / math.sqrt(3))
+        d, Y, g = HD.decide(X, *self.measured(G))
+        self.assertEqual((d, g["part"]), ("corrects jitter", "r"))
+        self.assertLess(F.metrics(Y, G)[1], 0.5 * F.metrics(X, G)[1])
+
+    def test_translation_drift_is_corrected(self):
+        from robust3dgs.v4p import drift_t as DT
+        from robust3dgs.v4p import heldout_decide as HD
+        G = trajectory(60)
+        X = DT.apply_wv(G, np.zeros(3), np.array([0.15, -0.10, 0.05]), BE.path_s(G))
+        d, Y, _ = HD.decide(X, *self.measured(G))
+        self.assertEqual(d, "corrects drift")
+        self.assertLess(F.metrics(Y, G)[0], 0.3 * F.metrics(X, G)[0])
+
+    def test_nothing_is_changed_without_a_check(self):
+        from robust3dgs.v4p import heldout_decide as HD
+        G = trajectory(60)
+        X = G.copy()
+        X[::2, :3, 3] += 0.05
+        gap, loops = self.measured(G)
+        for g_, l_ in ((gap, loops[:9]), ([e for e in gap if e[1] - e[0] > 1], loops)):
+            d, Y, _ = HD.decide(X, g_, l_)
+            self.assertEqual(d, "returns the input")
+            self.assertTrue(np.array_equal(Y, X))
+
+    def test_trained_exactly_as_e1s(self):
+        from robust3dgs.v3 import train_v3 as TV
+        ms = TV.load_methods()
+        cmds = [TV.ns_command(Path("/r"), "rid", Path("/p"), 0.25, 4, ms[n], TV.MAX_ITERS, 100) for n in ("e1s", "e1h", "e1hqs")]
+        self.assertEqual(cmds[0], cmds[1])
+        self.assertEqual(cmds[0], cmds[2])
+        for n in ("e1h", "e1hqs"):
+            self.assertEqual({k: v for k, v in ms[n].items() if k not in ("solve", "name")},
+                             {k: v for k, v in ms["e1s"].items() if k not in ("solve", "name")})
+            self.assertEqual(ms[n]["solve"], n)
+
 
 class TestDepthUnit(unittest.TestCase):
     """23.21: every method that reads the sensor depth must tell the dataparser that a TUM depth PNG has 5000 units per
@@ -359,7 +433,7 @@ class TestDepthUnit(unittest.TestCase):
             else:
                 self.assertNotIn("--depth-unit-scale-factor", cmd)
         self.assertLessEqual({"nf_depth", "frozen_depth", "nf_depth_e", "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"}, set(seen[True]))
-        self.assertLessEqual({"frozen", "e1s", "nf", "nf_e", "robust", "ext"}, set(seen[False]))
+        self.assertLessEqual({"frozen", "e1s", "e1h", "e1hqs", "nf", "nf_e", "robust", "ext"}, set(seen[False]))
 
 
 if __name__ == "__main__":
