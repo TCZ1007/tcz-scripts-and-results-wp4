@@ -2,7 +2,7 @@
 """Diagnosis only (after the result of rule 23.24 was read): which inputs were made worse, which heading drifts were missed, how far exact poses stay from the limits.
     python diag_heldout_details.py outputs/diagnostics/heldout_test.jsonl"""
 import sys
-import json,glob,collections
+import json,glob,collections,statistics
 R=[json.loads(l) for l in open(sys.argv[1])]
 print("made worse by more than 0.5 cm or 0.5 deg:")
 for m in ("heldout","fixed"):
@@ -24,3 +24,20 @@ print("jitter L4, smallest gain: rot",lo(lambda r:r["heldout"]["jitter_rot"],[r 
 print("same outcome for exact poses if the limits had been: ",[(tj,td,sum(all(max(r["heldout"]["jitter_rot"],r["heldout"]["jitter_pos"])<tj and max(r["heldout"]["drift_rot"],r["heldout"]["drift_joint"])<td for r in E if r["name"]==n) for n in {r["name"] for r in E})) for tj,td in ((.15,.10),(.12,.08),(.20,.12),(.30,.2))])
 for m in ("fixed","heldout"):
     print(m,"L5 jitter all nine:",sum(r["level"]==5 and "jitter" in r["cond"] and r[m]["decision"]=="corrects jitter" for r in R),"of 81; heading L5 with loops better",sum(r["cond"]=="heading drift" and r["level"]==5 and all(r[m]["after"][u]<r["before"][u] for u in("pos","rot")) for r in P),"of 21, L4",sum(r["cond"]=="heading drift" and r["level"]==4 and all(r[m]["after"][u]<r["before"][u] for u in("pos","rot")) for r in P))
+
+# is jitter recognised where it exists, and not reported where it does not?  (same stored decisions, tabulated after the result was read)
+J=("rotation jitter","position jitter","mixed jitter"); med=statistics.median
+print("\nreported as jitter, recordings with at least ten loops")
+for m in ("heldout","fixed"):
+    f=lambda S:"%d/%d"%(sum(r[m]["decision"]=="corrects jitter" for r in S),len(S))
+    print("  %-8s input without jitter %s (exact %s, heading drift %s, translation drift %s) | jitter L3 %s, L4 %s, L5 %s"%(m,f([r for r in P if r["cond"] not in J]),*[f([r for r in P if r["cond"]==c]) for c in ("clean","heading drift","translation drift")],*[f([r for r in P if r["cond"] in J and r["level"]==l]) for l in (3,4,5)]))
+D=[r for r in P if r["heldout"]["decision"]=="corrects jitter"]
+print("  new decision names the disturbed part (rotation, position, both) correctly in %d of %d"%(sum(r["heldout"]["part"]=={J[0]:"r",J[1]:"p",J[2]:"rp"}[r["cond"]] for r in D),len(D)))
+for g,own in (("jitter_rot",(J[0],J[2])),("jitter_pos",(J[1],J[2]))):
+    print("  %s, gain in percent (min, median, max): no jitter"%g,*["%.1f"%(100*h([r["heldout"][g] for r in P if r["cond"] not in J])) for h in (min,med,max)],*["| L%d %.1f %.1f %.1f"%(l,*[100*h([r["heldout"][g] for r in P if r["cond"] in own and r["level"]==l]) for h in (min,med,max)]) for l in (3,4,5)])
+print("error of the disturbed part where jitter was corrected, median before -> after (better/worse), all nine")
+for m in ("heldout","fixed"):
+    for l in (3,4,5):
+        for u,own in (("rot",(J[0],J[2])),("pos",(J[1],J[2]))):
+            S=[(r["before"][u],r[m]["after"][u]) for r in R if r["cond"] in own and r["level"]==l and r[m]["decision"]=="corrects jitter" and (m=="fixed" or u[0] in r[m]["part"])]
+            if S: print("  %-8s L%d %s n=%d %.2f -> %.2f (%d/%d)"%(m,l,u,len(S),med([a for a,_ in S]),med([b for _,b in S]),sum(b<a for a,b in S),sum(b>a for a,b in S)))
