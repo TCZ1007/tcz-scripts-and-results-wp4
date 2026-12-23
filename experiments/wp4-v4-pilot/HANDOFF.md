@@ -3,11 +3,20 @@
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
 每次提交后推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
-`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。上一版交接在提交 `9d3f3362`。
+`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。上一版交接在提交 `9d3f3362`。
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**11:20 补充（最新）：报告初稿、提前的 TTO、有空再做的事**
+**15:20 补充（最新）：阈值的独立检验做完，结果写进报告**
+- **规则 23.22（结果不好，如实报告）**：9 条没用过的 TUM 序列，准确位姿原样返回的只有 4 条；4 条改动不超过 0.3 cm / 0.3°，fr2 dishes 改动 1.9 cm / 0.7°。
+  L5 抖动 81 / 81 改善，L5 航向漂移 18 / 27。**阈值不改**（改了，这 9 条就不再是独立的检验）。原因（事后）：抖动判断没有绝对下限、不检查边够不够多；
+  漂移判断只数回环条数；fr2 的深度偏大 4 %，改正后结果不变；图像与动捕有 8–18 ms 的时间差。
+- **规则 23.23**：ORB-SLAM3 在 office 上误用了 desk 的虚拟双目基线（7.7 对 7.5 cm），两种值各跑 6 次，没有影响，训练保留。
+- **报告**：新增一节 "Method B on New Recordings"（表由 `make_results.py` 的 `table_recordings` 生成），RQ1、Discussion、Limitations、Future Work、Methods 里相应的句子已改。
+- **用户 12-23 决定**：不补 "Method A 在漂移上" 的 12 次训练；报告里引用第二、三轮的旧结果（A 在航向漂移 L4 上比不修正还低 1.7–3.2 dB）。
+- 下载的 9 个压缩包在 WSL 的 `~/wp4v4p/thr_new/dl/`（约 10 GB，`threshold_new_scenes_download.sh` 可重新下载）。
+
+**11:20 补充：报告初稿、提前的 TTO、有空再做的事**
 - **报告**：`report_wp4/wp4.html` 的 Results、Discussion、Limitations 已重写（本地，git 忽略）。表、图和正文里的数由
   `report_wp4/figures/make_results.py` 从 `outputs/final_v23/final_v23.json` 生成，每次打完分后在 WSL 用 `r3dgs-sfw` 的 Python 重跑一遍；
   没有的数据是虚线占位和蓝色"–"。用户只看 html（单栏），没要求前不转 Overleaf 双栏；`html2tex.py` 还不认识新加的图和表。
@@ -26,8 +35,7 @@
   2. **真实里程计误差**：用真实里程计（或 RGB-D 里程计算出来的轨迹）代替模拟误差，比较 Frozen、A、B，约 18 次训练、3 小时。
   3. **A 加全局对齐**：不用重训，把已有的 A 用打分程序的 S 分支重新打分（只报告），补上旧草稿里的那一行。
   4. **大的不规则漂移**：B 的漂移模型只有 6 个参数，平移漂移 L5 修不动；位姿图是候选。方法不在这次实验里改，写进 Limitations 和 Future Work。
-  0. **阈值的独立检验（建议最先做，只用 CPU）**：下载几个没用过的 TUM 序列（如 fr1/room、fr2/desk、fr3 的其他序列），用准确位姿跑 B 的判断，看会不会误修；
-     再加一点抖动和漂移看能不能检出。现在的阈值是在 fr1/desk、fr3/office 的开发种子上定的，Clean 在各种子间又完全相同，所以缺独立证据。
+  0. ~~阈值的独立检验~~：12-23 已做完，见上面 15:20 的补充。
   5. **耗时**：现在的 CPU 耗时是和训练同时测的，偏大；最后空闲时单独测一次。Open3D 备选不再需要。
 
 **10:35 补充：深度损失的单位错了，相关训练作废重训（规则 23.21）**

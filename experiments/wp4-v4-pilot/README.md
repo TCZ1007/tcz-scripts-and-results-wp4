@@ -38,6 +38,10 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
 - 曝光：带增益加 P 比不带增益的 plain 高 +0.97 / +2.28 dB（目前只有 k4、k5；k6 的 plain 在 1c）。模糊 L6 比 Clean 还高
   +0.13 / +0.15 dB，记"不需要修正"。
 - 与试点阶段（k4、k5，N 分数）基本一致；新种子 k6 在所有条件上方向都相同。
+- **阈值在新序列上的检验（规则 23.22，2026-12-23，只看轨迹，不训练；标准写于下载之前）**：Method B 的阈值是在 desk 和 office 上定的，上表 Clean 的
+  "原样返回"不能直接推广。在 9 条没用过的 TUM 序列上，准确位姿原样返回的只有 4 条；另外 4 条改动不超过 0.3 cm / 0.3°，fr2 dishes 改动 1.9 cm / 0.7°。
+  强抖动（L5）81 / 81 次改善，航向漂移 L5 改善 18 / 27 次（其余先被判成抖动）。阈值没有因此调整。结果
+  [`outputs/diagnostics/threshold_new_scenes.json`](outputs/diagnostics/threshold_new_scenes.json)，原因见规则 23.22。
 - **P 的修正（规则 23.19，事后）**：探针原来给 B、外部对照、Method A 等配置的训练视角测光时，用的是输入位姿 X，而不是模型训练用的
   位姿。改正后 B 比 Frozen 的中位数变化 0.00 到 +0.21 dB（航向漂移 L5 最大），没有任何判定改变；修正前的数保留在完整表的一节里。
   Frozen 的 P 仍逐位复现 8 / 8。
@@ -72,7 +76,7 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
 
 **完整实验**：一览（场景、种子、档位、33 种条件、配置、判定、顺序）见
 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)，规则是 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)
-第 23 节（到 23.20）。
+第 23 节（到 23.23）。
 - 外部对照用 ORB-SLAM3（规则 23.13–23.15）：fr1 的 3 次运行里有 2 次在同一段跟丢约 2.9 s，训练帧覆盖 85.1 %（缺的帧插值）；
   fr3 的 3 次都完整。记录在 [`outputs/ext_v23/`](outputs/ext_v23/README.md)。
 - Method A 的变体（规则 23.16、23.17，用户要求）：H 上的 2 × 2（加不加深度损失 × 加不加第二轮的对极损失），步长 L、S、D 只在

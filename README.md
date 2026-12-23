@@ -101,7 +101,10 @@ map it gains rotation jitter L5 +3.68 / +4.61 dB, translation jitter L5 +3.22 / 
 +0.67 / +0.09 dB; every one holds with k6 in the same direction except translation drift L5 (maintained). The remaining
 gap to Clean is 3.9 to 6.3 dB for L5 jitter, 0.3 to 1.6 dB for yaw drift and 5 to 10 dB for translation drift, which
 is a random walk that the constant-rate drift model does not capture. On Clean, exposure and blur the method returns
-the input unchanged (exactly 0 dB). A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
+the input unchanged (exactly 0 dB). The thresholds behind this were set on these two scenes and do not carry over to every
+recording: on nine further TUM recordings (trajectories only, criteria fixed beforehand, thresholds not changed afterwards)
+exact poses come back unchanged on four, move by at most 0.3 cm / 0.3° on four and by 1.9 cm / 0.7° on one, while
+strong jitter is reduced in 81 of 81 runs. A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
 exposure L5 (k4, k5), and blur L6 costs nothing (+0.13 / +0.15 dB against Clean). Phases 1b to 4 (Method A and its
 variants, the external ORB-SLAM3 comparison, combinations, levels L3 and L4) follow; the test set is scored once at the
 end.
