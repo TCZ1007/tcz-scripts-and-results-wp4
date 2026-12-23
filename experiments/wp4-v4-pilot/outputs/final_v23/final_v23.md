@@ -1,6 +1,6 @@
-# Final experiment (rules section 23), validation, 2026-12-23T18:15:06
+# Final experiment (rules section 23), validation, 2026-12-23T19:56:03
 
-PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).
+PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.
 
 
 ## 1 B vs Frozen
@@ -13,10 +13,35 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | mix5 | +3.79 / +4.63 / +4.44 | +4.35 / +3.78 / +4.52 | +4.44 / +4.35 | holds, k6 ok |
 | yaw4 | +3.40 / +3.38 / +3.42 | +4.48 / +4.37 / +4.40 | +3.40 / +4.40 | holds, k6 ok |
 | yaw5 | +8.70 / +8.66 / +8.71 | +8.58 / +8.50 / +8.47 | +8.70 / +8.50 | holds, k6 ok |
-| dtr4 | +0.56 / +0.89 / +2.29 | +0.56 / +2.57 / +0.14 | +0.89 / +0.56 | holds, k6 ok |
+| dtr4 | +0.00 / +0.89 / +2.29 | +0.00 / +0.00 / +0.00 | +0.89 / +0.00 | maintained, k6 ok |
 | dtr5 | +0.21 / +0.67 / +3.14 | +0.09 / +2.08 / -0.01 | +0.67 / +0.09 | maintained, k6 ok |
 | exp5 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | maintained, k6 ok |
 | blur6 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | maintained, k6 ok |
+
+## 1 fixed limits (report, 23.25)
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| clean: fixed limits - Frozen | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| clean: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| rot5: fixed limits - Frozen | +3.80 / +3.68 / +3.69 | +4.64 / +4.55 / +5.49 | +3.69 / +4.64 | report only |
+| rot5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| trans5: fixed limits - Frozen | +3.23 / +3.24 / +3.00 | +4.16 / +4.16 / +3.13 | +3.23 / +4.16 | report only |
+| trans5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| mix5: fixed limits - Frozen | +3.79 / +4.63 / +4.44 | +4.35 / +3.78 / +4.52 | +4.44 / +4.35 | report only |
+| mix5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| yaw4: fixed limits - Frozen | +3.40 / +3.38 / +3.42 | +4.48 / +4.37 / +4.40 | +3.40 / +4.40 | report only |
+| yaw4: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| yaw5: fixed limits - Frozen | +8.70 / +8.66 / +8.71 | +8.58 / +8.50 / +8.47 | +8.70 / +8.50 | report only |
+| yaw5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| dtr4: fixed limits - Frozen | +0.56 / +0.89 / +2.29 | +0.56 / +2.57 / +0.14 | +0.89 / +0.56 | report only |
+| dtr4: B - fixed limits | -0.56 / +0.00 / +0.00 | -0.56 / -2.57 / -0.14 | +0.00 / -0.56 | report only |
+| dtr5: fixed limits - Frozen | +0.21 / +0.67 / +3.14 | +0.09 / +2.08 / -0.01 | +0.67 / +0.09 | report only |
+| dtr5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| exp5: fixed limits - Frozen | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| exp5: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| blur6: fixed limits - Frozen | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
+| blur6: B - fixed limits | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 / +0.00 | +0.00 / +0.00 | report only |
 
 ## 2 B vs other pose methods
 
@@ -31,7 +56,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | trans5: B - external | +5.36 / +5.72 / +3.74 | +2.37 / +0.69 / -2.17 | +5.36 / +0.69 | maintained, k6 NOT ok |
 | mix5: B - external | +2.83 / +3.28 / +1.99 | +1.04 / -1.13 / -2.85 | +2.83 / -1.13 | undecided, k6 ok |
 | yaw4: B - external | +8.48 / +8.42 / +8.13 | +5.16 / +5.08 / +5.35 | +8.42 / +5.16 | holds, k6 ok |
-| dtr4: B - external | +5.00 / +4.56 / +8.51 | -0.66 / +3.03 / -0.43 | +5.00 / -0.43 | undecided, k6 NOT ok |
+| dtr4: B - external | +4.43 / +4.56 / +8.51 | -1.23 / +0.46 / -0.57 | +4.56 / -0.57 | undecided, k6 ok |
 | clean: B - A (H+Depth+E) | +5.02 / +5.59 / +5.17 | +6.82 / +6.24 / +6.41 | +5.17 / +6.41 | holds, k6 ok |
 | rot5: B - A (H+Depth+E) | +2.35 / +1.85 / +1.15 | +3.42 / +3.83 / +3.94 | +1.85 / +3.83 | holds, k6 ok |
 | trans5: B - A (H+Depth+E) | +3.04 / +2.87 / +2.89 | +3.76 / +3.55 / +1.47 | +2.89 / +3.55 | holds, k6 ok |
@@ -63,7 +88,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
-| trans5: e1qs - B | +0.00 / +0.00 / +0.00 | – / – / – | +0.00 / – | report only |
+| trans5: e1hqs - B | +0.00 / +0.00 / +0.00 | – / – / – | +0.00 / – | report only |
 
 ## P before and after the metering fix (rule 23.19, post hoc)
 
@@ -76,8 +101,16 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | mix5 | +4.44 / +4.32 | holds, k6 ok | +4.44 / +4.35 | holds, k6 ok |
 | yaw4 | +3.39 / +4.38 | holds, k6 ok | +3.40 / +4.40 | holds, k6 ok |
 | yaw5 | +8.53 / +8.29 | holds, k6 ok | +8.70 / +8.50 | holds, k6 ok |
-| dtr4 | +0.90 / +0.57 | holds, k6 ok | +0.89 / +0.56 | holds, k6 ok |
+| dtr4 | +0.90 / +0.00 | maintained, k6 ok | +0.89 / +0.00 | maintained, k6 ok |
 | dtr5 | +0.67 / +0.09 | maintained, k6 ok | +0.67 / +0.09 | maintained, k6 ok |
+| rot5: fixed limits - Frozen | +3.68 / +4.61 | report only | +3.69 / +4.64 | report only |
+| trans5: fixed limits - Frozen | +3.22 / +4.09 | report only | +3.23 / +4.16 | report only |
+| mix5: fixed limits - Frozen | +4.44 / +4.32 | report only | +4.44 / +4.35 | report only |
+| yaw4: fixed limits - Frozen | +3.39 / +4.38 | report only | +3.40 / +4.40 | report only |
+| yaw5: fixed limits - Frozen | +8.53 / +8.29 | report only | +8.70 / +8.50 | report only |
+| dtr4: fixed limits - Frozen | +0.90 / +0.57 | report only | +0.89 / +0.56 | report only |
+| dtr4: B - fixed limits | +0.00 / -0.57 | report only | +0.00 / -0.56 | report only |
+| dtr5: fixed limits - Frozen | +0.67 / +0.09 | report only | +0.67 / +0.09 | report only |
 | clean: B - nf | +5.96 / +5.51 | holds, k6 ok | +5.96 / +5.51 | holds, k6 ok |
 | rot5: B - nf | +3.26 / +3.51 | holds, k6 ok | +3.27 / +3.53 | holds, k6 ok |
 | trans5: B - nf | +3.86 / +3.19 | holds, k6 ok | +3.85 / +3.20 | holds, k6 ok |
@@ -87,7 +120,7 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | trans5: B - external | +5.36 / +0.69 | maintained, k6 NOT ok | +5.36 / +0.69 | maintained, k6 NOT ok |
 | mix5: B - external | +2.83 / -1.10 | undecided, k6 ok | +2.83 / -1.13 | undecided, k6 ok |
 | yaw4: B - external | +8.40 / +5.13 | holds, k6 ok | +8.42 / +5.16 | holds, k6 ok |
-| dtr4: B - external | +5.00 / -0.41 | undecided, k6 NOT ok | +5.00 / -0.43 | undecided, k6 NOT ok |
+| dtr4: B - external | +4.53 / -0.56 | undecided, k6 ok | +4.56 / -0.57 | undecided, k6 ok |
 | rot5: B - A (H+Depth+E) | +1.84 / +3.78 | holds, k6 ok | +1.85 / +3.83 | holds, k6 ok |
 | trans5: B - A (H+Depth+E) | +2.90 / +3.55 | holds, k6 ok | +2.89 / +3.55 | holds, k6 ok |
 | mix5: B - A (H+Depth+E) | +2.08 / +2.25 | holds, k6 ok | +2.08 / +2.28 | holds, k6 ok |
@@ -107,6 +140,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 
 | condition | config | scene | k | PSNR | score | N | SSIM | LPIPS | depth MAE mm | centre RMSE cm | rot RMS deg | ATE SE(3) cm |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| clean | e1h | fr1 | 4 | 22.57 | P | 20.70 | 0.786 | 0.190 | 81.1 | 0.00 | 0.01 | 0.00 |
+| clean | e1h | fr1 | 5 | 22.56 | P | 20.70 | 0.787 | 0.191 | 81.7 | 0.00 | 0.01 | 0.00 |
+| clean | e1h | fr1 | 6 | 22.56 | P | 20.69 | 0.785 | 0.190 | 89.7 | 0.00 | 0.01 | 0.00 |
+| clean | e1h | fr3 | 4 | 23.66 | P | 21.67 | 0.802 | 0.183 | 166.9 | 0.00 | 0.01 | 0.00 |
+| clean | e1h | fr3 | 5 | 23.58 | P | 21.71 | 0.801 | 0.186 | 181.7 | 0.00 | 0.01 | 0.00 |
+| clean | e1h | fr3 | 6 | 23.62 | P | 21.78 | 0.802 | 0.183 | 174.8 | 0.00 | 0.01 | 0.00 |
 | clean | e1s | fr1 | 4 | 22.57 | P | 20.70 | 0.786 | 0.190 | 81.1 | 0.00 | 0.01 | 0.00 |
 | clean | e1s | fr1 | 5 | 22.56 | P | 20.70 | 0.787 | 0.191 | 81.7 | 0.00 | 0.01 | 0.00 |
 | clean | e1s | fr1 | 6 | 22.56 | P | 20.69 | 0.785 | 0.190 | 89.7 | 0.00 | 0.01 | 0.00 |
@@ -149,6 +188,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | clean | robust_plain | fr1 | 5 | 18.38 | N | 18.38 | 0.655 | 0.234 | 77.7 | 2.44 | 1.32 | 2.34 |
 | clean | robust_plain | fr3 | 4 | 20.29 | N | 20.29 | 0.695 | 0.221 | 212.0 | 1.85 | 0.77 | 1.85 |
 | clean | robust_plain | fr3 | 5 | 20.42 | N | 20.42 | 0.698 | 0.219 | 201.5 | 1.83 | 0.77 | 1.82 |
+| rot5 | e1h | fr1 | 4 | 16.59 | P | 15.94 | 0.610 | 0.347 | 109.1 | 0.00 | 1.51 | 0.00 |
+| rot5 | e1h | fr1 | 5 | 16.51 | P | 15.90 | 0.602 | 0.349 | 95.4 | 0.00 | 1.44 | 0.00 |
+| rot5 | e1h | fr1 | 6 | 16.50 | P | 15.89 | 0.601 | 0.328 | 96.9 | 0.00 | 1.40 | 0.00 |
+| rot5 | e1h | fr3 | 4 | 18.91 | P | 18.03 | 0.647 | 0.249 | 188.8 | 0.00 | 0.75 | 0.00 |
+| rot5 | e1h | fr3 | 5 | 19.29 | P | 18.34 | 0.660 | 0.241 | 193.4 | 0.00 | 0.72 | 0.00 |
+| rot5 | e1h | fr3 | 6 | 19.68 | P | 18.68 | 0.676 | 0.241 | 188.6 | 0.00 | 0.73 | 0.00 |
 | rot5 | e1s | fr1 | 4 | 16.59 | P | 15.94 | 0.610 | 0.347 | 109.1 | 0.00 | 1.51 | 0.00 |
 | rot5 | e1s | fr1 | 5 | 16.51 | P | 15.90 | 0.602 | 0.349 | 95.4 | 0.00 | 1.44 | 0.00 |
 | rot5 | e1s | fr1 | 6 | 16.50 | P | 15.89 | 0.601 | 0.328 | 96.9 | 0.00 | 1.40 | 0.00 |
@@ -191,9 +236,15 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | rot5 | robust_plain | fr1 | 5 | 16.28 | N | 16.28 | 0.592 | 0.293 | 88.0 | 2.48 | 1.67 | 2.36 |
 | rot5 | robust_plain | fr3 | 4 | 19.48 | N | 19.48 | 0.669 | 0.235 | 193.4 | 1.95 | 0.89 | 1.94 |
 | rot5 | robust_plain | fr3 | 5 | 19.56 | N | 19.56 | 0.676 | 0.240 | 205.1 | 1.88 | 0.90 | 1.88 |
-| trans5 | e1qs | fr1 | 4 | 18.67 | P | 17.84 | 0.669 | 0.302 | 103.3 | 1.85 | 0.01 | 1.82 |
-| trans5 | e1qs | fr1 | 5 | 18.67 | P | 17.85 | 0.668 | 0.304 | 96.8 | 1.86 | 0.00 | 1.63 |
-| trans5 | e1qs | fr1 | 6 | 17.94 | P | 17.11 | 0.653 | 0.316 | 106.1 | 1.89 | 0.01 | 1.78 |
+| trans5 | e1h | fr1 | 4 | 18.67 | P | 17.84 | 0.669 | 0.302 | 103.3 | 1.85 | 0.01 | 1.82 |
+| trans5 | e1h | fr1 | 5 | 18.67 | P | 17.85 | 0.668 | 0.304 | 96.8 | 1.86 | 0.00 | 1.63 |
+| trans5 | e1h | fr1 | 6 | 17.94 | P | 17.11 | 0.653 | 0.316 | 106.1 | 1.89 | 0.01 | 1.78 |
+| trans5 | e1h | fr3 | 4 | 19.50 | P | 18.50 | 0.675 | 0.253 | 192.8 | 2.08 | 0.01 | 1.67 |
+| trans5 | e1h | fr3 | 5 | 19.00 | P | 18.28 | 0.663 | 0.275 | 199.9 | 2.56 | 0.01 | 2.06 |
+| trans5 | e1h | fr3 | 6 | 18.29 | P | 17.61 | 0.644 | 0.285 | 207.7 | 2.64 | 0.01 | 1.84 |
+| trans5 | e1hqs | fr1 | 4 | 18.67 | P | 17.84 | 0.669 | 0.302 | 103.3 | 1.85 | 0.01 | 1.82 |
+| trans5 | e1hqs | fr1 | 5 | 18.67 | P | 17.85 | 0.668 | 0.304 | 96.8 | 1.86 | 0.00 | 1.63 |
+| trans5 | e1hqs | fr1 | 6 | 17.94 | P | 17.11 | 0.653 | 0.316 | 106.1 | 1.89 | 0.01 | 1.78 |
 | trans5 | e1s | fr1 | 4 | 18.67 | P | 17.84 | 0.669 | 0.302 | 103.3 | 1.85 | 0.01 | 1.82 |
 | trans5 | e1s | fr1 | 5 | 18.67 | P | 17.85 | 0.668 | 0.304 | 96.8 | 1.86 | 0.00 | 1.63 |
 | trans5 | e1s | fr1 | 6 | 17.94 | P | 17.11 | 0.653 | 0.316 | 106.1 | 1.89 | 0.01 | 1.78 |
@@ -236,6 +287,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | trans5 | robust_plain | fr1 | 5 | 17.42 | N | 17.42 | 0.628 | 0.260 | 75.3 | 2.60 | 1.32 | 2.40 |
 | trans5 | robust_plain | fr3 | 4 | 18.57 | N | 18.57 | 0.645 | 0.257 | 207.8 | 2.59 | 0.83 | 2.28 |
 | trans5 | robust_plain | fr3 | 5 | 17.94 | N | 17.94 | 0.628 | 0.270 | 217.1 | 2.85 | 0.80 | 2.37 |
+| mix5 | e1h | fr1 | 4 | 16.15 | P | 15.51 | 0.591 | 0.307 | 97.0 | 1.96 | 1.62 | 1.88 |
+| mix5 | e1h | fr1 | 5 | 16.23 | P | 15.63 | 0.589 | 0.335 | 111.2 | 1.92 | 1.50 | 1.67 |
+| mix5 | e1h | fr1 | 6 | 16.22 | P | 15.70 | 0.585 | 0.302 | 85.4 | 1.94 | 1.44 | 1.84 |
+| mix5 | e1h | fr3 | 4 | 18.18 | P | 17.41 | 0.630 | 0.263 | 193.9 | 2.27 | 0.85 | 1.87 |
+| mix5 | e1h | fr3 | 5 | 17.19 | P | 16.59 | 0.603 | 0.283 | 197.2 | 2.62 | 0.89 | 2.14 |
+| mix5 | e1h | fr3 | 6 | 17.58 | P | 17.02 | 0.619 | 0.278 | 210.9 | 2.83 | 0.83 | 2.10 |
 | mix5 | e1s | fr1 | 4 | 16.15 | P | 15.51 | 0.591 | 0.307 | 97.0 | 1.96 | 1.62 | 1.88 |
 | mix5 | e1s | fr1 | 5 | 16.23 | P | 15.63 | 0.589 | 0.335 | 111.2 | 1.92 | 1.50 | 1.67 |
 | mix5 | e1s | fr1 | 6 | 16.22 | P | 15.70 | 0.585 | 0.302 | 85.4 | 1.94 | 1.44 | 1.84 |
@@ -266,6 +323,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | mix5 | nf_depth_e | fr3 | 4 | 14.70 | P | 14.35 | 0.551 | 0.413 | 187.7 | 8.78 | 1.58 | 7.16 |
 | mix5 | nf_depth_e | fr3 | 5 | 14.91 | P | 14.52 | 0.553 | 0.395 | 183.6 | 8.52 | 1.44 | 6.18 |
 | mix5 | nf_depth_e | fr3 | 6 | 16.12 | P | 15.65 | 0.585 | 0.335 | 138.2 | 7.08 | 1.26 | 6.13 |
+| yaw4 | e1h | fr1 | 4 | 22.26 | P | 20.51 | 0.777 | 0.192 | 79.4 | 0.18 | 0.11 | 0.09 |
+| yaw4 | e1h | fr1 | 5 | 22.31 | P | 20.56 | 0.779 | 0.192 | 76.7 | 0.18 | 0.11 | 0.09 |
+| yaw4 | e1h | fr1 | 6 | 22.26 | P | 20.51 | 0.777 | 0.191 | 89.3 | 0.18 | 0.11 | 0.09 |
+| yaw4 | e1h | fr3 | 4 | 22.68 | P | 21.00 | 0.776 | 0.190 | 172.3 | 0.66 | 0.18 | 0.35 |
+| yaw4 | e1h | fr3 | 5 | 22.53 | P | 20.84 | 0.773 | 0.192 | 184.3 | 0.66 | 0.18 | 0.35 |
+| yaw4 | e1h | fr3 | 6 | 22.64 | P | 21.05 | 0.775 | 0.189 | 174.1 | 0.66 | 0.18 | 0.34 |
 | yaw4 | e1s | fr1 | 4 | 22.26 | P | 20.51 | 0.777 | 0.192 | 79.4 | 0.18 | 0.11 | 0.09 |
 | yaw4 | e1s | fr1 | 5 | 22.31 | P | 20.56 | 0.779 | 0.192 | 76.7 | 0.18 | 0.11 | 0.09 |
 | yaw4 | e1s | fr1 | 6 | 22.26 | P | 20.51 | 0.777 | 0.191 | 89.3 | 0.18 | 0.11 | 0.09 |
@@ -284,6 +347,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | yaw4 | frozen | fr3 | 4 | 18.20 | P | 17.57 | 0.648 | 0.268 | 194.1 | 4.82 | 1.27 | 2.44 |
 | yaw4 | frozen | fr3 | 5 | 18.16 | P | 17.50 | 0.648 | 0.268 | 187.9 | 4.82 | 1.27 | 2.44 |
 | yaw4 | frozen | fr3 | 6 | 18.23 | P | 17.56 | 0.650 | 0.268 | 209.9 | 4.82 | 1.27 | 2.44 |
+| yaw5 | e1h | fr1 | 4 | 22.33 | P | 20.55 | 0.779 | 0.190 | 74.4 | 0.22 | 0.11 | 0.09 |
+| yaw5 | e1h | fr1 | 5 | 22.34 | P | 20.58 | 0.780 | 0.191 | 82.6 | 0.22 | 0.11 | 0.09 |
+| yaw5 | e1h | fr1 | 6 | 22.33 | P | 20.56 | 0.779 | 0.191 | 82.4 | 0.22 | 0.11 | 0.09 |
+| yaw5 | e1h | fr3 | 4 | 22.31 | P | 20.75 | 0.765 | 0.193 | 168.6 | 0.67 | 0.17 | 0.33 |
+| yaw5 | e1h | fr3 | 5 | 22.25 | P | 20.71 | 0.763 | 0.194 | 184.3 | 0.67 | 0.17 | 0.33 |
+| yaw5 | e1h | fr3 | 6 | 22.25 | P | 20.73 | 0.764 | 0.195 | 185.5 | 0.66 | 0.17 | 0.33 |
 | yaw5 | e1s | fr1 | 4 | 22.33 | P | 20.55 | 0.779 | 0.190 | 74.4 | 0.22 | 0.11 | 0.09 |
 | yaw5 | e1s | fr1 | 5 | 22.34 | P | 20.58 | 0.780 | 0.191 | 82.6 | 0.22 | 0.11 | 0.09 |
 | yaw5 | e1s | fr1 | 6 | 22.33 | P | 20.56 | 0.779 | 0.191 | 82.4 | 0.22 | 0.11 | 0.09 |
@@ -296,6 +365,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | yaw5 | frozen | fr3 | 4 | 13.73 | P | 13.43 | 0.522 | 0.484 | 302.7 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 5 | 13.75 | P | 13.45 | 0.523 | 0.483 | 302.5 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 6 | 13.78 | P | 13.48 | 0.525 | 0.482 | 286.8 | 20.19 | 5.25 | 10.15 |
+| dtr4 | e1h | fr1 | 4 | 16.73 | P | 16.07 | 0.605 | 0.290 | 83.9 | 1.98 | 0.01 | 1.12 |
+| dtr4 | e1h | fr1 | 5 | 17.56 | P | 16.79 | 0.631 | 0.269 | 87.9 | 1.65 | 0.06 | 0.72 |
+| dtr4 | e1h | fr1 | 6 | 20.79 | P | 19.36 | 0.728 | 0.210 | 83.8 | 0.66 | 0.11 | 0.36 |
+| dtr4 | e1h | fr3 | 4 | 17.27 | P | 16.74 | 0.621 | 0.303 | 187.5 | 3.25 | 0.01 | 2.08 |
+| dtr4 | e1h | fr3 | 5 | 16.83 | P | 16.27 | 0.606 | 0.317 | 231.7 | 3.25 | 0.01 | 1.63 |
+| dtr4 | e1h | fr3 | 6 | 17.44 | P | 16.81 | 0.615 | 0.298 | 205.5 | 3.25 | 0.01 | 1.74 |
 | dtr4 | e1s | fr1 | 4 | 17.30 | P | 16.60 | 0.625 | 0.268 | 82.4 | 1.96 | 0.08 | 1.12 |
 | dtr4 | e1s | fr1 | 5 | 17.56 | P | 16.79 | 0.631 | 0.269 | 87.9 | 1.65 | 0.06 | 0.72 |
 | dtr4 | e1s | fr1 | 6 | 20.79 | P | 19.36 | 0.728 | 0.210 | 83.8 | 0.66 | 0.11 | 0.36 |
@@ -314,6 +389,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | dtr4 | frozen | fr3 | 4 | 17.27 | P | 16.74 | 0.621 | 0.303 | 187.5 | 3.25 | 0.01 | 2.08 |
 | dtr4 | frozen | fr3 | 5 | 16.83 | P | 16.27 | 0.606 | 0.317 | 231.7 | 3.25 | 0.01 | 1.63 |
 | dtr4 | frozen | fr3 | 6 | 17.44 | P | 16.81 | 0.615 | 0.298 | 205.5 | 3.25 | 0.01 | 1.74 |
+| dtr5 | e1h | fr1 | 4 | 12.31 | P | 12.04 | 0.499 | 0.504 | 145.5 | 8.17 | 0.20 | 4.56 |
+| dtr5 | e1h | fr1 | 5 | 13.00 | P | 12.59 | 0.519 | 0.487 | 145.0 | 6.69 | 0.10 | 2.89 |
+| dtr5 | e1h | fr1 | 6 | 16.70 | P | 15.88 | 0.604 | 0.323 | 124.4 | 2.94 | 0.34 | 1.41 |
+| dtr5 | e1h | fr3 | 4 | 13.07 | P | 12.80 | 0.505 | 0.549 | 335.7 | 13.38 | 0.01 | 8.36 |
+| dtr5 | e1h | fr3 | 5 | 14.99 | P | 14.67 | 0.556 | 0.463 | 340.2 | 8.39 | 0.41 | 4.95 |
+| dtr5 | e1h | fr3 | 6 | 13.35 | P | 13.06 | 0.500 | 0.550 | 340.2 | 13.65 | 0.64 | 6.58 |
 | dtr5 | e1s | fr1 | 4 | 12.31 | P | 12.04 | 0.499 | 0.504 | 145.5 | 8.17 | 0.20 | 4.56 |
 | dtr5 | e1s | fr1 | 5 | 13.00 | P | 12.59 | 0.519 | 0.487 | 145.0 | 6.69 | 0.10 | 2.89 |
 | dtr5 | e1s | fr1 | 6 | 16.70 | P | 15.88 | 0.604 | 0.323 | 124.4 | 2.94 | 0.34 | 1.41 |
@@ -326,6 +407,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | dtr5 | frozen | fr3 | 4 | 12.98 | P | 12.72 | 0.500 | 0.571 | 416.6 | 13.60 | 0.01 | 8.70 |
 | dtr5 | frozen | fr3 | 5 | 12.91 | P | 12.75 | 0.504 | 0.562 | 405.9 | 13.60 | 0.01 | 6.81 |
 | dtr5 | frozen | fr3 | 6 | 13.35 | P | 13.07 | 0.502 | 0.555 | 323.4 | 13.60 | 0.01 | 7.27 |
+| exp5 | e1h | fr1 | 4 | 21.11 | P | 20.61 | 0.776 | 0.198 | 81.2 | 0.00 | 0.01 | 0.00 |
+| exp5 | e1h | fr1 | 5 | 21.09 | P | 20.76 | 0.776 | 0.199 | 82.0 | 0.00 | 0.01 | 0.00 |
+| exp5 | e1h | fr1 | 6 | 20.62 | P | 20.35 | 0.772 | 0.203 | 79.4 | 0.00 | 0.01 | 0.00 |
+| exp5 | e1h | fr3 | 4 | 21.82 | P | 21.00 | 0.788 | 0.198 | 230.2 | 0.00 | 0.01 | 0.00 |
+| exp5 | e1h | fr3 | 5 | 21.89 | P | 21.66 | 0.793 | 0.188 | 168.5 | 0.00 | 0.01 | 0.00 |
+| exp5 | e1h | fr3 | 6 | 22.56 | P | 21.41 | 0.798 | 0.185 | 173.0 | 0.00 | 0.01 | 0.00 |
 | exp5 | e1s | fr1 | 4 | 21.11 | P | 20.61 | 0.776 | 0.198 | 81.2 | 0.00 | 0.01 | 0.00 |
 | exp5 | e1s | fr1 | 5 | 21.09 | P | 20.76 | 0.776 | 0.199 | 82.0 | 0.00 | 0.01 | 0.00 |
 | exp5 | e1s | fr1 | 6 | 20.62 | P | 20.35 | 0.772 | 0.203 | 79.4 | 0.00 | 0.01 | 0.00 |
@@ -346,6 +433,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | exp5 | plain | fr1 | 5 | 19.94 | N | 19.94 | 0.757 | 0.241 | 95.6 | 0.00 | 0.01 | 0.00 |
 | exp5 | plain | fr3 | 4 | 19.13 | N | 19.13 | 0.764 | 0.235 | 221.3 | 0.00 | 0.01 | 0.00 |
 | exp5 | plain | fr3 | 5 | 20.02 | N | 20.02 | 0.768 | 0.237 | 197.4 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr1 | 4 | 22.70 | P | 20.83 | 0.782 | 0.232 | 77.0 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr1 | 5 | 22.68 | P | 20.82 | 0.782 | 0.235 | 72.6 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr1 | 6 | 22.71 | P | 20.83 | 0.782 | 0.232 | 81.1 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr3 | 4 | 23.72 | P | 21.74 | 0.803 | 0.214 | 185.1 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr3 | 5 | 23.73 | P | 21.75 | 0.803 | 0.214 | 197.5 | 0.00 | 0.01 | 0.00 |
+| blur6 | e1h | fr3 | 6 | 23.79 | P | 21.84 | 0.804 | 0.212 | 177.7 | 0.00 | 0.01 | 0.00 |
 | blur6 | e1s | fr1 | 4 | 22.70 | P | 20.83 | 0.782 | 0.232 | 77.0 | 0.00 | 0.01 | 0.00 |
 | blur6 | e1s | fr1 | 5 | 22.68 | P | 20.82 | 0.782 | 0.235 | 72.6 | 0.00 | 0.01 | 0.00 |
 | blur6 | e1s | fr1 | 6 | 22.71 | P | 20.83 | 0.782 | 0.232 | 81.1 | 0.00 | 0.01 | 0.00 |
@@ -363,9 +456,39 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 
 Runs with a depth MAE above 1.5 m: none
 
-## Jitter decisions (e1s solves)
+## Jitter decisions (B: left-out loops, rule 23.25; jitter below about L3.6 is not corrected on purpose)
 
-132 cells, 109 correct; wrong cells:
+132 cells, decision = injected jitter in 107; the others:
+
+- fr1_pose_rot_0p439deg__pose_trans_1p74cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.99, trans 6.45; loops agree better by 19.6 % rot, 43.1 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_1p74cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 4.13, trans 6.69; loops agree better by 21.4 % rot, 43.0 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_1p74cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.90, trans 7.40; loops agree better by 18.8 % rot, 46.2 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_7p46cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.99, trans 25.97; loops agree better by 19.9 % rot, 82.3 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_7p46cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 4.13, trans 26.88; loops agree better by 21.2 % rot, 83.6 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_7p46cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.90, trans 29.18; loops agree better by 18.5 % rot, 85.0 % trans)
+- fr1_pose_rot_1p8deg__pose_trans_0p406cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.18, trans 2.56; loops agree better by 65.2 % rot, 9.4 % trans)
+- fr1_pose_rot_1p8deg__pose_trans_0p406cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.52, trans 2.52; loops agree better by 66.7 % rot, 9.0 % trans)
+- fr1_pose_rot_1p8deg__pose_trans_0p406cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.46, trans 2.87; loops agree better by 64.1 % rot, 9.3 % trans)
+- fr1_pose_rot_7p34deg__pose_trans_0p406cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 43.40, trans 2.79; loops agree better by 91.8 % rot, 12.4 % trans)
+- fr1_pose_rot_7p34deg__pose_trans_0p406cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 45.56, trans 2.59; loops agree better by 91.7 % rot, 9.7 % trans)
+- fr1_pose_rot_7p34deg__pose_trans_0p406cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 44.77, trans 3.11; loops agree better by 91.9 % rot, 10.1 % trans)
+- fr3_drift_trans_13p6cm_k4: injected {'rot': False, 'trans': False}, detected {'rot': False, 'trans': True} (ratio rot 1.88, trans 5.79; loops agree better by 5.4 % rot, 34.8 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_12p6cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.85, trans 38.36; loops agree better by 11.3 % rot, 90.2 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_12p6cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.95, trans 39.87; loops agree better by 10.9 % rot, 90.7 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_12p6cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.51, trans 41.39; loops agree better by 9.7 % rot, 90.0 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_2p93cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.85, trans 9.02; loops agree better by 11.7 % rot, 61.1 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_2p93cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.95, trans 9.40; loops agree better by 11.6 % rot, 60.2 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_2p93cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.51, trans 9.76; loops agree better by 9.3 % rot, 59.8 % trans)
+- fr3_pose_rot_1p04deg__pose_trans_0p683cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 9.36, trans 2.41; loops agree better by 57.0 % rot, 11.1 % trans)
+- fr3_pose_rot_1p04deg__pose_trans_0p683cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 8.89, trans 2.76; loops agree better by 56.8 % rot, 14.2 % trans)
+- fr3_pose_rot_1p04deg__pose_trans_0p683cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 7.57, trans 2.76; loops agree better by 52.7 % rot, 12.7 % trans)
+- fr3_pose_rot_4p44deg__pose_trans_0p683cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 37.16, trans 2.84; loops agree better by 91.0 % rot, 14.1 % trans)
+- fr3_pose_rot_4p44deg__pose_trans_0p683cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 35.61, trans 3.16; loops agree better by 92.4 % rot, 18.4 % trans)
+- fr3_pose_rot_4p44deg__pose_trans_0p683cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 31.62, trans 2.95; loops agree better by 89.3 % rot, 14.0 % trans)
+
+## Jitter decisions (fixed limits, e1s solves of phase 1)
+
+132 cells, decision = injected jitter in 109; the others:
 
 - fr1_pose_rot_0p439deg__pose_trans_1p74cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.99, trans 6.45)
 - fr1_pose_rot_0p439deg__pose_trans_1p74cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.90, trans 7.40)
@@ -401,72 +524,72 @@ Runs with a depth MAE above 1.5 m: none
 | clean | frozen | fr3 | 4 | 23.66 | 25.71 | 0.850 | 0.173 | 0.24 / 0.48 |
 | clean | frozen | fr3 | 5 | 23.58 | 25.68 | 0.849 | 0.176 | 0.24 / 0.44 |
 | clean | frozen | fr3 | 6 | 23.62 | 25.75 | 0.850 | 0.173 | 0.28 / 0.48 |
-| clean | e1s | fr1 | 4 | 22.57 | 25.09 | 0.839 | 0.178 | 0.39 / 0.68 |
-| clean | e1s | fr1 | 5 | 22.56 | 25.02 | 0.839 | 0.179 | 0.42 / 0.68 |
-| clean | e1s | fr1 | 6 | 22.56 | 25.04 | 0.839 | 0.179 | 0.44 / 0.66 |
-| clean | e1s | fr3 | 4 | 23.66 | 25.71 | 0.850 | 0.173 | 0.24 / 0.48 |
-| clean | e1s | fr3 | 5 | 23.58 | 25.68 | 0.849 | 0.176 | 0.24 / 0.44 |
-| clean | e1s | fr3 | 6 | 23.62 | 25.75 | 0.850 | 0.173 | 0.28 / 0.48 |
+| clean | e1h | fr1 | 4 | 22.57 | 25.09 | 0.839 | 0.178 | 0.39 / 0.68 |
+| clean | e1h | fr1 | 5 | 22.56 | 25.02 | 0.839 | 0.179 | 0.42 / 0.68 |
+| clean | e1h | fr1 | 6 | 22.56 | 25.04 | 0.839 | 0.179 | 0.44 / 0.66 |
+| clean | e1h | fr3 | 4 | 23.66 | 25.71 | 0.850 | 0.173 | 0.24 / 0.48 |
+| clean | e1h | fr3 | 5 | 23.58 | 25.68 | 0.849 | 0.176 | 0.24 / 0.44 |
+| clean | e1h | fr3 | 6 | 23.62 | 25.75 | 0.850 | 0.173 | 0.28 / 0.48 |
 | rot5 | frozen | fr1 | 4 | 12.79 | 14.69 | 0.563 | 0.523 | 3.70 / 4.16 |
 | rot5 | frozen | fr1 | 5 | 12.84 | 14.43 | 0.556 | 0.533 | 3.70 / 4.33 |
 | rot5 | frozen | fr1 | 6 | 12.81 | 14.48 | 0.564 | 0.542 | 3.51 / 3.96 |
 | rot5 | frozen | fr3 | 4 | 14.26 | 15.93 | 0.570 | 0.535 | 3.00 / 5.18 |
 | rot5 | frozen | fr3 | 5 | 14.74 | 16.40 | 0.592 | 0.515 | 3.38 / 7.06 |
 | rot5 | frozen | fr3 | 6 | 14.20 | 16.62 | 0.589 | 0.510 | 2.90 / 6.40 |
-| rot5 | e1s | fr1 | 4 | 16.59 | 22.26 | 0.768 | 0.271 | 1.23 / 0.90 |
-| rot5 | e1s | fr1 | 5 | 16.51 | 22.25 | 0.766 | 0.270 | 1.29 / 0.86 |
-| rot5 | e1s | fr1 | 6 | 16.50 | 23.19 | 0.790 | 0.238 | 1.06 / 0.89 |
-| rot5 | e1s | fr3 | 4 | 18.91 | 24.69 | 0.824 | 0.197 | 0.59 / 0.55 |
-| rot5 | e1s | fr3 | 5 | 19.29 | 24.79 | 0.826 | 0.195 | 0.53 / 0.57 |
-| rot5 | e1s | fr3 | 6 | 19.68 | 24.62 | 0.821 | 0.200 | 0.57 / 0.58 |
+| rot5 | e1h | fr1 | 4 | 16.59 | 22.26 | 0.768 | 0.271 | 1.23 / 0.90 |
+| rot5 | e1h | fr1 | 5 | 16.51 | 22.25 | 0.766 | 0.270 | 1.29 / 0.86 |
+| rot5 | e1h | fr1 | 6 | 16.50 | 23.19 | 0.790 | 0.238 | 1.06 / 0.89 |
+| rot5 | e1h | fr3 | 4 | 18.91 | 24.69 | 0.824 | 0.197 | 0.59 / 0.55 |
+| rot5 | e1h | fr3 | 5 | 19.29 | 24.79 | 0.826 | 0.195 | 0.53 / 0.57 |
+| rot5 | e1h | fr3 | 6 | 19.68 | 24.62 | 0.821 | 0.200 | 0.57 / 0.58 |
 | trans5 | frozen | fr1 | 4 | 15.43 | 16.46 | 0.619 | 0.460 | 1.04 / 3.88 |
 | trans5 | frozen | fr1 | 5 | 15.42 | 16.58 | 0.621 | 0.459 | 1.20 / 4.50 |
 | trans5 | frozen | fr1 | 6 | 14.94 | 16.16 | 0.611 | 0.468 | 1.38 / 5.25 |
 | trans5 | frozen | fr3 | 4 | 15.34 | 16.59 | 0.599 | 0.514 | 1.09 / 5.18 |
 | trans5 | frozen | fr3 | 5 | 14.84 | 16.76 | 0.598 | 0.495 | 1.61 / 6.69 |
 | trans5 | frozen | fr3 | 6 | 15.16 | 16.76 | 0.595 | 0.502 | 1.26 / 7.96 |
-| trans5 | e1s | fr1 | 4 | 18.67 | 22.05 | 0.759 | 0.270 | 0.55 / 1.37 |
-| trans5 | e1s | fr1 | 5 | 18.67 | 22.09 | 0.762 | 0.271 | 0.48 / 1.72 |
-| trans5 | e1s | fr1 | 6 | 17.94 | 22.28 | 0.766 | 0.261 | 0.58 / 1.82 |
-| trans5 | e1s | fr3 | 4 | 19.50 | 23.96 | 0.806 | 0.211 | 0.25 / 1.74 |
-| trans5 | e1s | fr3 | 5 | 19.00 | 23.56 | 0.797 | 0.224 | 0.24 / 2.55 |
-| trans5 | e1s | fr3 | 6 | 18.29 | 23.78 | 0.800 | 0.217 | 0.27 / 2.18 |
+| trans5 | e1h | fr1 | 4 | 18.67 | 22.05 | 0.759 | 0.270 | 0.55 / 1.37 |
+| trans5 | e1h | fr1 | 5 | 18.67 | 22.09 | 0.762 | 0.271 | 0.48 / 1.72 |
+| trans5 | e1h | fr1 | 6 | 17.94 | 22.28 | 0.766 | 0.261 | 0.58 / 1.82 |
+| trans5 | e1h | fr3 | 4 | 19.50 | 23.96 | 0.806 | 0.211 | 0.25 / 1.74 |
+| trans5 | e1h | fr3 | 5 | 19.00 | 23.56 | 0.797 | 0.224 | 0.24 / 2.55 |
+| trans5 | e1h | fr3 | 6 | 18.29 | 23.78 | 0.800 | 0.217 | 0.27 / 2.18 |
 | mix5 | frozen | fr1 | 4 | 12.36 | 14.31 | 0.555 | 0.529 | 3.71 / 5.83 |
 | mix5 | frozen | fr1 | 5 | 11.59 | 13.77 | 0.537 | 0.555 | 4.40 / 6.14 |
 | mix5 | frozen | fr1 | 6 | 11.78 | 13.77 | 0.549 | 0.554 | 4.90 / 5.74 |
 | mix5 | frozen | fr3 | 4 | 13.83 | 15.86 | 0.575 | 0.536 | 3.48 / 9.12 |
 | mix5 | frozen | fr3 | 5 | 13.41 | 15.85 | 0.576 | 0.519 | 3.78 / 9.32 |
 | mix5 | frozen | fr3 | 6 | 13.07 | 15.85 | 0.568 | 0.540 | 3.88 / 9.14 |
-| mix5 | e1s | fr1 | 4 | 16.15 | 24.40 | 0.826 | 0.199 | 1.42 / 1.59 |
-| mix5 | e1s | fr1 | 5 | 16.23 | 23.01 | 0.787 | 0.243 | 1.24 / 1.83 |
-| mix5 | e1s | fr1 | 6 | 16.22 | 24.61 | 0.835 | 0.182 | 1.18 / 1.85 |
-| mix5 | e1s | fr3 | 4 | 18.18 | 25.03 | 0.837 | 0.184 | 0.74 / 1.89 |
-| mix5 | e1s | fr3 | 5 | 17.19 | 24.93 | 0.839 | 0.182 | 0.95 / 2.48 |
-| mix5 | e1s | fr3 | 6 | 17.58 | 24.80 | 0.831 | 0.194 | 0.70 / 2.46 |
+| mix5 | e1h | fr1 | 4 | 16.15 | 24.40 | 0.826 | 0.199 | 1.42 / 1.59 |
+| mix5 | e1h | fr1 | 5 | 16.23 | 23.01 | 0.787 | 0.243 | 1.24 / 1.83 |
+| mix5 | e1h | fr1 | 6 | 16.22 | 24.61 | 0.835 | 0.182 | 1.18 / 1.85 |
+| mix5 | e1h | fr3 | 4 | 18.18 | 25.03 | 0.837 | 0.184 | 0.74 / 1.89 |
+| mix5 | e1h | fr3 | 5 | 17.19 | 24.93 | 0.839 | 0.182 | 0.95 / 2.48 |
+| mix5 | e1h | fr3 | 6 | 17.58 | 24.80 | 0.831 | 0.194 | 0.70 / 2.46 |
 | yaw4 | frozen | fr1 | 4 | 18.87 | 24.49 | 0.831 | 0.186 | 0.90 / 1.31 |
 | yaw4 | frozen | fr1 | 5 | 18.93 | 24.55 | 0.831 | 0.187 | 0.90 / 1.30 |
 | yaw4 | frozen | fr1 | 6 | 18.84 | 24.52 | 0.831 | 0.187 | 0.93 / 1.36 |
 | yaw4 | frozen | fr3 | 4 | 18.20 | 25.07 | 0.838 | 0.183 | 1.21 / 4.54 |
 | yaw4 | frozen | fr3 | 5 | 18.16 | 25.01 | 0.838 | 0.184 | 1.16 / 4.18 |
 | yaw4 | frozen | fr3 | 6 | 18.23 | 25.07 | 0.838 | 0.184 | 1.20 / 4.54 |
-| yaw4 | e1s | fr1 | 4 | 22.26 | 25.07 | 0.839 | 0.179 | 0.42 / 0.63 |
-| yaw4 | e1s | fr1 | 5 | 22.31 | 25.11 | 0.840 | 0.179 | 0.44 / 0.66 |
-| yaw4 | e1s | fr1 | 6 | 22.26 | 25.03 | 0.839 | 0.179 | 0.49 / 0.69 |
-| yaw4 | e1s | fr3 | 4 | 22.68 | 25.68 | 0.849 | 0.175 | 0.24 / 0.79 |
-| yaw4 | e1s | fr3 | 5 | 22.53 | 25.53 | 0.849 | 0.175 | 0.30 / 0.86 |
-| yaw4 | e1s | fr3 | 6 | 22.64 | 25.69 | 0.851 | 0.173 | 0.25 / 0.74 |
+| yaw4 | e1h | fr1 | 4 | 22.26 | 25.07 | 0.839 | 0.179 | 0.42 / 0.63 |
+| yaw4 | e1h | fr1 | 5 | 22.31 | 25.11 | 0.840 | 0.179 | 0.44 / 0.66 |
+| yaw4 | e1h | fr1 | 6 | 22.26 | 25.03 | 0.839 | 0.179 | 0.49 / 0.69 |
+| yaw4 | e1h | fr3 | 4 | 22.68 | 25.68 | 0.849 | 0.175 | 0.24 / 0.79 |
+| yaw4 | e1h | fr3 | 5 | 22.53 | 25.53 | 0.849 | 0.175 | 0.30 / 0.86 |
+| yaw4 | e1h | fr3 | 6 | 22.64 | 25.69 | 0.851 | 0.173 | 0.25 / 0.74 |
 | dtr4 | frozen | fr1 | 4 | 16.73 | 24.26 | 0.819 | 0.200 | 0.44 / 1.83 |
 | dtr4 | frozen | fr1 | 5 | 16.66 | 23.99 | 0.816 | 0.202 | 0.47 / 1.95 |
 | dtr4 | frozen | fr1 | 6 | 18.49 | 24.40 | 0.826 | 0.191 | 0.40 / 2.00 |
 | dtr4 | frozen | fr3 | 4 | 17.27 | 23.93 | 0.806 | 0.210 | 0.31 / 2.84 |
 | dtr4 | frozen | fr3 | 5 | 16.83 | 24.06 | 0.814 | 0.207 | 0.25 / 3.57 |
 | dtr4 | frozen | fr3 | 6 | 17.44 | 24.18 | 0.814 | 0.209 | 0.28 / 3.23 |
-| dtr4 | e1s | fr1 | 4 | 17.30 | 24.59 | 0.827 | 0.192 | 0.47 / 1.78 |
-| dtr4 | e1s | fr1 | 5 | 17.56 | 24.65 | 0.828 | 0.190 | 0.43 / 1.62 |
-| dtr4 | e1s | fr1 | 6 | 20.79 | 24.87 | 0.834 | 0.185 | 0.43 / 0.99 |
-| dtr4 | e1s | fr3 | 4 | 17.83 | 24.11 | 0.811 | 0.207 | 0.40 / 2.47 |
-| dtr4 | e1s | fr3 | 5 | 19.40 | 24.67 | 0.825 | 0.198 | 0.31 / 1.73 |
-| dtr4 | e1s | fr3 | 6 | 17.59 | 24.49 | 0.820 | 0.201 | 0.29 / 3.36 |
+| dtr4 | e1h | fr1 | 4 | 16.73 | 24.26 | 0.819 | 0.200 | 0.44 / 1.83 |
+| dtr4 | e1h | fr1 | 5 | 17.56 | 24.65 | 0.828 | 0.190 | 0.43 / 1.62 |
+| dtr4 | e1h | fr1 | 6 | 20.79 | 24.87 | 0.834 | 0.185 | 0.43 / 0.99 |
+| dtr4 | e1h | fr3 | 4 | 17.27 | 23.93 | 0.806 | 0.210 | 0.31 / 2.84 |
+| dtr4 | e1h | fr3 | 5 | 16.83 | 24.06 | 0.814 | 0.207 | 0.25 / 3.57 |
+| dtr4 | e1h | fr3 | 6 | 17.44 | 24.18 | 0.814 | 0.209 | 0.28 / 3.23 |
 | clean | ext | fr1 | 4 | 12.96 | 23.96 | 0.802 | 0.208 | 1.82 / 1.21 |
 | clean | ext | fr1 | 5 | 13.42 | 26.49 | 0.872 | 0.141 | 1.64 / 1.38 |
 | clean | ext | fr1 | 6 | 13.22 | 24.10 | 0.806 | 0.204 | 1.66 / 1.18 |
@@ -537,7 +660,7 @@ Runs with a depth MAE above 1.5 m: none
 | trans5 | ext | +5.36 / +0.69 | -1.92 / -3.16 | 6 |
 | mix5 | ext | +2.83 / -1.13 | +0.42 / -1.92 | 6 |
 | yaw4 | ext | +8.42 / +5.16 | +0.86 / -1.15 | 6 |
-| dtr4 | ext | +5.00 / -0.43 | +0.69 / -2.50 | 6 |
+| dtr4 | ext | +4.56 / -0.57 | +0.36 / -2.84 | 6 |
 | clean | nf | +5.96 / +5.51 | -2.25 / -1.33 | 6 |
 | rot5 | nf | +3.27 / +3.53 | -0.56 / +0.76 | 6 |
 | trans5 | nf | +3.85 / +3.20 | -4.67 / -1.69 | 6 |
@@ -547,7 +670,7 @@ Runs with a depth MAE above 1.5 m: none
 | trans5 | frozen | +3.23 / +4.16 | +5.59 / +7.02 | 6 |
 | mix5 | frozen | +4.44 / +4.35 | +10.09 / +9.07 | 6 |
 | yaw4 | frozen | +3.40 / +4.40 | +0.56 / +0.61 | 6 |
-| dtr4 | frozen | +0.89 / +0.56 | +0.47 / +0.31 | 6 |
+| dtr4 | frozen | +0.89 / +0.00 | +0.47 / +0.00 | 6 |
 
 ## Wall time per stage (median, s; Intel Core Ultra 9 275HX, RTX 5070 Ti Laptop; CPU stages often ran in parallel with training)
 
@@ -558,18 +681,22 @@ Runs with a depth MAE above 1.5 m: none
 | back end (b3) | 0.0 | 44 |
 | back end (b3s) | 0.0 | 32 |
 | back end (e1) | 178.4 | 32 |
+| back end (e1h) | 263.5 | 132 |
+| back end (e1hqs) | 276.1 | 54 |
 | back end (e1q) | 226.4 | 36 |
 | back end (e1qs) | 467.7 | 82 |
 | back end (e1s) | 208.0 | 140 |
 | back end (e1t) | 172.4 | 36 |
 | external ORB-SLAM3 run (fr1) | 27.4 | 3 |
 | external ORB-SLAM3 run (fr3) | 111.6 | 3 |
-| gap edges (matching + RANSAC) | 34.8 | 402 |
-| loop match cache build | 46.8 | 12 |
-| match cache build | 9.6 | 12 |
+| gap edges (matching + RANSAC) | 37.6 | 588 |
+| loop match cache build | 49.1 | 16 |
+| match cache build | 9.7 | 17 |
 | solve total (b3) | 29.1 | 44 |
 | solve total (b3s) | 141.4 | 32 |
 | solve total (e1) | 223.6 | 32 |
+| solve total (e1h) | 321.1 | 132 |
+| solve total (e1hqs) | 326.2 | 54 |
 | solve total (e1q) | 270.0 | 36 |
 | solve total (e1qs) | 559.6 | 82 |
 | solve total (e1s) | 272.2 | 140 |
@@ -585,23 +712,23 @@ Runs with a depth MAE above 1.5 m: none
 | training (ext) | 491.9 | 36 |
 | training (frozen) | 451.4 | 65 |
 | training (nf) | 523.9 | 24 |
-| training (nf_depth) | 619.0 | 1 |
+| training (nf_depth) | 925.3 | 7 |
 | training (nf_depth_e) | 1178.7 | 24 |
 | training (plain) | 403.5 | 40 |
 | training (robust_plain) | 416.6 | 18 |
 
-## Staggered jitter 3 x 3 (trajectory level, e1s solves)
+## Staggered jitter 3 x 3 (trajectory level, B's solves)
 
 | rot level | trans level | scene | k | ratio rot / trans | detected rot / trans | centre RMSE cm | rot RMS deg |
 |---|---|---|---|---|---|---|---|
 | L3 | L4 | fr1 | 4 | 3.99 / 6.45 | False / True | 1.12 | 0.42 |
-| L3 | L4 | fr1 | 5 | 4.13 / 6.69 | True / True | 1.04 | 0.44 |
+| L3 | L4 | fr1 | 5 | 4.13 / 6.69 | False / True | 1.03 | 0.45 |
 | L3 | L4 | fr1 | 6 | 3.90 / 7.40 | False / True | 1.12 | 0.43 |
 | L3 | L4 | fr3 | 4 | 2.85 / 9.02 | False / True | 1.11 | 0.25 |
 | L3 | L4 | fr3 | 5 | 2.95 / 9.40 | False / True | 1.19 | 0.24 |
 | L3 | L4 | fr3 | 6 | 2.51 / 9.76 | False / True | 1.20 | 0.23 |
 | L3 | L5 | fr1 | 4 | 3.99 / 25.97 | False / True | 1.86 | 0.42 |
-| L3 | L5 | fr1 | 5 | 4.13 / 26.88 | True / True | 1.97 | 0.44 |
+| L3 | L5 | fr1 | 5 | 4.13 / 26.88 | False / True | 1.87 | 0.45 |
 | L3 | L5 | fr1 | 6 | 3.90 / 29.18 | False / True | 1.90 | 0.43 |
 | L3 | L5 | fr3 | 4 | 2.85 / 38.36 | False / True | 2.07 | 0.25 |
 | L3 | L5 | fr3 | 5 | 2.95 / 39.87 | False / True | 2.56 | 0.24 |
