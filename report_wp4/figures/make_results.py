@@ -625,8 +625,8 @@ def spec(q):
         v = [None if y is None else st.median(y) for y in x]
     elif kind == "m":                                          # m|cid|cfg|scene|key     median of a metric
         v = [med(p[1], p[2], p[3], p[4])]
-    elif kind in ("mr", "mm"):                                 # mr|cids|cfgs|key        range of medians over both scenes; mm: the largest
-        v = [med(c, q, s, p[3]) for c in p[1].split(",") for q in p[2].split(",") for s in SCENES]
+    elif kind in ("mr", "mm"):                                 # mr|cids|cfgs|key[|scenes]    range of medians; mm: the largest
+        v = [med(c, q, s, p[3]) for c in p[1].split(",") for q in p[2].split(",") for s in (p[4].split(",") if len(p) > 4 else SCENES)]
         v = v if kind == "mr" or any(x is None for x in v) else [max(v)]
     elif kind in ("o", "on"):                                  # o|cids|a|b[|scenes]     as dr, after the evaluation poses are optimised; on: how many are above zero
         v = [odiff(c, p[2], p[3], s) for c in p[1].split(",") for s in (p[4].split(",") if len(p) > 4 else SCENES)]

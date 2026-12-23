@@ -7,8 +7,8 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 00:40 补充（最新）：报告正文只留主实验；仓库里现在有结果表用到的全部记录**
-- **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，每次约 7.5 分钟），第二到第四阶段的准备在 CPU 上低优先级跑。
+**12-24 00:35 补充（最新）：报告正文只留主实验，对 RQ 的解读移到 Discussion；仓库里现在有结果表用到的全部记录**
+- **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，00:28 完成 6 次；第二到第四阶段的准备同时在 CPU 上低优先级跑，所以现在每次约 11 分钟，平时约 7.5 分钟）。
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
   2. `report_wp4/figures/make_results.py`（数字、表、图），把等到的结果从蓝字改成正文，再 `report_wp4/make_overleaf.py`；
@@ -20,12 +20,22 @@
   - 正文：Setup、RQ1、RQ2、RQ3（只剩一小段，靠轨迹误差表回答）、曝光和模糊、Discussion、Limitations。
   - 附录 C 修不修的判断；D 优化评测位姿之后的分数（TTO，新表 `tab:wp4-opt`）；E 联合优化的进一步分析（误差互相抵消、训练后对齐、固定第一帧、步长、深度损失、对极约束）；
     F Method B 的消融（两张表、位姿图、三个 `[TODO]`）；G 其他实验（ORB-SLAM3 只用训练帧、模糊模型、图像噪声 `[TODO]`）。
-  - Discussion 不用条目，每段以粗体小标题加冒号开头，直接说结论。用户要突出 B 的三个优势：需要的帧少、准确的输入不受损、位姿准。TTO 之后 A 和 ORB-SLAM3 的分数多半比 B 高，
+  - **Results 只列测量结果，对 RQ 的解读都在 Discussion**（用户 12-24 定）。Results 仍按 RQ1 到 RQ3 分小节，不写原因；Discussion 不用条目，每段以粗体小标题加冒号开头，
+    标题里标出对应的 RQ。Discussion 要提到所有设置过的条件、配置和指标，只有微弱优势或没有明显优势的也要说（混合抖动、平移漂移、SSIM、LPIPS、深度误差）；Results 只写值得注意的。
+    用户接受 Discussion 因此变长（约 890 词，Results 少了约 230 词）。
+  - 不直接写"推荐 Method B"。写它在准确的输入上没有负效果，因此在轻微抖动下也可能更好；这是推测，L3、L4 打分后核对（蓝字）。
+  - 用户要突出 B 的三个优势：需要的帧少、准确的输入不受损、位姿准。TTO 之后 A 和 ORB-SLAM3 的分数多半比 B 高，
     所以 B 的优势写成"地图放在对的位置"，不能写成"画质更好"。
   - "先修位姿再建图"这一条没有写：A 和 B 用的信息也不同，没有单独证明"先修"更好。唯一的直接比较是第三轮的旧实验（Robust 之后再联合优化，混合抖动 desk −0.07、office −2.11 dB），
     可以用来填附录 F 的 "Robust followed by Method A"。
   - `overleaf/wp4.tex` 和 `overleaf/appendix.tex` 都变了，**都要重新粘贴**；图没有变。html 里新改的字是紫的，等用户说了再变黑。
-- 蓝字现在的位置：Setup 之后的 "Size of the error"、曝光两条、Discussion 的耗时、Limitations 两处、附录 E 的对极约束（等 `nf_e` 和 `frozen_depth`）、附录 F 的两张表。
+- **蓝字在等什么**（结果到了就改对应的几处）：
+  - `frozen_depth`：附录 E 的深度损失和对极约束，Discussion 的 "Further metrics" 最后一句；`nf_e`：附录 E。
+  - `robust`、不带曝光增益的对照：附录 F 的两张表和 "Extensions to Robust"。
+  - 步长变体（L、S、D 各加 Depth+E）：没有标蓝，但附录 E 的 "Step size of the translation" 现在只有第二轮一个种子的结果，出来后换成新的。
+  - 组合条件（1c、1d，约 26 日）："Beyond Pose" 的 "Pose error together with a photometric degradation"，Discussion 的 "Photometric degradations" 最后一句，Limitations 的 "Jitter together with drift"。
+  - L3、L4（第二到第四阶段，约 28 日）："Size of the error"、图 4、表 2、曝光一条，Discussion 的 "Accurate input poses"，Limitations 的 "Dependence on loop closures"。
+  - 耗时：训练全部结束、电脑空闲时重新量一次，Discussion 的 "Requirements and cost"。
 
 **12-23 20:00 补充（之后补到 23:30）：Method B 已换成 23.24 的判断（规则 23.25，用户 18:14 决定）**
 - **B 现在是解算模式和配置 `e1h`**，代码包 **`wp4v4p_bundle_20261223s`**；"两者都修"是 `e1hqs`。修正不变，只换"修不修"：不看固定阈值，看没用过的回环是否明显更一致。
