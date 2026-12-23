@@ -18,9 +18,10 @@
 - **23:05 放进 Overleaf 的两个文件夹（最新，下面几条里的旧 .tex 都不再用）**：`report_wp4/overleaf/wp4/`（`wp4.tex`、`appendix.tex`、6 个表、1 条新文献）和 `report_wp4/overleaf/wp4_figures/`（5 张 PDF 图；用户不想把 PDF 和 tex 混着拖）。两个都传到项目最外层，主文件改成 `\input{wp4/wp4}` 和 `\input{wp4/appendix}`。图放进已有的 `figures/` 或最外层也找得到（`\wpfigures`、`\wptables`）。
   - 由 `report_wp4/make_overleaf.py` 生成：组员写的部分取自 `report_wp4/overleaf_base/{wp4,appendix}.tex`（用户 2026-12-23 22:40 左右贴来的原文），Method B、Setup 到 Limitations 和附录 C 取自 `wp4.html`。**每次打完分**：先 `make_results.py`，再 `make_overleaf.py`，都在 WSL 里用 `r3dgs-sfw` 的 Python。
   - **再次上传前**先要 Overleaf 上当前的两份 .tex，和 `overleaf_base/` 比较；组员改过就先换掉底稿再生成，否则会盖掉他们的改动。
-  - 颜色：紫字已全部变黑（用户 22:40 说可以）；组员的黄底和红删除线按接受处理。还剩红 10、绿 1。**蓝字有两种**（用户 23:00 要求）：写着 pending 的等结果（`\wpblue`，html 的 `blue`）；其余是和 Overleaf 旧稿不同的地方，给组员看（`\wpedit`，html 的 `edit`），在 Method A 两句、Method B 的"修不修"及相关三句、Setup 的 ORB-SLAM3、dB 和种子三处、附录 A.3 一句、附录 B 两句、整节附录 C。定稿时把 `wp4.tex` 开头的 `\wpdrafttrue` 改成 `\wpdraftfalse`，红蓝变黑、绿字消失。
-  - 三处和实验不一致的地方已按实际实验改好：外部对照写 ORB-SLAM3；Method A 写两个损失可以单独加也可以都加、主比较是 H 和 H+Depth+E；Additional metrics 用 dB。附录 A.3 改一句，B 改两句。改动清单已告诉用户，由用户转告组员。其中 Open3D 和挽回比例两句是我们 12 月 21 日的旧稿，不是组员写的。
-  - 核对：双栏 IEEEtran 测试文档里八种放法（两个文件夹、图在 `figures/`、全在最外层、混在一起、旧流程图还在 `figures/`、关颜色等）都能编译，没有断掉的引用，正文与 html 逐词一致。真正的主文件没有见过。
+  - 颜色（23:19 改）：**蓝字只标还没定、等结果的**；还剩红 10、蓝 17、绿 1。改了 Overleaf 上已有句子的地方用组员的批注格式：删的红字加删除线（`\mbcut`），加的黄底（`\mbnew`，要 `soul` 包），在 Method A、Setup、附录 A.3 和 B。Method B、Results 到 Limitations、附录 C 是整段替换，不加批注（用户说 Method B 直接替换就行）。定稿时把 `wp4.tex` 开头的 `\wpdrafttrue` 改成 `\wpdraftfalse`：所有修改按接受处理，红蓝变黑，绿字消失。
+  - **门槛和 k6**：Setup 的 "Repeats and decision rule" 补回一句，说明"修不修"的判断和两个门槛用了三个种子（包括 k6）、在另外 9 条录像上检验过（html 里是紫字）。20:44 那版有这句，21:30 精简时误删。规则 23.25 要求报告写明这一点，不要再删。
+  - 三处和实验不一致的地方已按实际实验改好：外部对照写 ORB-SLAM3；Method A 写两个损失可以单独加也可以都加、主比较是 H 和 H+Depth+E；Additional metrics 用 dB。附录 A.3 改一句，B 改三句。改动清单已告诉用户，由用户转告组员。其中 Open3D 和挽回比例两句是我们 12 月 21 日的旧稿，不是组员写的。
+  - 核对：双栏 IEEEtran 测试文档里八种放法（两个文件夹、图在 `figures/`、全在最外层、混在一起、旧流程图还在 `figures/`、关颜色等）都能编译，没有断掉的引用。全部接受批注后与 html 逐词一致，全部拒绝后与 Overleaf 上的原文逐字一致（生成时会检查 Setup）。真正的主文件没有见过。
   - 旧的 `wp4.tex`、`wp4_method_b_for_overleaf.tex`、`wp4_appendix_decision_for_overleaf.tex`、`html2tex.py` 移到 `report_wp4/old_versions/`。
 - **报告已换成新的 B**（20:30，用户同意）。用户 20:00 贴了 Overleaf 上当前的整节 WP4，组员改过问题陈述（加了 Problem 3）、Method A、Method B 的结构（"Robust pose graph optimisation" 加 "Extensions to Robust"）和曝光一节，所以以那版为底：
   - `report_wp4/wp4.tex` = 贴来的版本 + Method B 的新判断（公式 `eq:wp4-decision` 取代 `eq:wp4-jitter`）+ "Repeats and decision rule" 里一句话写明判断用哪些数据设计、在哪些录像上检验（21:00 用户要求按论文写，不写"先用了什么、后来换成什么"）；`wp4_method_b_for_overleaf.tex` 只含这两段，方便贴。WSL 里 `pdflatex` 能编译（20:00 用 apt 装了 texlive）。
