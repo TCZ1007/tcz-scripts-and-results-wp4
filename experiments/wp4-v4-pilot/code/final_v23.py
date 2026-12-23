@@ -182,27 +182,31 @@ def sh(args, tag: str, cwd=None, check=True) -> int:
 
 
 def run_parallel(items, jobs: int) -> None:
-    """items [(tag, args)], at most `jobs` at once; no new job after a failure."""
+    """items [(tag, args)], at most `jobs` at once, each on one core of its own (the sandbox drops thread limits: six
+    solves with 24 threads each needed 5 min per solve); no new job after a failure."""
     LOGS.mkdir(parents=True, exist_ok=True)
     pending, running, failed = list(items), [], []
+    free = list(range(max(0, os.cpu_count() - jobs), os.cpu_count()))      # the last cores; the training keeps the others
     while pending or running:
-        while pending and not failed and len(running) < jobs:
+        while pending and not failed and free:
             tag, args = pending.pop(0)
+            core = free.pop(0)
             fh = open(LOGS / ("%s.log" % tag), "a")
             fh.write("\n### %s  %s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), " ".join(str(a) for a in args)))
             fh.flush()
-            running.append((tag, subprocess.Popen([str(a) for a in args], stdout=fh, stderr=subprocess.STDOUT), fh,
-                            time.time()))
+            running.append((tag, subprocess.Popen(["taskset", "-c", str(core)] + [str(a) for a in args], stdout=fh,
+                                                  stderr=subprocess.STDOUT), fh, time.time(), core))
             print("%-72s started (%d running)" % (tag, len(running)), flush=True)
         time.sleep(3)
         for item in list(running):
-            tag, p, fh, t0 = item
+            tag, p, fh, t0, core = item
             rc = p.poll()
             if rc is None:
                 continue
             fh.close()
             running.remove(item)
-            log_row(tag, rc, round(time.time() - t0, 1), "parallel x%d" % jobs)
+            free.append(core)
+            log_row(tag, rc, round(time.time() - t0, 1), "parallel x%d, one core each" % jobs)
             print("%-72s exit %d  (%.0f s)" % (tag, rc, time.time() - t0), flush=True)
             if rc != 0:
                 failed.append("%s (exit %d)" % (tag, rc))
@@ -696,7 +700,7 @@ def main(argv) -> int:
     ap.add_argument("--sub", default=None)
     ap.add_argument("--subs", default=None)
     ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
-    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--jobs", type=int, default=12, help="solves at the same time, one core each")
     ap.add_argument("--steps", default="conds,pkgs,caches,solves", help="prep only: subset of conds,pkgs,caches,solves")
     ap.add_argument("--modes", default="", help="prep only: run only these solve modes of the sub-phase (default all)")
     a = ap.parse_args(argv)
