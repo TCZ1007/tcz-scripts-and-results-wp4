@@ -17,7 +17,7 @@
 - **队列和编排 v6**（`orch_20261223T195238_v6/`，19:57 起）：队列 `1a,1b,1c,1d`，仍写 `queue_1bcd.log`；编排写 `orchestrator.log`。1a 只是为了核对 `e1h` 的行，不会真的训练。
 - **报告已换成新的 B**（20:30，用户同意）。用户 20:00 贴了 Overleaf 上当前的整节 WP4，组员改过问题陈述（加了 Problem 3）、Method A、Method B 的结构（"Robust pose graph optimisation" 加 "Extensions to Robust"）和曝光一节，所以以那版为底：
   - `report_wp4/wp4.tex` = 贴来的版本 + Method B 的新判断（公式 `eq:wp4-decision` 取代 `eq:wp4-jitter`）+ "Repeats and decision rule" 里说明何时、为什么换；`wp4_method_b_for_overleaf.tex` 只含这两段，方便贴。WSL 里 `pdflatex` 能编译（20:00 用 apt 装了 texlive）。
-  - `wp4.html` 的方法部分同步了组员的文字；所有依赖 B 的数字、表、图改用 `e1h`；补了 H+Depth+E 的结果和 "Decision by unused loop closures" 一段消融；Limitations 写明没有回环就不修、约 1 cm / 0.5° 以下认不出、只在一种传感器的手持静态室内录像上验证过。
+  - `wp4.html` 的方法部分同步了组员的文字；所有依赖 B 的数字、表、图改用 `e1h`；补了 H+Depth+E 的结果和 "Deciding whether to correct" 一段消融（20:50 用户觉得原标题 "Decision by unused loop closures" 不好，改成这个；没有叫 "threshold"，因为 25 %、15 % 是固定的，按录像算的是改善幅度）；Limitations 写明没有回环就不修、约 1 cm / 0.5° 以下认不出、只在一种传感器的手持静态室内录像上验证过。
   - 备份：`wp4.html`、`make_results.py`、`make_wp4_pipeline.py` 的 `.bak_before_e1h`。
   - 贴来的版本里和现在实验不一致的三处没有动，等用户决定：外部对照还写 Open3D（实际是 ORB-SLAM3）；Method A 写两个损失二选一、主比较是 H 和 H+Depth（实际主表是 H 和两个都加的 H+Depth+E）；"Additional metrics" 还在用挽回比例（用户已定用 dB）。
 
@@ -387,7 +387,7 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 - `wp4.html`：Overleaf 里 WP4 一节的本地镜像（自动编号、交叉引用、TODO 计数、注释开关；公式用 MathJax，需要联网）。
   用户指挥着逐段改。**2026-12-23 起 Overleaf 是底稿**（组员也在改）：`wp4.tex` 从用户贴来的版本出发手工改，**不要再用
   `html2tex.py` 覆盖它**；改完只给用户要贴的那几段。组员的批注宏 `\mbnew`（黄底）、`\mbcut`（红删除线）、`\mbmath` 原样保留，需要 `soul`；
-  我们这次的新字用 `\wppurple`（定义在 Method B 开头）。标签与框架一致，4.2.3 的标签是 `sec:wp4-photometric-modules`。
+  我们这次的新字用 `\wppurple`（定义在 Method B 开头）。**紫字先不变黑，等用户明确说才改**（2026-12-23）。标签与框架一致，4.2.3 的标签是 `sec:wp4-photometric-modules`。
 - 写法（也在自动记忆里）：红字 = 理由不明显、有篇幅就留；蓝字 = 按最终结果改；绿字 = 写给组员的括注、提交前删；
   第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
 - 已写：4.1（改成第三人称）、4.2 开头、4.2.1 Method A、4.2.2 Method B（公式 1–3）、4.2.3 曝光和模糊（公式 4–5）、
