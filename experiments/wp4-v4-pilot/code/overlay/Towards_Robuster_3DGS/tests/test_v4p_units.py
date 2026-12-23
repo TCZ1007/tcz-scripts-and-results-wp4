@@ -340,5 +340,27 @@ class TestDriftT(unittest.TestCase):
         self.assertTrue(np.array_equal(Y, X))
 
 
+
+class TestDepthUnit(unittest.TestCase):
+    """23.21: every method that reads the sensor depth must tell the dataparser that a TUM depth PNG has 5000 units per
+    metre (Nerfstudio's default is 1000); the commands of all other methods stay without the option."""
+
+    def test_depth_methods_pass_the_tum_unit(self):
+        from robust3dgs.v3 import train_v3 as TV
+        seen = {True: [], False: []}
+        for name, m in TV.load_methods().items():
+            cmd = TV.ns_command(Path("/r"), "rid", Path("/p"), 0.25, 4, m, TV.MAX_ITERS, 100)
+            reads = cmd[cmd.index("--pipeline.datamanager.load-depth") + 1] == "True"
+            seen[reads].append(name)
+            if reads:
+                i = cmd.index("--depth-unit-scale-factor")
+                self.assertGreater(i, cmd.index("nerfstudio-data"))
+                self.assertAlmostEqual(float(cmd[i + 1]), 1.0 / 5000.0, places=12)
+            else:
+                self.assertNotIn("--depth-unit-scale-factor", cmd)
+        self.assertLessEqual({"nf_depth", "frozen_depth", "nf_depth_e", "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"}, set(seen[True]))
+        self.assertLessEqual({"frozen", "e1s", "nf", "nf_e", "robust", "ext"}, set(seen[False]))
+
+
 if __name__ == "__main__":
     unittest.main()

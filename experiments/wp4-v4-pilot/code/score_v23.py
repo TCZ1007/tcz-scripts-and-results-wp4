@@ -662,6 +662,9 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
             "–" if v.get("depth_mae_m") is None else "%.1f" % (1000 * v["depth_mae_m"]),
             "%.2f" % v["centre_rmse_cm"] if "centre_rmse_cm" in v else "–",
             "%.2f" % v["rot_rms_deg"] if "rot_rms_deg" in v else "–", "%.2f" % v["ate_se3_cm"] if "ate_se3_cm" in v else "–"))
+    odd = [(k, v["depth_mae_m"]) for k, v in M.items() if (v.get("depth_mae_m") or 0) > 1.5]     # 23.21: wrong depth unit gave 4.5-7.6 m
+    L += ["", "## Sanity check of the depth error (23.21)", "", "Runs with a depth MAE above 1.5 m: %s" % (
+        "none" if not odd else "; ".join("%s %s %s k%d %.1f m" % (k[0], k[1], k[2], k[3], d) for k, d in sorted(odd)))]
     jd = doc["jitter_decisions"]
     L += ["", "## Jitter decisions (e1s solves)", "", "%d cells, %d correct; wrong cells:" % (len(jd), sum(r["correct"] for r in jd)), ""]
     for r in jd:

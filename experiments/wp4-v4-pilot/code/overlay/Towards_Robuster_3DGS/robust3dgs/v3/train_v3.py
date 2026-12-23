@@ -136,6 +136,10 @@ def ns_command(rdir: Path, rid: str, pkg_train: Path, s: float, k: int, m: dict,
             mm + "v2-lr-log-every", str(int(lr_every))]
     cmd += ["nerfstudio-data", "--data", str(pkg_train), "--orientation-method", "none", "--center-method", "none",
             "--auto-scale-poses", "False", "--scale-factor", repr(float(s))]
+    if cli.uses_depth_files(f):      # TUM depth PNGs: 5000 = 1 m (WP2's train.py passes it too); Nerfstudio's default is 1 mm
+        from robust3dgs.wp2.protocol import TUM_DEPTH_UNIT
+
+        cmd += ["--depth-unit-scale-factor", repr(TUM_DEPTH_UNIT)]
     return cmd
 
 

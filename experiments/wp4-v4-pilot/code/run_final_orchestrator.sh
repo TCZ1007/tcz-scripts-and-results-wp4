@@ -12,6 +12,8 @@
 # Version 4 (2026-12-23 09:00): after F: ran full at 08:30 (the WSL disk lives on F:), a disk guard: below 30 GB free
 # on F: the queue pauses between trainings (PAUSE_DISK) and a line goes to the log; at 50 GB it resumes.  Restarting
 # from the top is safe: steps already done are skipped or find nothing to do.
+# Version 5 (2026-12-23 10:29): rule 23.21, the configurations with the depth loss are retrained with the right depth
+# unit (bundle r); the voided runs were moved to attempts before the start.
 # 1. 1b, configuration by configuration: as soon as a configuration's 24 runs are trained, score them on validation
 #    (official + P; the scorer pauses the GPU queue while it renders), write the tables, copy them into the repository.
 # 2. After the first three configurations: the CPU prep of phases 2, 3 and 4 (nice 19).  No scoring while a prep runs
@@ -72,7 +74,7 @@ disk_guard() {      # F: hosts the WSL disk (F:\WSL\Ubuntu): pause the queue bel
 }
 
 # ---- 0. rule 23.19
-log "orchestrator v4 started (bundle $B, code $HERE)"
+log "orchestrator v5 started (bundle $B, code $HERE)"
 disk_guard &
 GUARD=$!
 trap 'kill $GUARD 2>/dev/null' EXIT
