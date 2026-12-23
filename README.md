@@ -26,7 +26,9 @@ English documents are authoritative; the Chinese pages of the technical site are
 |---|---|
 | read everything in a browser (EN / ZH) | [`sites/technical-site/index.html`](sites/technical-site/index.html) (open the file directly) |
 | get the short, plain-language story | [`sites/report-site/index.html`](sites/report-site/index.html) |
-| follow WP4's three rounds as one story (Chinese) | [`sites/wp4-report-site/index.html`](sites/wp4-report-site/index.html) |
+| follow WP4's first three rounds as one story (Chinese) | [`sites/wp4-report-site/index.html`](sites/wp4-report-site/index.html) |
+| see the current WP4 results (final experiment, still running) | [`final_v23.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23.md), with the records of every run beside it |
+| see or redraw the figures of the WP4 report section | [`report_wp4/`](report_wp4/README.md) |
 | read one experiment | its `README.md` and `docs/results.md` (table below) |
 | re-check numbers without a GPU | [Reproducing without a GPU](#reproducing-without-a-gpu) |
 | re-run the training | [Reproducing the GPU runs](#reproducing-the-gpu-runs) |
@@ -44,7 +46,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, phase 1a done and scored, phase 1b running |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, 246 scored by 2026-12-23: Frozen and Method B at the strongest levels, ORB-SLAM3, and Method A without and with the depth and epipolar losses |
 
 ## Results at a glance
 
@@ -92,8 +94,8 @@ Mixed (+0.899 to +4.053 dB), but loses to `Frozen` on Clean (−3.142 / −2.588
 transform, `Robust` stays better only on Rotation L5. Locking a correct first frame is a coordinate fix only (e.g.
 Clean +0.409 / +0.526 dB). Test, scored once: all 52 comparisons that hold on validation keep their sign.
 
-**WP4 round 4** (validation, interim: phase 1a of the final experiment, seeds k4, k5 and the unseen k6, PSNR with the
-rendered exposure prediction, medians fr1 / fr3): the final method (Method B) computes a correction and keeps it only if loop
+**WP4 round 4** (validation, interim: the part of the final experiment scored by 2026-12-23, seeds k4, k5 and the unseen k6,
+PSNR with the rendered exposure prediction, medians fr1 / fr3): the final method (Method B) computes a correction and keeps it only if loop
 closures that the correction did not use agree clearly better afterwards; otherwise the input poses are returned unchanged.
 Per-frame jitter is corrected with a pose graph on RGB-D edges whose prior keeps clean components at the input (B3s),
 drift with a rotation drift and a constant translation drift rate fitted to loop closures (C1g). Against the uncorrected
@@ -108,9 +110,22 @@ unchanged on only nine. The decision by left-out loop closures was tested once o
 design and returned exact poses unchanged on nine of nine (seven have loops to check with), with strong jitter reduced in
 63 of 63 runs. The switch was made after the validation scores of phase 1a had been seen and before any test score; it
 changes only translation drift L4 (+0.89 / +0.56 dB before). A per-frame exposure gain with the rendered prediction adds +0.97 / +2.28 dB on
-exposure L5 (k4, k5), and blur L6 costs nothing (+0.13 / +0.15 dB against Clean). Phases 1b to 4 (Method A and its
-variants, the external ORB-SLAM3 comparison, combinations, levels L3 and L4) follow; the test set is scored once at the
-end.
+exposure L5 (k4, k5), and blur L6 costs nothing (+0.13 / +0.15 dB against Clean).
+
+Method B against the other ways to obtain the poses, at the given test poses and without alignment:
+
+| Method B minus … (dB, fr1 / fr3) | Clean | Rotation L5 | Translation L5 | Mixed L5 |
+|---|---|---|---|---|
+| Method A (H), joint optimisation | +5.96 / +5.51 | +3.27 / +3.53 | +3.85 / +3.20 | +3.25 / +3.86 |
+| Method A with the depth loss | +5.58 / +6.39 | +1.85 / +4.14 | +3.12 / +3.39 | +2.23 / +2.77 |
+| Method A with the depth and the epipolar loss | +5.17 / +6.41 | +1.85 / +3.83 | +2.89 / +3.55 | +2.08 / +2.28 |
+| ORB-SLAM3 (external, uses all frames of the video except the evaluation views) | +9.33 / +4.34 | +3.28 / −0.14 | +5.36 / +0.69 | +2.83 / −1.13 |
+
+All comparisons with Method A hold in both scenes and all three seeds. ORB-SLAM3 is level with Method B on fr3 under jitter and
+worse on fr1, where it loses the camera in two of three runs. These scores ask whether the map lies at the right place. When the
+pose of every evaluation view is optimised first (report only), Method A scores higher than Method B in 5 of the 8 cases of this
+table (for example +2.25 / +1.33 dB on Clean) and ORB-SLAM3 in 6 of 8: their maps are sharp but displaced.
+The combinations, the levels L3 and L4 and the ablations follow; the test set is scored once at the end.
 
 Limits and caveats of each result are in the experiment's `docs/results.md` and `docs/discussion.md`.
 
@@ -120,6 +135,8 @@ Limits and caveats of each result are in the experiment's `docs/results.md` and 
 pub-vamr/
 ├── README.md, README.zh.md
 ├── experiments/<name>/          one folder per sub-experiment (layout below)
+├── report_wp4/                  figures of the WP4 report section, their scripts and the renderings they show
+├── reports/, research_notes/    literature studies behind the decisions of WP4 round 4, and their notes (Chinese)
 └── sites/
     ├── technical-site/          bilingual site with every document and figure: index.html + assets/ (built), build.py, src/ (ZH translations, home page)
     ├── report-site/             one-page plain-language progress report (EN/ZH): index.html, dist/artifact.html (CSS/JS inlined), build.py, src/, assets/
@@ -143,15 +160,15 @@ experiments/<name>/
 ```
 
 **Left out** (too large or not needed to check the results; they stay on the GPU hosts): trained checkpoints and
-point clouds, rendered test/validation images, TensorBoard event files, raw training/console logs and per-iteration
+point clouds, rendered test/validation images (except those in figures), TensorBoard event files, raw training/console logs and per-iteration
 timing CSVs, the raw datasets and the generated degraded images / perturbed `transforms.json` of each condition (both
 are rebuilt by the scripts; every condition keeps its `CONDITION_MANIFEST.json` with the sha256 of every file), and
 internal working notes (progress logs, orchestration reports, review threads).
 
 ## Reproducing without a GPU
 
-These checks use only the files in this repository. They were last run on 2026-12-20 against this copy; every output
-listed as "identical" was compared byte for byte with the stored file.
+These checks use only the files in this repository. Items 1 to 4 and 6 were last run on 2026-12-20 and item 5 on 2026-12-24 against
+this copy; every output listed as "identical" was compared byte for byte with the stored file.
 
 Environment: Python ≥ 3.8 with `numpy` and `pyyaml` (re-scoring), plus `matplotlib` (figures).
 
@@ -220,7 +237,17 @@ Work on a copy if you do not want new files in the repository (the scripts write
    `for b in experiments/wp4-*/code/*/; do (cd "$b" && sha256sum -c --quiet MANIFEST.sha256 && echo "OK $b"); done`
    (7 bundles, all OK).
 
-5. **Rebuild the two built websites** (number and link checks included; the WP4 story page has no build step):
+5. **Recompute the result table and the figures of WP4 round 4** (final experiment, state of the last scoring). The first script
+   recomputes PSNR, SSIM, LPIPS, depth error and trajectory errors of every entry of `final_v23.json` from the records of the runs
+   and compares them; the other two draw the figures of the report section again (also needs `pillow`):
+
+   ```bash
+   python experiments/wp4-v4-pilot/code/checks/check_collected_v23.py
+   python report_wp4/figures/make_results.py
+   python report_wp4/figures/make_wp4_pipeline.py
+   ```
+
+6. **Rebuild the two built websites** (number and link checks included; the WP4 story page has no build step):
 
    ```bash
    cd sites/technical-site && python3 -m venv .venv && .venv/bin/pip install markdown-it-py && .venv/bin/python build.py
@@ -268,6 +295,7 @@ Run records keep the host names, GPU ids and absolute paths of the original runs
 
 - 3DGS: [graphdeco-inria/gaussian-splatting](https://github.com/graphdeco-inria/gaussian-splatting) (its own licence,
   non-commercial research use). nerfstudio and gsplat: Apache-2.0. None of their files is included or modified here.
-- TUM RGB-D benchmark (Sturm et al., IROS 2012), Tanks and Temples, and Replica (Straub et al. 2019, as rendered by
-  NICE-SLAM) are used under their own terms; this repository contains only derived metadata (splits, view lists,
-  hashes, statistics), no images.
+- TUM RGB-D benchmark (Sturm et al., IROS 2012, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), Tanks and
+  Temples, and Replica (Straub et al. 2019, as rendered by NICE-SLAM) are used under their own terms. The datasets are not
+  included, only derived metadata (splits, view lists, hashes, statistics), the depth images of the training frames that the
+  pose graph of WP4 round 4 reads (TUM; those of fr1/desk are undistorted), and single images inside figures.

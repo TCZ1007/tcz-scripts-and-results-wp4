@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-22 深夜（1a 完成并打分；1b 训练中；无人值守的编排已启动）
+# Handoff：WP4 第四轮，2026-12-24 凌晨（1a 完成；1b 已打分 4 种配置，其余在训；无人值守的编排在跑）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,22 +7,42 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**20:00 补充（最新）：Method B 已换成 23.24 的判断（规则 23.25，用户 18:14 决定）**
+**12-24 00:40 补充（最新）：报告正文只留主实验；仓库里现在有结果表用到的全部记录**
+- **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，每次约 7.5 分钟），第二到第四阶段的准备在 CPU 上低优先级跑。
+- **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
+  1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
+  2. `report_wp4/figures/make_results.py`（数字、表、图），把等到的结果从蓝字改成正文，再 `report_wp4/make_overleaf.py`；
+  3. 更新 `README.md`、`README_METHODS.md` §10.1、`EXPERIMENTS.md`，提交推送，告诉用户要重新粘贴哪个 .tex。
+- **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（246 个 run 的分数、位姿、设置、检查，Method B 的 132 次解算；说明见那里的 `README.md`），
+  `report_wp4/`（五张图的 PDF 和 PNG、画图脚本、图里用到的渲染）。**报告正文不进 git**：仓库是公开的，正文有组员写的部分（`.gitignore` 里只放行图、脚本和数据）。
+  模型、渲染图、训练日志太大，留在本机。
+- **报告的结构（用户 12-24 定，已记进自动记忆）**：**正文只写主实验**，也就是正常的严格打分，外部对照 ORB-SLAM3 算在内；消融、帮助选机制的实验、探索性的实验都放附录，Setup 和 Discussion 也一样。
+  - 正文：Setup、RQ1、RQ2、RQ3（只剩一小段，靠轨迹误差表回答）、曝光和模糊、Discussion、Limitations。
+  - 附录 C 修不修的判断；D 优化评测位姿之后的分数（TTO，新表 `tab:wp4-opt`）；E 联合优化的进一步分析（误差互相抵消、训练后对齐、固定第一帧、步长、深度损失、对极约束）；
+    F Method B 的消融（两张表、位姿图、三个 `[TODO]`）；G 其他实验（ORB-SLAM3 只用训练帧、模糊模型、图像噪声 `[TODO]`）。
+  - Discussion 不用条目，每段以粗体小标题加冒号开头，直接说结论。用户要突出 B 的三个优势：需要的帧少、准确的输入不受损、位姿准。TTO 之后 A 和 ORB-SLAM3 的分数多半比 B 高，
+    所以 B 的优势写成"地图放在对的位置"，不能写成"画质更好"。
+  - "先修位姿再建图"这一条没有写：A 和 B 用的信息也不同，没有单独证明"先修"更好。唯一的直接比较是第三轮的旧实验（Robust 之后再联合优化，混合抖动 desk −0.07、office −2.11 dB），
+    可以用来填附录 F 的 "Robust followed by Method A"。
+  - `overleaf/wp4.tex` 和 `overleaf/appendix.tex` 都变了，**都要重新粘贴**；图没有变。html 里新改的字是紫的，等用户说了再变黑。
+- 蓝字现在的位置：Setup 之后的 "Size of the error"、曝光两条、Discussion 的耗时、Limitations 两处、附录 E 的对极约束（等 `nf_e` 和 `frozen_depth`）、附录 F 的两张表。
+
+**12-23 20:00 补充（之后补到 23:30）：Method B 已换成 23.24 的判断（规则 23.25，用户 18:14 决定）**
 - **B 现在是解算模式和配置 `e1h`**，代码包 **`wp4v4p_bundle_20261223s`**；"两者都修"是 `e1hqs`。修正不变，只换"修不修"：不看固定阈值，看没用过的回环是否明显更一致。
   表格脚本里 B = `e1h`；`e1s`（固定阈值）只保留已训练的，作消融。
 - **核对全部通过**（规则 23.25 末尾；`outputs/diagnostics/check_e1h_v23.json`）。训练总量没有增加：1a 不重训，第二阶段少 4 个。
 - **变了的数字**：只有平移漂移 L4，B 比 Frozen 的中位数 desk 仍是 +0.89 dB，office 从 +0.56 变成 0 dB，判定从"成立"变成"保持"；B 比 ORB-SLAM3 从 +5.00 / −0.43 变成 +4.56 / −0.57 dB（仍是未定）。office k5 差 0.7 个百分点没过门槛（固定阈值修它得到过 +2.57 dB），不为此调整。
 - **H+Depth+E 重训完成**（18:15 打分，24 / 24，深度单位已改正）：B 比它高 Clean +5.17 / +6.41，旋转 +1.85 / +3.83，位置 +2.89 / +3.55，混合 +2.08 / +2.28 dB，都成立。
-- **H+Depth 完成**（23:30 打分，24 / 24）：B 比它高 Clean +5.58 / +6.39，旋转 +1.85 / +4.14，位置 +3.12 / +3.39，混合 +2.23 / +2.77 dB，都成立，k6 同向。深度损失单独的作用（H+Depth 减 H）：desk +0.35 / +1.25 / +0.77 / +1.01 dB（Clean、旋转、位置、混合），office −0.76 / −0.62 / −0.19 / +1.09 dB；深度误差 24 对全部下降，抖动下的旋转误差 18 对全部下降，相机中心没有变好。再加对极（H+Depth+E 减 H+Depth）只有 −0.24 到 +0.44 dB，方向不定。已写进报告 RQ3（两条：Depth loss、Epipolar constraint）；只加对极（`nf_e`）和固定位姿加深度（`frozen_depth`）还没有，报告里是蓝字。下一批是 `frozen_depth`。
+- **H+Depth 完成**（23:30 打分，24 / 24）：B 比它高 Clean +5.58 / +6.39，旋转 +1.85 / +4.14，位置 +3.12 / +3.39，混合 +2.23 / +2.77 dB，都成立，k6 同向。深度损失单独的作用（H+Depth 减 H）：desk +0.35 / +1.25 / +0.77 / +1.01 dB（Clean、旋转、位置、混合），office −0.76 / −0.62 / −0.19 / +1.09 dB；深度误差 24 对全部下降，抖动下的旋转误差 18 对全部下降，相机中心没有变好。再加对极（H+Depth+E 减 H+Depth）只有 −0.24 到 +0.44 dB，方向不定。写在报告附录 E（Depth loss、Epipolar constraint 两条）；只加对极（`nf_e`）和固定位姿加深度（`frozen_depth`）还没有，报告里是蓝字。下一批是 `frozen_depth`。
 - **剩余 GPU 时间**（19:29 数的）：约 105 小时，不停机约 12 月 28 日上午跑完；23.18 的补做另加最多 12 小时；测试集打分约 5 小时。
 - **队列和编排 v6**（`orch_20261223T195238_v6/`，19:57 起）：队列 `1a,1b,1c,1d`，仍写 `queue_1bcd.log`；编排写 `orchestrator.log`。1a 只是为了核对 `e1h` 的行，不会真的训练。
-- **23:30 放进 Overleaf：两个 .tex 直接粘贴，图单独一个文件夹（最新，下面几条里的旧 .tex 都不再用）**：用户只想粘贴 `wp4.tex` 和 `appendix.tex`，不要别的 .tex，所以六个表都写在这两个文件里，主文件不用改。
+- **23:30 放进 Overleaf：两个 .tex 直接粘贴，图单独一个文件夹（做法没有变，下面几条里的旧 .tex 都不再用）**：用户只想粘贴 `wp4.tex` 和 `appendix.tex`，不要别的 .tex，所以七个表都写在这两个文件里，主文件不用改。
   - `report_wp4/overleaf/wp4.tex` 和 `report_wp4/overleaf/appendix.tex`：全选复制，覆盖 Overleaf 上的同名文件。
   - `report_wp4/overleaf/wp4_figures/`（5 张 PDF）：图不能粘贴，整个文件夹传到项目最外层，图变了才重传。放在 `figures/`、`figures/wp4_figures/` 或直接放最外层也找得到；还没传时显示一个提示框，不报错（`\wpfigure`）。
   - `report_wp4/overleaf/new_reference.bib`：ORB-SLAM3 一条文献，加进组里的 .bib 一次。
-  - 由 `report_wp4/make_overleaf.py` 生成：组员写的部分取自 `report_wp4/overleaf_base/{wp4,appendix}.tex`（用户 2026-12-23 22:40 左右贴来的原文；23:24 又贴了一次，逐行相同，组员没有改过），Method B、Setup 到 Limitations 和附录 C 取自 `wp4.html`。**每次打完分**：先 `make_results.py`，再 `make_overleaf.py`，都在 WSL 里用 `r3dgs-sfw` 的 Python。
+  - 由 `report_wp4/make_overleaf.py` 生成：组员写的部分取自 `report_wp4/overleaf_base/{wp4,appendix}.tex`（用户 2026-12-23 22:40 左右贴来的原文；23:24 又贴了一次，逐行相同，组员没有改过），Method B、Setup 到 Limitations 和附录 C 到 G 取自 `wp4.html`。
   - **再次粘贴前**先要 Overleaf 上当前的两份 .tex，和 `overleaf_base/` 比较；组员改过就先换掉底稿再生成，否则会盖掉他们的改动。
-  - 颜色（23:19 改）：**蓝字只标还没定、等结果的**；还剩红 10、蓝 17、绿 1。改了 Overleaf 上已有句子的地方用组员的批注格式：删的红字加删除线（`\mbcut`），加的黄底（`\mbnew`，要 `soul` 包），在 Method A、Setup、附录 A.3 和 B。Method B、Results 到 Limitations、附录 C 是整段替换，不加批注（用户说 Method B 直接替换就行）。定稿时把 `wp4.tex` 开头的 `\wpdrafttrue` 改成 `\wpdraftfalse`：所有修改按接受处理，红蓝变黑，绿字消失。
+  - 颜色（23:19 改）：**蓝字只标还没定、等结果的**。改了 Overleaf 上已有句子的地方用组员的批注格式：删的红字加删除线（`\mbcut`），加的黄底（`\mbnew`，要 `soul` 包），在 Method A、Setup、附录 A.3 和 B。Method B、Results 到 Limitations、附录 C 到 G 是整段替换，不加批注（用户说 Method B 直接替换就行）。定稿时把 `wp4.tex` 开头的 `\wpdrafttrue` 改成 `\wpdraftfalse`：所有修改按接受处理，红蓝变黑，绿字消失。
   - **门槛和 k6**：Setup 的 "Repeats and decision rule" 补回一句，说明"修不修"的判断和两个门槛用了三个种子（包括 k6）、在另外 9 条录像上检验过（html 里是紫字）。20:44 那版有这句，21:30 精简时误删。规则 23.25 要求报告写明这一点，不要再删。
   - 三处和实验不一致的地方已按实际实验改好：外部对照写 ORB-SLAM3；Method A 写两个损失可以单独加也可以都加、主比较是 H 和 H+Depth+E；Additional metrics 用 dB。附录 A.3 改一句，B 改三句。改动清单已告诉用户，由用户转告组员。其中 Open3D 和挽回比例两句是我们 12 月 21 日的旧稿，不是组员写的。
   - 核对：双栏 IEEEtran 测试文档里八种情况（两个 .tex 在最外层或 `sections/`，图在上面四个位置或还没传，没加新文献，关颜色）都能编译，没有断掉的引用。全部接受批注后与 html 逐词一致，六个表 611 格逐格一致，全部拒绝后与 Overleaf 上的原文逐字一致（生成时会检查 Setup）。真正的主文件没有见过。
@@ -398,7 +418,7 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
   `outputs/formal_interim/`）；CPU 初筛脚本在 `scripts/`。
 - 电源：插电 60 分钟空闲会睡眠，跑 GPU 时用 `code/keep_awake.ps1`。
 
-## 6. 报告草稿（`report_wp4/`，本地，git 忽略）
+## 6. 报告草稿（`report_wp4/`；正文只在本地，图、脚本和数据进 git）
 - `wp4.html`：Overleaf 里 WP4 一节的本地镜像（自动编号、交叉引用、TODO 计数、注释开关；公式用 MathJax，需要联网）。
   用户指挥着逐段改。**组员也在 Overleaf 上改**：组员写的部分以 `overleaf_base/` 为底，
   其余从 html 生成，两份合成 `overleaf/` 下的两个 .tex 和一个图文件夹（`make_overleaf.py`，见最上面 23:30 一条），**不要手改生成的 .tex**。
@@ -407,8 +427,8 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
   第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
 - 已写：4.1（改成第三人称）、4.2 开头、4.2.1 Method A、4.2.2 Method B（公式 1–3）、4.2.3 曝光和模糊（公式 4–5）、
   4.3 实验设置（只写和 WP2 不同的地方）。字数等最后再压（用户 2026-12-22）。
-- 待改（2026-12-23 22:50）：结果、消融、Discussion、Limitations 已进上传文件夹；开头的动机、Robust 的三个旧消融、图像噪声和减帧还是 `[TODO]`；
-  TTO 的结果（Frozen、Method A 的 H、ORB-SLAM3、B 已有）还没写进报告；L3、L4、组合条件、消融的训练出齐后补蓝色和占位的部分。
+- 待改（2026-12-24）：开头的动机、Robust 的三个旧消融（附录 F）、图像噪声和减帧（附录 G）还是 `[TODO]`；
+  L3、L4、组合条件、消融的训练出齐后补蓝色和占位的部分；H+Depth、H+Depth+E 的 TTO 出来后补进附录 D。结构和写法见第 0 节最上面一条。
 
 ## 7. 坑
 - 规则写完先拿已知格子检查能不能满足；方法内部不能读参考位姿；事后的东西标"事后"。

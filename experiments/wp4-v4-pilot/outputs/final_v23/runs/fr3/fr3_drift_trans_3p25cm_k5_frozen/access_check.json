@@ -1,0 +1,114 @@
+{
+ "log": "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_drift_trans_3p25cm_k5_frozen/access/strace.log",
+ "pass": true,
+ "violations": [],
+ "n_violations": 0,
+ "log_sha256": "e5c8e2b2a853d1b63086e1839de0f458c514213668c8993cb4d1d91cf203e217",
+ "n_lines": 370027,
+ "n_events": 369740,
+ "n_paths": 769384,
+ "deny_patterns": [
+  "split.json",
+  "norm.json",
+  "pert.npz",
+  "pert_stats.json",
+  "CONDITION_MANIFEST.json",
+  "groundtruth",
+  "/score/",
+  "sealed",
+  "eval_v2",
+  "eval_v3",
+  "wp2v2",
+  "wp4v2/outputs"
+ ],
+ "n_deny_names": 126,
+ "allowed_prefixes": [
+  "/bin",
+  "/dev",
+  "/etc",
+  "/home/devcontainers/Towards_Robuster_3DGS/third_party/splatfacto-w",
+  "/home/devcontainers/miniforge3/envs/r3dgs-sfw",
+  "/home/devcontainers/miniforge3/envs/r3dgs-sfw/lib/python3.11/site-packages/nerfstudio",
+  "/home/devcontainers/wp4v4p/.torch_extensions",
+  "/home/devcontainers/wp4v4p/code/wp4v4p_bundle_20261222l",
+  "/home/devcontainers/wp4v4p/data/pkg/fr3/fr3_drift_trans_3p25cm_k5/train",
+  "/home/devcontainers/wp4v4p/data/pkg/fr3/frames_train",
+  "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_drift_trans_3p25cm_k5_frozen",
+  "/lib",
+  "/lib64",
+  "/proc",
+  "/sbin",
+  "/sys",
+  "/tmp",
+  "/usr"
+ ],
+ "input_binds": [
+  "/home/devcontainers/wp4v4p/data/pkg/fr3/fr3_drift_trans_3p25cm_k5/train",
+  "/home/devcontainers/wp4v4p/data/pkg/fr3/frames_train"
+ ],
+ "masked": [
+  "/home/devcontainers/wp4v4p/outputs/fr3/runs/fr3_drift_trans_3p25cm_k5_frozen/access"
+ ],
+ "symlinks_in_inputs": [],
+ "expected_exe_seen": true,
+ "first_pid_exit": "0",
+ "expected_exit": 0,
+ "probe_only_prefixes": [
+  "/opt/open3d-cuda",
+  "/home/conda/feedstock_root"
+ ],
+ "n_waived": 7,
+ "waived": [
+  {
+   "line": 84289,
+   "call": "openat",
+   "path": "/opt/open3d-cuda/lib/glibc-hwcaps/x86-64-v3/libunistring.so.5",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 84290,
+   "call": "newfstatat",
+   "path": "/opt/open3d-cuda/lib/glibc-hwcaps/x86-64-v3",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 84291,
+   "call": "openat",
+   "path": "/opt/open3d-cuda/lib/glibc-hwcaps/x86-64-v2/libunistring.so.5",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 84292,
+   "call": "newfstatat",
+   "path": "/opt/open3d-cuda/lib/glibc-hwcaps/x86-64-v2",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 84293,
+   "call": "openat",
+   "path": "/opt/open3d-cuda/lib/libunistring.so.5",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 84294,
+   "call": "newfstatat",
+   "path": "/opt/open3d-cuda/lib",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  },
+  {
+   "line": 161275,
+   "call": "access",
+   "path": "/home/conda/feedstock_root/build_artifacts/gcc_compilers_1790300775230/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeho/lib/gcc/x86_64-conda-linux-gnu/specs",
+   "kind": "arg",
+   "reason": "failed probe of a build-time path (ENOENT, not on this host)"
+  }
+ ],
+ "n_undecodable_at_exit": 0,
+ "command_exit": 0
+}

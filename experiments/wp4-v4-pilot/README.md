@@ -1,9 +1,12 @@
 # wp4-v4-pilot：WP4 第四轮（位姿和曝光的修正）
 
-**现状（2026-12-23 23:30）**：方法已定，完整实验在跑。第一阶段（最强档）的 1a（Frozen 和 B）已全部训练、打分；1b 的外部对照
+**现状（2026-12-24）**：方法已定，完整实验在跑。第一阶段（最强档）的 1a（Frozen 和 B）已全部训练、打分；1b 的外部对照
 ORB-SLAM3、Method A（H）、H+Depth+E 和 H+Depth 已训完并打分，其余变体在训练；1c、1d 已准备好排队；之后是第二阶段（L3、L4）、第三阶段（展示格子）、
 阶段 4（Method A 在 L3、L4 上），全部训练预计 12 月 28 日前后结束，测试集最后只评一次。从 2026-12-22 23:36 起由无人值守的编排
 （`code/run_final_orchestrator.sh`）接管后面的打分、准备和队列。
+**结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，每个 run 的分数、位姿、设置和检查记录在同一个文件夹
+（[说明](outputs/final_v23/README.md)）；`python code/checks/check_collected_v23.py` 不用 GPU 就能从这些记录把整张表重新算一遍。报告里的图、画图脚本和用到的渲染在
+[`report_wp4/`](../../report_wp4/README.md)。
 设计一览见 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)。接手先读 [`HANDOFF.md`](HANDOFF.md) 第 0 节；
 方法的实现说明见 [`README_METHODS.md`](README_METHODS.md)；规则和每一步的结果见
 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md)。
@@ -64,6 +67,7 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
 
 - ORB-SLAM3 不读输入位姿，只靠图像和深度重建轨迹，再用一次刚体拟合放进输入位姿的坐标系，所以 Clean 上反而丢掉了本来准确的
   输入；fr3 上它的轨迹好（约 1 cm、0.6°），在 L5 抖动上与 B 相当，fr1 上它两次跟丢，明显差。
+
 **Method A（H，nerfstudio 的相机优化）的中期结果**（同上）：
 
 | 条件 | A 比 Frozen | B 比 A | 判定（23.7） | 训练位姿误差 A / B（中心 cm、旋转 °，fr1；fr3） |
@@ -79,8 +83,19 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
 - **H+Depth（只加深度损失，24 / 24）**：B 比它高 Clean +5.58 / +6.39，旋转抖动 +1.85 / +4.14，平移抖动 +3.12 / +3.39，混合抖动 +2.23 / +2.77 dB，都成立，k6 同向。
   深度损失单独的作用（减 H）：fr1 上 +0.35 / +1.25 / +0.77 / +1.01 dB，fr3 上 −0.76 / −0.62 / −0.19 / +1.09 dB（Clean、旋转、平移、混合）。再加对极损失只改变 −0.24 到 +0.44 dB，方向不定。
 - Method A（H）在训练中移动全部位姿，按我们的协议（评测视角放在参考位姿上，不对齐）在 Clean 上比 Frozen 低约 6 dB；第二轮已经
-  发现 H 的图像增益主要来自把评测视角在局部配准上。所以按规则 23.20 另给 Method A 和外部对照做测试时位姿优化（TTO，只报告），
-  在第一阶段结束后与 Frozen、B 的 TTO 一起跑。
+  发现 H 的图像增益主要来自把评测视角在局部配准上。所以按规则 23.20 另给 Method A 和外部对照做测试时位姿优化（TTO，只报告）。
+
+**先优化评测位姿再打分（TTO，只报告，不参与判定）**：每张评测图的位姿先对着图像优化 300 步，地图不动。B 减各方法，fr1 / fr3，dB：
+
+| 条件 | 对 Method A（H）：优化前 → 后 | 对 ORB-SLAM3：优化前 → 后 |
+|---|---|---|
+| Clean | +5.96 / +5.51 → −2.25 / −1.33 | +9.33 / +4.34 → +0.93 / −1.09 |
+| 旋转抖动 L5 | +3.27 / +3.53 → −0.56 / +0.76 | +3.28 / −0.14 → −1.77 / −2.21 |
+| 平移抖动 L5 | +3.85 / +3.20 → −4.67 / −1.69 | +5.36 / +0.69 → −1.92 / −3.16 |
+| 混合抖动 L5 | +3.25 / +3.86 → +1.43 / +2.95 | +2.83 / −1.13 → +0.42 / −1.92 |
+
+- 位姿优化之后，A 在 8 格里有 5 格比 B 高，ORB-SLAM3 有 6 格。它们的地图是清楚的，在给定位姿上低分主要因为地图放错了位置。
+  B 的优势是位姿准、地图留在给定的坐标系里，不是画面更清楚。H+Depth 和 H+Depth+E 的 TTO 在第一阶段末尾补做。
 
 **完整实验**：一览（场景、种子、档位、33 种条件、配置、判定、顺序）见
 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)，规则是 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md)

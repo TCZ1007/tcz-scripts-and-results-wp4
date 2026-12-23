@@ -2,7 +2,9 @@
 
 这份说明面向要复现或继续开发第四轮方法的组员：每个方法做什么、算法细节、代码在哪、数据和输出放在哪、怎么跑。判定规则和结果以 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md) 为准；本目录原有的 [`README.md`](README.md) 是第三轮之后诊断的说明，与本文件互不替代。
 
-**现状（2026-12-21 晚）**：最终方法已定（第 20.1、21.2 节）：有抖动时用 **B3s**（按分量加权的先验），无抖动时用 **C1g**（回环 + 旋转漂移和恒定平移漂移率，第 18.5 节），曝光用 **Frozen 加渲染测光 P**（第 13、15 节）。两步版 `e1q`（修完抖动再查漂移）按第 20 节未采用（纯抖动上 fr1 −0.235、fr3 −0.244 dB，低于 −0.2 dB），抖动和漂移同时出现时只修抖动，写成局限。尺度漂移不在 WP4 处理。k4、k5 已训练并打了中期分数；下一步是方案 A（最终实验，k4–k6，多档位、单独和组合退化），开跑前先把设计和判定规则写成新的一节冻结。旧的现状说明（B3 + E1-dz）已过时，下面各节保留作记录。
+**现状（2026-12-24）**：完整实验（规则第 23 节）在跑，主方法是 `e1h`，也就是下面的 B3s 加 C1g，修不修由没用过的回环决定（规则 23.25，见 §1 和 §6b）；到目前的结果在 §10.1。
+
+**2026-12-21 晚的说明（保留作记录）**：最终方法已定（第 20.1、21.2 节）：有抖动时用 **B3s**（按分量加权的先验），无抖动时用 **C1g**（回环 + 旋转漂移和恒定平移漂移率，第 18.5 节），曝光用 **Frozen 加渲染测光 P**（第 13、15 节）。两步版 `e1q`（修完抖动再查漂移）按第 20 节未采用（纯抖动上 fr1 −0.235、fr3 −0.244 dB，低于 −0.2 dB），抖动和漂移同时出现时只修抖动，写成局限。尺度漂移不在 WP4 处理。k4、k5 已训练并打了中期分数；下一步是方案 A（最终实验，k4–k6，多档位、单独和组合退化），开跑前先把设计和判定规则写成新的一节冻结。旧的现状说明（B3 + E1-dz）已过时，下面各节保留作记录。
 
 ## 1. 方法一览
 
@@ -198,7 +200,8 @@ overlay 里的文件：
 | 解算输出 | `~/wp4v4p/outputs/<fr1\|fr3>/traj/<traj 名>/`：`Y.npz`、`solve_record.json`（抖动判断、分支、ω、Y 是否等于 X）、`edges_v4p.npz`、`sparse_pc_Y.ply`、`cost.json`、`psolve_meta.json`、`access/` |
 | 训练输出 | `~/wp4v4p/outputs/<fr1\|fr3>/runs/<run 名>/`：`run_meta.json`、`cost.json`、`record_check.json`、`access/`、`slim.ckpt`；打分后多出 `eval_v3/`（`val_summary.json` 等） |
 | 日志和汇总 | `~/wp4v4p/outputs/pilot/`（试点）、`~/wp4v4p/outputs/formal/`（正式：日志、CPU 确认、中期表、驱动副本） |
-| 仓库里的小记录 | `outputs/gpu_pilot/`、`outputs/formal_baseline/`、`outputs/formal_prep_k45/`、`outputs/formal_interim/`、`outputs/checks/`、`outputs/expo_diag/`、`outputs/cost_summary.md` |
+| 完整实验的逐次记录（仓库里） | `outputs/final_v23/{runs,solve,logs}/`，说明见 [`outputs/final_v23/README.md`](outputs/final_v23/README.md)；`code/collect_final_v23.py` 从 `~/wp4v4p/outputs/` 拷来，`code/checks/check_collected_v23.py` 用它们把结果表重新算一遍 |
+| 仓库里的其他小记录 | `outputs/gpu_pilot/`、`outputs/formal_baseline/`、`outputs/formal_prep_k45/`、`outputs/formal_interim/`、`outputs/checks/`、`outputs/expo_diag/`、`outputs/cost_summary.md` |
 
 命名规则：
 
@@ -244,32 +247,42 @@ bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 
 ```bash
 # 一段的 CPU 准备（条件、N 包、缓存，然后解算、逐格检查、Y 包），再开 GPU 队列；中期打分
-bash code/run_final_prep.sh wp4v4p_bundle_20261222o 1c
-bash code/final_v23.sh wp4v4p_bundle_20261222o train --subs 1b,1c,1d
-bash code/final_v23.sh wp4v4p_bundle_20261222o status
-bash code/score_v23.sh wp4v4p_bundle_20261222o score --subs 1a
-bash code/score_v23.sh wp4v4p_bundle_20261222o table
+bash code/run_final_prep.sh wp4v4p_bundle_20261223s 1c
+bash code/final_v23.sh wp4v4p_bundle_20261223s train --subs 1b,1c,1d
+bash code/final_v23.sh wp4v4p_bundle_20261223s status
+bash code/score_v23.sh wp4v4p_bundle_20261223s score --subs 1a
+bash code/score_v23.sh wp4v4p_bundle_20261223s table
+# 打完分后：把结果表用到的每个 run 的记录拷进仓库，再只用仓库里的文件把表重新算一遍
+python code/collect_final_v23.py && python code/checks/check_collected_v23.py
 ```
 
 每个驱动都会跳过已经完成且检查通过的输出，在第一个失败处停下。驱动先拷一份到 `~/wp4v4p/outputs/formal/driver/` 再运行，sha256 记在 `commands.log` 里。
 
 ## 10. 当前结果
 
-### 10.1 完整实验 1a（k4、k5、k6，验证集，带增益的配置用 P，中位数，fr1 / fr3，dB）
+### 10.1 完整实验（到 2026-12-23 23:30；k4、k5、k6，验证集，带增益的配置用 P，中位数，fr1 / fr3，dB）
 
 | 条件 | Frozen − Clean | B − Frozen（配对差的中位数） | B − Clean | 判定 |
 |---|---|---|---|---|
-| 旋转抖动 L5 | −9.75 / −9.40 | +3.68 / +4.61 | −6.05 / −4.34 | 成立，k6 同向 |
-| 平移抖动 L5 | −7.14 / −8.46 | +3.22 / +4.09 | −3.92 / −4.58 | 成立，k6 同向 |
-| 混合抖动 L5（同档） | −10.78 / −10.17 | +4.44 / +4.32 | −6.34 / −6.05 | 成立，k6 同向 |
-| 航向漂移 L4 / L5 | −3.70 / −5.42，−8.93 / −9.84 | +3.39 / +4.38，+8.53 / +8.29 | −0.31 / −1.01，−0.40 / −1.55 | 成立，k6 同向 |
+| 旋转抖动 L5 | −9.74 / −9.40 | +3.69 / +4.64 | −6.04 / −4.29 | 成立，k6 同向 |
+| 平移抖动 L5 | −7.14 / −8.47 | +3.23 / +4.16 | −3.91 / −4.58 | 成立，k6 同向 |
+| 混合抖动 L5（同档） | −10.77 / −10.17 | +4.44 / +4.35 | −6.33 / −6.04 | 成立，k6 同向 |
+| 航向漂移 L4 / L5 | −3.71 / −5.42，−8.93 / −9.85 | +3.40 / +4.40，+8.70 / +8.50 | −0.29 / −0.99，−0.23 / −1.35 | 成立，k6 同向 |
 | 平移漂移 L4 / L5 | −5.84 / −6.39，−10.22 / −10.67 | +0.89 / 0.00，+0.67 / +0.09 | −5.00 / −6.39，−9.56 / −10.28 | 保持（L4 是 23.25 换判断之后的数；之前 +0.90 / +0.57，成立） |
 | Clean、曝光 L5、模糊 L6 | – | 0（B 原样返回输入） | – | 保持 |
 | 曝光 L5：Frozen（增益，P）− plain（N） | | +0.97 / +2.28（k4、k5） | | k6 的 plain 在 1c |
 | 模糊 L6：Frozen − Clean Frozen | | +0.13 / +0.15 | | 不需要修正 |
 
-完整表（逐 run 的 P、N、SSIM、LPIPS、深度 MAE）：[`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)。轨迹误差列暂缺：
-`score_v23.py table` 比对帧名时报 "training frame names differ from the reference"，待修，不影响 PSNR。
+B 减其他方法（同一批种子和条件；"成立"和"保持"按规则 23.7）：
+
+| B 减 | Clean | 旋转抖动 L5 | 平移抖动 L5 | 混合抖动 L5 | 判定 |
+|---|---|---|---|---|---|
+| Method A（H，`nf`） | +5.96 / +5.51 | +3.27 / +3.53 | +3.85 / +3.20 | +3.25 / +3.86 | 都成立，k6 同向 |
+| H+Depth（`nf_depth`） | +5.58 / +6.39 | +1.85 / +4.14 | +3.12 / +3.39 | +2.23 / +2.77 | 都成立，k6 同向 |
+| H+Depth+E（`nf_depth_e`） | +5.17 / +6.41 | +1.85 / +3.83 | +2.89 / +3.55 | +2.08 / +2.28 | 都成立，k6 同向 |
+| ORB-SLAM3（`ext`） | +9.33 / +4.34 | +3.28 / −0.14 | +5.36 / +0.69 | +2.83 / −1.13 | Clean 成立，旋转、平移保持，混合未定 |
+
+完整表（逐 run 的 P、N、SSIM、LPIPS、深度 MAE、三种轨迹误差，以及优化评测位姿之后的分数）：[`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)。
 
 ### 10.2 试点阶段（k4、k5 两个种子的平均，验证集，N 分数，fr1 / fr3）
 
