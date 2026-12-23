@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-23T10:28:55
+# Final experiment (rules section 23), validation, 2026-12-23T10:31:28
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction).
 
@@ -393,7 +393,7 @@ Runs with a depth MAE above 1.5 m: none
 | training (e1s) | 445.3 | 42 |
 | training (e1t_plain) | 484.8 | 4 |
 | training (ext) | 491.9 | 36 |
-| training (frozen) | 450.9 | 64 |
+| training (frozen) | 451.4 | 65 |
 | training (nf) | 523.9 | 24 |
 | training (plain) | 403.5 | 40 |
 | training (robust_plain) | 416.6 | 18 |
