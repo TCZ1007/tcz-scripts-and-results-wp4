@@ -7,7 +7,7 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 00:35 补充（最新）：报告正文只留主实验，对 RQ 的解读移到 Discussion；仓库里现在有结果表用到的全部记录**
+**12-24 00:45 补充（最新）：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
 - **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，00:28 完成 6 次；第二到第四阶段的准备同时在 CPU 上低优先级跑，所以现在每次约 11 分钟，平时约 7.5 分钟）。
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
@@ -17,12 +17,14 @@
   `report_wp4/`（五张图的 PDF 和 PNG、画图脚本、图里用到的渲染）。**报告正文不进 git**：仓库是公开的，正文有组员写的部分（`.gitignore` 里只放行图、脚本和数据）。
   模型、渲染图、训练日志太大，留在本机。
 - **报告的结构（用户 12-24 定，已记进自动记忆）**：**正文只写主实验**，也就是正常的严格打分，外部对照 ORB-SLAM3 算在内；消融、帮助选机制的实验、探索性的实验都放附录，Setup 和 Discussion 也一样。
-  - 正文：Setup、RQ1、RQ2、RQ3（只剩一小段，靠轨迹误差表回答）、曝光和模糊、Discussion、Limitations。
+  - 正文：Setup、Results（Reconstruction Quality、Trajectory Accuracy）、曝光和模糊、Discussion（RQ1、RQ2、RQ3、和 ORB-SLAM3 的取舍、要求和耗时、核心问题的回答）、Limitations。
   - 附录 C 修不修的判断；D 优化评测位姿之后的分数（TTO，新表 `tab:wp4-opt`）；E 联合优化的进一步分析（误差互相抵消、训练后对齐、固定第一帧、步长、深度损失、对极约束）；
     F Method B 的消融（两张表、位姿图、三个 `[TODO]`）；G 其他实验（ORB-SLAM3 只用训练帧、模糊模型、图像噪声 `[TODO]`）。
-  - **Results 只列测量结果，对 RQ 的解读都在 Discussion**（用户 12-24 定）。Results 仍按 RQ1 到 RQ3 分小节，不写原因；Discussion 不用条目，每段以粗体小标题加冒号开头，
-    标题里标出对应的 RQ。Discussion 要提到所有设置过的条件、配置和指标，只有微弱优势或没有明显优势的也要说（混合抖动、平移漂移、SSIM、LPIPS、深度误差）；Results 只写值得注意的。
-    用户接受 Discussion 因此变长（约 890 词，Results 少了约 230 词）。
+  - **Results 只列测量结果，对 RQ 的解读都在 Discussion**（用户 12-24 定）。Results 用中性标题，不出现 RQ，也不写原因；Discussion 以 RQ1 到 RQ3 的原题作小标题，先用一两句直接回答，
+    再分段写（不用条目，每段以粗体小标题加冒号开头）。RQ3 问的是"为什么"，在 Results 里不再单独成节，它的测量并进 Trajectory Accuracy 的 Method A 一段。
+    标签 `sec:wp4-rq1` 到 `rq3` 现在指 Discussion 里的小节。三个 RQ 在 Overleaf 上只出现在 Results 的标题里，Problem Formulation 没有列出；要不要在那里（组员写的部分）补一句，等用户决定。
+    Discussion 要提到所有设置过的条件、配置和指标，只有微弱优势或没有明显优势的也要说（混合抖动、平移漂移、SSIM、LPIPS、深度误差）；Results 只写值得注意的。
+    用户接受 Discussion 因此变长（约 965 词，其中标题约 40 词；Results 少了约 340 词）。
   - 不直接写"推荐 Method B"。写它在准确的输入上没有负效果，因此在轻微抖动下也可能更好；这是推测，L3、L4 打分后核对（蓝字）。
   - 用户要突出 B 的三个优势：需要的帧少、准确的输入不受损、位姿准。TTO 之后 A 和 ORB-SLAM3 的分数多半比 B 高，
     所以 B 的优势写成"地图放在对的位置"，不能写成"画质更好"。
