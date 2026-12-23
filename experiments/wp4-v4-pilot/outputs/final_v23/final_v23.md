@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-23T19:56:03
+# Final experiment (rules section 23), validation, 2026-12-23T21:24:42
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -48,9 +48,57 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | clean: B - nf | +6.05 / +5.66 / +5.96 | +5.82 / +5.51 / +5.39 | +5.96 / +5.51 | holds, k6 ok |
+| clean: B - nf_depth | +5.58 / +5.44 / – | +6.58 / +6.39 / – | +5.51 / +6.49 | pending |
+
+## 3 depth loss
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| clean: A+D - A | +0.48 / +0.22 / – | -0.76 / -0.88 / – | +0.35 / -0.82 | pending |
+
+## 2 B vs other pose methods
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
 | rot5: B - nf | +3.59 / +3.27 / +2.70 | +2.41 / +4.24 / +3.53 | +3.27 / +3.53 | holds, k6 ok |
+| rot5: B - nf_depth | +2.37 / +1.85 / – | +3.29 / +4.29 / – | +2.11 / +3.79 | pending |
+
+## 3 depth loss
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| rot5: A+D - A | +1.22 / +1.41 / – | -0.88 / -0.06 / – | +1.32 / -0.47 | pending |
+
+## 2 B vs other pose methods
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
 | trans5: B - nf | +3.89 / +3.20 / +3.85 | +3.43 / +3.20 / +2.29 | +3.85 / +3.20 | holds, k6 ok |
+| trans5: B - nf_depth | +3.12 / +2.32 / – | +3.73 / – / – | +2.72 / +3.73 | pending |
+
+## 3 depth loss
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| trans5: A+D - A | +0.77 / +0.88 / – | -0.31 / – / – | +0.83 / -0.31 | pending |
+
+## 2 B vs other pose methods
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
 | mix5: B - nf | +3.49 / +3.25 / +2.78 | +3.94 / +3.86 / +3.18 | +3.25 / +3.86 | holds, k6 ok |
+| mix5: B - nf_depth | +2.47 / +1.57 / – | +3.58 / – / – | +2.02 / +3.58 | pending |
+
+## 3 depth loss
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| mix5: A+D - A | +1.01 / +1.68 / – | +0.36 / – / – | +1.34 / +0.36 | pending |
+
+## 2 B vs other pose methods
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
 | clean: B - external | +9.61 / +9.14 / +9.33 | +4.34 / +4.13 / +4.55 | +9.33 / +4.34 | holds, k6 ok |
 | rot5: B - external | +3.59 / +3.09 / +3.28 | -0.63 / -0.14 / +0.62 | +3.28 / -0.14 | maintained, k6 ok |
 | trans5: B - external | +5.36 / +5.72 / +3.74 | +2.37 / +0.69 / -2.17 | +5.36 / +0.69 | maintained, k6 NOT ok |
@@ -61,6 +109,15 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | rot5: B - A (H+Depth+E) | +2.35 / +1.85 / +1.15 | +3.42 / +3.83 / +3.94 | +1.85 / +3.83 | holds, k6 ok |
 | trans5: B - A (H+Depth+E) | +3.04 / +2.87 / +2.89 | +3.76 / +3.55 / +1.47 | +2.89 / +3.55 | holds, k6 ok |
 | mix5: B - A (H+Depth+E) | +2.21 / +1.62 / +2.08 | +3.48 / +2.28 / +1.46 | +2.08 / +2.28 | holds, k6 ok |
+
+## 8 Method A variants (report)
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| clean: H+Depth+E - H+Depth | +0.56 / -0.15 / – | -0.24 / +0.15 / – | +0.20 / -0.04 | report only |
+| rot5: H+Depth+E - H+Depth | +0.03 / +0.00 / – | -0.13 / +0.46 / – | +0.02 / +0.17 | report only |
+| trans5: H+Depth+E - H+Depth | +0.08 / -0.55 / – | -0.02 / – / – | -0.23 / -0.02 | report only |
+| mix5: H+Depth+E - H+Depth | +0.27 / -0.04 / – | +0.10 / – / – | +0.11 / +0.10 | report only |
 
 ## 4 exposure
 
@@ -112,9 +169,13 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | dtr4: B - fixed limits | +0.00 / -0.57 | report only | +0.00 / -0.56 | report only |
 | dtr5: fixed limits - Frozen | +0.67 / +0.09 | report only | +0.67 / +0.09 | report only |
 | clean: B - nf | +5.96 / +5.51 | holds, k6 ok | +5.96 / +5.51 | holds, k6 ok |
+| clean: A+D - A | +0.36 / -0.82 | pending | +0.35 / -0.82 | pending |
 | rot5: B - nf | +3.26 / +3.51 | holds, k6 ok | +3.27 / +3.53 | holds, k6 ok |
+| rot5: B - nf_depth | +2.10 / +3.75 | pending | +2.11 / +3.79 | pending |
 | trans5: B - nf | +3.86 / +3.19 | holds, k6 ok | +3.85 / +3.20 | holds, k6 ok |
+| trans5: B - nf_depth | +2.71 / +3.67 | pending | +2.72 / +3.73 | pending |
 | mix5: B - nf | +3.25 / +3.83 | holds, k6 ok | +3.25 / +3.86 | holds, k6 ok |
+| mix5: B - nf_depth | +2.01 / +3.55 | pending | +2.02 / +3.58 | pending |
 | clean: B - external | +9.34 / +4.34 | holds, k6 ok | +9.33 / +4.34 | holds, k6 ok |
 | rot5: B - external | +3.29 / -0.14 | maintained, k6 ok | +3.28 / -0.14 | maintained, k6 ok |
 | trans5: B - external | +5.36 / +0.69 | maintained, k6 NOT ok | +5.36 / +0.69 | maintained, k6 NOT ok |
@@ -174,6 +235,10 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | clean | nf | fr3 | 4 | 17.84 | P | 17.21 | 0.628 | 0.241 | 177.1 | 2.27 | 0.44 | 1.69 |
 | clean | nf | fr3 | 5 | 18.07 | P | 17.40 | 0.636 | 0.237 | 191.8 | 2.23 | 0.44 | 1.64 |
 | clean | nf | fr3 | 6 | 18.24 | P | 17.54 | 0.638 | 0.233 | 175.8 | 2.32 | 0.43 | 1.68 |
+| clean | nf_depth | fr1 | 4 | 17.00 | P | 16.30 | 0.619 | 0.227 | 56.5 | 2.36 | 0.81 | 1.18 |
+| clean | nf_depth | fr1 | 5 | 17.12 | P | 16.41 | 0.624 | 0.226 | 55.7 | 2.27 | 0.81 | 1.15 |
+| clean | nf_depth | fr3 | 4 | 17.08 | P | 16.50 | 0.608 | 0.261 | 97.1 | 2.57 | 0.50 | 1.77 |
+| clean | nf_depth | fr3 | 5 | 17.19 | P | 16.59 | 0.611 | 0.258 | 96.2 | 2.47 | 0.51 | 1.70 |
 | clean | nf_depth_e | fr1 | 4 | 17.55 | P | 16.78 | 0.640 | 0.214 | 53.6 | 2.28 | 0.80 | 1.18 |
 | clean | nf_depth_e | fr1 | 5 | 16.97 | P | 16.29 | 0.619 | 0.230 | 57.1 | 2.34 | 0.82 | 1.17 |
 | clean | nf_depth_e | fr1 | 6 | 17.39 | P | 16.64 | 0.633 | 0.217 | 54.3 | 2.24 | 0.80 | 1.16 |
@@ -222,6 +287,10 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | rot5 | nf | fr3 | 4 | 16.49 | P | 16.12 | 0.589 | 0.351 | 328.2 | 5.28 | 1.58 | 4.53 |
 | rot5 | nf | fr3 | 5 | 15.06 | P | 14.77 | 0.550 | 0.405 | 350.0 | 5.42 | 1.50 | 4.63 |
 | rot5 | nf | fr3 | 6 | 16.16 | P | 15.81 | 0.585 | 0.341 | 293.6 | 4.71 | 1.19 | 3.69 |
+| rot5 | nf_depth | fr1 | 4 | 14.22 | P | 13.68 | 0.549 | 0.357 | 94.8 | 5.76 | 2.09 | 3.33 |
+| rot5 | nf_depth | fr1 | 5 | 14.66 | P | 14.10 | 0.565 | 0.337 | 86.6 | 5.59 | 2.10 | 3.24 |
+| rot5 | nf_depth | fr3 | 4 | 15.61 | P | 15.19 | 0.571 | 0.345 | 146.5 | 5.82 | 1.22 | 4.48 |
+| rot5 | nf_depth | fr3 | 5 | 15.00 | P | 14.60 | 0.553 | 0.371 | 155.7 | 5.68 | 1.22 | 4.24 |
 | rot5 | nf_depth_e | fr1 | 4 | 14.24 | P | 13.71 | 0.550 | 0.356 | 94.5 | 5.79 | 2.04 | 3.38 |
 | rot5 | nf_depth_e | fr1 | 5 | 14.67 | P | 14.10 | 0.565 | 0.335 | 87.0 | 5.61 | 2.08 | 3.30 |
 | rot5 | nf_depth_e | fr1 | 6 | 15.35 | P | 14.74 | 0.581 | 0.307 | 78.4 | 4.97 | 1.84 | 2.92 |
@@ -273,6 +342,9 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | trans5 | nf | fr3 | 4 | 16.07 | P | 15.64 | 0.584 | 0.335 | 268.2 | 5.49 | 0.80 | 4.08 |
 | trans5 | nf | fr3 | 5 | 15.81 | P | 15.44 | 0.573 | 0.347 | 274.8 | 5.96 | 0.94 | 4.29 |
 | trans5 | nf | fr3 | 6 | 16.00 | P | 15.62 | 0.580 | 0.333 | 251.5 | 5.54 | 0.86 | 4.69 |
+| trans5 | nf_depth | fr1 | 4 | 15.54 | P | 14.94 | 0.580 | 0.280 | 72.6 | 3.62 | 1.04 | 1.66 |
+| trans5 | nf_depth | fr1 | 5 | 16.35 | P | 15.71 | 0.605 | 0.251 | 59.0 | 2.86 | 0.98 | 1.59 |
+| trans5 | nf_depth | fr3 | 4 | 15.77 | P | 15.31 | 0.574 | 0.336 | 141.0 | 5.73 | 0.77 | 4.17 |
 | trans5 | nf_depth_e | fr1 | 4 | 15.63 | P | 15.02 | 0.581 | 0.277 | 71.8 | 3.58 | 1.04 | 1.69 |
 | trans5 | nf_depth_e | fr1 | 5 | 15.80 | P | 15.22 | 0.587 | 0.271 | 63.0 | 2.86 | 1.02 | 1.56 |
 | trans5 | nf_depth_e | fr1 | 6 | 15.05 | P | 14.51 | 0.566 | 0.300 | 76.8 | 3.95 | 1.04 | 1.82 |
@@ -317,6 +389,9 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | mix5 | nf | fr3 | 4 | 14.24 | P | 14.12 | 0.531 | 0.478 | 509.1 | 8.93 | 2.18 | 8.19 |
 | mix5 | nf | fr3 | 5 | 13.33 | P | 13.23 | 0.513 | 0.560 | 675.7 | 9.18 | 2.42 | 8.20 |
 | mix5 | nf | fr3 | 6 | 14.40 | P | 14.13 | 0.534 | 0.483 | 555.0 | 9.47 | 2.13 | 9.16 |
+| mix5 | nf_depth | fr1 | 4 | 13.67 | P | 13.16 | 0.534 | 0.391 | 110.3 | 6.65 | 2.25 | 3.72 |
+| mix5 | nf_depth | fr1 | 5 | 14.65 | P | 14.08 | 0.567 | 0.340 | 86.0 | 5.86 | 2.45 | 3.94 |
+| mix5 | nf_depth | fr3 | 4 | 14.60 | P | 14.25 | 0.548 | 0.416 | 190.8 | 8.72 | 1.61 | 7.04 |
 | mix5 | nf_depth_e | fr1 | 4 | 13.94 | P | 13.41 | 0.541 | 0.376 | 103.7 | 6.37 | 2.21 | 3.77 |
 | mix5 | nf_depth_e | fr1 | 5 | 14.61 | P | 14.06 | 0.567 | 0.342 | 85.4 | 5.84 | 2.39 | 3.88 |
 | mix5 | nf_depth_e | fr1 | 6 | 14.14 | P | 13.63 | 0.551 | 0.369 | 97.3 | 6.47 | 2.18 | 3.59 |
@@ -676,7 +751,7 @@ Runs with a depth MAE above 1.5 m: none
 
 | stage | median s | n |
 |---|---|---|
-| P (metering + GP, val render) | 4.7 | 186 |
+| P (metering + GP, val render) | 4.8 | 200 |
 | TTO (all val views, 300 steps) | 170.9 | 126 |
 | back end (b3) | 0.0 | 44 |
 | back end (b3s) | 0.0 | 32 |
@@ -690,8 +765,8 @@ Runs with a depth MAE above 1.5 m: none
 | external ORB-SLAM3 run (fr1) | 27.4 | 3 |
 | external ORB-SLAM3 run (fr3) | 111.6 | 3 |
 | gap edges (matching + RANSAC) | 37.6 | 588 |
-| loop match cache build | 49.1 | 16 |
-| match cache build | 9.7 | 17 |
+| loop match cache build | 61.9 | 30 |
+| match cache build | 12.2 | 30 |
 | solve total (b3) | 29.1 | 44 |
 | solve total (b3s) | 141.4 | 32 |
 | solve total (e1) | 223.6 | 32 |
@@ -712,7 +787,7 @@ Runs with a depth MAE above 1.5 m: none
 | training (ext) | 491.9 | 36 |
 | training (frozen) | 451.4 | 65 |
 | training (nf) | 523.9 | 24 |
-| training (nf_depth) | 925.3 | 7 |
+| training (nf_depth) | 743.6 | 14 |
 | training (nf_depth_e) | 1178.7 | 24 |
 | training (plain) | 403.5 | 40 |
 | training (robust_plain) | 416.6 | 18 |
