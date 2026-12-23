@@ -9,6 +9,9 @@
 #    Skipped when already done (v2 did it 2026-12-22 23:59).
 # Version 3 (2026-12-23 00:15): the same steps; the copy carries score_v23.py with rule 23.20 (TTO also for Method A
 # and the external pipeline).
+# Version 4 (2026-12-23 09:00): after F: ran full at 08:30 (the WSL disk lives on F:), a disk guard: below 30 GB free
+# on F: the queue pauses between trainings (PAUSE_DISK) and a line goes to the log; at 50 GB it resumes.  Restarting
+# from the top is safe: steps already done are skipped or find nothing to do.
 # 1. 1b, configuration by configuration: as soon as a configuration's 24 runs are trained, score them on validation
 #    (official + P; the scorer pauses the GPU queue while it renders), write the tables, copy them into the repository.
 # 2. After the first three configurations: the CPU prep of phases 2, 3 and 4 (nice 19).  No scoring while a prep runs
@@ -53,8 +56,27 @@ score() {           # $1 sub-phases, $2 tag [, "tto"]: official + P (+ TTO), the
   mkdir -p "$REPO/outputs/final_v23" && cp "$F"/tables/final_v23.* "$REPO/outputs/final_v23/" && log "tables copied ($2)"
 }
 
+disk_guard() {      # F: hosts the WSL disk (F:\WSL\Ubuntu): pause the queue below 30 GB free, resume at 50 GB
+  local free
+  while true; do
+    free=$(df -BG --output=avail /mnt/f 2>/dev/null | tail -1 | tr -dc 0-9)
+    if [ -n "$free" ]; then
+      if [ "$free" -lt 30 ] && [ ! -e "$F/PAUSE_DISK" ]; then
+        echo "F: $free GB free $(date -Is)" > "$F/PAUSE_DISK"; log "DISK GUARD: F: has $free GB free; queue paused (PAUSE_DISK)"
+      elif [ "$free" -ge 50 ] && [ -e "$F/PAUSE_DISK" ]; then
+        rm -f "$F/PAUSE_DISK"; log "DISK GUARD: F: has $free GB free again; queue resumes"
+      fi
+    fi
+    sleep 300
+  done
+}
+
 # ---- 0. rule 23.19
-log "orchestrator v3 started (bundle $B, code $HERE)"
+log "orchestrator v4 started (bundle $B, code $HERE)"
+disk_guard &
+GUARD=$!
+trap 'kill $GUARD 2>/dev/null' EXIT
+log "disk guard running (F: free now $(df -BG --output=avail /mnt/f | tail -1 | tr -d ' '))"
 if grep -q "P reproduced bitwise: 8 / 8" "$F/p_check_23_19.log" 2>/dev/null && [ -f "$F/expoP_v1_input_poses/MOVED.json" ]; then
   log "23.19 check, move and recompute already done (p_check_23_19.log, migrate_p.log, score_23_19_recompute.log)"
 else

@@ -47,6 +47,7 @@ LOGS = FINAL / "logs"
 CELLCHK = FINAL / "cellcheck"
 CONDCHK = OUT / "cond_checks"
 PAUSE = FINAL / "PAUSE"
+PAUSE_DISK = FINAL / "PAUSE_DISK"     # the orchestrator's disk guard: F: (host of the WSL disk) is running low
 PREP_RUNNING = FINAL / "prep_running"
 ATTEMPTS = Path.home() / "wp4v4p" / "attempts" / "final_v23"
 GEN_FILES = ("s03_60_make_condition.py", "s03_70_check_condition.py", "v2_cond.py", "v2_pert.py", "v2_common.py", "tum_lib.py")
@@ -599,9 +600,9 @@ def cmd_train(subs, seeds) -> None:
     rows = all_rows(subs, seeds)
     fails_in_row = 0
     while True:
-        if PAUSE.exists():
-            print("paused (%s exists) %s" % (PAUSE, time.strftime("%H:%M:%S")), flush=True)
-            while PAUSE.exists():
+        if PAUSE.exists() or PAUSE_DISK.exists():
+            print("paused (%s exists) %s" % (PAUSE if PAUSE.exists() else PAUSE_DISK, time.strftime("%H:%M:%S")), flush=True)
+            while PAUSE.exists() or PAUSE_DISK.exists():
                 time.sleep(30)
         ready = None
         n_wait = n_done = 0
