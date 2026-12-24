@@ -50,6 +50,12 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
   在另外 9 条没参与设计的 TUM 序列上，准确位姿 9 / 9 条原样返回（其中 7 条有回环可以检查；固定阈值在同样 9 条上是 5 条）；有回环的 7 条上强抖动 63 / 63 次改善；
   航向漂移 L5 改善 15 / 27（固定阈值 12），没有变坏。代价：没有回环就不修，朝向误差 0.6° 以下的航向漂移查不出来。
   因此 Method B 从 2026-12-23 18:14 起改用这个判断（规则 23.25，用户决定，测试集打分之前）；上表里只有平移漂移 L4 因此改变（换之前是 +0.89 / +0.56 dB，成立）。结果 [`outputs/diagnostics/heldout_test.json`](outputs/diagnostics/heldout_test.json)，程序 [`scripts/heldout_decide.py`](scripts/heldout_decide.py)。
+- **两项事后检验（2026-12-24，只算轨迹，不训练；标准写于计算之前，结果好坏都写进报告的附录）**：
+  - **图像噪声和更少的帧（规则 23.28）**：强噪声（L5）下回环少 39 %，但准确位姿 6 / 6 原样返回，36 个判断里 34 个不变，修正后的误差最多多 0.24 cm、0.12°。
+    只用每第四帧时，抖动和航向漂移仍然每次都减小，但修得差一些；准确位姿 5 / 6 原样返回，有一次朝向被改动 0.66°。逐行 [`outputs/diagnostics/noise_frames.jsonl`](outputs/diagnostics/noise_frames.jsonl)。
+  - **真实 RGB-D 里程计的位姿（规则 23.29）：Method B 不适用。** 20 段录像里 17 段有足够的回环，里程计的误差中位数 60.9 cm、19.0°。Method B 在 9 段上改善、3 段上有一种误差变差，剩 22.9 cm、8.7°；
+    SLAM 里常用的位姿图（相信相邻的输入位姿，用同样的测量）17 段全部改善，剩 9.8 cm、2.6°，每一段都比 Method B 准。恒定漂移率的模型跟不上真实里程计。
+    反过来，准确的位姿 Method B 在 20 段上全部原样返回，那种位姿图会把相机移动 2.3 / 4.1 cm（desk / office）。逐行 [`outputs/diagnostics/real_odometry.jsonl`](outputs/diagnostics/real_odometry.jsonl)，程序 [`scripts/real_odometry.py`](scripts/real_odometry.py)。
 - **P 的修正（规则 23.19，事后）**：探针原来给 B、外部对照、Method A 等配置的训练视角测光时，用的是输入位姿 X，而不是模型训练用的
   位姿。改正后 B 比 Frozen 的中位数变化 0.00 到 +0.21 dB（航向漂移 L5 最大），没有任何判定改变；修正前的数保留在完整表的一节里。
   Frozen 的 P 仍逐位复现 8 / 8。
