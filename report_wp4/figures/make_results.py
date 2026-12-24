@@ -481,6 +481,29 @@ def table_drift():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
+COMBINED = (("Mixed L5", (("alone", "mix5"), ("with exposure L5", "mix5+exp5"), ("with blur L6", "mix5+blur6"),
+                          ("with heading drift L5", "mix5+yaw5"), ("with translation drift L5", "mix5+dtr5"))),
+            ("Heading drift L5", (("alone", "yaw5"), ("with exposure L5", "yaw5+exp5"), ("with blur L6", "yaw5+blur6"))),
+            ("Jitter of two levels", (("Rotation L5, translation L3", "rot5+trans3"), ("Rotation L3, translation L5", "rot3+trans5"))))
+
+
+def table_combined():
+    """appendix: Method B on the combined conditions; the first row of the first two groups is the pose error on its own"""
+    H = ['<table class="booktabs">', "<thead>", '<tr><th></th><th colspan="4" class="span">desk scene</th><th colspan="4" class="span">office scene</th></tr>',
+         "<tr><th>Condition</th>%s</tr>" % ("<th>Frozen</th><th>Gain ↑</th><th>Centre [cm]</th><th>Rotation [°]</th>" * 2), "</thead>", "<tbody>"]
+    for title, rows in COMBINED:
+        H.append('<tr class="grp"><th colspan="9">%s</th></tr>' % title)
+        for name, cid in rows:
+            tds = []
+            for s in SCENES:
+                tds += [cell(med(cid, "frozen", s), lambda x: num(x, 2)), cell(mdiff(cid, "e1h", "frozen", s), lambda x: sgn(x, 2))]
+                for key, nd in (("centre_rmse_cm", 1), ("rot_rms_deg", 2)):
+                    x, y = med(cid, "frozen", s, key), med(cid, "e1h", s, key)
+                    tds.append(PEND if x is None or y is None else "<td>%s → %s</td>" % (num(x, nd), num(y, nd)))
+            H.append("<tr><td>%s</td>%s</tr>" % (name, "".join(tds)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
 def table_ablation():
     rows = [("Method&nbsp;B above the simplified pose graph", [(c, "e1h", "robust") for c in ("clean", "rot5", "trans5", "mix5")]),
             ("Separate priors above one prior on the whole pose", [(c, "e1h", "b3") for c in ("rot3", "rot4", "rot5")]),

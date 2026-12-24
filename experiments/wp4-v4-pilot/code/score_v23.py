@@ -463,6 +463,8 @@ def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
         tc[key] = {s: float(np.median(list(v.values()))) for s, v in dd.items() if v}
     row["c3_traj_diff_median"] = tc
     complete = all(len(g_combo.get(s, {})) == 3 and len(g_pose.get(s, {})) == 3 for s in SP.SCENES)
+    if photo == "exp5":                                       # criterion 2 needs plain in every seed too; until then: pending
+        complete = complete and all(len(e_combo.get(s, {})) == 3 and len(e_only.get(s, {})) == 3 for s in SP.SCENES)
     ok1 = complete and all(abs(v) <= 0.3 for v in c1.values())
     ok2 = photo != "exp5" or (complete and len(row.get("c2_expo_gain_diff_median", {})) == 2 and
                               all(abs(v) <= 0.3 for v in row["c2_expo_gain_diff_median"].values()))
