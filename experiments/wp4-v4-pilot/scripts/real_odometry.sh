@@ -6,7 +6,7 @@
 source "${1:?usage: real_odometry.sh <env file> [processes]}" wp4v4p_bundle_20261223s
 set -uo pipefail
 export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 THR_CV5=~/wp4v4p/thr_new/cv5
-N=${2:-8}; C=$(nproc); export ROOT=~/wp4v4p/odometry HERE=$(cd "$(dirname "$0")"; pwd) B=$HOME/wp4v4p/code/wp4v4p_bundle_20261223s PY N
+N=${2:-8}; C=$(getconf _NPROCESSORS_ONLN); export ROOT=~/wp4v4p/odometry HERE=$(cd "$(dirname "$0")"; pwd) B=$HOME/wp4v4p/code/wp4v4p_bundle_20261223s PY N
 export LOW="nice -n 19 taskset -c $((C - N))-$((C - 1))"; O3D=~/miniforge3/envs/wp2-replica-cpu/bin/python
 mkdir -p "$ROOT/raw" "$ROOT/odo"
 NAMES="fr2_desk fr2_xyz fr2_dishes fr2_rpy fr2_flowerbouquet fr2_coke fr3_teddy fr3_nostructure_texture_near_withloop fr1_teddy fr1_room fr1_floor fr3_cabinet fr1_plant
