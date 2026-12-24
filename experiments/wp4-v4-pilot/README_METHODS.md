@@ -153,7 +153,7 @@ PSNR 涨在 B3 留下较大旋转误差的地方（Translation L5 的旋转误�
 - **文献协议的测试时位姿优化（TTO）**（[`scripts/tto_v23.py`](scripts/tto_v23.py)，只报告）：每个验证视角从参考位姿出发，地图冻结，只优化这个视角的 6 自由度位姿（Adam，学习率 1e-3，300 步，RGB 的 L1），带增益的配置用该视角的 P。
 - **驱动和打分**：[`code/v23_spec.py`](code/v23_spec.py)（33 个条件、档位、阶段），[`code/final_v23.py`](code/final_v23.py)（生成条件、N 包、缓存、解算、逐格检查、Y 包、串行 GPU 队列；`prep --sub <段> [--modes …]`、`train --subs …`、`status`），[`code/run_final_prep.sh`](code/run_final_prep.sh)（一段的 CPU 准备，期间保留 `prep_running` 标记让 GPU 队列等它），[`code/run_final_chain.sh`](code/run_final_chain.sh)（无人值守的接续：准备链；GPU 队列结束后打中期分、拷表、再开下一段队列），[`code/score_v23.py`](code/score_v23.py)（官方打分加 P、第 23.7 节的全部比较、"不放大"测试、轨迹误差、对齐 ATE、TTO、各阶段用时）。
 - **代码包**：`wp4v4p_bundle_20261222l`（1a：j 加新配置、生成器扩展、访问检查修正）、`m`（加外部流程）、`n`（加 ORB-SLAM3 最大地图的封装和 Open3D 备选）、`o`（Open3D 改用 0.19.0 的环境）、`p`（打包程序支持位姿 × 光度的组合条件；24 个组合包交叉核对逐位通过）、`q`（Method A 的变体：对极缓存、+E 训练选项、5 个配置）、`r`（带深度损失的训练改正深度图单位，规则 23.21）、**`s`**（`wp4v4p_bundle_20261223s`：Method B 换成 `e1h`、分析组换成 `e1hqs`，规则 23.25；2026-12-23 19:57 起的队列都用 s）。修正本身（B3s、C1g）的代码从 j 起没有变，单元测试 38 项。
-- **队列顺序**：1b 按配置依次训练（外部对照 → Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust → 步长变体，每种配置两个场景、三个种子连着训，`v23_spec.CONFIG_MAJOR`），每种配置训完就能出判定。
+- **队列顺序**：1b 到 H+E 为止按配置依次训练（外部对照 → Method A → H+Depth+E → A+D → Frozen+D → H+E，每种配置两个场景、三个种子连着训，`v23_spec.CONFIG_MAJOR`）；从 12-24 上午起按 `v23_spec.STAGES` 分段（规则 23.27）：robust → combined → exposure → levels → followup → a_levels → ablation → show → a_variants → schedules → robust_plain，报告正文要用的在前。每一段训完就打分。
 
 ## 7. 流程、沙箱和代码位置
 
@@ -248,7 +248,7 @@ bash code/score_k45.sh             wp4v4p_bundle_20261221f score table
 ```bash
 # 一段的 CPU 准备（条件、N 包、缓存，然后解算、逐格检查、Y 包），再开 GPU 队列；中期打分
 bash code/run_final_prep.sh wp4v4p_bundle_20261223s 1c
-bash code/final_v23.sh wp4v4p_bundle_20261223s train --subs 1b,1c,1d
+bash code/final_v23.sh wp4v4p_bundle_20261223s train --stages combined        # 段的定义见 code/v23_spec.py 的 STAGES
 bash code/final_v23.sh wp4v4p_bundle_20261223s status
 bash code/score_v23.sh wp4v4p_bundle_20261223s score --subs 1a
 bash code/score_v23.sh wp4v4p_bundle_20261223s table

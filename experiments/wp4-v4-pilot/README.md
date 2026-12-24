@@ -1,8 +1,8 @@
 # wp4-v4-pilot：WP4 第四轮（位姿和曝光的修正）
 
 **现状（2026-12-24）**：方法已定，完整实验在跑。第一阶段（最强档）的 1a（Frozen 和 B）已全部训练、打分；1b 的外部对照
-ORB-SLAM3、Method A（H）、H+Depth+E、H+Depth、Frozen+Depth 和 H+E 已训完并打分，Robust 和步长变体在训练；1c、1d 已准备好排队；之后是第二阶段（L3、L4）、第三阶段（展示格子）、
-阶段 4（Method A 在 L3、L4 上），全部训练预计 12 月 28 日前后结束，测试集最后只评一次。从 2026-12-22 23:36 起由无人值守的编排
+ORB-SLAM3、Method A（H）、H+Depth+E、H+Depth、Frozen+Depth 和 H+E 已训完并打分，Robust 在训练。12-24 上午起剩下的训练换了顺序（规则 23.27）：报告正文要用的先训（组合条件、曝光、L3 和 L4），
+只进附录的后训（消融、展示格子、Method A 的变体）。全部训练预计 12 月 28 日前后结束，测试集最后只评一次。从 2026-12-22 23:36 起由无人值守的编排
 （`code/run_final_orchestrator.sh`）接管后面的打分、准备和队列。
 **结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，每个 run 的分数、位姿、设置和检查记录在同一个文件夹
 （[说明](outputs/final_v23/README.md)）；`python code/checks/check_collected_v23.py` 不用 GPU 就能从这些记录把整张表重新算一遍。报告里的图、画图脚本和用到的渲染在
@@ -111,7 +111,7 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
   fr3 的 3 次都完整。记录在 [`outputs/ext_v23/`](outputs/ext_v23/README.md)。
 - Method A 的变体（规则 23.16、23.17，用户要求）：H 上的 2 × 2（加不加深度损失 × 加不加第二轮的对极损失），步长 L、S、D 只在
   最强组合上比较；Clean 和 L5 在 1b，L3、L4 放在全部实验最后（阶段 4）。主比较新增"B 对最强的 Method A（H+Depth+E）"。
-- 1b 按配置依次训练（外部对照 → Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust → 步长变体），每种配置训完就打一次中期分。
+- 1b 按配置依次训练（外部对照 → Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust），之后的顺序见规则 23.27（步长变体移到最后）；每一段训完就打一次中期分。
 
 ---
 

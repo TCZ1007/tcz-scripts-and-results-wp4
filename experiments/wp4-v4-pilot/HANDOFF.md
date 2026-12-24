@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-24 早上（1a 完成；1b 已打分 6 种配置，Robust 在训；无人值守的编排在跑）
+# Handoff：WP4 第四轮，2026-12-24 上午（1a 完成；1b 已打分 6 种配置；编排 v7 按新顺序在跑）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,8 +7,23 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 07:50 补充（最新）：H+E 打完分，报告里等它的蓝字已改；Robust 在训**
-- **正在跑**：1b 的 `robust`（24 次，每次约 8 分钟，约 10:45 打完分），之后是步长变体（L、S、D 各加 Depth+E，72 次，每次约 10.5 分钟，约午夜打完分）；之后 1c 149 次，1d 54 次。全部约 12 月 28 日上午跑完。
+**12-24 10:10 补充（最新）：训练顺序改了（编排 v7）；报告以组员在 Overleaf 上的最新版为准，Method B 改成一个独立的方法来写**
+- **顺序（规则 23.27，只改顺序，1104 行不变）**：报告正文要用的先训，只进附录的后训：`robust`（剩 6 次）→ `combined`（组合条件，95）→ `exposure`（不带增益的 Frozen，k6 和曝光 L3、L4，38）→ `levels`（L3、L4 的 Frozen 和 B，120）→ `followup`（23.18 的补跑）→ `a_levels`（Method A（H）在 L3、L4 的抖动上，36）→ 只进附录的：剩下的 TTO、`ablation`（84）、`show`（18）、`a_variants`（108）、`schedules`（72）、`robust_plain`（18，报告里没有用到）。
+- **预计打完分的时间**：robust 12-24 10:45，combined 24 日午夜前后，exposure 25 日 04:30，levels 25 日 21:00，a_levels 26 日 02:30，全部约 12 月 28 日上午。
+- **编排 v7**（`orch_20261224T094633_v7/`，09:55 起）：队列由它自己逐阶段启动，不再有单独的队列进程；日志 `orchestrator.log`、`queue_<阶段>.log`、`score_<阶段>.log`，每个阶段训完就打分、出表、拷进仓库（`tables copied (<阶段>)`）。"不放大"的判定在 `exposure` 之后，TTO 在 `ablation` 之前。
+  **再死机时**：`code/resume_after_crash.sh orch_20261224T094633_v7 wp4v4p_bundle_20261223s`（先列出坏文件，加 `--go` 才清理并重启）。
+- **报告的新流程：Overleaf 上的两个 .tex 是主文件**（用户 12-24 上午贴来组员大改过的 `wp4.tex`，要求先统一到这一版）：
+  1. 用户贴来的原文放 `report_wp4/overleaf_base/`；要贴回去的版本是 `report_wp4/overleaf/{wp4,appendix}.tex`，**直接改这两个文件**；
+  2. `report_wp4/build_report.py`（WSL，`r3dgs-sfw`）把表从分数填进 .tex，拷图，并生成阅读版 `wp4.html`（**不要手改 html**）；
+  3. `report_wp4/check_numbers.py` 核对正文和附录里的全部数字（来源在 `report_numbers.json`）和 23 条定性说法，`--write` 把新数字写进 .tex；组员改了措辞的句子会报"not found"，要跟着改条目。
+  旧的 `make_overleaf.py`（html 是主文件）移到 `old_versions/`。`make_results.py` 只剩图、表和数字的来源。
+- **组员那版的结构**：`WP4-A: Exposure Correction`（方法、设置、结果）、`WP4-B: Robustness to Pose Errors`（问题、方法、设置、Results and Discussion 合成一节，按 RQ1 到 RQ3）、`Combined Degradations and Limitations`。正文没有表：`tab:wp4-rq1`、`tab:wp4-rq2` 移到附录新的一节 `sec:app-wp4-protocol`。新图 `wp4_results.pdf` 取代 `wp4_relative`、`wp4_levels`、`wp4_errors`，由组员的 `make_wp4_results.py` 画。
+  **还缺，要向用户要**：组员那版的 `appendix.tex`、`make_wp4_results.py`、`wp4_results.pdf`。拿到之前 `overleaf/appendix.tex` 只是本地版本（那一节只有表），不要贴。
+- **Method B 的写法（用户决定）**：当成一个独立的新方法，不写"Robust 加四处扩展"。四段：RGB-D 相对位姿、位姿图修抖动、回环修漂移、修不修的判断。Robust 只在附录的消融里出现，叫 simplified pose graph，在那里定义；附录 A.3 的一句也改成指向它。
+- **对组员文字的改动只有五处**（四处带批注）：句子中间多出的空行；深度误差最低有一部分是深度损失本身的作用（Frozen+Depth 的结果，附录 E）；平移漂移 L4 在 office 上 B 和 ORB-SLAM3 的差在种子之间变号；18 段录像里有一半用来选过门槛；等 L3、L4 结果的一句标蓝。其余数字和说法与分数一致。
+- **等用户决定**：要不要加训 "Method B 加深度损失"（18 次，约 2.5–3 小时，只进附录；要先写规则、建新配置和代码包）。没有得到同意前不开始。
+
+**12-24 07:50 补充：H+E 打完分，报告里等它的蓝字已改**
 - **H+E（只加对极损失）减 H**：中位数 fr1 / fr3 是 Clean +0.22 / +0.05，旋转 +0.04 / −0.18，平移 −0.01 / +0.14，混合 +0.26 / +0.35 dB，8 格里没有一格的三个种子同号；旋转误差在旋转 L5 上还有 2.7° / 1.4°（H 是 2.8° / 1.5°）。
   对极损失单独或加在深度损失上都没有稳定的作用，H+Depth+E 在抖动下的变化主要来自深度损失。规则 23.16 的 2 × 2 和交互见 `README_METHODS.md` §10.1。
 - **报告**：附录 E 的 "Epipolar constraint" 改成结论，表 `tab:wp4-variants` 填满，表题里的蓝字删掉；Discussion 两处跟着改：RQ1 的 "Strong jitter" 写明主要是深度损失的作用（指向附录 E），
@@ -27,10 +42,9 @@
 - **可以做但没有做，等用户决定**：Method B 加深度损失（`e1h_depth`，没有这个配置）。Frozen+Depth 的结果说明它很可能降低 B 的深度误差，主表里 B 的这一项 8 格有 7 格不是最低；Clean 可以沿用 Frozen+Depth 的模型，只要训三种抖动 × 2 场景 × 3 种子 = 18 次，约 2.5 小时。要先写规则。
 
 **12-24 01:10 补充：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
-- **编排 v6 和队列**：见下一条 "队列和编排 v6"。
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
-  2. `report_wp4/figures/make_results.py`（数字、表、图），把等到的结果从蓝字改成正文，再 `report_wp4/make_overleaf.py`；
+  2. `report_wp4/figures/make_results.py`（图），`report_wp4/build_report.py`（表、阅读版），`report_wp4/check_numbers.py`（数字和说法），把等到的结果从蓝字改成正文；
   3. 更新 `README.md`、`README_METHODS.md` §10.1、`EXPERIMENTS.md`，提交推送，告诉用户要重新粘贴哪个 .tex。
 - **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（294 个 run 的分数、位姿、设置、检查，Method B 的 222 次解算；说明见那里的 `README.md`），
   `report_wp4/`（五张图的 PDF 和 PNG、画图脚本、图里用到的渲染）。**报告正文不进 git**：仓库是公开的，正文有组员写的部分（`.gitignore` 里只放行图、脚本和数据）。
@@ -70,7 +84,7 @@
 - **H+Depth+E 重训完成**（18:15 打分，24 / 24，深度单位已改正）：B 比它高 Clean +5.17 / +6.41，旋转 +1.85 / +3.83，位置 +2.89 / +3.55，混合 +2.08 / +2.28 dB，都成立。
 - **H+Depth 完成**（23:30 打分，24 / 24）：B 比它高 Clean +5.58 / +6.39，旋转 +1.85 / +4.14，位置 +3.12 / +3.39，混合 +2.23 / +2.77 dB，都成立，k6 同向。深度损失单独的作用（H+Depth 减 H）：desk +0.35 / +1.25 / +0.77 / +1.01 dB（Clean、旋转、位置、混合），office −0.76 / −0.62 / −0.19 / +1.09 dB；深度误差 24 对全部下降，抖动下的旋转误差 18 对全部下降，相机中心没有变好。再加对极（H+Depth+E 减 H+Depth）只有 −0.24 到 +0.44 dB，方向不定。写在报告附录 E（Depth loss、Epipolar constraint 两条）；只加对极（`nf_e`）和固定位姿加深度（`frozen_depth`）还没有，报告里是蓝字。下一批是 `frozen_depth`。
 - **剩余 GPU 时间**（19:29 数的）：约 105 小时，不停机约 12 月 28 日上午跑完；23.18 的补做另加最多 12 小时；测试集打分约 5 小时。
-- **队列和编排 v6**（`orch_20261223T195238_v6/`，19:57 起）：队列 `1a,1b,1c,1d`，仍写 `queue_1bcd.log`；编排写 `orchestrator.log`。1a 只是为了核对 `e1h` 的行，不会真的训练。
+- **队列和编排 v6**（已被 v7 取代，见最上面一条；`orch_20261223T195238_v6/`，19:57 起）：队列 `1a,1b,1c,1d`，仍写 `queue_1bcd.log`；编排写 `orchestrator.log`。1a 只是为了核对 `e1h` 的行，不会真的训练。
 - **23:30 放进 Overleaf：两个 .tex 直接粘贴，图单独一个文件夹（做法没有变，下面几条里的旧 .tex 都不再用）**：用户只想粘贴 `wp4.tex` 和 `appendix.tex`，不要别的 .tex，所以七个表都写在这两个文件里，主文件不用改。
   - `report_wp4/overleaf/wp4.tex` 和 `report_wp4/overleaf/appendix.tex`：全选复制，覆盖 Overleaf 上的同名文件。
   - `report_wp4/overleaf/wp4_figures/`（5 张 PDF）：图不能粘贴，整个文件夹传到项目最外层，图变了才重传。放在 `figures/`、`figures/wp4_figures/` 或直接放最外层也找得到；还没传时显示一个提示框，不报错（`\wpfigure`）。
@@ -88,7 +102,7 @@
   - **21:30 按用户意见精简**：ORB-SLAM3 只剩一段设置和一段结果；"修不修"按普通方法介绍，消融那段、表里那一组和 9 条录像的句子都从正文删掉，放进新的附录 C（`wp4_appendix_decision_for_overleaf.tex`，表由 `make_results.py` 的 `table_decision` 生成）；H+Depth+E 在 RQ1 只留一句。备份 `.bak_before_2130`。
   - 备份：`wp4.html`、`make_results.py`、`make_wp4_pipeline.py` 的 `.bak_before_e1h`。
 - **2026-12-23 约 21:11 整机死机**（用户重启，21:14 开机）。当时在给 H+Depth 打分。没有蓝屏、转储、硬件报错、磁盘报错或内存耗尽的记录，原因没有查明。死机前约半分钟写的 10 个打分文件变成 0 字节，已删掉并重新算过；训练好的模型完好。
-  - **再死机时**：WSL 里跑 `code/resume_after_crash.sh orch_20261223T195238_v6 wp4v4p_bundle_20261223s`（先列出坏文件，加 `--go` 才清理并重启打分、队列和缓存清理），之前先开一个 `wsl -e sleep infinity`。
+  - **再死机时**：命令见最上面一条（编排文件夹现在是 v7），之前先开一个 `wsl -e sleep infinity`。
   - NVIDIA 驱动 621.14（2026-11-07 装）的 `NVDisplay.Container.exe` 开机后约 9 分钟内写了约 9 GB，之后几乎停止（21:29 实测 0.01 MB/s），不是持续写盘。驱动是否导致死机没有证据；系统日志里 7 条 NVIDIA 报错都在装它之后。换驱动要用户决定，换后先用 `score_v23.sh <bundle> p_check` 核对分数能否逐位重现。
 
 **17:05 补充：不用固定阈值的判断，在另外 9 条录像上通过了检验**
@@ -454,10 +468,8 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 - 电源：插电 60 分钟空闲会睡眠，跑 GPU 时用 `code/keep_awake.ps1`。
 
 ## 6. 报告草稿（`report_wp4/`；正文只在本地，图、脚本和数据进 git）
-- `wp4.html`：Overleaf 里 WP4 一节的本地镜像（自动编号、交叉引用、TODO 计数、注释开关；公式用 MathJax，需要联网）。
-  用户指挥着逐段改。**组员也在 Overleaf 上改**：组员写的部分以 `overleaf_base/` 为底，
-  其余从 html 生成，两份合成 `overleaf/` 下的两个 .tex 和一个图文件夹（`make_overleaf.py`，见最上面 23:30 一条），**不要手改生成的 .tex**。
-  新改的字在 html 里仍先标紫，等用户明确说才变黑（上一批 2026-12-23 22:40 已变黑）。标签与框架一致，4.2.3 的标签是 `sec:wp4-photometric-modules`。
+- **主文件是 `overleaf/` 下的两个 .tex**（12-24 上午起，流程见第 0 节最上面一条）；`wp4.html` 是由它们生成的阅读版（目录、引用、TODO 计数、注释开关；公式用 MathJax，需要联网），不要手改。
+  组员也在 Overleaf 上改，所以每次先向用户要当前的 .tex，放进 `overleaf_base/`，再在它上面改。改组员的句子用 `\mbcut`（红字删除线）和 `\mbnew`（黄底），整段替换的（Method B）不加批注，蓝字只标等结果的。
 - 写法（也在自动记忆里）：**按论文写，不按实验日志写**：直接介绍最终的机制，不提先试过什么、早先的版本是什么，替代方案只在消融里比较；红字 = 理由不明显、有篇幅就留；蓝字 = 按最终结果改；绿字 = 写给组员的括注、提交前删；
   第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
 - 已写：4.1（改成第三人称）、4.2 开头、4.2.1 Method A、4.2.2 Method B（公式 1–3）、4.2.3 曝光和模糊（公式 4–5）、

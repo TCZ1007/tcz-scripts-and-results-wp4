@@ -614,17 +614,26 @@ def all_rows(subs, seeds):
     return out
 
 
-def cmd_plan(subs, seeds) -> None:
+def stage_rows(stages, seeds):
+    """23.27: the rows of the stages in queue order, configuration by configuration within a sub-phase"""
+    out = []
+    for name in stages:
+        for sub, cfgs in SP.STAGES[name]:
+            for c in cfgs:
+                out += [(sub, k, s, cid, m) for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub) if m == c]
+    return out
+
+
+def cmd_plan(rows) -> None:
     n = {}
-    for sub, k, s, cid, m in all_rows(subs, seeds):
+    for sub, k, s, cid, m in rows:
         st, pkg, rd = row_state(s, cid, k, m)
         n[st.split(":")[0]] = n.get(st.split(":")[0], 0) + 1
         print("%-3s k%d %s %-12s %-13s %-14s %s" % (sub, k, s, cid, m, st, rd.name if rd else ""))
     print(n)
 
 
-def cmd_train(subs, seeds) -> None:
-    rows = all_rows(subs, seeds)
+def cmd_train(rows) -> None:
     fails_in_row = 0
     while True:
         if PAUSE.exists() or PAUSE_DISK.exists():
@@ -699,6 +708,7 @@ def main(argv) -> int:
     ap.add_argument("--table", default=str(FINAL / "tables" / "final_v23.json"), help="noamp only")
     ap.add_argument("--sub", default=None)
     ap.add_argument("--subs", default=None)
+    ap.add_argument("--stages", default=None, help="train and plan: the stages of 23.27 instead of --subs")
     ap.add_argument("--seeds", default=",".join(str(k) for k in SP.SEEDS))
     ap.add_argument("--jobs", type=int, default=12, help="solves at the same time, one core each")
     ap.add_argument("--steps", default="conds,pkgs,caches,solves", help="prep only: subset of conds,pkgs,caches,solves")
@@ -708,9 +718,9 @@ def main(argv) -> int:
     if a.cmd == "prep":
         cmd_prep(a.sub, seeds, a.jobs, tuple(a.steps.split(",")), [m for m in a.modes.split(",") if m])
     elif a.cmd == "train":
-        cmd_train(a.subs.split(","), seeds)
+        cmd_train(stage_rows(a.stages.split(","), seeds) if a.stages else all_rows(a.subs.split(","), seeds))
     elif a.cmd == "plan":
-        cmd_plan(a.subs.split(","), seeds)
+        cmd_plan(stage_rows(a.stages.split(","), seeds) if a.stages else all_rows(a.subs.split(","), seeds))
     elif a.cmd == "noamp":
         cmd_noamp(Path(a.table))
     else:

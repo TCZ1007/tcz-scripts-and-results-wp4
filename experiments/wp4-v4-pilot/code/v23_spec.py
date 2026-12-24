@@ -59,6 +59,22 @@ A_L34_CONFIGS = ["nf", "nf_depth", "nf_e", "nf_depth_e"]
 # first, so that each comparison is complete as early as possible; configurations not listed keep their plan order
 CONFIG_MAJOR = {"1b": ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "nf_e", "robust",
                        "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]}
+# 23.27: order of the trainings left on 2026-12-24 (user: what only goes into the appendix comes later).  A stage is a list of
+# (sub-phase, configurations); together the stages hold every row of the sub-phases exactly once.  Which rows exist, how they are
+# trained and how they are scored does not change.
+STAGES = {
+    "robust": [("1a", ["frozen", "e1s", "e1h"]), ("1b", ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "nf_e", "robust"])],
+    "combined": [("1c", ["frozen", "e1h"])],                        # main text: combined degradations
+    "exposure": [("1c", ["plain"]), ("2", ["plain"])],              # main text: WP4-A (Plain at k6, L3, L4), no-amplification test
+    "levels": [("2", ["frozen", "e1h"])],                           # main text: L3 and L4
+    "followup": [("2x", ["frozen", "e1h"])],                        # 23.18
+    "a_levels": [("4", ["nf"])],                                    # main text: Method A at L3 and L4
+    "ablation": [("1c", ["e1s_plain"]), ("1d", ["e1hqs", "b3"]), ("2", ["e1hqs", "b3"])],
+    "show": [("3", ["frozen", "e1h", "e1hqs"])],
+    "a_variants": [("4", ["nf_depth_e", "nf_depth", "nf_e"])],
+    "schedules": [("1b", ["nfL_depth_e", "nfS_depth_e", "nfD_depth_e"])],
+    "robust_plain": [("1c", ["robust_plain"])],                     # not used in the report
+}
 # 23.7 item 6: the four L5 combinations of the no-amplification test (combination, pose-only, photometric-only);
 # 23.18: a combination judged "amplified" is followed up at L3 and L4, both parts at the same level, Frozen and B
 NOAMP = [("mix5+exp5", "mix5", "exp5"), ("mix5+blur6", "mix5", "blur6"), ("yaw5+exp5", "yaw5", "exp5"),

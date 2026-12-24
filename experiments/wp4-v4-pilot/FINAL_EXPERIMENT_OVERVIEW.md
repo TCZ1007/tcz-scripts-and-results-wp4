@@ -75,18 +75,20 @@
 | 3 | 展示格子 |
 | 4 | Method A 在 L3、L4 上的 2 × 2（23.17，放在最后）；之后测试集只评一次 |
 
-- 1b 内按配置依次训练：外部对照（ORB-SLAM3）→ Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust → 步长变体；每种配置
+- 1b 内按配置依次训练：外部对照（ORB-SLAM3）→ Method A → H+Depth+E → A+D → Frozen+D → H+E → Robust；每种配置
   两个场景、三个种子连着训，训完一种就能出一种的判定（用户 2026-12-22）。
+- **12-24 上午起换了顺序（规则 23.27，内容不变）**：Robust → 组合条件（1c）→ 不带增益的 Frozen（1c 和 2）→ L3、L4 的 Frozen 和 B（2）→ 2x → Method A（H）在 L3、L4 上（4）→
+  消融（1c、1d 里的 `e1s_plain`、`e1hqs`、`b3`）→ 展示格子（3）→ Method A 的变体在 L3、L4 上（4）→ 步长变体（1b）→ 不带增益的 Robust。报告正文要用的在前，只进附录的在后。
 - 每一小段（或 1b 里的每种配置）训完就在验证集上打中期分（23.8）。
 
-## 进度（2026-12-24 07:50）
+## 进度（2026-12-24 10:00）
 
 | 阶段 | 状态 |
 |---|---|
 | 1a | 完成并打分，中期表 `outputs/final_v23/final_v23.md` |
-| 1b | 外部对照（36）、Method A 的 H、H+Depth+E、H+Depth、H+E 和 Frozen+Depth（各 24）完成并打分；Robust 在训，之后是步长变体；每种配置训完就打分 |
-| 1c、1d | 准备完成，排在 1b 之后 |
-| 2、3、4 | 准备完成（12-24 01:32），排在第一阶段之后；2x 在第一阶段打完分后才知道有没有 |
+| 1b | 外部对照（36）、Method A 的 H、H+Depth+E、H+Depth、H+E 和 Frozen+Depth（各 24）完成并打分；Robust 在训，步长变体移到最后 |
+| 1c、1d | 准备完成；1c 的组合条件和不带增益的 Frozen 接在 Robust 之后，其余排在后面 |
+| 2、3、4 | 准备完成（12-24 01:32）；2x 在组合条件和曝光打完分后才知道有没有 |
 | TTO | Frozen、B、H、外部对照的 126 个模型已做；H+Depth、H+Depth+E 在第一阶段末尾补 |
 
 无人值守的编排（`code/run_final_orchestrator.sh`）从 2026-12-22 23:36 起接管后面的打分、准备和队列，见 `HANDOFF.md` 第 0 节。

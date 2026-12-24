@@ -24,7 +24,8 @@ grep -q "^score_v23" "$F/PAUSE" 2>/dev/null && rm -f "$F/PAUSE"
 echo "$(date -Is) resumed after a freeze (removed ${#EMPTY[@]} empty files, list and logs in $(basename "$K"))" | tee -a "$F/orchestrator.log" >> "$F/queue_1bcd.log"
 setsid nohup bash "$D/code/run_final_orchestrator.sh" "$B" >> "$F/orchestrator.log" 2>&1 < /dev/null &
 for i in $(seq 1 25); do [ -e "$F/PAUSE" ] && break; sleep 1; done
-setsid nohup bash "$D/code/final_v23.sh" "$B" train --subs 1a,1b,1c,1d >> "$F/queue_1bcd.log" 2>&1 < /dev/null &
+grep -q "^QUEUE_INSIDE=1" "$D/code/run_final_orchestrator.sh" ||      # from version 7 on the orchestrator runs the queue itself
+  setsid nohup bash "$D/code/final_v23.sh" "$B" train --subs 1a,1b,1c,1d >> "$F/queue_1bcd.log" 2>&1 < /dev/null &
 pgrep -f trim_run_caches > /dev/null || setsid nohup python3 "$F/trim/trim_run_caches.py" --loop 30 >> "$F/trim/trim.log" 2>&1 < /dev/null &
-sleep 8; echo "-- orchestrator"; tail -3 "$F/orchestrator.log"; echo "-- queue"; tail -2 "$F/queue_1bcd.log"; echo "-- scoring"; tail -2 "$F"/score_1b_nf.log
+sleep 8; echo "-- orchestrator"; tail -3 "$F/orchestrator.log"; echo "-- queue"; ls -t "$F"/queue_*.log | head -1 | xargs tail -2; echo "-- scoring"; ls -t "$F"/score_*.log | head -1 | xargs tail -2
 pgrep -af "final_v23.py train|run_final_orchestrator|score_v23.py|trim_run" | cut -c1-110

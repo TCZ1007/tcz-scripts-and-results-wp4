@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Figures, tables and numbers of the WP4 results section, all from the scoring data; run it again after every new scoring:
+"""Figures, tables and numbers of the WP4 results, all from the scoring data; run it again after every new scoring:
 
     python make_results.py            (needs numpy, matplotlib and pillow, no GPU; e.g. the WSL environment r3dgs-sfw)
 
 Reads   ../../experiments/wp4-v4-pilot/outputs/final_v23/final_v23.json   (validation; per run PSNR etc.)
         ../../experiments/wp4-v4-pilot/outputs/diagnostics/*.json*        (decisions of Method B, for the table of the appendix)
         ../data/renders/                                                  (written once by export_examples.sh from finished runs)
-Writes  wp4_relative / wp4_levels / wp4_errors / wp4_examples .{svg,pdf,png} next to this script, and, where the local draft
-exists, fills ../wp4.html (not in the repository):
-  <!-- AUTO table:NAME --> ... <!-- /AUTO -->     the whole <table>
-  <span class="v" data-v="SPEC">...</span>        one number in the prose (absolute value, one decimal, unless data-f says so)
-A value is shown only when all three seeds exist in the scene; otherwise the cell or number says that it is pending, and the
-level figure draws a dotted placeholder.  data-sign="+" or "-" states the sign the sentence assumes: the script stops if the
-data disagree, so a sentence can never silently contradict its number.
+Writes  wp4_relative / wp4_levels / wp4_errors / wp4_examples .{svg,pdf,png} next to this script.
+The functions table_* return the tables, and spec() the numbers that the sentences of the report quote; the scripts that put them
+into the report text are not in the repository, because the text is not.  A value is given only when all three seeds exist in the
+scene; otherwise the cell is marked as pending, and the level figure draws a dotted placeholder.
 """
 import json
 import re
@@ -31,7 +28,6 @@ from matplotlib.lines import Line2D  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT.parent / "experiments" / "wp4-v4-pilot" / "outputs" / "final_v23" / "final_v23.json"
-HTML = ROOT / "wp4.html"
 SEEDS, SCENES, NAME = (4, 5, 6), ("fr1", "fr3"), {"fr1": "desk", "fr3": "office"}
 INK, INK2, GRID, SURF = "#191919", "#666666", "#e4e4e4", "#ffffff"
 STYLE = {"frozen": ("Frozen", "#7d7d7d", "D", 4.6), "nf": ("Method A", "#f47230", "o", 5.6),
@@ -486,7 +482,7 @@ def table_drift():
 
 
 def table_ablation():
-    rows = [("Method&nbsp;B above Robust", [(c, "e1h", "robust") for c in ("clean", "rot5", "trans5", "mix5")]),
+    rows = [("Method&nbsp;B above the simplified pose graph", [(c, "e1h", "robust") for c in ("clean", "rot5", "trans5", "mix5")]),
             ("Separate priors above one prior on the whole pose", [(c, "e1h", "b3") for c in ("rot3", "rot4", "rot5")]),
             ("Drift fit added after the jitter correction", [(c, "e1hqs", "e1h") for c in ("rot5", "trans5", "mix5", "mix5+yaw5", "mix5+dtr5")])]
     nm = dict(COND, **{"mix5+yaw5": "Mixed L5 with heading drift L5", "mix5+dtr5": "Mixed L5 with translation drift L5"})
@@ -620,7 +616,7 @@ def table_recordings():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
-# --------------------------------------------------------------------------------------------------------- numbers in the prose
+# --------------------------------------------------------------------------------------------------------- numbers for the sentences
 def spec(q):
     """SPEC -> list of values, or None when a seed is missing"""
     p = q.split("|")
@@ -673,44 +669,6 @@ def spec(q):
     return None if any(x is None for x in v) else v
 
 
-def fill(html):
-    n = {"numbers": 0, "pending": []}
-
-    def number(m):
-        attrs, q = m.group(1), m.group(2)
-        nd = int((re.search(r'data-f="(\d)"', attrs) or [0, "1"])[1])
-        want = re.search(r'data-sign="([+-])"', attrs)
-        v = spec(q)
-        if v is not None and "data-cm" in attrs:               # metres in the scores, centimetres in the text
-            v = [100 * x for x in v]
-        n["numbers"] += 1
-        if v is None:
-            n["pending"].append(q)
-            txt = '<span class="todo">[pending]</span>'
-        else:
-            if want and not all((x > 0) == (want[1] == "+") for x in v):
-                raise SystemExit("the sentence around %s assumes sign %s, the data say %s" % (q, want[1], [round(x, 2) for x in v]))
-            a = sorted(abs(x) for x in v)
-            lo, hi = "%.*f" % (nd, a[0]), "%.*f" % (nd, a[-1])
-            txt = lo if lo == hi or len(v) == 1 else "%s to %s" % (lo, hi)
-            if "data-w" in attrs:
-                txt = (("none" if 'data-w="none"' in attrs else "zero") + " one two three four five six seven eight nine ten").split()[int(txt)]
-        return '<span class="v"%s>%s</span>' % (attrs, txt)
-
-    html = re.sub(r'<span class="v"([^>]*data-v="([^"]+)"[^>]*)>(?:<span class="todo">.*?</span>|[^<]*)</span>', number, html)
-    tables = {"quality": table_quality, "opt": table_opt, "variants": table_variants, "trajectory": table_trajectory, "drift": table_drift, "ablation": table_ablation, "exposure": table_exposure, "decision": table_decision, "recordings": table_recordings}
-    seen = []
-
-    def table(m):
-        seen.append(m.group(1))
-        return "<!-- AUTO table:%s -->\n%s\n<!-- /AUTO -->" % (m.group(1), tables[m.group(1)]())
-
-    html = re.sub(r"<!-- AUTO table:(\w+) -->.*?<!-- /AUTO -->", table, html, flags=re.S)
-    stamp = "scores of %s" % doc["written"].replace("T", " ")
-    html = re.sub(r'(<span id="data-stamp">)[^<]*(</span>)', r"\g<1>%s\g<2>" % stamp, html)
-    return html, n, seen
-
-
 if __name__ == "__main__":
     fig_relative()
     p = fig_levels()
@@ -718,8 +676,3 @@ if __name__ == "__main__":
     used = fig_trajectory() if "--trajectory" in sys.argv else {}
     fig_examples()
     print("figures written; placeholder cells in the level figure: %d; trajectory seeds %s" % (p, {s: "k%d %.1f cm" % u[:2] for s, u in used.items()}))
-    if "--figures-only" not in sys.argv and HTML.exists():
-        t = HTML.read_text(encoding="utf-8")
-        new, n, seen = fill(t)
-        HTML.write_text(new, encoding="utf-8", newline="\n")
-        print("wp4.html: %d numbers filled, %d pending %s; tables %s; %s" % (n["numbers"], len(n["pending"]), n["pending"], seen, doc["written"]))
