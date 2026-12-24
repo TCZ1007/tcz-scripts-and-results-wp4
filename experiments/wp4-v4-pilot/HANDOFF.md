@@ -17,10 +17,9 @@
 - **耗时**：`scripts/final_times.sh <代码包> cpu|gpu|show`，训练和打分全部结束后在空闲的机器上跑一次（机器忙时拒绝启动；cpu 约 15–30 分钟，gpu 约 75 分钟）。
   **正文的耗时一句到时要改写**：现在单独写出来的 38 s 匹配其实已经包含在修正的总时间里；真正在总时间之外的是相邻帧和回环的匹配缓存（12 s 和 62 s，与训练同时测的）。
 - **`combined` 打完分后按顺序做**：
-  1. 编排用的是它自己的旧代码包，出的表会把 `mix5+exp5` 和 `yaw5+exp5` 错写成 "amplified"（这两个要等 `exposure` 才能判定）。所以先在 WSL 里运行仓库里修好的 `code/score_v23.sh <代码包> table`，再把 `tables/final_v23.*` 拷进 `outputs/final_v23/`；
-  2. `code/collect_final_v23.py`，`code/checks/check_collected_v23.py`；
-  3. `report_wp4/build_report.py`，`report_wp4/check_numbers.py`；
-  4. 写正文的 "Combined Degradations"；Limitations 加一句：只用每第四帧时，6 次里有 1 次改动了准确的朝向。
+  1. 在 WSL 里运行 `bash scripts/after_scoring.sh <代码包>`（十几秒，以后每个阶段打完分都用它）：用仓库里修好的打分程序重新出表并拷进仓库，拷逐次记录并核对，重建报告、核对正文的数字。
+     重新出表是必要的：编排用的是它自己的旧代码包，会把 `mix5+exp5` 和 `yaw5+exp5` 错写成 "amplified"（这两个要等 `exposure` 才能判定）；
+  2. 写正文的 "Combined Degradations"；Limitations 加一句：只用每第四帧时，6 次里有 1 次改动了准确的朝向。
 - **等用户决定**：Related Work 里关于 WP4 的一句换不换；真实里程计上要不要训练（desk、office × Frozen、A、B，18 次，约 3 小时）。
 - **自主决定的**：简化的位姿图只留在附录；`show`（18）和 `robust_plain`（18）留在队列最后，12-28 之前不用决定；"有空再做"的第 3 项（A 整体对齐后重新打分）不做，现在的打分程序只有不带曝光的那个分支，要改 1–2 小时，只换来附录的一句话，第三轮已有这个数。
 - 摘要、引言、总结里关于 WP4 的几句有了本地草稿（`report_wp4/drafts/`，不进 git）。整份报告的这三处现在都还空着。
