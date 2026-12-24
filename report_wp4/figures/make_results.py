@@ -633,6 +633,9 @@ def spec(q):
             v = [max(v) if kind == "mx" else max(abs(x) for x in v)]
     elif kind == "dp":                                         # dp|cid:scene,..|a|b      range of these medians over the listed pairs of condition and scene
         v = [mdiff(c, p[2], p[3], s) for c, s in (x.split(":") for x in p[1].split(","))]
+    elif kind == "ag":                                         # ag|cids|a|b             in how many cases of condition and scene all seeds agree on the sign of a - b
+        d = [diffs(c, p[2], p[3], s) for c in p[1].split(",") for s in SCENES]
+        v = [None] if any(x is None for x in d) else [sum(min(x) > 0 or max(x) < 0 for x in d)]
     elif kind == "rr":                                         # rr|cid|a|b              range over the single runs in which a and b differ
         d = [diffs(p[1], p[2], p[3], s) for s in SCENES]
         v = [None] if any(x is None for x in d) else [x for y in d for x in y if x != 0]
@@ -691,7 +694,7 @@ def fill(html):
             lo, hi = "%.*f" % (nd, a[0]), "%.*f" % (nd, a[-1])
             txt = lo if lo == hi or len(v) == 1 else "%s to %s" % (lo, hi)
             if "data-w" in attrs:
-                txt = "zero one two three four five six seven eight nine ten".split()[int(txt)]
+                txt = (("none" if 'data-w="none"' in attrs else "zero") + " one two three four five six seven eight nine ten").split()[int(txt)]
         return '<span class="v"%s>%s</span>' % (attrs, txt)
 
     html = re.sub(r'<span class="v"([^>]*data-v="([^"]+)"[^>]*)>(?:<span class="todo">.*?</span>|[^<]*)</span>', number, html)
