@@ -17,6 +17,7 @@
 - **报告的改动**（备份 `old_versions/*.before_combined_results_20261225`）：
   - `overleaf/wp4.tex`：蓝色的占位换成两段结果（标黄）。其中 `\cref{tab:wp4-combined}` 指向附录的新表，要等附录合并后一起贴，否则显示 "??"；
   - `overleaf/appendix.tex`：表 `tab:wp4-combined` 填满；在 `sec:app-wp4-protocol` 加一段 "Combined conditions"（"不放大"的标准和结果、错开的档位），等 `exposure` 和 `followup` 的一句标蓝；合并组员的附录时要保留这一段；
+  - 附录新表 `tab:wp4-jitter`（`make_results.py` 的 `table_jitter`）：抖动 L3 到 L5 上 A（H）和 B 比 Frozen 高多少、B 修正前后的误差；L3、L4 等 `levels`（B）和 `a_levels`（A）打完分自动填，正文等 L3、L4 的那句写好后指向它；
   - `check_numbers.py` 加了两种数字（`cd`、`gd`/`gm`）和 12 条说法，现在 140 个数一致、3 个待定（耗时），40 条说法全部成立。
 - **`exposure` 打完分后按顺序做**：
   1. WSL 里 `bash scripts/after_scoring.sh <代码包>`；

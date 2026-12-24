@@ -475,6 +475,23 @@ def table_trajectory():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
+def table_jitter():
+    """appendix: Method A (H) and Method B above Frozen at every level of the jitter, and the errors before and after Method B"""
+    H = ['<table class="booktabs">', "<thead>", '<tr><th></th><th colspan="5" class="span">desk scene</th><th colspan="5" class="span">office scene</th></tr>',
+         "<tr><th>Level</th>%s</tr>" % ("<th>Frozen</th><th>Gain A ↑</th><th>Gain B ↑</th><th>Centre [cm]</th><th>Rotation [°]</th>" * 2), "</thead>", "<tbody>"]
+    for title, kind in (("Rotation", "rot"), ("Translation", "trans"), ("Mixed", "mix")):
+        H.append('<tr class="grp"><th colspan="11">%s</th></tr>' % title)
+        for level in "345":
+            cid, tds = kind + level, []
+            for s in SCENES:
+                tds += [cell(med(cid, "frozen", s), lambda x: num(x, 2))] + [cell(mdiff(cid, m, "frozen", s), lambda x: sgn(x, 2)) for m in ("nf", "e1h")]
+                for key, nd in (("centre_rmse_cm", 1), ("rot_rms_deg", 2)):
+                    x, y = med(cid, "frozen", s, key), med(cid, "e1h", s, key)
+                    tds.append(PEND if x is None or y is None else "<td>%s → %s</td>" % (num(x, nd), num(y, nd)))
+            H.append("<tr><td>L%s</td>%s</tr>" % (level, "".join(tds)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
 def table_drift():
     head = ["Level", "Scene", "Frozen", "Gain ↑", "Gap", "Centre [cm]", "Rotation [°]"]
     H = ['<table class="booktabs">', "<thead>", "<tr>%s</tr>" % "".join("<th>%s</th>" % c for c in head), "</thead>", "<tbody>"]
