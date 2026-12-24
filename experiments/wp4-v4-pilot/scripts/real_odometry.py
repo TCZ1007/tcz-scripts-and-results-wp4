@@ -3,7 +3,7 @@
 Trajectories only: CPU, no training, no rendering.  Twenty recordings: desk, office and the 18 of rules 23.22 and 23.24.  Training frames and image
 measurements (neighbouring frames, loops, seeds k4 to k6) are the stored ones, decision and corrections those of code bundle s, called unchanged.
 
-  python -I real_odometry.py <bundle> odo    <root> <name>             Open3D 0.19.0, frame to frame, every RGB-D pair except the evaluation frames
+  python -I real_odometry.py <bundle> odo    <root> <processes> [<name> ...]   Open3D 0.19.0, frame to frame, every RGB-D pair except the evaluation frames
   python -I real_odometry.py <bundle> prep   <root> <name>             images and corrected depth of the fr2 recordings of 23.22 (OpenCV 5.1.0, see 23.22)
   python -I real_odometry.py <bundle> edges  <root> <name> <processes> their measurements (another process: OpenCV of the environment, as in 23.24)
   python -I real_odometry.py <bundle> decide <root> <processes>        Method B and the standard pose graph for odometry, accurate poses as the check
@@ -34,6 +34,7 @@ REC.update({n: (n[:3], HELD / "seq" / n, i) for n, i in (("fr2_rpy", 26), ("fr2_
                                                        ("fr2_flowerbouquet", 25), ("fr3_structure_texture_far", 36), ("fr3_large_cabinet", 34), ("fr1_floor", 16))})
 RAW = {"desk": Path.home() / "ext/raw/rgbd_dataset_freiburg1_desk", "office": Path.home() / "ext/raw/rgbd_dataset_freiburg3_long_office_household"}
 SAME_FRAMES = {"desk": 501, "office": 2418}                    # ORB-SLAM3 received these numbers of pairs
+CHUNK = 60                                                     # pairs per job of the odometry
 SIG = np.array([0.01] * 3 + [math.radians(0.5)] * 3)           # odometry links of the standard pose graph (setting B6 of section 3)
 
 
@@ -50,34 +51,36 @@ def load(d):
     return P["X"].astype(np.float64), [str(x) for x in P["names"]]
 
 
-def odo(root, name):
-    os.environ["CUDA_VISIBLE_DEVICES"] = ""
-    import cv2
-    import open3d as o3d
-    import s03_10_prepare_scene as P2
+def frame_list(root, name):
+    """RGB-D pairs of the recording in time order, first to last training frame, without the evaluation frames"""
+    import s03_10_prepare_scene as P2  # noqa: F401  (loads the generator's folder)
     import tum_lib as tl
-    import v2_common as V
-    assert o3d.__version__ == "0.19.0"
-    cv2.setNumThreads(1)
-    out = Path(root) / "odo" / (name + ".npz")
-    if out.exists():
-        return
-    d, raw, fam = folder(root, name), raw_folder(root, name), REC[name][0]
+    d, raw = folder(root, name), raw_folder(root, name)
     G, names = load(d)
     held = {f["rgb"] for f in json.loads((d / "selection.json").read_text())["frames"] if not f["train"]}
     rgb, dep = tl.read_tum_list(str(raw / "rgb.txt")), tl.read_tum_list(str(raw / "depth.txt"))
     F = sorted((rgb[i][0], rgb[i][2][0], dep[j][2][0]) for i, j, _ in tl.associate_one_to_one([r[0] for r in rgb], [x[0] for x in dep], tl.MAX_DT_DEPTH_S))
     assert all(T.NAME.match(q) for f in F for q in f[1:])
-    at = {f[1]: i for i, f in enumerate(F)}
-    if name not in SAME_FRAMES:                                 # window: first to last training frame
-        F = F[at[names[0]]:at[names[-1]] + 1]
-    F = [f for f in F if f[1] not in held]
     if name in SAME_FRAMES:                                    # the pairs ORB-SLAM3 received, from its own list
         L = [l.split() for l in open(W / "data/ext_seq" / REC[name][0] / "associations.txt")]
         F = [f for f in F if f[1] in {l[1] for l in L}]
         assert len(F) == SAME_FRAMES[name] and [f[1] for f in F] == [l[1] for l in L]
-        F = F[[f[1] for f in F].index(names[0]):[f[1] for f in F].index(names[-1]) + 1]
+    at = {f[1]: i for i, f in enumerate(F)}
+    F = [f for f in F[at[names[0]]:at[names[-1]] + 1] if f[1] not in held]
     assert set(names) <= {f[1] for f in F} and F[0][1] == names[0] and F[-1][1] == names[-1]
+    return F, G, names
+
+
+def _pairs(a):
+    """relative motion of the pairs lo .. hi - 1; every pair is independent of the others (start value: no motion)"""
+    root, name, F, lo, hi = a
+    import cv2
+    import open3d as o3d
+    import s03_10_prepare_scene as P2
+    import v2_common as V
+    assert o3d.__version__ == "0.19.0"
+    cv2.setNumThreads(1)
+    raw, fam = raw_folder(root, name), REC[name][0]
     (fx, fy, cx, cy), D = T.CAL[fam]
     par, I = None, {"fx": fx, "fy": fy, "cx": cx, "cy": cy, "w": 640, "h": 480}
     if D is not None:
@@ -97,23 +100,41 @@ def odo(root, name):
         a = np.ascontiguousarray(a[:, :, ::-1])
         return o3d.geometry.RGBDImage.create_from_tum_format(o3d.geometry.Image(a), o3d.geometry.Image(np.ascontiguousarray(b)), convert_rgb_to_intensity=True)
 
-    t0, prev, M, P, X, failed = time.time(), frame(F[0]), np.eye(4), G[0].copy(), {F[0][1]: G[0].copy()}, 0      # starts at the first training pose
+    prev, out = frame(F[0]), []
     for f in F[1:]:
         cur = frame(f)
         ok, Z, _ = o3d.pipelines.odometry.compute_rgbd_odometry(cur, prev, K, np.eye(4), jac, opt)                # points of this frame -> frame before
-        if ok and np.isfinite(Z).all():
-            M = np.asarray(Z, dtype=np.float64)
-        else:
-            failed += 1                                        # keeps the last motion
-        P = P @ M
-        X[f[1]] = P.copy()
+        Z = np.asarray(Z, dtype=np.float64)
+        out.append(Z.copy() if ok and np.isfinite(Z).all() else np.full((4, 4), np.nan))
         prev = cur
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_suffix(".part.npz")
-    np.savez(str(tmp), X=np.array([X[n] for n in names]), names=np.array(names), frames=len(F), failed=failed)
-    tmp.rename(out)
-    e = T.err(np.array([X[n] for n in names]), G)
-    print("%s: %d frames, %d pairs failed, input error %.1f cm %.2f deg, %.0f s" % (name, len(F), failed, e["pos"], e["rot"], time.time() - t0), flush=True)
+    return name, lo, np.array(out)
+
+
+def odo(root, procs, *only):
+    root, t0 = Path(root), time.time()
+    (root / "odo").mkdir(exist_ok=True)
+    todo = {n: frame_list(root, n) for n in (only or REC) if not (root / "odo" / (n + ".npz")).exists()}
+    jobs = [(str(root), n, F[lo:lo + CHUNK + 1], lo, min(lo + CHUNK, len(F) - 1)) for n, (F, _, _) in todo.items() for lo in range(0, len(F) - 1, CHUNK)]
+    got = {n: {} for n in todo}
+    with get_context("spawn").Pool(int(procs)) as pool:
+        for n, lo, Z in pool.imap_unordered(_pairs, jobs, chunksize=1):
+            got[n][lo] = Z
+            F, G, names = todo[n]
+            if sum(map(len, got[n].values())) < len(F) - 1:
+                continue
+            P, M, X, failed = G[0].copy(), np.eye(4), {F[0][1]: G[0].copy()}, 0            # starts at the first training pose
+            for f, Z in zip(F[1:], np.concatenate([got[n][q] for q in sorted(got[n])])):
+                if np.isfinite(Z).all():
+                    M = Z
+                else:
+                    failed += 1                                # keeps the last motion
+                P = P @ M
+                X[f[1]] = P.copy()
+            Y = np.array([X[q] for q in names])
+            np.savez(str(root / "odo" / (n + ".part.npz")), X=Y, names=np.array(names), frames=len(F), failed=failed)
+            (root / "odo" / (n + ".part.npz")).rename(root / "odo" / (n + ".npz"))
+            e = T.err(Y, G)
+            print("%s: %d frames, %d pairs failed, input error %.1f cm %.2f deg, %.0f s after the start" % (n, len(F), failed, e["pos"], e["rot"], time.time() - t0), flush=True)
 
 
 def prep(root, name):
@@ -231,6 +252,6 @@ def show(root, dst=None):
 
 if __name__ == "__main__":
     c, a = sys.argv[2], sys.argv[3:]
-    if c in ("odo", "prep", "edges") and a[1] not in REC:
+    if c in ("prep", "edges") and a[1] not in REC:
         raise SystemExit("unknown recording %s" % a[1])
     {"odo": odo, "prep": prep, "edges": edges, "decide": decide, "show": show}[c](*a)
