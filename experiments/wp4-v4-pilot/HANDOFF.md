@@ -7,7 +7,7 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 01:05 补充（最新）：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
+**12-24 01:10 补充（最新）：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
 - **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，00:28 完成 6 次；第二到第四阶段的准备同时在 CPU 上低优先级跑，所以现在每次约 11 分钟，平时约 7.5 分钟）。
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
@@ -22,7 +22,7 @@
     F Method B 的消融（两张表、位姿图、三个 `[TODO]`）；G 其他实验（ORB-SLAM3 只用训练帧、模糊模型、图像噪声 `[TODO]`）。
   - **Results 只列测量结果，对 RQ 的解读都在 Discussion**（用户 12-24 定）。Results 用中性标题，不出现 RQ，也不写原因；Discussion 以 RQ1 到 RQ3 的原题作小标题，先用一两句直接回答，
     再分段写（不用条目，每段以粗体小标题加冒号开头）。RQ3 问的是"为什么"，在 Results 里不再单独成节，它的测量并进 Trajectory Accuracy 的 Method A 一段。
-    标签 `sec:wp4-rq1` 到 `rq3` 现在指 Discussion 里的小节。三个 RQ 在 Overleaf 上原来只出现在 Results 的标题里，整份报告的 Introduction 也没有列。用户 01:00 决定在 Problem Formulation 末尾（Methods 之前）列出来，一句话引出 Method A 和 B，标黄（`make_overleaf.py` 的 `mark`）。
+    标签 `sec:wp4-rq1` 到 `rq3` 现在指 Discussion 里的小节。三个 RQ 在 Overleaf 上原来只出现在 Results 的标题里，整份报告的 Introduction 也没有列。用户 01:05 决定放在 WP4 的 Experimental Setup 开头（一句话加三条，标黄，`make_overleaf.py` 的 `mark`）；先放过 Problem Formulation 末尾，后来移走，因为这三个问题是检验方法用的。
     Discussion 要提到所有设置过的条件、配置和指标，只有微弱优势或没有明显优势的也要说（混合抖动、平移漂移、SSIM、LPIPS、深度误差）；Results 只写值得注意的。
     用户接受 Discussion 因此变长（约 965 词，其中标题约 40 词；Results 少了约 340 词）。
   - 不直接写"推荐 Method B"。写它在准确的输入上没有负效果，因此在轻微抖动下也可能更好；这是推测，L3、L4 打分后核对（蓝字）。
@@ -34,7 +34,8 @@
   - **Overleaf 的状态（用户 00:58 贴了整份报告的 PDF 文字，存在本地 `report_wp4/overleaf_base/report_2026-12-24.txt`，不进 git）**：WP4 是我们 00:27 那一版，逐句比对过，组员没有改；
     附录还是只有判断那一节的旧版，所以有 "Appendix ??"；`new_reference.bib` 的一条还没加，ORB-SLAM3 显示 [?]。底稿 `overleaf_base/*.tex` 不用换。
   - **全文里缺的定义**：混合抖动和平移漂移（随机游走）在 WP4 之前没有定义，航向漂移在前面叫 yaw drift；WP4 的 Setup 说场景、退化、训练和指标见 WP2 那一节，实际在 "Experimental Setup" 和 "Degradation Modeling"
-    （后者的标签是 `sec:degradation`，前者的标签没见过）。已向用户建议在 WP4 的 Setup 补几句，等决定。
+    （后者的标签是 `sec:degradation`，前者的标签没见过）。定义已补进 WP4 的 Setup（标黄，用户同意）；指向 WP2 的那个引用还没改，等用户给出 "Experimental Setup" 的标签。
+  - html 的编号改成和整份报告一致：WP4 是第 8 节，表从 4 开始（`wp4.html` 末尾的 `SECTION`、`TABLE_START`、`EXTERNAL`）。
 - **蓝字在等什么**（结果到了就改对应的几处）：
   - `frozen_depth`：附录 E 的深度损失和对极约束，Discussion 的 "Further metrics" 最后一句；`nf_e`：附录 E。
   - `robust`、不带曝光增益的对照：附录 F 的两张表和 "Extensions to Robust"。
