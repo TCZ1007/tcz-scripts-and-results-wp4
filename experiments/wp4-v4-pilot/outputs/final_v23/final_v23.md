@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-24T07:33:25
+# Final experiment (rules section 23), validation, 2026-12-24T10:48:17
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -49,6 +49,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 |---|---|---|---|---|
 | clean: B - nf | +6.05 / +5.66 / +5.96 | +5.82 / +5.51 / +5.39 | +5.96 / +5.51 | holds, k6 ok |
 | clean: B - nf_depth | +5.58 / +5.44 / +5.61 | +6.58 / +6.39 / +5.91 | +5.58 / +6.39 | holds, k6 ok |
+| clean: B - robust | +4.11 / +4.10 / +4.09 | +3.29 / +3.11 / +3.28 | +4.10 / +3.28 | holds, k6 ok |
 
 ## 3 depth loss
 
@@ -64,6 +65,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 |---|---|---|---|---|
 | rot5: B - nf | +3.59 / +3.27 / +2.70 | +2.41 / +4.24 / +3.53 | +3.27 / +3.53 | holds, k6 ok |
 | rot5: B - nf_depth | +2.37 / +1.85 / +1.44 | +3.29 / +4.29 / +4.14 | +1.85 / +4.14 | holds, k6 ok |
+| rot5: B - robust | +0.02 / +0.19 / -0.50 | -0.63 / -0.28 / -0.12 | +0.02 / -0.28 | undecided, k6 NOT ok |
 
 ## 3 depth loss
 
@@ -79,6 +81,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 |---|---|---|---|---|
 | trans5: B - nf | +3.89 / +3.20 / +3.85 | +3.43 / +3.20 / +2.29 | +3.85 / +3.20 | holds, k6 ok |
 | trans5: B - nf_depth | +3.12 / +2.32 / +3.29 | +3.73 / +3.39 / +1.35 | +3.12 / +3.39 | holds, k6 ok |
+| trans5: B - robust | +0.55 / +1.21 / +0.61 | +0.92 / +1.03 / -0.45 | +0.61 / +0.92 | maintained, k6 NOT ok |
 
 ## 3 depth loss
 
@@ -94,6 +97,7 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 |---|---|---|---|---|
 | mix5: B - nf | +3.49 / +3.25 / +2.78 | +3.94 / +3.86 / +3.18 | +3.25 / +3.86 | holds, k6 ok |
 | mix5: B - nf_depth | +2.47 / +1.57 / +2.23 | +3.58 / +2.77 / +1.64 | +2.23 / +2.77 | holds, k6 ok |
+| mix5: B - robust | -0.17 / +0.38 / -0.04 | +0.19 / -0.09 / -0.40 | -0.04 / -0.09 | maintained, k6 NOT ok |
 
 ## 3 depth loss
 
@@ -147,8 +151,11 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | clean: B - B plain | +0.20 / +0.17 / – | +0.25 / +0.10 / – | +0.18 / +0.18 | report only |
+| clean: Robust - Robust plain | +0.08 / +0.08 / – | +0.08 / +0.05 / – | +0.08 / +0.07 | report only |
 | rot5: B - B plain | +0.04 / +0.03 / – | +0.01 / +0.03 / – | +0.04 / +0.02 | report only |
+| rot5: Robust - Robust plain | +0.07 / +0.05 / – | +0.05 / +0.02 / – | +0.06 / +0.03 | report only |
 | trans5: B - B plain | +0.10 / +0.09 / – | +0.11 / +0.03 / – | +0.10 / +0.07 | report only |
+| trans5: Robust - Robust plain | +0.08 / +0.04 / – | +0.01 / +0.03 / – | +0.06 / +0.02 | report only |
 | exp5: B - B plain | +0.78 / +1.15 / – | +2.69 / +1.87 / – | +0.97 / +2.28 | report only |
 
 ## 5 blur
@@ -188,10 +195,13 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | clean: A+D - A | +0.35 / -0.76 | undecided, k6 ok | +0.35 / -0.76 | undecided, k6 ok |
 | rot5: B - nf | +3.26 / +3.51 | holds, k6 ok | +3.27 / +3.53 | holds, k6 ok |
 | rot5: B - nf_depth | +1.85 / +4.13 | holds, k6 ok | +1.85 / +4.14 | holds, k6 ok |
+| rot5: B - robust | -0.00 / -0.34 | undecided, k6 NOT ok | +0.02 / -0.28 | undecided, k6 NOT ok |
 | trans5: B - nf | +3.86 / +3.19 | holds, k6 ok | +3.85 / +3.20 | holds, k6 ok |
 | trans5: B - nf_depth | +3.11 / +3.39 | holds, k6 ok | +3.12 / +3.39 | holds, k6 ok |
+| trans5: B - robust | +0.62 / +0.85 | maintained, k6 NOT ok | +0.61 / +0.92 | maintained, k6 NOT ok |
 | mix5: B - nf | +3.25 / +3.83 | holds, k6 ok | +3.25 / +3.86 | holds, k6 ok |
 | mix5: B - nf_depth | +2.23 / +2.74 | holds, k6 ok | +2.23 / +2.77 | holds, k6 ok |
+| mix5: B - robust | -0.04 / -0.12 | maintained, k6 NOT ok | -0.04 / -0.09 | maintained, k6 NOT ok |
 | clean: B - external | +9.34 / +4.34 | holds, k6 ok | +9.33 / +4.34 | holds, k6 ok |
 | rot5: B - external | +3.29 / -0.14 | maintained, k6 ok | +3.28 / -0.14 | maintained, k6 ok |
 | trans5: B - external | +5.36 / +0.69 | maintained, k6 NOT ok | +5.36 / +0.69 | maintained, k6 NOT ok |
@@ -280,6 +290,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | clean | plain | fr1 | 5 | 22.39 | N | 22.39 | 0.785 | 0.197 | 84.2 | 0.00 | 0.01 | 0.00 |
 | clean | plain | fr3 | 4 | 23.41 | N | 23.41 | 0.800 | 0.189 | 211.4 | 0.00 | 0.01 | 0.00 |
 | clean | plain | fr3 | 5 | 23.48 | N | 23.48 | 0.800 | 0.187 | 178.1 | 0.00 | 0.01 | 0.00 |
+| clean | robust | fr1 | 4 | 18.46 | P | 17.54 | 0.655 | 0.225 | 72.5 | 2.39 | 1.29 | 2.31 |
+| clean | robust | fr1 | 5 | 18.46 | P | 17.55 | 0.657 | 0.228 | 73.8 | 2.44 | 1.32 | 2.34 |
+| clean | robust | fr1 | 6 | 18.47 | P | 17.55 | 0.656 | 0.226 | 73.6 | 2.41 | 1.30 | 2.32 |
+| clean | robust | fr3 | 4 | 20.37 | P | 19.29 | 0.697 | 0.215 | 168.1 | 1.85 | 0.77 | 1.85 |
+| clean | robust | fr3 | 5 | 20.47 | P | 19.31 | 0.699 | 0.214 | 190.8 | 1.83 | 0.77 | 1.82 |
+| clean | robust | fr3 | 6 | 20.34 | P | 19.16 | 0.695 | 0.218 | 181.5 | 1.89 | 0.79 | 1.89 |
 | clean | robust_plain | fr1 | 4 | 18.38 | N | 18.38 | 0.654 | 0.231 | 78.6 | 2.39 | 1.29 | 2.31 |
 | clean | robust_plain | fr1 | 5 | 18.38 | N | 18.38 | 0.655 | 0.234 | 77.7 | 2.44 | 1.32 | 2.34 |
 | clean | robust_plain | fr3 | 4 | 20.29 | N | 20.29 | 0.695 | 0.221 | 212.0 | 1.85 | 0.77 | 1.85 |
@@ -346,6 +362,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | rot5 | plain | fr1 | 5 | 12.47 | N | 12.47 | 0.490 | 0.607 | 500.7 | 0.00 | 7.50 | 0.00 |
 | rot5 | plain | fr3 | 4 | 14.58 | N | 14.58 | 0.538 | 0.603 | 786.7 | 0.00 | 4.52 | 0.00 |
 | rot5 | plain | fr3 | 5 | 14.52 | N | 14.52 | 0.527 | 0.606 | 791.9 | 0.00 | 4.47 | 0.00 |
+| rot5 | robust | fr1 | 4 | 16.57 | P | 15.93 | 0.601 | 0.284 | 90.4 | 2.50 | 1.61 | 2.29 |
+| rot5 | robust | fr1 | 5 | 16.33 | P | 15.71 | 0.593 | 0.289 | 92.8 | 2.48 | 1.67 | 2.36 |
+| rot5 | robust | fr1 | 6 | 17.00 | P | 16.34 | 0.612 | 0.277 | 82.2 | 2.45 | 1.52 | 2.37 |
+| rot5 | robust | fr3 | 4 | 19.53 | P | 18.59 | 0.670 | 0.231 | 184.4 | 1.95 | 0.89 | 1.94 |
+| rot5 | robust | fr3 | 5 | 19.57 | P | 18.49 | 0.676 | 0.237 | 190.5 | 1.88 | 0.90 | 1.88 |
+| rot5 | robust | fr3 | 6 | 19.80 | P | 18.72 | 0.681 | 0.237 | 194.2 | 1.90 | 0.90 | 1.89 |
 | rot5 | robust_plain | fr1 | 4 | 16.50 | N | 16.50 | 0.599 | 0.290 | 86.2 | 2.50 | 1.61 | 2.29 |
 | rot5 | robust_plain | fr1 | 5 | 16.28 | N | 16.28 | 0.592 | 0.293 | 88.0 | 2.48 | 1.67 | 2.36 |
 | rot5 | robust_plain | fr3 | 4 | 19.48 | N | 19.48 | 0.669 | 0.235 | 193.4 | 1.95 | 0.89 | 1.94 |
@@ -415,6 +437,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | trans5 | plain | fr1 | 5 | 15.28 | N | 15.28 | 0.586 | 0.494 | 166.9 | 7.45 | 0.01 | 7.39 |
 | trans5 | plain | fr3 | 4 | 15.40 | N | 15.40 | 0.550 | 0.554 | 451.1 | 11.69 | 0.01 | 11.62 |
 | trans5 | plain | fr3 | 5 | 14.81 | N | 14.81 | 0.537 | 0.578 | 555.0 | 12.56 | 0.01 | 12.45 |
+| trans5 | robust | fr1 | 4 | 18.12 | P | 17.29 | 0.651 | 0.236 | 80.8 | 2.43 | 1.30 | 2.39 |
+| trans5 | robust | fr1 | 5 | 17.46 | P | 16.76 | 0.630 | 0.256 | 78.6 | 2.60 | 1.32 | 2.40 |
+| trans5 | robust | fr1 | 6 | 17.33 | P | 16.65 | 0.629 | 0.261 | 77.6 | 2.56 | 1.31 | 2.41 |
+| trans5 | robust | fr3 | 4 | 18.58 | P | 17.79 | 0.646 | 0.251 | 193.7 | 2.59 | 0.83 | 2.28 |
+| trans5 | robust | fr3 | 5 | 17.97 | P | 17.45 | 0.628 | 0.267 | 199.0 | 2.85 | 0.80 | 2.37 |
+| trans5 | robust | fr3 | 6 | 18.74 | P | 17.98 | 0.654 | 0.245 | 179.7 | 3.03 | 0.87 | 2.33 |
 | trans5 | robust_plain | fr1 | 4 | 18.03 | N | 18.03 | 0.649 | 0.240 | 80.0 | 2.43 | 1.30 | 2.39 |
 | trans5 | robust_plain | fr1 | 5 | 17.42 | N | 17.42 | 0.628 | 0.260 | 75.3 | 2.60 | 1.32 | 2.40 |
 | trans5 | robust_plain | fr3 | 4 | 18.57 | N | 18.57 | 0.645 | 0.257 | 207.8 | 2.59 | 0.83 | 2.28 |
@@ -473,6 +501,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | mix5 | nf_e | fr3 | 4 | 13.80 | P | 13.73 | 0.523 | 0.503 | 563.7 | 9.03 | 2.26 | 8.30 |
 | mix5 | nf_e | fr3 | 5 | 13.88 | P | 13.77 | 0.522 | 0.499 | 530.3 | 8.88 | 2.07 | 7.61 |
 | mix5 | nf_e | fr3 | 6 | 14.75 | P | 14.44 | 0.547 | 0.457 | 526.0 | 7.95 | 1.91 | 7.46 |
+| mix5 | robust | fr1 | 4 | 16.32 | P | 15.69 | 0.596 | 0.298 | 86.2 | 2.56 | 1.64 | 2.41 |
+| mix5 | robust | fr1 | 5 | 15.84 | P | 15.31 | 0.582 | 0.308 | 90.5 | 2.67 | 1.70 | 2.40 |
+| mix5 | robust | fr1 | 6 | 16.27 | P | 15.74 | 0.589 | 0.307 | 82.8 | 2.62 | 1.54 | 2.47 |
+| mix5 | robust | fr3 | 4 | 17.98 | P | 17.28 | 0.626 | 0.277 | 207.5 | 2.69 | 0.96 | 2.36 |
+| mix5 | robust | fr3 | 5 | 17.28 | P | 16.77 | 0.604 | 0.292 | 235.5 | 2.92 | 0.95 | 2.43 |
+| mix5 | robust | fr3 | 6 | 17.98 | P | 17.38 | 0.627 | 0.274 | 213.5 | 3.07 | 0.97 | 2.40 |
 | yaw4 | e1h | fr1 | 4 | 22.26 | P | 20.51 | 0.777 | 0.192 | 79.4 | 0.18 | 0.11 | 0.09 |
 | yaw4 | e1h | fr1 | 5 | 22.31 | P | 20.56 | 0.779 | 0.192 | 76.7 | 0.18 | 0.11 | 0.09 |
 | yaw4 | e1h | fr1 | 6 | 22.26 | P | 20.51 | 0.777 | 0.191 | 89.3 | 0.18 | 0.11 | 0.09 |
@@ -856,7 +890,7 @@ Runs with a depth MAE above 1.5 m: none
 
 | stage | median s | n |
 |---|---|---|
-| P (metering + GP, val render) | 4.7 | 258 |
+| P (metering + GP, val render) | 4.7 | 282 |
 | TTO (all val views, 300 steps) | 170.9 | 126 |
 | back end (b3) | 0.0 | 56 |
 | back end (b3s) | 0.0 | 32 |
@@ -897,7 +931,7 @@ Runs with a depth MAE above 1.5 m: none
 | training (nf_depth_e) | 1178.7 | 24 |
 | training (nf_e) | 633.3 | 24 |
 | training (plain) | 403.5 | 40 |
-| training (robust) | 458.5 | 1 |
+| training (robust) | 459.5 | 24 |
 | training (robust_plain) | 416.6 | 18 |
 
 ## Staggered jitter 3 x 3 (trajectory level, B's solves)

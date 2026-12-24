@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-24 上午（1a 完成；1b 已打分 6 种配置；编排 v7 按新顺序在跑）
+# Handoff：WP4 第四轮，2026-12-24 中午（1a 完成；1b 已打分 7 种配置；编排 v7 在训组合条件）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,7 +7,21 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 10:10 补充（最新）：训练顺序改了（编排 v7）；报告以组员在 Overleaf 上的最新版为准，Method B 改成一个独立的方法来写**
+**12-24 11:10 补充（最新）：Robust 打完分；用户决定 Method B 不加深度损失；第三段 Related Work 的改法**
+- **B 减 Robust**（k4 / k5 / k6，中位数 fr1 / fr3）：Clean +4.10 / +3.28（成立，k6 同向）；旋转 L5 +0.02 / −0.28（未定）；平移 L5 +0.61 / +0.92（保持，office 的 k6 反向）；混合 L5 −0.04 / −0.09（保持，k6 不同向）。
+  B 的相机中心误差和旋转误差 24 对全部更小；但旋转和平移抖动下 B 的 LPIPS 12 对全部更高，desk 的深度误差 12 对全部更高。所以在抖动上 B 的图像不比 Robust 好，稳定的优势只有不动准确的输入（Robust 没有回环，漂移也修不了）。写进附录 F，不进正文。
+- **正在跑**：`combined`（组合条件，95 次），预计午夜前后打完分。
+- **用户的决定（12-24 上午）**：
+  - Method B 不加深度损失（配置 `e1h_depth` 不建），队列不变；
+  - 抖动的门槛不加绝对上限（min）：原因和数见规则 23.24 里 10:26 的一条和 `scripts/diag_raw_eta.py`；
+  - 正文不解释门槛怎样自适应（用户觉得机制本身很直观）。所以 `overleaf/wp4.tex` 和早上给用户的版本相同，Overleaf 上不用更新。
+- **附录 F（只改了本地的 `overleaf/appendix.tex`，还不能贴）**：写好 "Simplified pose graph"；三个旧的 `[TODO]` 用第三轮的对照补上（不用 RANSAC 和权重、初始点云用输入位姿、修正后再做 Method A）。
+  "修正后再联合优化"是唯一单独检验"修完固定还是继续优化"的实验：混合抖动 2°、3 cm，k3–k5，减去只修正 desk −0.07 dB（种子不同号）、office −2.11 dB（全部变差）。不是主实验，只放附录。
+  Discussion 里 "Poses should be corrected before the mapping and not during it" 一段 12-23 晚已删：A 和 B 用的信息也不同，A 对 B 不能单独说明"先修"更好。附录 C 另加一段 "Smallest jitter that is corrected"。
+- **Related Work 第三段**（在 Overleaf 上，不在我们的两个文件里）：最后关于 WP4 的一句只讲了"什么时候修"，已建议用户换成"两种不同的方法"的说法；等用户决定。
+- **可以去掉、等用户决定**：`show`（18）和 `robust_plain`（18），报告里没有用到。
+
+**12-24 10:10 补充：训练顺序改了（编排 v7）；报告以组员在 Overleaf 上的最新版为准，Method B 改成一个独立的方法来写**
 - **顺序（规则 23.27，只改顺序，1104 行不变）**：报告正文要用的先训，只进附录的后训：`robust`（剩 6 次）→ `combined`（组合条件，95）→ `exposure`（不带增益的 Frozen，k6 和曝光 L3、L4，38）→ `levels`（L3、L4 的 Frozen 和 B，120）→ `followup`（23.18 的补跑）→ `a_levels`（Method A（H）在 L3、L4 的抖动上，36）→ 只进附录的：剩下的 TTO、`ablation`（84）、`show`（18）、`a_variants`（108）、`schedules`（72）、`robust_plain`（18，报告里没有用到）。
 - **预计打完分的时间**：robust 12-24 10:45，combined 24 日午夜前后，exposure 25 日 04:30，levels 25 日 21:00，a_levels 26 日 02:30，全部约 12 月 28 日上午。
 - **编排 v7**（`orch_20261224T094633_v7/`，09:55 起）：队列由它自己逐阶段启动，不再有单独的队列进程；日志 `orchestrator.log`、`queue_<阶段>.log`、`score_<阶段>.log`，每个阶段训完就打分、出表、拷进仓库（`tables copied (<阶段>)`）。"不放大"的判定在 `exposure` 之后，TTO 在 `ablation` 之前。
@@ -15,13 +29,13 @@
 - **报告的新流程：Overleaf 上的两个 .tex 是主文件**（用户 12-24 上午贴来组员大改过的 `wp4.tex`，要求先统一到这一版）：
   1. 用户贴来的原文放 `report_wp4/overleaf_base/`；要贴回去的版本是 `report_wp4/overleaf/{wp4,appendix}.tex`，**直接改这两个文件**；
   2. `report_wp4/build_report.py`（WSL，`r3dgs-sfw`）把表从分数填进 .tex，拷图，并生成阅读版 `wp4.html`（**不要手改 html**）；
-  3. `report_wp4/check_numbers.py` 核对正文和附录里的全部数字（来源在 `report_numbers.json`）和 23 条定性说法，`--write` 把新数字写进 .tex；组员改了措辞的句子会报"not found"，要跟着改条目。
+  3. `report_wp4/check_numbers.py` 核对正文和附录里的全部数字（来源在 `report_numbers.json`）和 28 条定性说法，`--write` 把新数字写进 .tex；组员改了措辞的句子会报"not found"，要跟着改条目。
   旧的 `make_overleaf.py`（html 是主文件）移到 `old_versions/`。`make_results.py` 只剩图、表和数字的来源。
 - **组员那版的结构**：`WP4-A: Exposure Correction`（方法、设置、结果）、`WP4-B: Robustness to Pose Errors`（问题、方法、设置、Results and Discussion 合成一节，按 RQ1 到 RQ3）、`Combined Degradations and Limitations`。正文没有表：`tab:wp4-rq1`、`tab:wp4-rq2` 移到附录新的一节 `sec:app-wp4-protocol`。新图 `wp4_results.pdf` 取代 `wp4_relative`、`wp4_levels`、`wp4_errors`，由组员的 `make_wp4_results.py` 画。
   **还缺，要向用户要**：组员那版的 `appendix.tex`、`make_wp4_results.py`、`wp4_results.pdf`。拿到之前 `overleaf/appendix.tex` 只是本地版本（那一节只有表），不要贴。
 - **Method B 的写法（用户决定）**：当成一个独立的新方法，不写"Robust 加四处扩展"。四段：RGB-D 相对位姿、位姿图修抖动、回环修漂移、修不修的判断。Robust 只在附录的消融里出现，叫 simplified pose graph，在那里定义；附录 A.3 的一句也改成指向它。
 - **对组员文字的改动只有五处**（四处带批注）：句子中间多出的空行；深度误差最低有一部分是深度损失本身的作用（Frozen+Depth 的结果，附录 E）；平移漂移 L4 在 office 上 B 和 ORB-SLAM3 的差在种子之间变号；18 段录像里有一半用来选过门槛；等 L3、L4 结果的一句标蓝。其余数字和说法与分数一致。
-- **等用户决定**：要不要加训 "Method B 加深度损失"（18 次，约 2.5–3 小时，只进附录；要先写规则、建新配置和代码包）。没有得到同意前不开始。
+- **Method B 加深度损失**：用户决定不加（见最上面一条）。
 
 **12-24 07:50 补充：H+E 打完分，报告里等它的蓝字已改**
 - **H+E（只加对极损失）减 H**：中位数 fr1 / fr3 是 Clean +0.22 / +0.05，旋转 +0.04 / −0.18，平移 −0.01 / +0.14，混合 +0.26 / +0.35 dB，8 格里没有一格的三个种子同号；旋转误差在旋转 L5 上还有 2.7° / 1.4°（H 是 2.8° / 1.5°）。
@@ -39,14 +53,14 @@
   `overleaf/wp4.tex` 和 `overleaf/appendix.tex` 都变了（全文现在 15 页），都要粘贴；图没有变。备份是 `old_versions/*.bak_before_frozen_depth`。
 - **B 对全部 222 个输入的判断已经算完**（`final_v23.json` 的 `jitter_decisions`）：L3 的抖动 18 / 18 原样返回，L4、L5 的抖动和含它们的组合全部修正；没有位姿误差的输入（Clean、曝光、模糊）全部原样返回；
   航向漂移 L3 只在 office 修正，L4、L5 都修正；平移漂移 L3 都不修，L4 修 2 / 6，L5 都修（office k4 被当成抖动）。所以 B 在 L3 抖动上的分数就是 Frozen 的分数。
-- **可以做但没有做，等用户决定**：Method B 加深度损失（`e1h_depth`，没有这个配置）。Frozen+Depth 的结果说明它很可能降低 B 的深度误差，主表里 B 的这一项 8 格有 7 格不是最低；Clean 可以沿用 Frozen+Depth 的模型，只要训三种抖动 × 2 场景 × 3 种子 = 18 次，约 2.5 小时。要先写规则。
+- **没有做，用户 12-24 决定不加**：Method B 加深度损失（`e1h_depth`，没有这个配置）。Frozen+Depth 的结果说明它很可能降低 B 的深度误差，主表里 B 的这一项 8 格有 7 格不是最低；Clean 可以沿用 Frozen+Depth 的模型，只要训三种抖动 × 2 场景 × 3 种子 = 18 次，约 2.5 小时。要先写规则。
 
 **12-24 01:10 补充：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
   2. `report_wp4/figures/make_results.py`（图），`report_wp4/build_report.py`（表、阅读版），`report_wp4/check_numbers.py`（数字和说法），把等到的结果从蓝字改成正文；
   3. 更新 `README.md`、`README_METHODS.md` §10.1、`EXPERIMENTS.md`，提交推送，告诉用户要重新粘贴哪个 .tex。
-- **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（294 个 run 的分数、位姿、设置、检查，Method B 的 222 次解算；说明见那里的 `README.md`），
+- **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（318 个 run 的分数、位姿、设置、检查，Method B 的 222 次解算；说明见那里的 `README.md`），
   `report_wp4/`（五张图的 PDF 和 PNG、画图脚本、图里用到的渲染）。**报告正文不进 git**：仓库是公开的，正文有组员写的部分（`.gitignore` 里只放行图、脚本和数据）。
   模型、渲染图、训练日志太大，留在本机。
 - **报告的结构（用户 12-24 定，已记进自动记忆）**：**正文只写主实验**，也就是正常的严格打分，外部对照 ORB-SLAM3 算在内；消融、帮助选机制的实验、探索性的实验都放附录，Setup 和 Discussion 也一样。
