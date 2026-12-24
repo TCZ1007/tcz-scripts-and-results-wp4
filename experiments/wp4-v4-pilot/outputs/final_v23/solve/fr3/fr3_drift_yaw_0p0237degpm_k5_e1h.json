@@ -1,0 +1,204 @@
+{
+ "mode": "e1h",
+ "scene": "fr3",
+ "k": 5,
+ "jitter_test": {
+  "jitter": false,
+  "ratio_trans": 1.5182641749221792,
+  "ratio_rot": 1.8581481900442356,
+  "median_gap1_X": [
+   0.005805908787678643,
+   0.29680394990332715
+  ],
+  "median_gap1_Ye": [
+   0.003824043854539499,
+   0.1597310437851899
+  ],
+  "edges_only_solve_end_state": "converged",
+  "threshold": 4.0
+ },
+ "n_gap_candidates": 544,
+ "n_gap_edges": 424,
+ "gap_edges_by_gap": {
+  "1": 185,
+  "3": 176,
+  "10": 63
+ },
+ "heldout": {
+  "loops": 978,
+  "jitter_rot": 0.05188367177107844,
+  "jitter_pos": 0.04510125850735702,
+  "drift_rot": 0.31555121586674983,
+  "drift_rot_fit": [
+   0.823031655318968,
+   0.0
+  ],
+  "drift_joint": 0.27845386810398465,
+  "drift_joint_fit": [
+   0.8529682557575822,
+   0.27208330727356506
+  ],
+  "part": "rotation only (E1-dz)",
+  "decision": "corrects drift",
+  "limits": {
+   "jitter_gain": 0.25,
+   "drift_gain": 0.15,
+   "min_loops": 10,
+   "max_loops": 1500,
+   "blocks": 10
+  }
+ },
+ "branch": "left-out loops accept drift, 978 loops: C1g rotation only (E1-dz)",
+ "end_state": "drift_fit",
+ "Y_equals_X": false,
+ "n_loops_accepted": 978,
+ "loops": {
+  "n_pairs": 3452,
+  "ransac_accepted": 1487,
+  "l1": 1117,
+  "l1_l2": 1116,
+  "l1_l2_l3": 1104,
+  "l4_rounds": [
+   {
+    "round": 1,
+    "n_in": 1104,
+    "median_r": 0.2215818965260571,
+    "thr": 0.6341785528766732,
+    "n_dropped": 109,
+    "solve": "converged"
+   },
+   {
+    "round": 2,
+    "n_in": 995,
+    "median_r": 0.19128327186216085,
+    "thr": 0.5392639458271777,
+    "n_dropped": 17,
+    "solve": "converged"
+   }
+  ],
+  "accepted": 978,
+  "gaps_accepted": {
+   "min": 11,
+   "median": 147.0,
+   "max": 185
+  },
+  "frames_with_loop": 79
+ },
+ "omega_deg": [
+  0.06191626092657179,
+  0.11121939072213706,
+  -0.8131284634758241
+ ],
+ "kappa": 0.0,
+ "drift_t": {
+  "w_e1_deg": [
+   0.06191626092657179,
+   0.11121939072213705,
+   -0.8131284634758241
+  ],
+  "w_e1_norm_deg": 0.8230317578042086,
+  "w_joint_deg": [
+   0.054623437946139365,
+   0.11724896838007857,
+   -0.8431037968377887
+  ],
+  "v_joint_cm": [
+   -0.07326190833615338,
+   0.25450376164849464,
+   0.06236913083507613
+  ],
+  "v_norm_cm": 0.27208340704168554,
+  "branch": "rotation only (E1-dz)"
+ },
+ "n_package_sha256": "aae6dd4c0b05abfe392990c9c3d0d6a86ae0459c8b1138aeed13c337f86e8cbb",
+ "package_kind": "N",
+ "package_cell": "fr3_drift_yaw_0p0237degpm",
+ "X_sha256": "fca002404bbcb9a14f0c2eb529e71f4fa65bff30f30d72ae59a80dc61b1a4370",
+ "Y_sha256": "8ed349d554566f519ae0e87d42e58571c5676ace61f98cc50aa0111e1e0ba424",
+ "cache_key": "ed8506754cbaf13152364f0993f09092a25f7feba33aab3d90e86c6a54c69a97",
+ "cache_npz_sha256": "ff4fff8569c2339fd180ca34d9356af52711a29c1423ea84b829c74706690e65",
+ "loop_cache_key": "7cfc246ebda159412b257a3a724707b4d7bd5811500421c5c286edc95fb5b800",
+ "loop_cache_npz_sha256": "2c0dadd8aa6c63bbfd38a9b480b56b46e1cf39bc9492c836767e20ff6ab74ac0",
+ "params": {
+  "jitter_threshold": 4.0,
+  "min_loops": 10,
+  "gap_reproj_px": 3.0,
+  "edge_sigma": [
+   0.05,
+   0.05,
+   0.05,
+   0.05235987755982989,
+   0.05235987755982989,
+   0.05235987755982989
+  ],
+  "prior_sigma": [
+   0.2,
+   0.2,
+   0.2,
+   0.17453292519943295,
+   0.17453292519943295,
+   0.17453292519943295
+  ],
+  "huber_delta": 1.0,
+  "lm_max_iters": 30,
+  "omega_prior_deg": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "split_prior": {
+   "prior": "split L2 (centre, rotation)",
+   "jitter_threshold": 4.0,
+   "median_to_sigma": 2.175,
+   "tight_m_deg": [
+    0.001,
+    0.05
+   ],
+   "cap_m_deg": [
+    0.2,
+    10.0
+   ],
+   "grid": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    6.0
+   ],
+   "tie_rel": 0.01,
+   "selection": "SURE (joint: sum of SURE / (3 N sigma_hat^2))"
+  },
+  "drift_t": {
+   "dz_w_deg": 0.5,
+   "v0_cm": 1.4,
+   "w_prior_deg": 10.0,
+   "v_prior_m": 0.1,
+   "rule": "|v| >= v0: joint (w, v); elif |w_E1| >= dz: E1 rotation-only; else input"
+  }
+ },
+ "seeds": {
+  "ransac": "SeedSequence([20261216, 3, k=5, i, j])"
+ },
+ "cloud": {
+  "n_frames": 186,
+  "n_raw_points": 2833651,
+  "n_after_voxel": 363833,
+  "cap_applied": true,
+  "n_final": 300000,
+  "built_twice_identical": true,
+  "sha256": "1cd1f9265feb4e2f8880025173c137e40f6074f7941dbf61951f940eb5834c07",
+  "build_s": 11.31,
+  "poses": "Y (e1h)"
+ },
+ "code_sha256": {
+  "solve_v4p.py": "0bd9b3fe9360fa0a50fdcee1f005ce58f4e68c83f3d013592ad45e93b3153bf2",
+  "edges.py": "53b04779519762bff8b1d206805a26775e7c1fe6d8440f498c8886204c4391db",
+  "backend.py": "3af8a8ef99d8a40539bf69d5d003468147c7dd4a5607cf560cba168255d76f7e",
+  "geom.py": "65c49206d947466ede9b049f528128498991fe5328b25a4325e7fe45cc183ac9",
+  "fastpg.py": "a28c5526a4e798629281f95a271f352a570e1ec0a5e7a9d7dd295d00a6bcb11b",
+  "splitprior.py": "eda4c97816c6641251d8fcf099289ee9940419d47fb7721af7fec900d275d12c",
+  "drift_t.py": "bf6ad01b68db3fb69d966de2d1a02985b872696559f22c63ae9ca499962b6f02",
+  "heldout_decide.py": "21d6c4fd7ff69883e35e30c8ba5130c7fa08201b99ad013360b19490f40edca2"
+ }
+}

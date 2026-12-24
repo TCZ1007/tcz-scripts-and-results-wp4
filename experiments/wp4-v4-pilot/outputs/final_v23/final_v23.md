@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-23T23:30:00
+# Final experiment (rules section 23), validation, 2026-12-24T03:16:23
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -55,6 +55,8 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | clean: A+D - A | +0.48 / +0.22 / +0.35 | -0.76 / -0.88 / -0.52 | +0.35 / -0.76 | undecided, k6 ok |
+| clean: A+D - Frozen+D | -5.62 / -5.50 / -5.66 | -6.63 / -6.50 / -5.97 | -5.62 / -6.50 | holds in reverse, k6 ok |
+| clean: Frozen+D - Frozen | +0.04 / +0.06 / +0.05 | +0.05 / +0.11 / +0.06 | +0.05 / +0.06 | maintained, k6 ok |
 
 ## 2 B vs other pose methods
 
@@ -68,6 +70,8 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | rot5: A+D - A | +1.22 / +1.41 / +1.25 | -0.88 / -0.06 / -0.62 | +1.25 / -0.62 | undecided, k6 ok |
+| rot5: A+D - Frozen+D | +0.65 / +1.00 / +1.12 | -0.27 / -0.93 / -0.33 | +1.00 / -0.33 | undecided, k6 ok |
+| rot5: Frozen+D - Frozen | +0.78 / +0.82 / +1.12 | +1.61 / +1.19 / +1.67 | +0.82 / +1.61 | holds, k6 ok |
 
 ## 2 B vs other pose methods
 
@@ -81,6 +85,8 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | trans5: A+D - A | +0.77 / +0.88 / +0.56 | -0.31 / -0.19 / +0.94 | +0.77 / -0.19 | maintained, k6 ok |
+| trans5: A+D - Frozen+D | -0.13 / +0.69 / -0.58 | -0.29 / -0.06 / +0.97 | -0.13 / -0.06 | maintained, k6 NOT ok |
+| trans5: Frozen+D - Frozen | +0.24 / +0.23 / +0.30 | +0.71 / +0.83 / +0.82 | +0.24 / +0.82 | maintained, k6 ok |
 
 ## 2 B vs other pose methods
 
@@ -94,6 +100,8 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
 | mix5: A+D - A | +1.01 / +1.68 / +0.55 | +0.36 / +1.09 / +1.54 | +1.01 / +1.09 | holds, k6 ok |
+| mix5: A+D - Frozen+D | +0.51 / +1.67 / +0.79 | -0.26 / -0.46 / +0.98 | +0.79 / -0.26 | undecided, k6 NOT ok |
+| mix5: Frozen+D - Frozen | +0.81 / +1.39 / +1.42 | +1.03 / +1.47 / +1.90 | +1.39 / +1.47 | holds, k6 ok |
 
 ## 2 B vs other pose methods
 
@@ -229,6 +237,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | clean | frozen | fr3 | 4 | 23.66 | P | 21.67 | 0.802 | 0.183 | 166.9 | 0.00 | 0.01 | 0.00 |
 | clean | frozen | fr3 | 5 | 23.58 | P | 21.71 | 0.801 | 0.186 | 181.7 | 0.00 | 0.01 | 0.00 |
 | clean | frozen | fr3 | 6 | 23.62 | P | 21.78 | 0.802 | 0.183 | 174.8 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr1 | 4 | 22.61 | P | 20.72 | 0.786 | 0.189 | 40.7 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr1 | 5 | 22.62 | P | 20.74 | 0.788 | 0.191 | 40.5 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr1 | 6 | 22.61 | P | 20.72 | 0.786 | 0.191 | 40.6 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr3 | 4 | 23.71 | P | 21.70 | 0.805 | 0.182 | 57.0 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr3 | 5 | 23.69 | P | 21.69 | 0.805 | 0.181 | 57.7 | 0.00 | 0.01 | 0.00 |
+| clean | frozen_depth | fr3 | 6 | 23.68 | P | 21.71 | 0.805 | 0.180 | 58.9 | 0.00 | 0.01 | 0.00 |
 | clean | nf | fr1 | 4 | 16.52 | P | 15.89 | 0.601 | 0.243 | 87.4 | 2.02 | 0.80 | 1.13 |
 | clean | nf | fr1 | 5 | 16.90 | P | 16.21 | 0.617 | 0.233 | 84.7 | 2.01 | 0.79 | 1.12 |
 | clean | nf | fr1 | 6 | 16.59 | P | 15.96 | 0.604 | 0.240 | 85.9 | 1.99 | 0.80 | 1.12 |
@@ -283,6 +297,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | rot5 | frozen | fr3 | 4 | 14.26 | P | 14.15 | 0.518 | 0.602 | 802.9 | 0.00 | 4.52 | 0.00 |
 | rot5 | frozen | fr3 | 5 | 14.74 | P | 14.56 | 0.533 | 0.592 | 727.4 | 0.00 | 4.47 | 0.00 |
 | rot5 | frozen | fr3 | 6 | 14.20 | P | 13.96 | 0.515 | 0.609 | 855.8 | 0.00 | 4.22 | 0.00 |
+| rot5 | frozen_depth | fr1 | 4 | 13.57 | P | 13.03 | 0.550 | 0.584 | 92.7 | 0.00 | 7.04 | 0.00 |
+| rot5 | frozen_depth | fr1 | 5 | 13.66 | P | 13.08 | 0.549 | 0.589 | 101.4 | 0.00 | 7.50 | 0.00 |
+| rot5 | frozen_depth | fr1 | 6 | 13.93 | P | 13.39 | 0.557 | 0.583 | 87.7 | 0.00 | 7.13 | 0.00 |
+| rot5 | frozen_depth | fr3 | 4 | 15.88 | P | 15.51 | 0.576 | 0.549 | 185.4 | 0.00 | 4.52 | 0.00 |
+| rot5 | frozen_depth | fr3 | 5 | 15.93 | P | 15.52 | 0.575 | 0.554 | 182.4 | 0.00 | 4.47 | 0.00 |
+| rot5 | frozen_depth | fr3 | 6 | 15.87 | P | 15.47 | 0.572 | 0.557 | 209.5 | 0.00 | 4.22 | 0.00 |
 | rot5 | nf | fr1 | 4 | 13.00 | P | 12.58 | 0.517 | 0.453 | 285.8 | 6.74 | 2.84 | 5.60 |
 | rot5 | nf | fr1 | 5 | 13.25 | P | 12.80 | 0.525 | 0.443 | 265.6 | 5.90 | 2.78 | 4.69 |
 | rot5 | nf | fr1 | 6 | 13.80 | P | 13.31 | 0.536 | 0.393 | 182.5 | 5.33 | 2.30 | 3.66 |
@@ -340,6 +360,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | trans5 | frozen | fr3 | 4 | 15.34 | P | 15.17 | 0.554 | 0.561 | 526.1 | 11.69 | 0.01 | 11.62 |
 | trans5 | frozen | fr3 | 5 | 14.84 | P | 14.63 | 0.535 | 0.567 | 527.3 | 12.56 | 0.01 | 12.45 |
 | trans5 | frozen | fr3 | 6 | 15.16 | P | 14.90 | 0.545 | 0.558 | 534.7 | 12.21 | 0.01 | 12.04 |
+| trans5 | frozen_depth | fr1 | 4 | 15.67 | P | 15.02 | 0.598 | 0.483 | 62.8 | 7.18 | 0.01 | 7.18 |
+| trans5 | frozen_depth | fr1 | 5 | 15.66 | P | 15.04 | 0.601 | 0.483 | 64.2 | 7.45 | 0.01 | 7.39 |
+| trans5 | frozen_depth | fr1 | 6 | 15.23 | P | 14.65 | 0.589 | 0.496 | 67.3 | 7.62 | 0.01 | 7.60 |
+| trans5 | frozen_depth | fr3 | 4 | 16.06 | P | 15.63 | 0.577 | 0.527 | 157.0 | 11.69 | 0.01 | 11.62 |
+| trans5 | frozen_depth | fr3 | 5 | 15.68 | P | 15.31 | 0.566 | 0.540 | 166.4 | 12.56 | 0.01 | 12.45 |
+| trans5 | frozen_depth | fr3 | 6 | 15.98 | P | 15.48 | 0.575 | 0.524 | 157.3 | 12.21 | 0.01 | 12.04 |
 | trans5 | nf | fr1 | 4 | 14.77 | P | 14.24 | 0.552 | 0.317 | 114.8 | 3.40 | 1.10 | 1.60 |
 | trans5 | nf | fr1 | 5 | 15.47 | P | 14.90 | 0.574 | 0.288 | 103.4 | 2.62 | 1.05 | 1.53 |
 | trans5 | nf | fr1 | 6 | 14.09 | P | 13.61 | 0.538 | 0.353 | 124.4 | 3.87 | 1.11 | 1.63 |
@@ -390,6 +416,12 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | mix5 | frozen | fr3 | 4 | 13.83 | P | 13.67 | 0.507 | 0.622 | 793.1 | 11.69 | 4.52 | 11.62 |
 | mix5 | frozen | fr3 | 5 | 13.41 | P | 13.34 | 0.486 | 0.644 | 883.3 | 12.56 | 4.47 | 12.45 |
 | mix5 | frozen | fr3 | 6 | 13.07 | P | 12.93 | 0.475 | 0.662 | 981.4 | 12.21 | 4.22 | 12.04 |
+| mix5 | frozen_depth | fr1 | 4 | 13.17 | P | 12.59 | 0.535 | 0.586 | 103.5 | 7.18 | 7.04 | 7.18 |
+| mix5 | frozen_depth | fr1 | 5 | 12.98 | P | 12.49 | 0.526 | 0.595 | 119.2 | 7.45 | 7.50 | 7.39 |
+| mix5 | frozen_depth | fr1 | 6 | 13.20 | P | 12.71 | 0.535 | 0.594 | 107.4 | 7.62 | 7.13 | 7.60 |
+| mix5 | frozen_depth | fr3 | 4 | 14.86 | P | 14.57 | 0.543 | 0.597 | 250.1 | 11.69 | 4.52 | 11.62 |
+| mix5 | frozen_depth | fr3 | 5 | 14.88 | P | 14.62 | 0.542 | 0.604 | 242.7 | 12.56 | 4.47 | 12.45 |
+| mix5 | frozen_depth | fr3 | 6 | 14.97 | P | 14.66 | 0.546 | 0.606 | 269.1 | 12.21 | 4.22 | 12.04 |
 | mix5 | nf | fr1 | 4 | 12.66 | P | 12.23 | 0.507 | 0.482 | 318.9 | 6.89 | 3.27 | 5.62 |
 | mix5 | nf | fr1 | 5 | 12.98 | P | 12.55 | 0.516 | 0.464 | 334.8 | 6.65 | 3.69 | 5.68 |
 | mix5 | nf | fr1 | 6 | 13.45 | P | 12.96 | 0.532 | 0.426 | 218.0 | 7.03 | 2.88 | 5.08 |
@@ -543,33 +575,63 @@ Runs with a depth MAE above 1.5 m: none
 
 ## Jitter decisions (B: left-out loops, rule 23.25; jitter below about L3.6 is not corrected on purpose)
 
-132 cells, decision = injected jitter in 107; the others:
+222 cells, decision = injected jitter in 167; the others:
 
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_trans_0p461cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.99, trans 2.57; loops agree better by 19.9 % rot, 8.6 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_trans_0p461cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 4.13, trans 2.49; loops agree better by 21.8 % rot, 8.1 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_trans_0p461cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.90, trans 2.86; loops agree better by 18.9 % rot, 9.0 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_yaw_0p0398degpm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.99, trans 2.60; loops agree better by 20.0 % rot, 10.0 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_yaw_0p0398degpm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 4.13, trans 2.51; loops agree better by 21.6 % rot, 8.6 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm__drift_yaw_0p0398degpm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.90, trans 2.88; loops agree better by 18.9 % rot, 9.1 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.99, trans 2.60; loops agree better by 19.9 % rot, 9.9 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 4.13, trans 2.51; loops agree better by 21.6 % rot, 8.6 % trans)
+- fr1_pose_rot_0p439deg__pose_trans_0p406cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 3.90, trans 2.88; loops agree better by 18.9 % rot, 9.0 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_1p74cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.99, trans 6.45; loops agree better by 19.6 % rot, 43.1 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_1p74cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 4.13, trans 6.69; loops agree better by 21.4 % rot, 43.0 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_1p74cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.90, trans 7.40; loops agree better by 18.8 % rot, 46.2 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_7p46cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.99, trans 25.97; loops agree better by 19.9 % rot, 82.3 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_7p46cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 4.13, trans 26.88; loops agree better by 21.2 % rot, 83.6 % trans)
 - fr1_pose_rot_0p439deg__pose_trans_7p46cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 3.90, trans 29.18; loops agree better by 18.5 % rot, 85.0 % trans)
+- fr1_pose_rot_0p439deg_k4: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 3.99, trans 2.04; loops agree better by 19.8 % rot, 6.2 % trans)
+- fr1_pose_rot_0p439deg_k5: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 4.13, trans 2.08; loops agree better by 21.7 % rot, 6.9 % trans)
+- fr1_pose_rot_0p439deg_k6: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 3.90, trans 2.20; loops agree better by 18.9 % rot, 4.9 % trans)
 - fr1_pose_rot_1p8deg__pose_trans_0p406cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.18, trans 2.56; loops agree better by 65.2 % rot, 9.4 % trans)
 - fr1_pose_rot_1p8deg__pose_trans_0p406cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.52, trans 2.52; loops agree better by 66.7 % rot, 9.0 % trans)
 - fr1_pose_rot_1p8deg__pose_trans_0p406cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 11.46, trans 2.87; loops agree better by 64.1 % rot, 9.3 % trans)
 - fr1_pose_rot_7p34deg__pose_trans_0p406cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 43.40, trans 2.79; loops agree better by 91.8 % rot, 12.4 % trans)
 - fr1_pose_rot_7p34deg__pose_trans_0p406cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 45.56, trans 2.59; loops agree better by 91.7 % rot, 9.7 % trans)
 - fr1_pose_rot_7p34deg__pose_trans_0p406cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 44.77, trans 3.11; loops agree better by 91.9 % rot, 10.1 % trans)
+- fr1_pose_trans_0p406cm_k4: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.61, trans 2.62; loops agree better by 8.8 % rot, 9.8 % trans)
+- fr1_pose_trans_0p406cm_k5: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.70, trans 2.49; loops agree better by 8.3 % rot, 7.8 % trans)
+- fr1_pose_trans_0p406cm_k6: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.65, trans 2.84; loops agree better by 9.9 % rot, 8.7 % trans)
 - fr3_drift_trans_13p6cm_k4: injected {'rot': False, 'trans': False}, detected {'rot': False, 'trans': True} (ratio rot 1.88, trans 5.79; loops agree better by 5.4 % rot, 34.8 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_trans_0p762cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.85, trans 2.52; loops agree better by 12.0 % rot, 12.7 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_trans_0p762cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.95, trans 2.79; loops agree better by 12.4 % rot, 16.1 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_trans_0p762cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.51, trans 2.85; loops agree better by 9.8 % rot, 14.6 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_yaw_0p0237degpm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.86, trans 2.45; loops agree better by 12.2 % rot, 11.0 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_yaw_0p0237degpm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.95, trans 2.74; loops agree better by 12.2 % rot, 14.5 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm__drift_yaw_0p0237degpm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.50, trans 2.76; loops agree better by 9.4 % rot, 14.0 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.85, trans 2.45; loops agree better by 12.0 % rot, 11.0 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.95, trans 2.74; loops agree better by 12.1 % rot, 14.6 % trans)
+- fr3_pose_rot_0p241deg__pose_trans_0p683cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 2.51, trans 2.76; loops agree better by 9.3 % rot, 14.1 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_12p6cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.85, trans 38.36; loops agree better by 11.3 % rot, 90.2 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_12p6cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.95, trans 39.87; loops agree better by 10.9 % rot, 90.7 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_12p6cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.51, trans 41.39; loops agree better by 9.7 % rot, 90.0 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_2p93cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.85, trans 9.02; loops agree better by 11.7 % rot, 61.1 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_2p93cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.95, trans 9.40; loops agree better by 11.6 % rot, 60.2 % trans)
 - fr3_pose_rot_0p241deg__pose_trans_2p93cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': False, 'trans': True} (ratio rot 2.51, trans 9.76; loops agree better by 9.3 % rot, 59.8 % trans)
+- fr3_pose_rot_0p241deg_k4: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 2.85, trans 1.48; loops agree better by 11.9 % rot, 3.2 % trans)
+- fr3_pose_rot_0p241deg_k5: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 2.95, trans 1.51; loops agree better by 12.6 % rot, 3.5 % trans)
+- fr3_pose_rot_0p241deg_k6: injected {'rot': True, 'trans': False}, detected {'rot': False, 'trans': False} (ratio rot 2.51, trans 1.49; loops agree better by 9.0 % rot, 3.2 % trans)
 - fr3_pose_rot_1p04deg__pose_trans_0p683cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 9.36, trans 2.41; loops agree better by 57.0 % rot, 11.1 % trans)
 - fr3_pose_rot_1p04deg__pose_trans_0p683cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 8.89, trans 2.76; loops agree better by 56.8 % rot, 14.2 % trans)
 - fr3_pose_rot_1p04deg__pose_trans_0p683cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 7.57, trans 2.76; loops agree better by 52.7 % rot, 12.7 % trans)
 - fr3_pose_rot_4p44deg__pose_trans_0p683cm_k4: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 37.16, trans 2.84; loops agree better by 91.0 % rot, 14.1 % trans)
 - fr3_pose_rot_4p44deg__pose_trans_0p683cm_k5: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 35.61, trans 3.16; loops agree better by 92.4 % rot, 18.4 % trans)
 - fr3_pose_rot_4p44deg__pose_trans_0p683cm_k6: injected {'rot': True, 'trans': True}, detected {'rot': True, 'trans': False} (ratio rot 31.62, trans 2.95; loops agree better by 89.3 % rot, 14.0 % trans)
+- fr3_pose_trans_0p683cm_k4: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 1.88, trans 2.50; loops agree better by 3.7 % rot, 10.8 % trans)
+- fr3_pose_trans_0p683cm_k5: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 1.87, trans 2.74; loops agree better by 5.3 % rot, 15.7 % trans)
+- fr3_pose_trans_0p683cm_k6: injected {'rot': False, 'trans': True}, detected {'rot': False, 'trans': False} (ratio rot 1.81, trans 2.81; loops agree better by 4.3 % rot, 14.8 % trans)
 
 ## Jitter decisions (fixed limits, e1s solves of phase 1)
 
@@ -761,27 +823,27 @@ Runs with a depth MAE above 1.5 m: none
 
 | stage | median s | n |
 |---|---|---|
-| P (metering + GP, val render) | 4.8 | 210 |
+| P (metering + GP, val render) | 4.8 | 234 |
 | TTO (all val views, 300 steps) | 170.9 | 126 |
-| back end (b3) | 0.0 | 44 |
+| back end (b3) | 0.0 | 56 |
 | back end (b3s) | 0.0 | 32 |
 | back end (e1) | 178.4 | 32 |
-| back end (e1h) | 263.5 | 132 |
-| back end (e1hqs) | 276.1 | 54 |
+| back end (e1h) | 255.8 | 222 |
+| back end (e1hqs) | 265.0 | 120 |
 | back end (e1q) | 226.4 | 36 |
 | back end (e1qs) | 467.7 | 82 |
 | back end (e1s) | 208.0 | 140 |
 | back end (e1t) | 172.4 | 36 |
 | external ORB-SLAM3 run (fr1) | 27.4 | 3 |
 | external ORB-SLAM3 run (fr3) | 111.6 | 3 |
-| gap edges (matching + RANSAC) | 37.6 | 588 |
+| gap edges (matching + RANSAC) | 37.4 | 756 |
 | loop match cache build | 61.9 | 30 |
 | match cache build | 12.2 | 30 |
-| solve total (b3) | 29.1 | 44 |
+| solve total (b3) | 31.2 | 56 |
 | solve total (b3s) | 141.4 | 32 |
 | solve total (e1) | 223.6 | 32 |
-| solve total (e1h) | 321.1 | 132 |
-| solve total (e1hqs) | 326.2 | 54 |
+| solve total (e1h) | 306.7 | 222 |
+| solve total (e1hqs) | 317.4 | 120 |
 | solve total (e1q) | 270.0 | 36 |
 | solve total (e1qs) | 559.6 | 82 |
 | solve total (e1s) | 272.2 | 140 |
@@ -796,10 +858,11 @@ Runs with a depth MAE above 1.5 m: none
 | training (e1t_plain) | 484.8 | 4 |
 | training (ext) | 491.9 | 36 |
 | training (frozen) | 451.4 | 65 |
-| training (frozen_depth) | 579.5 | 1 |
+| training (frozen_depth) | 499.4 | 24 |
 | training (nf) | 523.9 | 24 |
 | training (nf_depth) | 694.0 | 24 |
 | training (nf_depth_e) | 1178.7 | 24 |
+| training (nf_e) | 644.7 | 1 |
 | training (plain) | 403.5 | 40 |
 | training (robust_plain) | 416.6 | 18 |
 
@@ -807,6 +870,12 @@ Runs with a depth MAE above 1.5 m: none
 
 | rot level | trans level | scene | k | ratio rot / trans | detected rot / trans | centre RMSE cm | rot RMS deg |
 |---|---|---|---|---|---|---|---|
+| L3 | L3 | fr1 | 4 | 3.99 / 2.60 | False / False | 0.39 | 0.42 |
+| L3 | L3 | fr1 | 5 | 4.13 / 2.51 | False / False | 0.41 | 0.45 |
+| L3 | L3 | fr1 | 6 | 3.90 / 2.88 | False / False | 0.41 | 0.43 |
+| L3 | L3 | fr3 | 4 | 2.85 / 2.45 | False / False | 0.63 | 0.25 |
+| L3 | L3 | fr3 | 5 | 2.95 / 2.74 | False / False | 0.68 | 0.24 |
+| L3 | L3 | fr3 | 6 | 2.51 / 2.76 | False / False | 0.66 | 0.23 |
 | L3 | L4 | fr1 | 4 | 3.99 / 6.45 | False / True | 1.12 | 0.42 |
 | L3 | L4 | fr1 | 5 | 4.13 / 6.69 | False / True | 1.03 | 0.45 |
 | L3 | L4 | fr1 | 6 | 3.90 / 7.40 | False / True | 1.12 | 0.43 |
@@ -825,6 +894,12 @@ Runs with a depth MAE above 1.5 m: none
 | L4 | L3 | fr3 | 4 | 9.36 / 2.41 | True / False | 0.63 | 0.52 |
 | L4 | L3 | fr3 | 5 | 8.89 / 2.76 | True / False | 0.68 | 0.49 |
 | L4 | L3 | fr3 | 6 | 7.57 / 2.76 | True / False | 0.66 | 0.50 |
+| L4 | L4 | fr1 | 4 | 11.18 / 6.43 | True / True | 1.13 | 0.82 |
+| L4 | L4 | fr1 | 5 | 11.52 / 6.59 | True / True | 1.04 | 0.82 |
+| L4 | L4 | fr1 | 6 | 11.46 / 7.37 | True / True | 1.13 | 0.82 |
+| L4 | L4 | fr3 | 4 | 9.36 / 9.00 | True / True | 1.07 | 0.50 |
+| L4 | L4 | fr3 | 5 | 8.89 / 9.37 | True / True | 1.14 | 0.47 |
+| L4 | L4 | fr3 | 6 | 7.57 / 9.72 | True / True | 1.21 | 0.46 |
 | L4 | L5 | fr1 | 4 | 11.18 / 25.99 | True / True | 1.94 | 0.83 |
 | L4 | L5 | fr1 | 5 | 11.52 / 26.81 | True / True | 1.89 | 0.83 |
 | L4 | L5 | fr1 | 6 | 11.46 / 29.22 | True / True | 1.91 | 0.82 |

@@ -419,6 +419,23 @@ def table_quality():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
+def table_variants():
+    """appendix: the additional losses with fixed poses and with optimised poses"""
+    rows = [("frozen", "Frozen"), ("frozen_depth", "Frozen+Depth"), ("nf", "H"), ("nf_e", "H+E"), ("nf_depth", "H+Depth"), ("nf_depth_e", "H+Depth+E")]
+    cols = [("PSNR ↑", "psnr", lambda x: num(x, 2), max), ("LPIPS ↓", "lpips", lambda x: num(x, 3), min), ("Depth ↓", "depth_mae_m", lambda x: num(100 * x, 1), min)]
+    cids = (("clean", "Clean"), ("rot5", "Rot."), ("trans5", "Trans."), ("mix5", "Mixed"))
+    H = ['<table class="booktabs">', "<thead>", "<tr><th></th>%s</tr>" % "".join('<th colspan="4" class="span">%s</th>' % c[0] for c in cols),
+         "<tr><th>Configuration</th>%s</tr>" % ("".join("<th>%s</th>" % n for _, n in cids) * 3), "</thead>", "<tbody>"]
+    for s in SCENES:
+        H.append('<tr class="grp"><th colspan="13">%s scene</th></tr>' % NAME[s])
+        V = {(q, key, c): med(c, q, s, key) for q, _ in rows for _, key, _, _ in cols for c, _ in cids}
+        for q, name in rows:
+            H.append("<tr><td>%s</td>%s</tr>" % (name, "".join(
+                cell(V[q, key, c], f, V[q, key, c] is not None and f(V[q, key, c]) == f(top(v for r, _ in rows if (v := V[r, key, c]) is not None)))
+                for _, key, f, top in cols for c, _ in cids)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
 def table_opt():
     """appendix: PSNR at the reference pose of the evaluation views and after the pose of every view is optimised against its image"""
     H = ['<table class="booktabs">', "<thead>", '<tr><th></th><th colspan="2" class="span">desk scene</th><th colspan="2" class="span">office scene</th></tr>',
@@ -610,10 +627,12 @@ def spec(q):
     kind = p[0]
     if kind == "d":                                            # d|cid|a|b|scene[|key]   median paired difference a - b
         v = [mdiff(p[1], p[2], p[3], p[4], p[5] if len(p) > 5 else "psnr")]
-    elif kind in ("dr", "mx", "ma"):                           # dr|cids|a|b[|scenes]    range of these medians (b may be a list); mx: the largest; ma: the largest size
-        v = [mdiff(c, p[2], b, s) for c in p[1].split(",") for b in p[3].split(",") for s in (p[4].split(",") if len(p) > 4 else SCENES)]
+    elif kind in ("dr", "mx", "ma"):                           # dr|cids|a|b[|scenes[|key]]    range of these medians (b may be a list); mx: the largest; ma: the largest size
+        v = [mdiff(c, p[2], b, s, p[5] if len(p) > 5 else "psnr") for c in p[1].split(",") for b in p[3].split(",") for s in (p[4].split(",") if len(p) > 4 else SCENES)]
         if kind != "dr" and all(x is not None for x in v):
             v = [max(v) if kind == "mx" else max(abs(x) for x in v)]
+    elif kind == "dp":                                         # dp|cid:scene,..|a|b      range of these medians over the listed pairs of condition and scene
+        v = [mdiff(c, p[2], p[3], s) for c, s in (x.split(":") for x in p[1].split(","))]
     elif kind == "rr":                                         # rr|cid|a|b              range over the single runs in which a and b differ
         d = [diffs(p[1], p[2], p[3], s) for s in SCENES]
         v = [None] if any(x is None for x in d) else [x for y in d for x in y if x != 0]
@@ -659,6 +678,8 @@ def fill(html):
         nd = int((re.search(r'data-f="(\d)"', attrs) or [0, "1"])[1])
         want = re.search(r'data-sign="([+-])"', attrs)
         v = spec(q)
+        if v is not None and "data-cm" in attrs:               # metres in the scores, centimetres in the text
+            v = [100 * x for x in v]
         n["numbers"] += 1
         if v is None:
             n["pending"].append(q)
@@ -674,7 +695,7 @@ def fill(html):
         return '<span class="v"%s>%s</span>' % (attrs, txt)
 
     html = re.sub(r'<span class="v"([^>]*data-v="([^"]+)"[^>]*)>(?:<span class="todo">.*?</span>|[^<]*)</span>', number, html)
-    tables = {"quality": table_quality, "opt": table_opt, "trajectory": table_trajectory, "drift": table_drift, "ablation": table_ablation, "exposure": table_exposure, "decision": table_decision, "recordings": table_recordings}
+    tables = {"quality": table_quality, "opt": table_opt, "variants": table_variants, "trajectory": table_trajectory, "drift": table_drift, "ablation": table_ablation, "exposure": table_exposure, "decision": table_decision, "recordings": table_recordings}
     seen = []
 
     def table(m):

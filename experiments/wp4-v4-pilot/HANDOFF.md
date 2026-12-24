@@ -7,13 +7,24 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-24 01:10 补充（最新）：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
-- **正在跑**：编排 v6 和队列（见下一条 "队列和编排 v6"）。1b 的 `frozen_depth` 在训（24 次，00:28 完成 6 次；第二到第四阶段的准备同时在 CPU 上低优先级跑，所以现在每次约 11 分钟，平时约 7.5 分钟）。
+**12-24 03:40 补充（最新）：Frozen+Depth 打完分，报告里等它的两处蓝字已改；H+E 在训**
+- **正在跑**：1b 的 `nf_e`（24 次，约 07:30 打完分），之后是 Robust 和步长变体；1b 还剩约 119 次，1c 149 次，1d 54 次。第二到第四阶段的 CPU 准备 01:32 全部完成，现在每次训练约 8 分钟。
+- **Frozen+Depth（位姿固定、不修正，只加深度损失）比 Frozen**：24 对 PSNR 全部为正，中位数 fr1 / fr3：Clean +0.05 / +0.06，旋转 +0.82 / +1.61，平移 +0.24 / +0.82，混合 +1.39 / +1.47 dB；深度误差 24 对全部下降。
+  两边都加深度损失时，优化位姿的作用（H+Depth 减 Frozen+Depth）只有 −5.62 / −6.50，+1.00 / −0.33，−0.13 / −0.06，+0.79 / −0.26 dB，LPIPS 在抖动下低 0.18–0.25。
+  所以 Method A 加深度后的收益有一部分来自损失，不是来自更准的位姿。B 不用深度损失，抖动下仍比 Frozen+Depth 高 2.6–3.4 dB（这一条规则里没有计划，只报告）。
+- **报告**：附录 E 新增一段 "Depth loss with fixed poses" 和表 `tab:wp4-variants`（六种损失组合，`make_results.py` 的 `table_variants`，H+E 一行现在是横线）；Discussion 的 "Further metrics" 最后一句改成结论。
+  `overleaf/wp4.tex` 和 `overleaf/appendix.tex` 都变了（全文现在 15 页），都要粘贴；图没有变。备份是 `old_versions/*.bak_before_frozen_depth`。
+- **B 对全部 222 个输入的判断已经算完**（`final_v23.json` 的 `jitter_decisions`）：L3 的抖动 18 / 18 原样返回，L4、L5 的抖动和含它们的组合全部修正；没有位姿误差的输入（Clean、曝光、模糊）全部原样返回；
+  航向漂移 L3 只在 office 修正，L4、L5 都修正；平移漂移 L3 都不修，L4 修 2 / 6，L5 都修（office k4 被当成抖动）。所以 B 在 L3 抖动上的分数就是 Frozen 的分数。
+- **可以做但没有做，等用户决定**：Method B 加深度损失（`e1h_depth`，没有这个配置）。Frozen+Depth 的结果说明它很可能降低 B 的深度误差，主表里 B 的这一项 8 格有 7 格不是最低；Clean 可以沿用 Frozen+Depth 的模型，只要训三种抖动 × 2 场景 × 3 种子 = 18 次，约 2.5 小时。要先写规则。
+
+**12-24 01:10 补充：报告正文只留主实验，RQ1 到 RQ3 移到 Discussion；仓库里现在有结果表用到的全部记录**
+- **编排 v6 和队列**：见下一条 "队列和编排 v6"。
 - **每次打完分要做的**（按顺序，都在 WSL 里用 `r3dgs-sfw` 的 Python）：
   1. `code/collect_final_v23.py`，再 `code/checks/check_collected_v23.py`（几秒钟；只用仓库里的文件把结果表重新算一遍）；
   2. `report_wp4/figures/make_results.py`（数字、表、图），把等到的结果从蓝字改成正文，再 `report_wp4/make_overleaf.py`；
   3. 更新 `README.md`、`README_METHODS.md` §10.1、`EXPERIMENTS.md`，提交推送，告诉用户要重新粘贴哪个 .tex。
-- **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（246 个 run 的分数、位姿、设置、检查，Method B 的 132 次解算；说明见那里的 `README.md`），
+- **仓库里有什么**：`outputs/final_v23/{runs,solve,logs}/`（270 个 run 的分数、位姿、设置、检查，Method B 的 222 次解算；说明见那里的 `README.md`），
   `report_wp4/`（五张图的 PDF 和 PNG、画图脚本、图里用到的渲染）。**报告正文不进 git**：仓库是公开的，正文有组员写的部分（`.gitignore` 里只放行图、脚本和数据）。
   模型、渲染图、训练日志太大，留在本机。
 - **报告的结构（用户 12-24 定，已记进自动记忆）**：**正文只写主实验**，也就是正常的严格打分，外部对照 ORB-SLAM3 算在内；消融、帮助选机制的实验、探索性的实验都放附录，Setup 和 Discussion 也一样。
@@ -37,7 +48,7 @@
     （后者的标签是 `sec:degradation`，前者的标签没见过）。定义已补进 WP4 的 Setup（标黄，用户同意）；**引用留到最后一起改（用户 12-24 决定，不要再催）**：① Setup 第一句指向 WP2 的那个引用，应指向 "Experimental Setup" 和 "Degradation Modeling" 两节，前者要先问到标签；② ORB-SLAM3 的 bib 条目（`overleaf/new_reference.bib`）。
   - html 的编号改成和整份报告一致：WP4 是第 8 节，表从 4 开始（`wp4.html` 末尾的 `SECTION`、`TABLE_START`、`EXTERNAL`）。
 - **蓝字在等什么**（结果到了就改对应的几处）：
-  - `frozen_depth`：附录 E 的深度损失和对极约束，Discussion 的 "Further metrics" 最后一句；`nf_e`：附录 E。
+  - `nf_e`：附录 E 的 "Epipolar constraint" 最后一句，表 `tab:wp4-variants` 的 H+E 一行和表题里的蓝字。
   - `robust`、不带曝光增益的对照：附录 F 的两张表和 "Extensions to Robust"。
   - 步长变体（L、S、D 各加 Depth+E）：没有标蓝，但附录 E 的 "Step size of the translation" 现在只有第二轮一个种子的结果，出来后换成新的。
   - 组合条件（1c、1d，约 26 日）："Beyond Pose" 的 "Pose error together with a photometric degradation"，Discussion 的 "Photometric degradations" 最后一句，Limitations 的 "Jitter together with drift"。
