@@ -34,7 +34,7 @@
   - **Overleaf 的状态（用户 00:58 贴了整份报告的 PDF 文字，存在本地 `report_wp4/overleaf_base/report_2026-12-24.txt`，不进 git）**：WP4 是我们 00:27 那一版，逐句比对过，组员没有改；
     附录还是只有判断那一节的旧版，所以有 "Appendix ??"；`new_reference.bib` 的一条还没加，ORB-SLAM3 显示 [?]。底稿 `overleaf_base/*.tex` 不用换。
   - **全文里缺的定义**：混合抖动和平移漂移（随机游走）在 WP4 之前没有定义，航向漂移在前面叫 yaw drift；WP4 的 Setup 说场景、退化、训练和指标见 WP2 那一节，实际在 "Experimental Setup" 和 "Degradation Modeling"
-    （后者的标签是 `sec:degradation`，前者的标签没见过）。定义已补进 WP4 的 Setup（标黄，用户同意）；指向 WP2 的那个引用还没改，等用户给出 "Experimental Setup" 的标签。
+    （后者的标签是 `sec:degradation`，前者的标签没见过）。定义已补进 WP4 的 Setup（标黄，用户同意）；**引用留到最后一起改（用户 12-24 决定，不要再催）**：① Setup 第一句指向 WP2 的那个引用，应指向 "Experimental Setup" 和 "Degradation Modeling" 两节，前者要先问到标签；② ORB-SLAM3 的 bib 条目（`overleaf/new_reference.bib`）。
   - html 的编号改成和整份报告一致：WP4 是第 8 节，表从 4 开始（`wp4.html` 末尾的 `SECTION`、`TABLE_START`、`EXTERNAL`）。
 - **蓝字在等什么**（结果到了就改对应的几处）：
   - `frozen_depth`：附录 E 的深度损失和对极约束，Discussion 的 "Further metrics" 最后一句；`nf_e`：附录 E。
