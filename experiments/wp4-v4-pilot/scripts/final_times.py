@@ -2,7 +2,7 @@
 
 The records of the final experiment give upper bounds only: its solves ran several at a time on one core each, next to the
 trainings.  This script repeats single steps with the unchanged code of the bundle, one at a time, in a folder of its own
-(~/wp4v4p/timing/<name>); the packages are only read and nothing of the final experiment is written.
+(~/wp4v4p/probes/timing/<name>, an output root the sandbox allows); the packages are only read and nothing of the final experiment is written.
 
     bash scripts/final_times.sh <bundle> cpu  [--name run1]    match caches, loop-match caches, Method B's solves
     bash scripts/final_times.sh <bundle> gpu  [--name run1]    trainings: Frozen, H, H+Depth+E (and the epipolar matches)
@@ -125,7 +125,7 @@ def main():
     p.add_argument("--name", default="run1")
     p.add_argument("--try", dest="trial", action="store_true")
     a = p.parse_args()
-    root = Path.home() / "wp4v4p" / "timing" / (a.name + ("_try" if a.trial else ""))
+    root = Path.home() / "wp4v4p" / "probes" / "timing" / (a.name + ("_try" if a.trial else ""))
     if a.cmd == "show":
         return cmd_show(root, a)
     if not a.trial:
