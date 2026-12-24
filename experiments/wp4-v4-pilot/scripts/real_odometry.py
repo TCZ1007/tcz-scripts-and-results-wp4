@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Rule 23.29 (post hoc, report only): Method B when the input poses come from a real RGB-D odometry instead of simulated errors.
 Trajectories only: CPU, no training, no rendering.  Twenty recordings: desk, office and the 18 of rules 23.22 and 23.24.  Training frames and image
-measurements (neighbouring frames, loops, seeds k4 to k6) are the stored ones, decision and corrections those of code bundle s, called unchanged.
+measurements (neighbouring frames, loops, seeds k4 to k6) are the stored ones, decision and corrections those of code bundle s.  The bundle refuses relative
+rotations within 1e-4 rad of half a turn, which a real odometry can reach; half_turns() adds these cases (addition to the rule) and changes nothing else.
 
   python -I real_odometry.py <bundle> odo    <root> <processes> [<name> ...]   Open3D 0.19.0, frame to frame, every RGB-D pair except the evaluation frames
   python -I real_odometry.py <bundle> prep   <root> <name>             images and corrected depth of the fr2 recordings of 23.22 (OpenCV 5.1.0, see 23.22)
   python -I real_odometry.py <bundle> edges  <root> <name> <processes> their measurements (another process: OpenCV of the environment, as in 23.24)
+  python -I real_odometry.py <bundle> selftest <root> <processes>      half_turns(): correct near half a turn, the same bits everywhere else
   python -I real_odometry.py <bundle> decide <root> <processes>        Method B and the standard pose graph for odometry, accurate poses as the check
   python -I real_odometry.py <bundle> show   <root> [<jsonl>]          the two checks, one line per recording, counts by the written criteria
 The archives come from the internet: Python runs with -I and reads only lists and images from them."""
@@ -171,10 +173,67 @@ def aligned(Y, G):
     return float(100 * np.sqrt((np.linalg.norm(a @ R.T - b, axis=1) ** 2).mean()))
 
 
+USED = {"log": 0, "step": 0}                                    # how often half_turns() was needed
+
+
+def half_turns():
+    """the bundle's functions, and a value where they raise; where they do not, the bundle's own function is called with the same input"""
+    from robust3dgs.v4p import fastpg as F, heldout_decide as HD
+    if getattr(F.so3_log, "half_turns", False):
+        return F, HD
+    fast = F.so3_log
+
+    def so3_log(R):
+        R = np.asarray(R, dtype=np.float64)
+        v = 0.5 * np.stack([R[..., 2, 1] - R[..., 1, 2], R[..., 0, 2] - R[..., 2, 0], R[..., 1, 0] - R[..., 0, 1]], -1)
+        c = np.clip((np.trace(R, axis1=-2, axis2=-1) - 1.0) / 2.0, -1.0, 1.0)
+        th = np.arctan2(np.linalg.norm(v, axis=-1), c)
+        near = th > math.pi - 1e-4                              # the bundle's own limit
+        if not np.any(near):
+            return fast(R)
+        USED["log"] += int(np.sum(near))
+        out = np.empty(R.shape[:-1])
+        out[~near] = fast(R[~near])
+        q, c, v = R[near], c[near], v[near]
+        A = (0.5 * (q + np.swapaxes(q, 1, 2)) - c[:, None, None] * np.eye(3)) / (1 - c)[:, None, None]                  # axis times axis
+        i, n = np.argmax(np.einsum("nii->ni", A), axis=1), np.arange(len(A))
+        x = A[n, :, i]
+        x = x / np.linalg.norm(x, axis=1, keepdims=True)
+        out[near] = x * (np.where((x * v).sum(1) < 0, -1.0, 1.0) * th[near])[:, None]
+        return out
+
+    def gauss_newton(res, x, prior, keep, iters):
+        m, h = len(x), 1e-5                                     # line by line HD._gauss_newton, except for the marked line
+        for _ in range(iters):
+            e = res(x)
+            J = np.stack([(res(x + h * np.eye(m)[a]) - res(x - h * np.eye(m)[a])) / (2 * h) for a in range(m)], 2)
+            jump = 2 * h * np.abs(J[:, -3:]).max(axis=(1, 2)) * F.EDGE_SIGMA[3] > 1                                      # > 1 rad within the step: other side of half a turn
+            if jump.any():
+                USED["step"] += int(jump.sum())
+                J[jump] = 0
+            q = np.linalg.norm(e, axis=1)
+            w = np.where(q > 1, 1 / np.maximum(q, 1e-12), 1.0) * keep
+            step = -np.linalg.solve(np.einsum("e,eki,ekj->ij", w, J, J) + np.diag(prior), np.einsum("e,eki,ek->i", w, J, e) + prior * x)
+            x = x + step
+            if np.abs(step).max() < 1e-6:
+                break
+        return x
+
+    so3_log.half_turns = True
+    F.so3_log, HD._gauss_newton = so3_log, gauss_newton
+    return F, HD
+
+
+def _used():
+    n = dict(USED)
+    USED.update(log=0, step=0)
+    return n
+
+
 def _decide(a):
     """one recording, one seed: Method B and the graph see input poses and measurements only, the reference is used for the errors afterwards"""
     root, name, k = a
-    from robust3dgs.v4p import fastpg as F, heldout_decide as HD
+    F, HD = half_turns()
     d = folder(root, name)
     G, names = load(d)
     z = np.load(str(Path(root) / "odo" / (name + ".npz")), allow_pickle=False)
@@ -183,20 +242,57 @@ def _decide(a):
     gap, loops = ([(int(i), int(j), Z) for (i, j), Z in zip(e[q + "_pairs"], e[q + "_Z"])] for q in ("gap", "loop"))
     R = []
     for cid, X in (("clean", G), ("odometry", z["X"])):
+        _used()
         dec, Y, g = HD.decide(X.copy(), gap, loops)
-        r = {"name": name, "k": k, "input": cid, "frames": len(X), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision": dec,
+        r = {"half_turns": _used(), "name": name, "k": k, "input": cid, "frames": len(X), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision": dec,
              "part": g.get("part"), "unchanged": bool(np.array_equal(Y, X)), **{q: g.get(q) for q in ("jitter_rot", "jitter_pos", "drift_rot", "drift_joint")},
              "before": T.err(X, G), "after": T.err(Y, G), "aligned": [aligned(X, G), aligned(Y, G)]}
         if cid == "odometry":
             links = [(i, i + 1, F.inv(X[i + 1]) @ X[i], SIG) for i in range(len(X) - 1)]
             S = F.solve(X, gap + loops + links, priors=(), fixed=(0,), max_iters=60)[0]
-            r.update(graph=T.err(S, G), graph_aligned=aligned(S, G), video_frames=int(z["frames"]), failed=int(z["failed"]))
+            r.update(graph=T.err(S, G), graph_aligned=aligned(S, G), graph_half_turns=_used()["log"], video_frames=int(z["frames"]), failed=int(z["failed"]))
             A, B = F.inv(G[1:]) @ G[:-1], F.inv(X[1:]) @ X[:-1]                    # motion between consecutive training frames: reference, odometry
             r["step"] = {"motion": [float(np.median(100 * np.linalg.norm(A[:, :3, 3], axis=1))), float(np.median(F.rot_angle_deg(A[:, :3, :3])))],
                          "error": [float(np.median(100 * np.linalg.norm(A[:, :3, 3] - B[:, :3, 3], axis=1))), float(np.median(F.rot_angle_deg(np.swapaxes(A[:, :3, :3], 1, 2) @ B[:, :3, :3])))]}
             np.savez(str(Path(root) / "out" / ("%s_k%d.npz" % (name, k))), Y=Y, graph=S)
         R.append(r)
     return R
+
+
+def _same(a):
+    """one stored input of the main experiment: the decision with and without half_turns()"""
+    name, k, sig = a
+    from robust3dgs.v4p import fastpg as F, heldout_decide as HD
+    d = folder(None, name)
+    G, _ = load(d)
+    e = np.load(str(d / ("edges_k%d.npz" % k)), allow_pickle=False)
+    gap, loops = ([(int(i), int(j), Z) for (i, j), Z in zip(e[q + "_pairs"], e[q + "_Z"])] for q in ("gap", "loop"))
+    r = np.random.default_rng(k)
+    X = G @ F.se3_exp(np.concatenate([r.normal(0, sig[0], (len(G), 3)), r.normal(0, math.radians(sig[1]), (len(G), 3))], 1))
+    X = np.array([X[i] @ F.se3_exp(np.array([0, 0, 0, 0, math.radians(sig[2]) * i / len(G), 0])) for i in range(len(G))])
+    one = HD.decide(X.copy(), gap, loops)
+    half_turns()
+    _used()
+    two = HD.decide(X.copy(), gap, loops)
+    return name, k, one[0], bool(one[0] == two[0] and np.array_equal(one[1], two[1]) and one[2] == two[2]), _used()
+
+
+def selftest(root, procs):
+    from robust3dgs.v4p import fastpg as F
+    from scipy.spatial.transform import Rotation
+    r = np.random.default_rng(0)
+    axis = r.normal(size=(4000, 3))
+    axis /= np.linalg.norm(axis, axis=1, keepdims=True)
+    ang = np.concatenate([r.uniform(0, math.pi, 2000), math.pi - 10.0 ** r.uniform(-9, -4, 1999), [math.pi]])
+    M = F.so3_exp(axis * ang[:, None])
+    F, _ = half_turns()
+    L = F.so3_log(M)
+    back = np.degrees(np.linalg.norm(Rotation.from_matrix(np.swapaxes(M, 1, 2) @ Rotation.from_rotvec(L).as_matrix()).as_rotvec(), axis=1))
+    print("logarithm: %d rotations, %d of them near half a turn; largest difference after the way back %.1e deg, largest difference of the angle %.1e rad" % (len(M), USED["log"], back.max(), np.abs(np.linalg.norm(L, axis=1) - ang).max()))
+    jobs = [(n, k, sig) for n in ("desk", "office", "fr1_room") for k in (4, 5) for sig in ((0, 0, 0), (0.07, 7.0, 0), (0, 0, 40.0))]
+    with get_context("spawn").Pool(int(procs), maxtasksperchild=1) as pool:
+        for n, k, dec, same, used in pool.imap_unordered(_same, jobs, chunksize=1):
+            print("%-9s k%d %-18s same bits %s, half turns used %s" % (n, k, dec, same, used), flush=True)
 
 
 def decide(root, procs):
@@ -246,6 +342,10 @@ def show(root, dst=None):
         c = [not harm, 3 * len(good) >= 2 * len(N)]
         print("%-6s better in both errors and all seeds %d of %d, made worse by more than 0.5 cm or 0.5 deg %d %s -> %s" % (t, len(good), len(N), len(harm), harm, {2: "useful", 1: "partly useful", 0: "not suited"}[sum(c)]))
         print("       medians over the recordings: input %.1f cm %.2f deg -> %.1f cm %.2f deg" % (*[st.median(S[n]["med"]["input"][h] for n in N) for h in (0, 1)], *[st.median(S[n]["med"][t][h] for n in N) for h in (0, 1)]))
+    none = {t: [n for n in REC if any(f(r) for r in R if r["name"] == n)] for t, f in (("B", lambda r: r["half_turns"]["log"]), ("graph", lambda r: r["graph_half_turns"]))}
+    print("the bundle alone stops at half a turn and gives no output: Method B on %d %s, graph on %d %s" % (len(none["B"]), none["B"], len(none["graph"]), none["graph"]))
+    harm, good = [n for n in N if n not in none["B"] and not S[n]["B"][0]], [n for n in N if n not in none["B"] and S[n]["B"][1]]
+    print("       B with these counted as not better: better %d of %d, made worse %d -> %s" % (len(good), len(N), len(harm), {2: "useful", 1: "partly useful", 0: "not suited"}[(not harm) + (3 * len(good) >= 2 * len(N))]))
     for h, u in ((0, "centre"), (1, "rotation")):
         print("%s error: Method B below the graph in %d of %d recordings" % (u, sum(S[n]["med"]["B"][h] < S[n]["med"]["graph"][h] for n in N), len(N)))
 
@@ -254,4 +354,4 @@ if __name__ == "__main__":
     c, a = sys.argv[2], sys.argv[3:]
     if c in ("prep", "edges") and a[1] not in REC:
         raise SystemExit("unknown recording %s" % a[1])
-    {"odo": odo, "prep": prep, "edges": edges, "decide": decide, "show": show}[c](*a)
+    {"odo": odo, "prep": prep, "edges": edges, "decide": decide, "selftest": selftest, "show": show}[c](*a)
