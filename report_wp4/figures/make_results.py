@@ -46,6 +46,8 @@ plt.rcParams.update({"font.family": "cmss10", "mathtext.fontset": "cm", "axes.un
 
 doc = json.load(open(DATA, encoding="utf-8"))
 M = {tuple(k.split("|")): v for k, v in doc["metrics"].items()}
+TEST = DATA.with_name("final_v23_test.json")               # the test views, scored once at the very end; until then their cells are pending
+MT = {tuple(k.split("|")): v for k, v in json.load(open(TEST, encoding="utf-8"))["metrics"].items()} if TEST.exists() else {}
 OPT = {(t["cid"], t["config"], t["scene"], t["k"]): t for t in doc["tto"]}      # PSNR before and after the pose of every evaluation view is optimised
 
 
@@ -93,6 +95,15 @@ def odiff(cid, a, b, s):                   # median paired difference a - b afte
 def ogain(cid, cfg, s):                    # median paired gain from it
     v = [(opt(cid, cfg, s, k), opt(cid, cfg, s, k, "before")) for k in SEEDS]
     return median_or_none(None if x is None or y is None else x - y for x, y in v)
+
+
+def on_test(f, *a, **k):                    # the same function on the test views
+    global M
+    keep, M = M, MT
+    try:
+        return f(*a, **k)
+    finally:
+        M = keep
 
 
 def rel(cid, cfg, s):                      # paired with the map trained on the accurate poses, same scene and seed
@@ -501,6 +512,25 @@ def table_combined():
                     x, y = med(cid, "frozen", s, key), med(cid, "e1h", s, key)
                     tds.append(PEND if x is None or y is None else "<td>%s → %s</td>" % (num(x, nd), num(y, nd)))
             H.append("<tr><td>%s</td>%s</tr>" % (name, "".join(tds)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
+TEST_ROWS = (("Method&nbsp;B above Frozen", "e1h", "frozen", ("rot5", "trans5", "mix5", "yaw4", "yaw5", "dtr4", "dtr5")),
+             ("Method&nbsp;B above Method&nbsp;A (H)", "e1h", "nf", ("clean", "rot5", "trans5", "mix5")),
+             ("Method&nbsp;B above Method&nbsp;A (H+Depth+E)", "e1h", "nf_depth_e", ("clean", "rot5", "trans5", "mix5")),
+             ("Method&nbsp;B above ORB-SLAM3", "e1h", "ext", ("clean", "rot5", "trans5", "mix5", "yaw4", "dtr4")),
+             ("Frozen above Plain", "frozen", "plain", ("clean", "exp3", "exp4", "exp5")))
+
+
+def table_test():
+    """appendix: the comparisons of the main text on the validation views and on the test views"""
+    H = ['<table class="booktabs">', "<thead>", '<tr><th></th><th colspan="2" class="span">desk scene</th><th colspan="2" class="span">office scene</th></tr>',
+         "<tr><th>Condition</th>%s</tr>" % ("<th>Validation</th><th>Test</th>" * 2), "</thead>", "<tbody>"]
+    for title, a, b, cids in TEST_ROWS:
+        H.append('<tr class="grp"><th colspan="5">%s</th></tr>' % title)
+        for cid in cids:
+            name = COND.get(cid) or "Exposure L" + cid[-1]
+            H.append("<tr><td>%s</td>%s</tr>" % (name, "".join(cell(f(mdiff, cid, a, b, s), lambda x: sgn(x, 2)) for s in SCENES for f in (lambda g, *q: g(*q), on_test))))
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
