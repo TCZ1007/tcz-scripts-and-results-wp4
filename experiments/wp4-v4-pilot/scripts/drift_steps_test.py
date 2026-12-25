@@ -229,6 +229,9 @@ def loc(procs, var, *names):
             for o in pool.imap_unordered(_localise, [(name, var, list(range(b, n, 16))) for b in range(16)]):
                 got.update(dict(o))
             have, X = [i for i in range(n) if got[i] is not None], np.zeros((n, 4, 4))
+            if not have:                                          # every frame of the recording was selected: no image left that could be the map
+                print("%-28s %-4s no image could be localised, no file written" % (name, var), flush=True)
+                continue
             for i in range(n):
                 lo, hi = max((h for h in have if h <= i), default=None), min((h for h in have if h >= i), default=None)
                 if lo is None or hi is None or lo == hi:
