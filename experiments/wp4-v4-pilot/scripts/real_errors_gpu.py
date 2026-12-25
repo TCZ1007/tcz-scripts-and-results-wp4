@@ -135,17 +135,19 @@ def pack(*tags, second=False):
 
 def table(*dst):
     """evaluation number P (exposure of the test image predicted) as in the main experiment, and PSNR after test-time pose optimisation (rule 23.6) where it was done"""
-    def read(P, T, run):
+    def read(P, run, *T):
         if not (P / (run + ".json")).exists():
             return None
-        v, t = json.loads((P / (run + ".json")).read_text())["val"]["P"], T / (run + ".json")
-        return {"psnr": v["psnr"], "ssim": v["ssim"], "lpips": v["lpips"], "tto": json.loads(t.read_text())["after"]["psnr"] if t.exists() else None}
+        v, t = json.loads((P / (run + ".json")).read_text())["val"]["P"], [json.loads((d / (run + ".json")).read_text()) for d in T if (d / (run + ".json")).exists()]
+        return {"psnr": v["psnr"], "ssim": v["ssim"], "lpips": v["lpips"], "tto": t[0]["after"]["psnr"] if t else None,
+                **({"tto_ssim": t[0]["after"]["ssim"], "tto_lpips": t[0]["after"]["lpips"], "tto_turn_deg": t[0]["median_rot_change_deg"], "tto_move_cm": t[0]["median_trans_change_cm"]} if t else {})}
     F = W / "outputs/final_v23"
-    main, own, out = (lambda n: read(F / "expoP", F / "tto", n)), (lambda n: read(GPU / "P", GPU / "tto", n + "_frozen")), {}
+    main, own, out = (lambda n: read(F / "expoP", n, F / "tto", GPU / "tto_main")), (lambda n: read(GPU / "P", n + "_frozen", GPU / "tto")), {}
     for name, (s, _) in SCENE.items():
-        clean = main("%s_clean_k%d_frozen" % (s, K))
-        out[name] = {"clean": clean}
-        print("%s: accurate poses %.2f dB, SSIM %.3f, LPIPS %.3f, after optimising the test poses %s" % (name, clean["psnr"], clean["ssim"], clean["lpips"], clean["tto"] and "%.2f" % clean["tto"]))
+        clean, orb = main("%s_clean_k%d_frozen" % (s, K)), main("%s_clean_k%d_ext" % (s, K))
+        out[name] = {"clean": clean, "clean, ORB-SLAM3": orb}
+        for what, x in (("accurate poses", clean), ("ORB-SLAM3 on Clean", orb)):
+            print("%s: %s %.2f dB, SSIM %.3f, LPIPS %.3f, after optimising the test poses %s" % (name, what, x["psnr"], x["ssim"], x["lpips"], x["tto"] and "%.2f" % x["tto"]))
         for tag in (*REAL, *COND):
             c = "%s_%s_k%d" % (s, COND[tag][name], K) if tag in COND else ""
             v = {"input": main(c + "_frozen") if c else own(cell(name, tag, "input")), "b": (main(c + "_e1h") or main(c + "_e1s")) if c else own(cell(name, tag, "b")), "new": own(cell(name, tag, "new")), "new2": own(cell(name, tag, "new2"))}
