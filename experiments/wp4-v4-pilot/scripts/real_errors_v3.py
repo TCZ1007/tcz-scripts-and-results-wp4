@@ -7,7 +7,12 @@ now decided by the image measurements alone, before the input poses are looked a
                  recording in two halves passed
   no conflict    a trajectory is solved from the measurements alone, without any input pose.  At most CONFLICT (10 %) of the neighbour measurements may be further from it than one
                  sigma of a measurement (5 cm, 3 deg).  Measurements on things that move, or wrong ones, cannot be satisfied by one trajectory
-Otherwise the input is returned."""
+Otherwise the input is returned.
+
+Rule 23.36 (post hoc, fourth version) asks for one thing more:
+  no torn step   every step between two images is covered by at least one neighbour measurement that agrees with that trajectory within TORN sigma.  Loops between places that only
+                 look alike agree with one another, so nothing else reveals them; but they can only be satisfied by tearing the chain of neighbours somewhere.  Three sigma is the
+                 limit of RTAB-Map, which drops a loop when a link is further off than that after the optimisation (RGBD/OptimizeMaxError)"""
 import heapq
 
 import numpy as np
@@ -17,7 +22,8 @@ import real_errors as RE
 import real_errors_v2 as R2
 from robust3dgs.v4p import fastpg as F, heldout_decide as HD
 
-CONFLICT, FAR, ITERS = 0.10, 50, 80                               # FAR: links a loop counts for when the start values are chained
+CONFLICT, TORN = 0.10, 3.0
+FAR, ITERS = 50, 80                                               # FAR: links a loop counts for when the start values are chained
 
 
 def largest_piece(n, terms):
@@ -72,20 +78,24 @@ def alone(n, gap, loops):
     return I, F.solve(X, T, priors=(), fixed=(len(I) // 2,), max_iters=ITERS)[0], gap
 
 
-def scope(n, gap, loops):
-    """(may the method be used, numbers); loops = those with a majority"""
-    g = {"majority": len(loops), "piece": len(largest_piece(n, gap + loops)) / n, "conflict": None}
+def scope(n, gap, loops, torn=np.inf):
+    """(may the method be used, numbers); loops = those with a majority; torn = TORN for the fourth version"""
+    g = {"majority": len(loops), "piece": len(largest_piece(n, gap + loops)) / n, "conflict": None, "torn": None}
     if len(loops) < HD.MIN_LOOPS or g["piece"] < R2.SPAN or not any(j - i == 1 for i, j, _ in gap):
         return False, g
     _, W, near = alone(n, gap, loops)
     e = F.se3_log(F.inv(np.array([q[2] for q in near])) @ F.inv(W[[q[1] for q in near]]) @ W[[q[0] for q in near]]) / F.EDGE_SIGMA
-    g["conflict"] = float((np.linalg.norm(e, axis=1) > 1).mean())
-    return g["conflict"] <= CONFLICT, g
+    e, best = np.linalg.norm(e, axis=1), {}
+    for (i, j, _), v in zip(near, e):
+        for q in range(i, j):
+            best[q] = min(best.get(q, np.inf), float(v))
+    g["conflict"], g["torn"] = float((e > 1).mean()), max(best.values())
+    return g["conflict"] <= CONFLICT and g["torn"] <= torn, g
 
 
-def decide(X, gap, loops, share):
+def decide(X, gap, loops, share, torn=np.inf):
     """(decision of Method B, poses before the own steps, final poses, numbers); share = real_errors.explained() of every loop; gap with the bridges"""
-    ok, g = scope(len(X), gap, [q for q, s in zip(loops, share) if s > RE.MAJORITY])
+    ok, g = scope(len(X), gap, [q for q, s in zip(loops, share) if s > RE.MAJORITY], torn)
     if not ok:
         return "returns the input", X.copy(), X.copy(), {"scope": False, **g, "gross": 0, "gross_used": False, "used": False}
     dec, Y, W, r = R2.correct(X, gap, loops, share)

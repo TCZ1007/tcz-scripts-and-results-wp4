@@ -17,7 +17,11 @@ Rule 23.35 (third version, real_errors_v3.py: the same corrections, another scop
   python -I real_errors_test.py <bundle> scope  <processes> <jsonl> <seed> <name> ...
   python -I real_errors_test.py <bundle> run3   <processes> <jsonl> <inputs> <seeds> <name> ...
   python -I real_errors_test.py <bundle> icl    <processes> <name> ...             Augmented ICL-NUIM (Choi et al., CVPR 2015) out of its archives, in the same format
-Names: eth_<recording>, icl_<recording>, or any recording of drift_steps_test.py; inputs as there."""
+Rule 23.36 (fourth version: the third with one more condition; "scope" prints both):
+  python -I real_errors_test.py <bundle> run4   <processes> <jsonl> <inputs> <seeds> <name> ...
+  python -I real_errors_test.py <bundle> rep    <processes> <name> ...             Replica as rendered for NICE-SLAM (Straub et al., 2019; Zhu et al., CVPR 2022)
+  python -I real_errors_test.py <bundle> nui    <processes> <name> ...             ICL-NUIM with sensor noise (Handa et al., ICRA 2014)
+Names: eth_<recording>, icl_, rep_, nui_, or any recording of drift_steps_test.py; inputs as there."""
 import json
 import math
 import os
@@ -38,8 +42,9 @@ RO, T, H, NR = DT.RO, DT.T, DT.RO.H, DT.NR
 SEEDS = tuple(int(q) for q in os.environ.get("RE_SEEDS", "4,5,6").split(","))      # the seed of the measurements hardly matters; the second batch uses k4 only
 LONG = 300                                                        # a step with more video frames in between (10 s) stays open
 MEMBER = re.compile(r"^[a-z0-9_]+/((rgb|depth)/\d+\.\d+\.png|(rgb|depth|associated|groundtruth|calibration)\.txt)$")
+OTHER = ("eth_", "icl_", "rep_", "nui_")
 SIZE = {}
-for _z in sorted([*(NR / "dl").glob("eth_*"), *(NR / "dl").glob("icl_*")]):
+for _z in sorted(q for o in OTHER for q in (NR / "dl").glob(o + "*")):
     _n = _z.name
     RO.REC[_n] = (_n, NR / "seq" / _n, 100 + sum(map(ord, _n)))                    # the number seeds the random streams only
     _c = _z / "raw" / _n[4:] / "calibration.txt"
@@ -101,6 +106,81 @@ def icl(procs, *names):
         print("%s: %d images, %d poses, first image %d, path %.1f m, %d depth values beyond 13 m dropped" % (n, len(ids), len(X), ids[0], np.linalg.norm(np.diff(X[:, :3, 3], axis=0), axis=1).sum(), sum(g[1] for g in got)), flush=True)
 
 
+def _rep(a):
+    import cv2
+    src, r, out, ids = a
+    with zipfile.ZipFile(src) as z:
+        for i in ids:
+            im, d = (cv2.imdecode(np.frombuffer(z.read("Replica/%s/results/%s%06d.%s" % (r, q, i, e)), np.uint8), cv2.IMREAD_UNCHANGED) for q, e in (("frame", "jpg"), ("depth", "png")))
+            assert im.shape == (680, 1200, 3) and im.dtype == np.uint8 and d.shape == (680, 1200) and d.dtype == np.uint16, (r, i, im.shape, d.shape)
+            d = np.rint(d / 6553.5 * 5000)
+            assert d.max() <= 65535, (r, i, d.max())
+            for q, v in (("rgb", im), ("depth", d.astype(np.uint16))):
+                cv2.imwrite("%s/%s/%.6f.png" % (out, q, 1e9 + i / 30), v, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def _write(n, raw, X, ids, cal):
+    """the lists of the TUM format for images i (30 per second) with camera-to-world poses X"""
+    from scipy.spatial.transform import Rotation
+    t = ["%.6f" % (1e9 + i / 30) for i in ids]
+    for q in ("rgb", "depth"):
+        (raw / (q + ".txt")).write_text("".join("%s %s/%s.png\n" % (v, q, v) for v in t))
+    (raw / "groundtruth.txt").write_text("".join("%s %s\n" % (v, " ".join("%.9f" % c for c in (*x[:3, 3], *Rotation.from_matrix(x[:3, :3]).as_quat()))) for v, x in zip(t, X)))
+    (raw / "calibration.txt").write_text(cal + "\n")
+    print("%s: %d images, path %.1f m" % (n, len(ids), np.linalg.norm(np.diff(X[:, :3, 3], axis=0), axis=1).sum()), flush=True)
+
+
+def _fresh(n):
+    d, raw = NR / "dl" / n, NR / "dl" / n / "raw" / n[4:]
+    shutil.rmtree(d / "raw", ignore_errors=True)
+    for q in ("rgb", "depth"):
+        (raw / q).mkdir(parents=True)
+    return raw
+
+
+def rep(procs, *names):
+    """camera-to-world matrices, depth in 1/6553.5 m, no noise, no missing depth"""
+    src = NR / "dl4/Replica.zip"
+    with zipfile.ZipFile(src) as z:
+        cam = json.loads(z.read("Replica/cam_params.json"))["camera"]
+        assert (cam["w"], cam["h"], cam["fx"], cam["fy"], cam["cx"], cam["cy"], cam["scale"]) == (1200, 680, 600.0, 600.0, 599.5, 339.5, 6553.5), cam
+        for n in names:
+            raw = _fresh(n)
+            X = np.array([[float(v) for v in q.split()] for q in z.read("Replica/%s/traj.txt" % n[4:]).decode().splitlines() if q.strip()]).reshape(-1, 4, 4)
+            assert np.abs(X[:, :3, :3] @ X[:, :3, :3].transpose(0, 2, 1) - np.eye(3)).max() < 1e-4 and len(X) == 2000, X.shape
+            with get_context("spawn").Pool(int(procs)) as pool:
+                pool.map(_rep, [(str(src), n[4:], str(raw), list(range(len(X)))[p::int(procs)]) for p in range(int(procs))])
+            _write(n, raw, X, range(len(X)), "600.0 600.0 599.5 339.5")
+
+
+TURN = np.diag([1.0, -1.0, 1.0, 1.0])
+NUI = {**{"lr%d" % i: ("living_room_traj%dn" % i, "livingRoom%dn.gt.freiburg" % i) for i in range(4)}, **{"of%d" % i: ("traj%dn" % i, "traj%dn.gt.freiburg" % i) for i in range(4)}}
+
+
+def nui(procs, *names):
+    """images i.png, depth in 1/5000 m with the noise of a sensor; the reference lists i, position, quaternion (x y z w).  The renderer's y axis points up in the camera and in
+    the world (calibration with fy = -480): both are turned, so that the images are read as usual"""
+    import tarfile
+
+    from scipy.spatial.transform import Rotation
+    for n in names:
+        raw, (a, g) = _fresh(n), NUI[n[4:]]
+        G, have = None, {"rgb": set(), "depth": set()}
+        with tarfile.open(NR / "dl4" / (a + ".tar.gz"), "r:gz") as z:
+            for m in z:
+                v = re.fullmatch(r"(?:\./)?(rgb|depth)/(\d+)\.png", m.name)
+                if v and m.isfile():
+                    (raw / v[1] / ("%.6f.png" % (1e9 + int(v[2]) / 30))).write_bytes(z.extractfile(m).read())
+                    have[v[1]].add(int(v[2]))
+                elif m.isfile() and m.name.split("/")[-1] == g:
+                    G = np.array([[float(c) for c in q.split()] for q in z.extractfile(m).read().decode().splitlines() if q.strip()])
+        ids = sorted(have["rgb"] & have["depth"] & {int(v) for v in G[:, 0]})
+        at = {int(q[0]): q for q in G}
+        X = np.tile(np.eye(4), (len(ids), 1, 1))
+        X[:, :3, 3], X[:, :3, :3] = [at[i][1:4] for i in ids], Rotation.from_quat([at[i][4:8] for i in ids]).as_matrix()
+        _write(n, raw, TURN @ X @ TURN, ids, "481.20 480.00 319.50 239.50")
+
+
 def prep(*names):
     """as threshold_new_scenes.prep, for undistorted images of any size"""
     import cv2
@@ -158,7 +238,7 @@ def edges(procs, *names):
 def _pairs(a):
     """real_odometry._pairs for undistorted images of any size"""
     root, name, F, lo, hi = a
-    if not name.startswith(("eth_", "icl_")):
+    if not name.startswith(OTHER):
         return RO._pairs(a)
     import cv2
     import open3d as o3d
@@ -309,16 +389,16 @@ def _scope(a):
     name, k = a
     n, (gap, loops) = len(RO.load(RO.folder(NR.parent / "odometry", name))[1]), measured(name, k, True)
     ok, g = R3.scope(n, gap, [q for q, s in zip(loops, shares(name, k, loops)) if s > RE.MAJORITY])
-    return {"name": name, "k": k, "images": n, "neighbours": len(gap), "loops": len(loops), "scope": bool(ok), **g}
+    return {"name": name, "k": k, "images": n, "neighbours": len(gap), "loops": len(loops), "scope": bool(ok), "scope4": bool(ok and g["torn"] <= R3.TORN), **g}
 
 
 def scope(procs, dst, k, *names):
-    """may the third version be used on these recordings?  Images only"""
+    """may the third ("scope") and the fourth version ("scope4") be used on these recordings?  Images only"""
     with get_context("spawn").Pool(int(procs)) as pool, open(dst, "a") as fh:
         for r in pool.imap_unordered(_scope, [(n, int(k)) for n in names], chunksize=1):
             fh.write(json.dumps(r) + "\n")
             fh.flush()
-            print("%-36s %4d images, %5d loops with a majority, largest piece %5.1f %%, conflict %s -> %s" % (r["name"], r["images"], r["majority"], 100 * r["piece"], "%4.1f %%" % (100 * r["conflict"]) if r["conflict"] is not None else "   -", "in scope" if r["scope"] else "returned"), flush=True)
+            print("%-36s %4d images, %5d loops with a majority, largest piece %5.1f %%, conflict %s -> %s" % (r["name"], r["images"], r["majority"], 100 * r["piece"], "%4.1f %%, worst step %4.1f sigma" % (100 * r["conflict"], r["torn"]) if r["conflict"] is not None else "   -", "in scope" if r["scope4"] else "only third version" if r["scope"] else "returned"), flush=True)
 
 
 def _one(a):
@@ -344,11 +424,11 @@ def _one(a):
             assert part == "accurate", part
     dec, Y, _ = HD.decide(X.copy(), gap, loops)
     t = time.time()
-    if version:                                                   # rules 23.34 (2) and 23.35 (3)
+    if version:                                                   # rules 23.34 (2), 23.35 (3) and 23.36 (4)
         import real_errors_v2 as R2
         import real_errors_v3 as R3
         gap, _ = measured(name, k, True)
-        new, V, W, r = {2: R2, 3: R3}[version[0]].decide(X, gap, loops, shares(name, k, loops))
+        new, V, W, r = (R2.decide if version[0] == 2 else R3.decide)(X, gap, loops, shares(name, k, loops), *([R3.TORN] if version[0] == 4 else []))
     else:
         new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
     return {"name": name, "input": kind, "k": k, "frames": len(G), "gap": len(gap), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision_B": dec, "decision": new, **r,
@@ -361,6 +441,10 @@ def run2(procs, dst, kinds, seeds, *names):
 
 def run3(procs, dst, kinds, seeds, *names):
     run(procs, dst, kinds, seeds, *names, version=(3,))
+
+
+def run4(procs, dst, kinds, seeds, *names):
+    run(procs, dst, kinds, seeds, *names, version=(4,))
 
 
 def run(procs, dst, kinds, seeds, *names, version=()):
@@ -413,4 +497,4 @@ if __name__ == "__main__":
         DT._localise = _localise
         DT.loc(*a)
     else:
-        {"unpack": unpack, "icl": icl, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "scope": scope, "show": show}[cmd](*a)
+        {"unpack": unpack, "icl": icl, "rep": rep, "nui": nui, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "run4": run4, "scope": scope, "show": show}[cmd](*a)
