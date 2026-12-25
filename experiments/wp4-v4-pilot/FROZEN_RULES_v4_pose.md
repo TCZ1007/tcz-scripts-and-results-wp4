@@ -1239,3 +1239,14 @@ B3 对 Robust，在 Mixed 上：
   - 不管结果好坏都写在下面，这一轮不再改方法。这已经是第三次检验：前两次都没有通过，每次的录像都只用过一次。
 - **GPU 小检查**：desk、office 都在范围内（100 % 连成一片，矛盾 1.8 % 和 1.2 %），第三版的位姿和第二版逐位相同，不用另训。
 - **不影响什么**：Method B、主实验的条件、判定、报告都不变；要不要采用由用户决定。
+- **结果（2026-12-25 10:26 算完，10:44 补完第二版的对照；逐行 `outputs/diagnostics/real_errors_tum_third.jsonl`，"version" 3 是第三版，2 是第二版）：没有全部通过。**
+  - 范围：15 段里只有 3 段在范围内：fr3_sitting_rpy、einstein_global_light_changes_2、icl_office2。连不成一片而退回的 7 段：fr2_360_kidnap 39 %、fr2_large_no_loop 35 %、fr2_metallic_sphere 75 %、fr2_metallic_sphere2 37 %（没有回环）、fr3_nostructure_texture_far 87 %、icl_livingroom1 77 %、icl_office1 77 %。测量互相矛盾而退回的 5 段：fr2_flowerbouquet_brownbackground 48.4 %、fr3_walking_xyz 11.7 %、fr3_walking_halfsphere 12.2 %、fr3_walking_rpy 19.1 %、icl_livingroom2 16.6 %。
+  1. 准确的位姿：15 / 15 原样返回（最大 0.52 σ）。**满足。**
+  2. 真实漂移：计数 2 段，**"数据不够"**。sitting_rpy 从 50.7 cm、13.70° 到 3.8 cm、1.83°（Method B 17.3、7.80）；office2 的 80.4 cm、23.02° 没有动。light_changes_2 的漂移本来就小（1.6 cm、0.99°，不计数），被 Method B 自己的漂移模型改坏了一点（2.0 cm、1.71°）；补充的部分没有动它，也没有拦住它。
+  3. 真实抖动：**"能"**。6 / 6 改善，没有弄坏；中位数 4.9 cm、2.17° 到 1.1 cm、0.51°（Method B 4.6、2.08）。
+  4. 漂移加抖动：**"部分能"**。计数 3 段，2 段改善，office2 的朝向变差（23.06° 到 24.18°）；中位数 56.9 cm、16.76° 到 17.5 cm、2.60°（Method B 56.8、16.76）。
+  5. 重放的轮式误差：**"部分能"**。12 组里 8 组改善，4 组被弄坏，都是 office2（到约 271 cm、87°）；中位数 34.0 cm、15.20° 到 1.9 cm、0.83°。只用 Method B 是 7 组改善、1 组弄坏（20.2、6.02）。
+  - 按旧的界限（2 cm 或 1°）数，五条的写法都一样。
+  - **第 1 到 3 条是不是真的需要**（第二版在退回的 12 段上，只报告）：需要。它会把两段准确的位姿改坏：brownbackground 109.7 cm、73.68°，fr2_large_no_loop 43.4 cm、8.78°。代价是有几段本来能修好的也退回了：RGB-D 里程计下 walking_xyz 从 215.4 cm、43.60° 到 2.6 cm、0.60°，walking_halfsphere 从 170.5 cm、33.01° 到 4.4 cm、1.56°（画面里有人走动，但静止的背景占多数）。
+  - **Method B 自己**：在 fr3_nostructure_texture_far 上把准确的位姿改了 1.4 cm、0.00°。加上 motion_1（18.6 cm、4.17°），到现在为止 62 段录像里 Method B 原样返回准确位姿的有 60 段（至少 10 条回环的 49 段里 47 段）。这两段第三版都会退回。
+  - **事后看到的原因**：两段真实录像上，计数的输入全部改善；坏的都是 icl_office2。渲染的办公室里有长得一样的地方：它的有多数支持的回环里 14.1 % 是错的（两张图真实相距几米），而且这些错的回环彼此一致，所以只靠图像解出的轨迹差 244 cm、67.7°，相邻帧的测量却只有 5.0 % 和它矛盾，第 3 条认不出来。真实录像 desk、office、table_7、sitting_rpy、walking_* 里这样的错误回环不到 0.1 %。
