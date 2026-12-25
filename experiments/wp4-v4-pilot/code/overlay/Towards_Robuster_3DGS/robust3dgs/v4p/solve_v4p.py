@@ -1,7 +1,7 @@
 """P-solve inside the sandbox for the round-4 pilot back ends B3, E1 and B3s (FROZEN_RULES_v4_pose.md sections 3, 8, 9, 16).
 
     python -m robust3dgs.v4p.solve_v4p loopmatch --scene fr1 --pkg <pkg>/train --pool <pool> --out <loop cache root>/<key>
-    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q|e1s|e1qs|e1h|e1hqs --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
+    python -m robust3dgs.v4p.solve_v4p solve --mode b3|e1|b3s|b3h|e1t|e1q|e1s|e1qs|e1h|e1hqs|b6 --scene fr1 --k 3 --pkg <pkg>/train --pool <pool>
         --cache <match cache root>/<key> [--loop-cache <loop cache root>/<key>] --out <traj dir>
 
 Reads only the training package (X.npz, transforms.json, norm_cell.json, PKG_MANIFEST.json), its frame pool and the
@@ -19,6 +19,10 @@ E1q (section 20): as E1t, but after the jitter branch C1g is also run on its out
 E1s (section 21.2, the final method): jitter -> B1s for every kind of jitter (as B3s); no jitter and >= 10 loops -> C1g
     (as E1t); fewer loops -> Y = X.
 E1qs (analysis arm of the final experiment): as E1s, but after the jitter branch C1g is also run on its output.
+B6 (section 23.42, Method B from 2026-12-26 on): the sixth version of section 23.40 (robust3dgs.v4p.real_errors_v6, drift_law).
+    Jitter as E1h; no model of the drift: how the error of the input grows along the path is read from the recording, and the
+    input enters one pose graph with that weight.  Error of the image measurements: image_error_laws.json, calibrated on
+    OTHER recordings of the same camera.
 Writes Y.npz, sparse_pc_Y.ply (cloud from Y, as round 3's Robust), edges_v4p.npz, solve_record.json, cost.json.
 """
 from __future__ import annotations
@@ -37,7 +41,9 @@ from robust3dgs.v4p import edges as ED
 from robust3dgs.v4p import drift_t as DT
 from robust3dgs.v4p import splitprior as SP
 
-MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs")
+MODES = ("b3", "e1", "b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs", "b6")
+B6_FILES = ("real_errors_v6.py", "drift_law.py", "drift_steps.py", "real_errors.py", "real_errors_v2.py", "real_errors_v3.py", "real_errors_v5.py",
+            "image_error_laws.json")
 LOOP_CACHE_KIND = "v4p_loop_matches"
 
 
@@ -101,6 +107,29 @@ def load_loop_cache(cache: Path, pkg: Path, pool: Path, scene: str):
 
 
 # ------------------------------------------------------------------------------------------------ solve
+def _plain(v):
+    """numbers of the sixth version for the record (no arrays of the graph)"""
+    if isinstance(v, dict):
+        return {str(k): _plain(x) for k, x in v.items() if k not in ("im", "raw")}
+    if isinstance(v, (list, tuple, np.ndarray)):
+        return [_plain(x) for x in v]
+    return v.item() if isinstance(v, np.generic) else v
+
+
+def solve_b6(X, gap, loops, z, zl, K, scene):
+    """(Y, decision on jitter, record of that decision, numbers); loops = {(i, j): Z}, in the order of the tests of 23.40 (the choice of at most 1500 loops depends on it)"""
+    from robust3dgs.v4p import drift_law as DL, heldout_decide as HD, real_errors as RE, real_errors_v6 as R6
+
+    L, k4 = [(i, j, loops[(i, j)]) for i, j in sorted(loops)], [float(K[0, 0]), float(K[1, 1]), float(K[0, 2]), float(K[1, 2])]
+    law = PR.read_json(Path(__file__).parent / "image_error_laws.json")[{"fr1": "desk", "fr3": "office"}[scene]]
+    share = [RE.explained(i, j, Z, *(zl["%s_%d_%d" % (q, i, j)] for q in ("uvi", "uvj", "di", "dj")), k4) for i, j, Z in L]
+    points = {**DL.middles(gap, z, k4), **DL.middles(L, zl, k4)}
+    dec, _, Y, g = R6.decide(X, gap, L, share, points, [law["cm"], law["deg"]])
+    held = dict(_plain(g.pop("heldout", {})), decision=dec, loops=len(L), limits={"jitter_gain": HD.JITTER_GAIN, "drift_gain": HD.DRIFT_GAIN, "min_loops": HD.MIN_LOOPS,
+                                                                                 "max_loops": HD.MAX_LOOPS, "blocks": HD.BLOCKS})
+    return Y, dec, held, dict(_plain(g), again=bool(g.get("again")), image_error_law=law)
+
+
 def cmd_solve(a) -> int:
     from robust3dgs.v3 import package as PK
 
@@ -150,6 +179,15 @@ def cmd_solve(a) -> int:
             Y, drift_rec = DT.c1g(Y, Er + L)
             w = np.radians(np.array(drift_rec["w_e1_deg"]))
             branch += "; then %d loops: C1g %s" % (len(loops), drift_rec["branch"])
+    elif a.mode == "b6":                                       # section 23.42
+        if not a.loop_cache:
+            raise SystemExit("b6 needs --loop-cache")
+        loop_meta, zl = load_loop_cache(Path(a.loop_cache), pkg, pool, a.scene)
+        loops, loop_summary = ED.loop_edges(zl, rep, K, sid, a.k, len(X))
+        Y, dec, held, six = solve_b6(X, Er, loops, z, zl, K, a.scene)
+        rec["sixth"], end_state = six, "input" if np.array_equal(Y, X) else "b6"
+        branch = "%s; %s, %d loops" % (dec if six["scope"] else "out of scope: returns the input", "no drift read" if not six["used"] else
+                                       "drift: measured again as a whole" if six["again"] else "drift read from the recording", len(loops))
     elif jt["jitter"]:
         rot_only = jt["ratio_rot"] > BE.JIT_THR and not jt["ratio_trans"] > BE.JIT_THR
         if a.mode in ("b3s", "e1s", "e1qs") or (a.mode in ("b3h", "e1t", "e1q") and not rot_only):
@@ -215,13 +253,13 @@ def cmd_solve(a) -> int:
                            "edge_sigma": [float(x) for x in BE.F.EDGE_SIGMA], "prior_sigma": [float(x) for x in BE.F.PRIOR_SIGMA],
                            "huber_delta": BE.F.HUBER_DELTA, "lm_max_iters": BE.F.MAX_ITERS,
                            "omega_prior_deg": [float(x) for x in np.degrees(BE.SHRINK_OMEGA)],
-                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs") else None,
+                           "split_prior": SP.params() if a.mode in ("b3s", "b3h", "e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs", "b6") else None,
                            "drift_t": DT.params() if a.mode in ("e1t", "e1q", "e1s", "e1qs", "e1h", "e1hqs") else None},
                 "seeds": {"ransac": "SeedSequence([%d, %d, k=%d, i, j])" % (PR.ENTROPY_V3, sid, a.k)},
                 "cloud": dict(crec, poses="Y (%s)" % a.mode),
                 "code_sha256": {f: PR.sha256_file(Path(__file__).parent / f) for f in
                                 ("solve_v4p.py", "edges.py", "backend.py", "geom.py", "fastpg.py", "splitprior.py",
-                                 "drift_t.py", "heldout_decide.py")}})
+                                 "drift_t.py", "heldout_decide.py") + (B6_FILES if a.mode == "b6" else ())}})
     PR.write_json(out / "solve_record.json", rec)
     cost = {"match_cache_first_build_s": meta.get("build_time_s"), "match_cache_first_build_cpu_s": meta.get("build_cpu_s"),
             "loop_cache_first_build_s": None if loop_meta is None else loop_meta.get("build_time_s"),

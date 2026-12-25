@@ -13,7 +13,7 @@ never rendered here.  Run through code/score_v23.sh (bundle environment; pauses 
                                                    scoring (sealed_v3/) and P on the test views of every trained run that
                                                    has no test score yet, then -> tables/final_v23_test.{json,md}
 
-PSNR used for verdicts: P for configurations with the per-frame gain (frozen, e1h, e1hqs, e1s, e1qs, b3, nf, nf_depth,
+PSNR used for verdicts: P for configurations with the per-frame gain (frozen, b6, e1h, e1hqs, e1s, e1qs, b3, nf, nf_depth,
 frozen_depth, robust, ext), N for plain, e1s_plain, robust_plain (section 15).  Trajectory metrics are computed here from the training
 input poses of each run (Y or X) against the reference (the Clean condition's X, which equals the reference bitwise).
 """
@@ -35,9 +35,10 @@ sys.path.insert(0, str(Path(os.environ.get("V23_SPEC_DIR", HERE))))
 import final_v23 as FV  # noqa: E402
 import v23_spec as SP  # noqa: E402
 
-B, BQ = "e1h", "e1hqs"                       # 23.25: Method B (decision by left-out loops) and its analysis arm; e1s = the
+B, OLD, BQ = "b6", "e1h", "e1hqs"            # 23.42: Method B (not told the form of the drift); OLD = Method B before it, which
+#                                              knew the form (23.25; the same poses without drift); BQ = its analysis arm; e1s = the
 #                                              fixed limits, trained on 1a before 23.25 and kept as the comparison
-GAIN = {"frozen", B, BQ, "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
+GAIN = {"frozen", B, OLD, BQ, "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
 PLAIN = {"plain", "e1s_plain", "robust_plain"}
 PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
 TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))
@@ -245,7 +246,8 @@ def cmd_test(final: bool, dry_run: bool) -> None:
 
 
 TTO_SETS = [(SP.EXT_SET, ("frozen", B)),                          # 23.6
-            (SP.EXT_SET, ("ext",)), (SP.A_SET, ("nf", "nf_depth", "nf_depth_e"))]   # 23.20 (report only)
+            (SP.EXT_SET, ("ext",)), (SP.A_SET, ("nf", "nf_depth", "nf_depth_e")),   # 23.20 (report only)
+            (["yaw4", "dtr4"], (OLD,))]                           # 23.42 (report only)
 
 
 def tto_runs():
@@ -444,7 +446,7 @@ def deltas(M: dict, a: tuple, b: tuple, key: str = "psnr") -> dict:
     return d
 
 
-def noamp_row(M: dict, combo: str, pose: str, photo: str) -> dict:
+def noamp_row(M: dict, combo: str, pose: str, photo: str, B: str = B) -> dict:
     """23.7 item 6 for one combination (pose-only and photometric-only reference cells at the same level)"""
     g_combo, g_pose = deltas(M, (combo, B), (combo, "frozen")), deltas(M, (pose, B), (pose, "frozen"))
     c1 = {s: float(np.median([g_combo[s][k] - g_pose[s][k] for k in SP.SEEDS if k in g_combo.get(s, {}) and
@@ -503,9 +505,12 @@ def cmd_table(subs, split: str = "val") -> None:
 
     for cid in SP.ALL33 + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
         add("1 B vs Frozen", cid, (cid, B), (cid, "frozen"))
+    for cid in [c for c in SP.PHASES["1a"] + SP.PHASES["1c"] if SP.has_drift(c)]:       # 23.42: what knowing the form of the drift would give
+        add("1 form of the drift known (report, 23.42)", "%s: form known - Frozen" % cid, (cid, OLD), (cid, "frozen"), rule=False)
+        add("1 form of the drift known (report, 23.42)", "%s: B - form known" % cid, (cid, B), (cid, OLD), rule=False)
     for cid in SP.PHASES["1a"]:                                # 23.25: what the fixed limits gave, and what the change of the decision does
         add("1 fixed limits (report, 23.25)", "%s: fixed limits - Frozen" % cid, (cid, "e1s"), (cid, "frozen"), rule=False)
-        add("1 fixed limits (report, 23.25)", "%s: B - fixed limits" % cid, (cid, B), (cid, "e1s"), rule=False)
+        add("1 fixed limits (report, 23.25)", "%s: left-out loops - fixed limits" % cid, (cid, OLD), (cid, "e1s"), rule=False)
     for cid in SP.A_SET:
         for o in ("nf", "nf_depth", "robust"):
             add("2 B vs other pose methods", "%s: B - %s" % (cid, o), (cid, B), (cid, o))
@@ -542,6 +547,10 @@ def cmd_table(subs, split: str = "val") -> None:
         add("7 B3s vs B3 (report)", "%s: B - B3" % cid, (cid, B), (cid, "b3"), rule=False)
     # 6. no-amplification test (23.7 item 6); 23.18: the L3 / L4 follow-up of failed combinations, report only
     amp = [noamp_row(M, combo, pose, photo) for combo, pose, photo in SP.NOAMP]
+    for combo, pose, photo in SP.NOAMP:                        # 23.42: the verdicts of the earlier Method B, which fixed the follow-up list
+        if SP.has_drift(combo):
+            r = noamp_row(M, combo, pose, photo, OLD)
+            amp.append(dict(r, combo=combo + " (form of the drift known)", verdict="report only: " + r["verdict"]))
     for cid, pose, photo in FV.noamp_rows():
         r = noamp_row(M, cid, pose, photo)
         r["verdict"] = "report only (23.18 follow-up)" if r["verdict"] != "pending" else "pending"
@@ -572,7 +581,7 @@ def cmd_table(subs, split: str = "val") -> None:
             for s in SP.SCENES:
                 for k in SP.SEEDS:
                     try:
-                        d = FV.traj_dir(s, cid, k, B)
+                        d = FV.traj_dir(s, cid, k, OLD)        # no drift: b6 gives the same poses (23.42)
                     except Exception:                          # noqa: BLE001  (package not built yet)
                         continue
                     if not FV.solve_ok(d):
@@ -622,7 +631,7 @@ def cmd_table(subs, split: str = "val") -> None:
                     "training and every verdict; reported, the verdicts stay those of the validation split)"),
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "metrics": {"|".join(map(str, k)): v for k, v in M.items()},
            "comparisons": comps, "no_amplification": amp, "jitter_decisions": jd, "jitter_decisions_fixed_limits": jd_fixed,
-           "staggered_3x3": stag, "method_b": B}
+           "staggered_3x3": stag, "method_b": B, "method_b_form_known": OLD}
     stem = "final_v23" if split == "val" else "final_v23_%s" % split
     json.dump(doc, open(TABLES / ("%s.json" % stem), "w"), indent=1)
     write_md(doc, M, stem)
@@ -637,8 +646,8 @@ def write_md(doc, M, stem: str = "final_v23") -> None:
     L = ["# Final experiment (rules section 23), %s, %s" % ({"val": "validation", "test": "TEST split (scored once; the "
          "verdicts are those of the validation split)"}[doc.get("split", "val")], doc["written"]), "",
          "PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both "
-         "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = e1h (the "
-         "decision by left-out loops, rule 23.25); e1s = the same corrections with the fixed limits, trained on 1a only.", ""]
+         "scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = b6 (not "
+         "told the form of the drift, rule 23.42); e1h = Method B before that, with a constant-rate model of the drift (rule 23.25), the same without drift; e1s = the same corrections with the fixed limits, trained on 1a only.", ""]
     group = None
     for c in doc["comparisons"]:
         if c["group"] != group:

@@ -22,6 +22,10 @@
 # tables are written and copied into the repository.  Starting again from the top is safe: finished stages find nothing to do.
 #   robust (rest) -> combined -> exposure; then the no-amplification decision (23.18) and its prep in the background
 #   -> levels -> followup -> a_levels; then TTO -> ablation -> show -> a_variants -> schedules -> robust_plain
+# Version 8 (2026-12-26): rule 23.42, Method B = b6, which is not told the form of the drift (bundle t).  Its trainings with drift
+# come first (stages b6_strong, b6_levels); without drift it counts the e1h runs.  The no-amplification follow-up list
+# (noamp_followup.json) stays the one of 23.18 and is not decided again; every solve of b6 was made and checked before the start
+# (code/checks/check_b6_v23.py).
 # The test set is not scored here (once, at the very end, by hand).
 set -uo pipefail
 B=${1:?usage: run_final_orchestrator.sh <bundle name>}
@@ -68,7 +72,7 @@ disk_guard() {      # F: hosts the WSL disk (F:\WSL\Ubuntu): pause the queue bel
 }
 
 # ---- 0. rule 23.19
-log "orchestrator v7 started (bundle $B, code $HERE)"
+log "orchestrator v8 started (bundle $B, code $HERE)"
 disk_guard &
 GUARD=$!
 trap 'kill $GUARD 2>/dev/null' EXIT
@@ -88,27 +92,18 @@ fi
 stage robust 1a,1b
 stage combined 1c
 stage exposure 1c,2
-if bash "$HERE/final_v23.sh" "$B" noamp --table "$F/tables/final_v23.json" > "$F/noamp.log" 2>&1; then
-  n=$(bash "$HERE/final_v23.sh" "$B" plan --subs 2x 2>/dev/null | awk '$1 == "2x"' | wc -l)
-  log "no-amplification follow-up (23.18): $n rows (noamp.log)"
-  if [ "$n" -gt 0 ]; then
-    nice -n 19 bash "$HERE/run_final_chain.sh" cpu "$B" "2xchk 2x" > "$F/chain_cpu6.log" 2>&1 &
-    sleep 30
-    log "follow-up prep started in the background (chain_cpu6.log)"
-  fi
-else
-  log "no-amplification follow-up NOT decided (see noamp.log); going on without it"
-fi
 
-# ---- 2. main text: L3 and L4, the follow-up of the combinations, Method A at L3 and L4
+# ---- 2. main text: L3 and L4, Method B with drift, the follow-up of the combinations, Method A at L3 and L4
 stage levels 2
+stage b6_strong 1a,1c
+stage b6_levels 1a,2
 stage followup 2x
 stage a_levels 4
 
 # ---- 3. appendix only
 while prep_busy || pgrep -f "score_v23.py" > /dev/null; do sleep 120; done
 log "TTO (23.6, 23.20)"
-bash "$HERE/score_v23.sh" "$B" tto > "$F/tto_v7.log" 2>&1 || log "TTO failed (see tto_v7.log)"
+bash "$HERE/score_v23.sh" "$B" tto > "$F/tto_v8.log" 2>&1 || log "TTO failed (see tto_v8.log)"
 tables tto
 stage ablation 1c,1d,2
 stage show 3

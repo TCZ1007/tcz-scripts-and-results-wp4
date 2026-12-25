@@ -15,7 +15,9 @@ packages and the serial GPU queue.  Nothing is scored here.  Run through code/fi
 Reuse (23.4): B (e1s) whose output equals its input is the Frozen run; e1qs equal to e1s is the B run; B3 equal to the
 input is the Frozen run; e1s_plain equal to the input is the plain run.  From rule 23.25 on Method B is e1h (the decision
 by left-out loops) and the analysis arm e1hqs: an output equal to the input is the Frozen run, an output within 1e-8 of a
-trained e1s run's is that run, e1hqs equal to e1h is the B run; e1s stays only where it is trained (1a).  Existing runs (same package, seed, config) are
+trained e1s run's is that run, e1hqs equal to e1h is the B run; e1s stays only where it is trained (1a).
+From rule 23.42 on Method B is b6 (the sixth version of 23.40): without drift its rows count the e1h runs (poses bitwise the
+same), with drift an output equal to the input is the Frozen run, one within 1e-8 of a trained e1h run's is that run.  Existing runs (same package, seed, config) are
 reused when their run_meta.json is ok.  A run folder left incomplete by an operational failure is moved to
 ~/wp4v4p/attempts/final_v23/ with the reason, then retrained (23.4: never because of a score).
 """
@@ -59,7 +61,8 @@ GEN_FILES = ("s03_60_make_condition.py", "s03_70_check_condition.py", "v2_cond.p
 CONFIG = {
     "frozen": ("N", None), "plain": ("N", None), "nf": ("N", None), "nf_depth": ("N", None), "frozen_depth": ("N", None),
     "e1s": ("Y", "e1s"), "e1s_plain": ("Y", "e1s"), "e1qs": ("Y", "e1qs"), "b3": ("Y", "b3"),
-    "e1h": ("Y", "e1h"), "e1hqs": ("Y", "e1hqs"),            # 23.25: Method B and its analysis arm
+    "e1h": ("Y", "e1h"), "e1hqs": ("Y", "e1hqs"),            # 23.25: the earlier Method B and its analysis arm
+    "b6": ("Y", "b6"),                                       # 23.42: Method B
     "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"), "ext": ("Y", "ext"),
 }
 CONFIG.update({m: ("N", None) for m in SP.A_VARIANTS})       # 23.16
@@ -85,36 +88,43 @@ O3D_ENV = Path.home() / "miniforge3" / "envs" / "wp2-replica-cpu"
 REUSE = {"e1s": ("X", "frozen"), "e1s_plain": ("X", "plain"), "b3": ("X", "frozen"), "e1qs": ("e1s", "e1s")}
 SAME_OUTPUT = 1e-8              # 23.25: e1h output this close to a trained e1s run's (rotation entries, metres) = that run
 JITTER_ONLY = ("e1qs", "e1hqs")     # analysis arms: only conditions with jitter
+OLD_B = "e1h"                       # 23.42: without drift b6 gives its poses bit for bit; no b6 solve there
 PLANNED_ONLY = ("b3", "robust", "ext", "e1s")   # solved only for the conditions whose configurations use them
+
+
+def b_pair(cid: str):
+    """23.42: Frozen and Method B; e1h only where b6 counts its run (no drift).  In 1a and 1c the trained e1h rows with drift stay
+    as "the form of the drift is known" (appendix)"""
+    return ("frozen", "b6") if SP.has_drift(cid) else ("frozen", "e1h", "b6")
 
 
 def plan_rows(sub: str):
     """23.9 sub-phase -> [(condition id, config)] in queue order within one seed"""
     P = SP.PHASES
     if sub == "1a":
-        return [(c, m) for c in P["1a"] for m in ("frozen", "e1s", "e1h")]      # e1s: fixed limits, trained before 23.25
+        return [(c, m) for c in P["1a"] for m in ("frozen", "e1s", "e1h", "b6")]      # e1s: fixed limits, trained before 23.25
     if sub == "1b":
         return ([(c, m) for c in SP.A_SET for m in ["nf", "nf_depth", "frozen_depth", "robust"] + SP.A_VARIANTS] +
                 [(c, "ext") for c in SP.EXT_SET])
     if sub == "1c":
-        return ([(c, m) for c in P["1c"] for m in ("frozen", "e1h")] +
+        return ([(c, m) for c in P["1c"] for m in ("frozen", "e1h", "b6")] +
                 [(c, m) for c in SP.PLAIN_SET for m in ("plain", "e1s_plain", "robust_plain")] +
                 [(c, "plain") for c in SP.PLAIN_FROZEN_EXTRA])
     if sub == "1d":
-        return ([(c, "e1hqs") for c in P["1a"] + P["1c"] if SP.has_jitter(c)] + [("rot5", "b3")])
+        return ([(c, "e1hqs") for c in P["1a"] + P["1c"] if SP.has_jitter(c) and not SP.has_drift(c)] + [("rot5", "b3")])
     if sub == "2":
-        return ([(c, m) for c in P["2"] for m in ("frozen", "e1h")] + [(c, "e1hqs") for c in P["2"] if SP.has_jitter(c)] +
+        return ([(c, m) for c in P["2"] for m in b_pair(c)] + [(c, "e1hqs") for c in P["2"] if SP.has_jitter(c) and not SP.has_drift(c)] +
                 [(c, "b3") for c in ("rot3", "rot4")] + [(c, "plain") for c in SP.PLAIN_EXPO_EXTRA])
     if sub == "2x":                             # 23.18: L3 / L4 follow-up of the combinations that failed 23.7 item 6
-        return [(c, m) for c, _, _ in noamp_rows() for m in ("frozen", "e1h")]
+        return [(c, m) for c, _, _ in noamp_rows() for m in b_pair(c)]
     if sub == "2xchk":                          # 23.18: photometric-only blur cells for the package check; prep only
         return [(q, "frozen") for q in dict.fromkeys(q for _, _, q in noamp_rows() if q.startswith("blur"))]
     if sub == "3":
-        return [("show4", m) for m in ("frozen", "e1h", "e1hqs")]
+        return [("show4", m) for m in b_pair("show4")]
     if sub == "4":                              # 23.17: Method A's 2 x 2 on H at L3 / L4 jitter, at the very end
         return [(c, m) for c in SP.A_L34 for m in SP.A_L34_CONFIGS]
     if sub == "traj":                           # 23.3: CPU-only part of the staggered 3 x 3; prep only, never queued
-        return [(c, "e1h") for c in SP.TRAJ_ONLY]
+        return [(c, m) for c in SP.TRAJ_ONLY for m in ("e1h", "b6")]
     raise SystemExit("unknown sub-phase %r" % sub)
 
 
@@ -129,7 +139,7 @@ def sub_cids(sub: str):
 def sub_modes(sub: str):
     """solve modes of a sub-phase; e1h after e1s and e1hqs after e1h (their cell checks compare in this order)"""
     ms = {CONFIG[m][1] for _, m in plan_rows(sub) if CONFIG[m][1]}
-    return sorted(ms | ({"e1h"} if "e1hqs" in ms else set()), key=lambda m: (m.startswith("e1h"), m))
+    return sorted(ms | ({"e1h"} if ms & {"e1hqs", "b6"} else set()), key=lambda m: (m == "b6", m.startswith("e1h"), m))
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -389,12 +399,23 @@ def prep_ext_o3d_all(seeds, jobs: int) -> None:
     run_parallel(items, jobs)
 
 
+def old_b_trained(s: str, cid: str, k: int) -> bool:
+    """is there a trained run that counts for e1h in this cell?"""
+    st, _, _ = row_state(s, cid, k, OLD_B)
+    return st == "done" or (st.startswith("reuse:") and row_state(s, cid, k, st.split(":")[1])[0] == "done")
+
+
 def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
     """per-cell record: does this solve need its own training?"""
     d = traj_dir(s, cid, k, mode)
     p = CELLCHK / ("%s.json" % d.name)
     if p.exists():
         return rj(p)
+    if mode == "b6" and not SP.has_drift(cid):                  # 23.42: the poses are those of e1h, no solve of its own
+        r = dict(cellcheck(s, cid, k, OLD_B), mode=mode, traj=d.name, reuse=OLD_B, own_training=False, ypkg=None,
+                 basis="no drift: poses bitwise those of e1h (outputs/diagnostics/sixth_version_no_drift.json)")
+        json.dump(r, open(p, "w"), indent=1)
+        return r
     if not solve_ok(d):
         raise SystemExit("STOP: solve %s did not pass (exit / access check)" % d)
     c = cname(s, cid, k)
@@ -408,11 +429,18 @@ def cellcheck(s: str, cid: str, k: int, mode: str) -> dict:
          "v_cm": dt.get("v_norm_cm"), "n_loops": rec.get("n_loops", dt.get("n_loops"))}
     if mode == "e1qs":
         r["Y_equals_e1s"] = bool(np.array_equal(Y, load_Y(traj_dir(s, cid, k, "e1s"))))
-    if mode in ("e1h", "e1hqs"):                                # 23.25: the decision, and which run counts
+    if mode in ("e1h", "e1hqs", "b6"):                          # 23.25: the decision, and which run counts
         h = rec["heldout"]
         r.update(jitter=h["decision"] == "corrects jitter", decision=h["decision"], part=h.get("part"),
                  gains={g: h.get(g) for g in ("jitter_rot", "jitter_pos", "drift_rot", "drift_joint")}, n_loops=h["loops"])
         r["reuse"] = "frozen" if r["Y_equals_X"] else None
+    if mode == "b6":                                            # 23.42: an e1h run counts if it exists and has the same poses
+        six, do = rec["sixth"], traj_dir(s, cid, k, OLD_B)
+        r.update(drift_branch="again" if six["used"] and six["again"] else "law" if six["used"] else "input", scope=six["scope"], measured_again=six["again"])
+        if solve_ok(do):
+            r["max_diff_e1h"] = float(np.abs(Y - load_Y(do)).max())
+            if not r["Y_equals_X"] and r["max_diff_e1h"] <= SAME_OUTPUT and old_b_trained(s, cid, k):
+                r["reuse"] = OLD_B
     if mode == "e1h" and not r["Y_equals_X"]:
         ds = traj_dir(s, cid, k, "e1s")
         if solve_ok(ds):
@@ -475,6 +503,8 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                             continue
                         if mode == "ext":
                             prep_ext(s, k)
+                        if mode == "b6" and not SP.has_drift(cid):      # 23.42: no solve of its own
+                            continue
                         d = traj_dir(s, cid, k, mode)
                         if solve_ok(d):
                             continue
@@ -498,7 +528,7 @@ def cmd_prep(sub: str, seeds, jobs: int, steps=("conds", "pkgs", "caches", "solv
                         if mode in PLANNED_ONLY and cid not in {c for c, m in plan_rows(sub) if CONFIG[m][1] == mode}:
                             continue
                         d = traj_dir(s, cid, k, mode)
-                        if not d.exists():
+                        if not d.exists() and not (mode == "b6" and not SP.has_drift(cid)):
                             continue
                         r = cellcheck(s, cid, k, mode)
                         if r["own_training"] and not (PKG / s / r["ypkg"]).exists():
@@ -618,9 +648,10 @@ def stage_rows(stages, seeds):
     """23.27: the rows of the stages in queue order, configuration by configuration within a sub-phase"""
     out = []
     for name in stages:
-        for sub, cfgs in SP.STAGES[name]:
+        for sub, cfgs, *only in SP.STAGES[name]:
             for c in cfgs:
-                out += [(sub, k, s, cid, m) for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub) if m == c]
+                out += [(sub, k, s, cid, m) for k in seeds for s in SP.SCENES for cid, m in plan_rows(sub)
+                        if m == c and (not only or cid in only[0])]
     return out
 
 

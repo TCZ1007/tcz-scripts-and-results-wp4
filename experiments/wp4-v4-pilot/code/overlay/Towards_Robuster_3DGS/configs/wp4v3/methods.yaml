@@ -44,6 +44,9 @@ methods:
   # agree better (heldout_decide.py); E1hqs: then the drift check on a jitter-corrected output.  Trained exactly as e1s.
   e1h:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1h, cloud: Y}
   e1hqs:         {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1hqs, cloud: Y}
+  # B6 (section 23.42, Method B from 2026-12-26 on): the sixth version of 23.40, which is not told the form of the drift; jitter
+  # as e1h.  Trained exactly as e1h.
+  b6:            {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: b6, cloud: Y}
   # A+D and Frozen+D (final experiment, post-hoc addition, user 2026-12-22): Method A (nf) and Frozen with the sensor-depth
   # L1 loss, weight 0.2, linear ramp over the first 1000 steps (round-1 default, not tuned).  Frozen+D separates the effect
   # of the depth loss on the map from the pose correction.  The P-map sandbox must expose the depth images: smoke-test first.

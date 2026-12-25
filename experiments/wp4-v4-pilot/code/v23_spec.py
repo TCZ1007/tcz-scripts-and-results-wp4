@@ -61,16 +61,20 @@ CONFIG_MAJOR = {"1b": ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "n
                        "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"]}
 # 23.27: order of the trainings left on 2026-12-24 (user: what only goes into the appendix comes later).  A stage is a list of
 # (sub-phase, configurations); together the stages hold every row of the sub-phases exactly once.  Which rows exist, how they are
-# trained and how they are scored does not change.
+# trained and how they are scored does not change.  A third entry limits a pair to these conditions.
+# 23.42 (2026-12-26): b6 = Method B.  On inputs without drift it gives the poses of e1h bit for bit (its rows count the e1h runs);
+# the trainings with drift are its own.  e1h rows with drift that were not trained by then, and e1hqs with drift, are dropped.
 STAGES = {
     "robust": [("1a", ["frozen", "e1s", "e1h"]), ("1b", ["ext", "nf", "nf_depth_e", "nf_depth", "frozen_depth", "nf_e", "robust"])],
     "combined": [("1c", ["frozen", "e1h"])],                        # main text: combined degradations
     "exposure": [("1c", ["plain"]), ("2", ["plain"])],              # main text: WP4-A (Plain at k6, L3, L4), no-amplification test
-    "levels": [("2", ["frozen", "e1h"])],                           # main text: L3 and L4
-    "followup": [("2x", ["frozen", "e1h"])],                        # 23.18
+    "levels": [("2", ["frozen", "e1h"])],                           # main text: L3 and L4 (e1h: without drift, = b6)
+    "b6_strong": [("1a", ["b6"], [c for c in PHASES["1a"] if c not in ("yaw4", "dtr4")]), ("1c", ["b6"])],    # 23.42, main text
+    "b6_levels": [("1a", ["b6"], ["yaw4", "dtr4"]), ("2", ["b6"])],                                           # 23.42, main text
+    "followup": [("2x", ["frozen", "e1h", "b6"])],                  # 23.18
     "a_levels": [("4", ["nf"])],                                    # main text: Method A at L3 and L4
     "ablation": [("1c", ["e1s_plain"]), ("1d", ["e1hqs", "b3"]), ("2", ["e1hqs", "b3"])],
-    "show": [("3", ["frozen", "e1h", "e1hqs"])],
+    "show": [("3", ["frozen", "b6"])],
     "a_variants": [("4", ["nf_depth_e", "nf_depth", "nf_e"])],
     "schedules": [("1b", ["nfL_depth_e", "nfS_depth_e", "nfD_depth_e"])],
     "robust_plain": [("1c", ["robust_plain"])],                     # not used in the report

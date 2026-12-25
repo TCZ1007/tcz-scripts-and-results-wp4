@@ -406,13 +406,57 @@ class TestHeldoutDecide(unittest.TestCase):
     def test_trained_exactly_as_e1s(self):
         from robust3dgs.v3 import train_v3 as TV
         ms = TV.load_methods()
-        cmds = [TV.ns_command(Path("/r"), "rid", Path("/p"), 0.25, 4, ms[n], TV.MAX_ITERS, 100) for n in ("e1s", "e1h", "e1hqs")]
+        cmds = [TV.ns_command(Path("/r"), "rid", Path("/p"), 0.25, 4, ms[n], TV.MAX_ITERS, 100) for n in ("e1s", "e1h", "e1hqs", "b6")]
         self.assertEqual(cmds[0], cmds[1])
         self.assertEqual(cmds[0], cmds[2])
-        for n in ("e1h", "e1hqs"):
+        self.assertEqual(cmds[0], cmds[3])
+        for n in ("e1h", "e1hqs", "b6"):
             self.assertEqual({k: v for k, v in ms[n].items() if k not in ("solve", "name")},
                              {k: v for k, v in ms["e1s"].items() if k not in ("solve", "name")})
             self.assertEqual(ms[n]["solve"], n)
+
+
+class TestB6(unittest.TestCase):
+    """robust3dgs.v4p.real_errors_v6 (b6, FROZEN_RULES_v4_pose.md 23.40 / 23.42), synthetic data with measurement noise."""
+    LAW = [{"still": 0.3, "view": [0.0, 0.0]}, {"still": 0.2, "view": [0.0, 0.0]}]      # cm, deg
+
+    def run_b6(self, G, X):
+        from robust3dgs.v4p import real_errors_v6 as R6
+        gap, loops = TestHeldoutDecide().measured(G)
+        points = {(i, j): np.array([0.0, 0.0, 200.0]) for i, j, _ in gap + loops}
+        return R6.decide(X, gap, loops, [1.0] * len(loops), points, self.LAW)
+
+    def test_exact_input_is_returned_bitwise(self):
+        G = trajectory(60)
+        dec, _, Y, g = self.run_b6(G, G)
+        self.assertTrue(g["scope"])
+        self.assertEqual((dec, g["used"]), ("returns the input", False))
+        self.assertTrue(np.array_equal(Y, G))
+
+    def test_drift_is_corrected_without_its_form(self):
+        from robust3dgs.v4p import drift_t as DT
+        G = trajectory(60)
+        X = DT.apply_wv(G, np.zeros(3), np.array([0.15, -0.10, 0.05]), BE.path_s(G))
+        _, _, Y, g = self.run_b6(G, X)
+        self.assertTrue(g["used"])
+        self.assertLess(F.metrics(Y, G)[0], 0.4 * F.metrics(X, G)[0])
+
+    def test_jitter_is_that_of_e1h(self):
+        from robust3dgs.v4p import heldout_decide as HD
+        G = trajectory(60)
+        rng = np.random.default_rng(2)
+        X = G.copy()
+        for i in range(len(X)):
+            X[i, :3, :3] = X[i, :3, :3] @ F.so3_exp(np.radians(5.0) * rng.standard_normal(3) / math.sqrt(3))
+        dec, Y, _, g = self.run_b6(G, X)
+        d, Yh, h = HD.decide(X, *TestHeldoutDecide().measured(G))
+        self.assertEqual((dec, g["heldout"]["part"]), (d, h["part"]))
+        self.assertTrue(np.array_equal(Y, Yh))
+
+    def test_laws_are_those_of_the_two_recordings(self):
+        from robust3dgs.v3 import proto as PR
+        from robust3dgs.v4p import real_errors_v6 as R6
+        self.assertEqual(sorted(PR.read_json(Path(R6.__file__).parent / "image_error_laws.json")), ["desk", "office"])
 
 
 class TestDepthUnit(unittest.TestCase):
@@ -433,7 +477,7 @@ class TestDepthUnit(unittest.TestCase):
             else:
                 self.assertNotIn("--depth-unit-scale-factor", cmd)
         self.assertLessEqual({"nf_depth", "frozen_depth", "nf_depth_e", "nfL_depth_e", "nfS_depth_e", "nfD_depth_e"}, set(seen[True]))
-        self.assertLessEqual({"frozen", "e1s", "e1h", "e1hqs", "nf", "nf_e", "robust", "ext"}, set(seen[False]))
+        self.assertLessEqual({"frozen", "e1s", "e1h", "e1hqs", "b6", "nf", "nf_e", "robust", "ext"}, set(seen[False]))
 
 
 if __name__ == "__main__":
