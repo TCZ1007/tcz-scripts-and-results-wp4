@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Small GPU check of rule 23.32: do the additions for real errors (real_errors.py) also give better images?  desk and office, seed k4, validation images.
 Input poses: the RGB-D odometry of the recording (rgbd) or the localisation of every single training image (far); three trainings each: input as it is, Method B, Method B
-with the additions.  Three conditions of the main experiment that the additions change (translation drift, mixed jitter with either drift, L5) can be added.
+with the additions.  Conditions of the main experiment can be added: three that the additions change (translation drift, mixed jitter with either drift, L5), and heading
+drift L5 corrected without Method B's drift model, by the own steps alone (yaw5): the difference to Method B is what knowing the form of the drift is worth.
 Same packages, training and scoring as the main experiment, in folders of their own (~/wp4v4p/realdrift/gpu); method "frozen" = no pose optimisation, as for Method B.
 
   python -I real_errors_gpu.py <bundle> poses <processes> [<tag> ...]     the poses (CPU)
@@ -25,12 +26,19 @@ SCENE = {"desk": ("fr1", "fr1_desk"), "office": ("fr3", "fr3_long_office_househo
 REAL = ("rgbd", "far")
 COND = {"dtr5": {"desk": "drift_trans_8p37cm", "office": "drift_trans_13p6cm"},
         "mix5+dtr5": {"desk": "pose_rot_7p34deg__pose_trans_7p46cm__drift_trans_8p37cm", "office": "pose_rot_4p44deg__pose_trans_12p6cm__drift_trans_13p6cm"},
-        "mix5+yaw5": {"desk": "pose_rot_7p34deg__pose_trans_7p46cm__drift_yaw_0p683degpm", "office": "pose_rot_4p44deg__pose_trans_12p6cm__drift_yaw_0p406degpm"}}
+        "mix5+yaw5": {"desk": "pose_rot_7p34deg__pose_trans_7p46cm__drift_yaw_0p683degpm", "office": "pose_rot_4p44deg__pose_trans_12p6cm__drift_yaw_0p406degpm"},
+        "yaw5": {"desk": "drift_yaw_0p683degpm", "office": "drift_yaw_0p406degpm"}}
 WHAT = {"input": "X", "b": "Y", "new": "W"}
 
 
 def cell(name, tag, what):
     return "%s_re_%s_%s_k%d" % (SCENE[name][0], tag.replace("+", "_"), what, K)
+
+
+def source(root, name, tag):
+    """package of the condition's input (heading drift alone has no seed)"""
+    fam = SCENE[name][0]
+    return Path(root) / fam / ("%s_%s" % (fam, COND[tag][name]) + ("" if tag == "yaw5" else "_k%d" % K)) / "train"
 
 
 def _poses(a):
@@ -50,7 +58,7 @@ def _poses(a):
     else:
         fam = SCENE[name][0]
         c = "%s_%s_k%d" % (fam, COND[tag][name], K)
-        z = np.load(W / "data/pkg" / fam / c / "train/X.npz", allow_pickle=False)
+        z = np.load(source(W / "data/pkg", name, tag) / "X.npz", allow_pickle=False)
         assert [str(q) for q in z["names"]] == names
         X = z["X"].astype(float)
     dec, Y, _ = HD.decide(X.copy(), gap, loops)
@@ -58,7 +66,12 @@ def _poses(a):
         f = [q for q in (W / "data/pkg" / fam / ("%s_%s" % (c, m)) / "train/Y.npz" for m in ("e1h", "e1s")) if q.exists()][0]
         z = np.load(f, allow_pickle=False)
         note = ", Method B as stored: largest difference %.1e" % np.abs((z["Y"] if "Y" in z.files else z[z.files[0]]).astype(float) - Y).max()
-    dec2, _, V, r = RE.decide(X, gap, loops, RT.shares(name, K, loops))
+    share = RT.shares(name, K, loops)
+    if tag == "yaw5":
+        V, used, _, _ = RE.own_steps(X, gap, [q for q, s in zip(loops, share) if s > RE.MAJORITY])
+        dec2, r = "no drift model", {"gross": 0, "gross_used": False, "used": used}
+    else:
+        dec2, _, V, r = RE.decide(X, gap, loops, share)
     np.savez(GPU / "poses" / ("%s_%s.npz" % (name, tag)), X=X, Y=Y, W=V, names=np.array(names))
     return "%-7s %-10s B %s | gross errors %d%s, then %s, own steps %s | input %s | B %s | new %s%s" % (
         name, tag, dec, r["gross"], " replaced" if r["gross_used"] else "", dec2, "used" if r["used"] else "not used", *(np.round(DT._errors(q, G), 2) for q in (X, Y, V)), note)
@@ -85,7 +98,7 @@ def pack(*tags):
             z = np.load(GPU / "poses" / ("%s_%s.npz" % (name, tag)), allow_pickle=False)
             assert [str(q) for q in z["names"]] == list(c["names"])
             if tag in COND:                                       # the normalisation of the condition's input, as for Method B
-                f = Path(os.environ["PKG"]) / s / ("%s_%s_k%d" % (s, COND[tag][name], K)) / "train/norm_cell.json"
+                f = source(os.environ["PKG"], name, tag) / "norm_cell.json"
                 (T, sc), nb = PK.load_norm_cell(f), f.read_bytes()
             else:
                 T, sc = PK.cell_norm(z["X"])
@@ -106,22 +119,28 @@ def pack(*tags):
 
 
 def table(*dst):
-    """evaluation number P (exposure of the test image predicted) as in the main experiment"""
-    def P(f):
-        v = json.loads(f.read_text())["val"]["P"] if f.exists() else None
-        return v and [v["psnr"], v["ssim"], v["lpips"]]
-    main, out = lambda n: P(W / "outputs/final_v23/expoP" / (n + ".json")), {}
+    """evaluation number P (exposure of the test image predicted) as in the main experiment, and PSNR after test-time pose optimisation (rule 23.6) where it was done"""
+    def read(P, T, run):
+        if not (P / (run + ".json")).exists():
+            return None
+        v, t = json.loads((P / (run + ".json")).read_text())["val"]["P"], T / (run + ".json")
+        return {"psnr": v["psnr"], "ssim": v["ssim"], "lpips": v["lpips"], "tto": json.loads(t.read_text())["after"]["psnr"] if t.exists() else None}
+    F = W / "outputs/final_v23"
+    main, own, out = (lambda n: read(F / "expoP", F / "tto", n)), (lambda n: read(GPU / "P", GPU / "tto", n + "_frozen")), {}
     for name, (s, _) in SCENE.items():
         clean = main("%s_clean_k%d_frozen" % (s, K))
         out[name] = {"clean": clean}
-        print("%s: accurate poses %.2f dB" % (name, clean[0]))
+        print("%s: accurate poses %.2f dB, SSIM %.3f, LPIPS %.3f, after optimising the test poses %s" % (name, clean["psnr"], clean["ssim"], clean["lpips"], clean["tto"] and "%.2f" % clean["tto"]))
         for tag in (*REAL, *COND):
             c = "%s_%s_k%d" % (s, COND[tag][name], K) if tag in COND else ""
-            v = {"input": main(c + "_frozen") if c else P(GPU / "P" / (cell(name, tag, "input") + "_frozen.json")),
-                 "b": (main(c + "_e1h") or main(c + "_e1s")) if c else P(GPU / "P" / (cell(name, tag, "b") + "_frozen.json")), "new": P(GPU / "P" / (cell(name, tag, "new") + "_frozen.json"))}
+            v = {"input": main(c + "_frozen") if c else own(cell(name, tag, "input")), "b": (main(c + "_e1h") or main(c + "_e1s")) if c else own(cell(name, tag, "b")), "new": own(cell(name, tag, "new"))}
             out[name][tag] = v
-            if any(v.values()):
-                print("  %-10s %s" % (tag, " | ".join("%s %s" % (q, "%.2f dB (%+.2f), SSIM %.3f, LPIPS %.3f, below accurate %.2f" % (x[0], x[0] - v["input"][0] if v["input"] else float("nan"), x[1], x[2], clean[0] - x[0]) if x else "-") for q, x in v.items())))
+            if not (v["new"] or tag in REAL):
+                continue
+            for q, x in v.items():
+                if x:
+                    print("  %-10s %-5s %6.2f dB%s, below accurate %5.2f | SSIM %.3f, LPIPS %.3f | after optimising the test poses %s" % (
+                        tag, q, x["psnr"], " (%+.2f)" % (x["psnr"] - v["input"]["psnr"]) if v["input"] else "", clean["psnr"] - x["psnr"], x["ssim"], x["lpips"], x["tto"] and "%.2f" % x["tto"]))
     if dst:
         Path(dst[0]).write_text(json.dumps(out, indent=1))
 
