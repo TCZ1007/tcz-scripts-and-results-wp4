@@ -10,9 +10,13 @@ undistorted already, their size and calibration come from the recording.
   python -I real_errors_test.py <bundle> loc    <processes> <near|far> <name> ...  every training image localised on its own
   python -I real_errors_test.py <bundle> run    <processes> <jsonl> <inputs> <seeds> <name> ...
   python -I real_errors_test.py <bundle> show   <jsonl>                            the counts of the rule
+Rule 23.34 (second version, real_errors_v2.py, second batch of recordings, measurements with seed k4 only: RE_SEEDS=4):
+  python -I real_errors_test.py <bundle> bridge <processes> <seed> <name> ...      steps without a measurement, measured over the video frames in between
+  python -I real_errors_test.py <bundle> run2   <processes> <jsonl> <inputs> <seeds> <name> ...
 Names: eth_<recording>, or any recording of drift_steps_test.py; inputs as there."""
 import json
 import math
+import os
 import re
 import shutil
 import statistics as st
@@ -26,7 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import drift_steps_test as DT  # noqa: E402
 import numpy as np  # noqa: E402
 
-RO, T, H, NR, SEEDS = DT.RO, DT.T, DT.RO.H, DT.NR, (4, 5, 6)
+RO, T, H, NR = DT.RO, DT.T, DT.RO.H, DT.NR
+SEEDS = tuple(int(q) for q in os.environ.get("RE_SEEDS", "4,5,6").split(","))      # the seed of the measurements hardly matters; the second batch uses k4 only
 MEMBER = re.compile(r"^[a-z0-9_]+/((rgb|depth)/\d+\.\d+\.png|(rgb|depth|associated|groundtruth|calibration)\.txt)$")
 SIZE = {}
 for _i, _z in enumerate(sorted((NR / "dl").glob("eth_*"))):
@@ -100,6 +105,7 @@ def edges(procs, *names):
         MV.build(d / "pkg", d / "pool", n, d / "gap")
         with get_context("spawn").Pool(procs) as pool:
             np.savez(str(d / "loop_matches.npz"), **H.loop_match(pool, d, n, sid, procs))
+            H.SEEDS = SEEDS
             E = H.edges(pool, d, K, sid, len(X0), procs)
         print("%s: %d frames, %.1f m, %s neighbour measurements, %s loops" % (n, len(X0), np.linalg.norm(np.diff(X0[:, :3, 3], axis=0), axis=1).sum(),
               "/".join(str(len(E[k][0])) for k in SEEDS), "/".join(str(len(E[k][1])) for k in SEEDS)), flush=True)
@@ -136,6 +142,107 @@ def _localise(a):
     return DT._localise(a)                                        # in this module, so that the processes know the recordings
 
 
+def _bridge(a):
+    """one step i -> i + 1 between training images: video frames 1, 2, 4 and 8 apart (and the two images themselves) measured like neighbouring training images, then the chain with the fewest links"""
+    import cv2
+    import real_errors_v2 as R2
+    from robust3dgs.v2 import matches as M
+    from robust3dgs.v3 import match_v3 as MV, proto as PR
+    from robust3dgs.v4p import edges as ED
+    name, i, fr, k = a
+    cv2.setNumThreads(1)
+    raw, fam, sid = RO.raw_folder(NR.parent / "odometry", name), RO.REC[name][0], RO.REC[name][2]
+    fr = [f for f in fr if (raw / f[1]).exists() and (raw / f[2]).exists()]
+    (fx, fy, cx, cy), dist = T.CAL[fam]
+    par = None
+    if dist is not None:
+        import s03_10_prepare_scene as P2
+        import v2_common as V
+        V.FR1_K, V.FR1_D = T.CAL[fam]
+        par = P2.undist_params()
+        fx, fy, cx, cy = (par["intr"][q] for q in ("fx", "fy", "cx", "cy"))
+    K, feats, depth, z, pairs, m = np.array([[fx, 0, cx], [0, fy, cy], [0, 0, 1.0]]), [], [], {}, [], len(fr)
+    if m < 2:
+        return name, i, None, 0, 0
+    for q, f in enumerate(fr):
+        im, d = cv2.imread(str(raw / f[1]), cv2.IMREAD_COLOR), cv2.imread(str(raw / f[2]), cv2.IMREAD_UNCHANGED)
+        if par is not None:
+            im, d = P2.undistort(im, par, False), P2.undistort(d, par, True)
+        if fam == "fr2":
+            d = np.round(d * (5000.0 / 5208.0)).astype(np.uint16)
+        p = NR / "bridge/tmp" / ("%s_%d_%d_%d.png" % (name, i, q, os.getpid()))       # the feature code reads a file
+        cv2.imwrite(str(p), im, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        feats.append(M.features(str(p))[:2])
+        p.unlink()
+        depth.append(d)
+    h, w = depth[0].shape
+    for s in sorted({q for q in (1, 2, 4, 8, m - 1) if q < m}):
+        for p in range(m - s):
+            q = p + s
+            (xa, da), (xb, db) = feats[p], feats[q]
+            if da is None or db is None or len(xa) < 2 or len(xb) < 2:
+                continue
+            t = M.mutual_ratio_matches(da, db, PR.RATIO)
+            ui, uj = xa[t[:, 0]], xb[t[:, 1]]
+            if len(t) < PR.MIN_CAND:                              # too few for a measurement
+                continue
+            di, dj = MV.depth_at(depth[p], ui), MV.depth_at(depth[q], uj)
+            c = np.nonzero(MV.valid_depth(di) & MV.valid_depth(dj))[0]
+            if len(c) < PR.MIN_CAND:
+                continue
+            u = "%d_%d" % (p, q)
+            z.update({"uvi_" + u: ui, "uvj_" + u: uj, "di_" + u: di, "dj_" + u: dj, "cand_" + u: c, "samp_" + u: MV.grid_sample(ui[c], w, h, np.random.default_rng([sid, i, p, q]))})
+            pairs.append([p, q, len(t), len(c), len(z["samp_" + u])])
+    z["pairs"] = np.array(pairs, dtype=np.int64).reshape(-1, 5)
+    Z, links = R2.bridge(m, ED.gap_edges(z, K, sid, k)[1])
+    return name, i, Z, links, m - 2
+
+
+def measured(name, k, bridged=False):
+    d = RO.folder(NR.parent / "odometry", name)
+    e = np.load(str(d / ("edges_k%d.npz" % k)), allow_pickle=False)
+    gap, loops = ([(int(i), int(j), Z) for (i, j), Z in zip(e[q + "_pairs"], e[q + "_Z"])] for q in ("gap", "loop"))
+    if bridged:
+        z = np.load(NR / "bridge" / ("%s_k%d.npz" % (name, k)), allow_pickle=False)
+        gap = gap + [(int(i), int(i) + 1, Z) for i, Z in zip(z["i"], z["Z"])]
+    return gap, loops
+
+
+def bridge(procs, k, *names):
+    """steps that no measurement holds -> realdrift/bridge/<name>_k<seed>.npz; the reference is read for the printed errors only"""
+    import real_errors_v2 as R2
+    F, _ = RO.half_turns()
+    (NR / "bridge/tmp").mkdir(parents=True, exist_ok=True)
+    k, jobs, G, got = int(k), [], {}, {}
+
+    def finish(n):
+        R = sorted(got[n], key=lambda r: r[0])
+        ok = [r for r in R if r[1] is not None]
+        np.savez(NR / "bridge" / ("%s_k%d.npz" % (n, k)), i=np.array([r[0] for r in ok], int), Z=np.array([r[1] for r in ok]).reshape(-1, 4, 4), links=np.array([r[2] for r in ok], int))
+        E = np.array([F.inv(F.inv(G[n][r[0] + 1]) @ G[n][r[0]]) @ r[1] for r in ok]).reshape(-1, 4, 4)
+        c, d, steps = 100 * np.linalg.norm(E[:, :3, 3], axis=1), F.rot_angle_deg(E[:, :3, :3]) if ok else [], len(G[n]) - 1
+        print("%-30s %3d of %3d steps held by measurements, %3d of the other %3d bridged -> %3.0f %%%s%s" % (
+            n, steps - len(R), steps, len(ok), len(R), 100 * (1 - (len(R) - len(ok)) / steps), " | video frames between two images: median %d" % np.median([r[3] for r in R]) if R else "",
+            " | error of the bridges: median %.1f cm %.2f deg, largest %.1f cm %.1f deg" % (np.median(c), np.median(d), c.max(), d.max()) if ok else ""), flush=True)
+    for n in names:
+        G[n], tr = RO.load(RO.folder(NR.parent / "odometry", n))
+        gap, loops = measured(n, k)
+        todo, got[n] = R2.open_steps(len(tr), gap + loops), []
+        if not todo:
+            finish(n)
+            continue
+        fr = RO.frame_list(NR.parent / "odometry", n)[0]
+        at = {f[1]: q for q, f in enumerate(fr)}
+        jobs += [(n, i, fr[at[tr[i]]:at[tr[i + 1]] + 1], k) for i in todo]
+    left = {n: sum(j[0] == n for j in jobs) for n in names}
+    with get_context("spawn").Pool(int(procs)) as pool:
+        for r in pool.imap_unordered(_bridge, jobs, chunksize=1):
+            got[r[0]].append(r[1:])
+            left[r[0]] -= 1
+            if not left[r[0]]:
+                finish(r[0])
+
+
 # ------------------------------------------------------------------------------------------------ the test
 def shares(name, k, loops):
     """real_errors.explained for every loop, from the stored matches"""
@@ -153,11 +260,10 @@ def _one(a):
     import real_errors as RE
     from robust3dgs.v4p import heldout_decide as HD
     F, _ = RO.half_turns()
-    name, kind, k = a
+    name, kind, k, *version = a
     d = RO.folder(NR.parent / "odometry", name)
     G, _ = RO.load(d)
-    e = np.load(str(d / ("edges_k%d.npz" % k)), allow_pickle=False)
-    gap, loops = ([(int(i), int(j), Z) for (i, j), Z in zip(e[q + "_pairs"], e[q + "_Z"])] for q in ("gap", "loop"))
+    gap, loops = measured(name, k)
     X = G
     for part in kind.split("+"):
         if part == "rgbd":
@@ -172,13 +278,22 @@ def _one(a):
             assert part == "accurate", part
     dec, Y, _ = HD.decide(X.copy(), gap, loops)
     t = time.time()
-    new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
+    if version:                                                   # rule 23.34
+        import real_errors_v2 as R2
+        gap, _ = measured(name, k, True)
+        new, V, W, r = R2.decide(X, gap, loops, shares(name, k, loops))
+    else:
+        new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
     return {"name": name, "input": kind, "k": k, "frames": len(G), "gap": len(gap), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision_B": dec, "decision": new, **r,
             "unchanged_B": bool(np.array_equal(Y, X)), "unchanged": bool(np.array_equal(W, X)), "e_input": DT._errors(X, G), "e_B": DT._errors(Y, G), "e_before_step": DT._errors(V, G), "e_new": DT._errors(W, G), "seconds": round(time.time() - t, 1)}
 
 
-def run(procs, dst, kinds, seeds, *names):
-    jobs = [(n, q, int(k)) for q in kinds.split(",") for n in names for k in seeds.split(",")]
+def run2(procs, dst, kinds, seeds, *names):
+    run(procs, dst, kinds, seeds, *names, version=(2,))
+
+
+def run(procs, dst, kinds, seeds, *names, version=()):
+    jobs = [(n, q, int(k), *version) for q in kinds.split(",") for n in names for k in seeds.split(",")]
     with get_context("spawn").Pool(int(procs)) as pool, open(dst, "a") as fh:
         for r in pool.imap_unordered(_one, jobs, chunksize=1):
             fh.write(json.dumps(r) + "\n")
@@ -227,4 +342,4 @@ if __name__ == "__main__":
         DT._localise = _localise
         DT.loc(*a)
     else:
-        {"unpack": unpack, "prep": prep, "edges": edges, "run": run, "show": show}[cmd](*a)
+        {"unpack": unpack, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "show": show}[cmd](*a)

@@ -1,6 +1,6 @@
 #!/bin/bash
 # GPU check of rule 23.32: trains and scores packages of real_errors_gpu.py between two runs of the queue, inside WSL:
-#   bash real_errors_gpu.sh <bundle name> <package> ...
+#   bash real_errors_gpu.sh <bundle name> <package> ...      or   <bundle name> @<file with one package per line>   (lines may be added while it runs)
 # The queue waits while its PAUSE file exists; the file is removed at the end, also after an error.  Nothing of the queue is changed.
 set -uo pipefail
 B="$HOME/wp4v4p/code/${1:?usage: real_errors_gpu.sh <bundle name> <package> ...}"
@@ -25,7 +25,9 @@ trap 'exit 1' INT TERM
 while pgrep -f robust3dgs.v3.train_v3 > /dev/null; do sleep 5; done
 echo "queue waits, start $(date +%T)"
 cd "$WP4V4P" || exit 1
-for p in "$@"; do
+case "${1:-}" in @*) LIST=${1#@};; *) LIST=$(mktemp); printf '%s\n' "$@" > "$LIST";; esac
+i=0
+while i=$((i + 1)); p=$(sed -n "${i}p" "$LIST"); [ -n "$p" ]; do
   s=${p%%_*} r="$G/out/${p%%_*}/runs/${p}_frozen"
   if ! trained "$r"; then
     t=$(date +%s)

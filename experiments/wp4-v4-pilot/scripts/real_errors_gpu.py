@@ -7,6 +7,7 @@ Same packages, training and scoring as the main experiment, in folders of their 
 
   python -I real_errors_gpu.py <bundle> poses <processes> [<tag> ...]     the poses (CPU)
   python -I real_errors_gpu.py <bundle> pack  [<tag> ...]                 the packages (CPU)
+  python -I real_errors_gpu.py <bundle> poses2, pack2                     the same with the second version of the additions (rule 23.34, real_errors_v2.py): "new2"
   python -I real_errors_gpu.py <bundle> table                             dB against the input and against the runs of the main experiment
 Training and scoring: real_errors_gpu.sh"""
 import json
@@ -27,8 +28,10 @@ REAL = ("rgbd", "far")
 COND = {"dtr5": {"desk": "drift_trans_8p37cm", "office": "drift_trans_13p6cm"},
         "mix5+dtr5": {"desk": "pose_rot_7p34deg__pose_trans_7p46cm__drift_trans_8p37cm", "office": "pose_rot_4p44deg__pose_trans_12p6cm__drift_trans_13p6cm"},
         "mix5+yaw5": {"desk": "pose_rot_7p34deg__pose_trans_7p46cm__drift_yaw_0p683degpm", "office": "pose_rot_4p44deg__pose_trans_12p6cm__drift_yaw_0p406degpm"},
-        "yaw5": {"desk": "drift_yaw_0p683degpm", "office": "drift_yaw_0p406degpm"}}
+        "yaw5": {"desk": "drift_yaw_0p683degpm", "office": "drift_yaw_0p406degpm"},
+        "mix4+yaw4": {"desk": "pose_rot_1p8deg__pose_trans_1p74cm__drift_yaw_0p165degpm", "office": "pose_rot_1p04deg__pose_trans_2p93cm__drift_yaw_0p0981degpm"}}
 WHAT = {"input": "X", "b": "Y", "new": "W"}
+PLAIN = ("yaw5", "yaw4")                                          # conditions without a seed
 
 
 def cell(name, tag, what):
@@ -38,14 +41,14 @@ def cell(name, tag, what):
 def source(root, name, tag):
     """package of the condition's input (heading drift alone has no seed)"""
     fam = SCENE[name][0]
-    return Path(root) / fam / ("%s_%s" % (fam, COND[tag][name]) + ("" if tag == "yaw5" else "_k%d" % K)) / "train"
+    return Path(root) / fam / ("%s_%s" % (fam, COND[tag][name]) + ("" if tag in PLAIN else "_k%d" % K)) / "train"
 
 
 def _poses(a):
     import real_errors as RE
     from robust3dgs.v4p import heldout_decide as HD
     F, _ = DT.RO.half_turns()
-    name, tag = a
+    name, tag, *second = a
     d = DT.RO.folder(W / "odometry", name)
     G, names = DT.RO.load(d)
     e = np.load(str(d / ("edges_k%d.npz" % K)), allow_pickle=False)
@@ -67,24 +70,36 @@ def _poses(a):
         z = np.load(f, allow_pickle=False)
         note = ", Method B as stored: largest difference %.1e" % np.abs((z["Y"] if "Y" in z.files else z[z.files[0]]).astype(float) - Y).max()
     share = RT.shares(name, K, loops)
-    if tag == "yaw5":
+    if second:
+        import real_errors_v2 as R2
+        gap2, _ = RT.measured(name, K, True)
+        dec2, _, V, r = R2.decide(X, gap2, loops, share)
+    elif tag == "yaw5":
         V, used, _, _ = RE.own_steps(X, gap, [q for q, s in zip(loops, share) if s > RE.MAJORITY])
         dec2, r = "no drift model", {"gross": 0, "gross_used": False, "used": used}
     else:
         dec2, _, V, r = RE.decide(X, gap, loops, share)
-    np.savez(GPU / "poses" / ("%s_%s.npz" % (name, tag)), X=X, Y=Y, W=V, names=np.array(names))
+    np.savez(GPU / "poses" / ("%s_%s%s.npz" % (name, tag, "_v2" if second else "")), X=X, Y=Y, W=V, names=np.array(names))
     return "%-7s %-10s B %s | gross errors %d%s, then %s, own steps %s | input %s | B %s | new %s%s" % (
         name, tag, dec, r["gross"], " replaced" if r["gross_used"] else "", dec2, "used" if r["used"] else "not used", *(np.round(DT._errors(q, G), 2) for q in (X, Y, V)), note)
 
 
-def poses(procs, *tags):
+def poses(procs, *tags, second=()):
     (GPU / "poses").mkdir(parents=True, exist_ok=True)
     with get_context("spawn").Pool(int(procs)) as pool:
-        for r in pool.imap_unordered(_poses, [(n, t) for t in (tags or (*REAL, *COND)) for n in SCENE], chunksize=1):
+        for r in pool.imap_unordered(_poses, [(n, t, *second) for t in (tags or (*REAL, *COND)) for n in SCENE], chunksize=1):
             print(r, flush=True)
 
 
-def pack(*tags):
+def poses2(procs, *tags):
+    poses(procs, *tags, second=(2,))
+
+
+def pack2(*tags):
+    pack(*tags, second=True)
+
+
+def pack(*tags, second=False):
     from robust3dgs.v3 import package as PK, proto as PR
     for name, (s, sd) in SCENE.items():
         wp2 = Path(os.environ["WP2_DATA"]) / sd
@@ -95,7 +110,7 @@ def pack(*tags):
             shutil.copytree(Path(os.environ["PKG"]) / s / PR.POOL_DIR, pool)
         assert PK.check_pool(pool, split)["pass"]
         for tag in tags or (*REAL, *COND):
-            z = np.load(GPU / "poses" / ("%s_%s.npz" % (name, tag)), allow_pickle=False)
+            z = np.load(GPU / "poses" / ("%s_%s%s.npz" % (name, tag, "_v2" if second else "")), allow_pickle=False)
             assert [str(q) for q in z["names"]] == list(c["names"])
             if tag in COND:                                       # the normalisation of the condition's input, as for Method B
                 f = source(os.environ["PKG"], name, tag) / "norm_cell.json"
@@ -103,8 +118,8 @@ def pack(*tags):
             else:
                 T, sc = PK.cell_norm(z["X"])
                 nb = (json.dumps(PK.norm_doc(T, sc, z["X"], {"condition": tag}), indent=1, allow_nan=False) + "\n").encode()
-            for what in ("new",) if tag in COND else WHAT:
-                n = cell(name, tag, what)
+            for what in ("new",) if tag in COND or second else WHAT:
+                n = cell(name, tag, what + "2" if second else what)
                 if (GPU / "pkg" / s / n).exists():
                     continue
                 P = z[WHAT[what]].astype(np.float64)
@@ -133,9 +148,9 @@ def table(*dst):
         print("%s: accurate poses %.2f dB, SSIM %.3f, LPIPS %.3f, after optimising the test poses %s" % (name, clean["psnr"], clean["ssim"], clean["lpips"], clean["tto"] and "%.2f" % clean["tto"]))
         for tag in (*REAL, *COND):
             c = "%s_%s_k%d" % (s, COND[tag][name], K) if tag in COND else ""
-            v = {"input": main(c + "_frozen") if c else own(cell(name, tag, "input")), "b": (main(c + "_e1h") or main(c + "_e1s")) if c else own(cell(name, tag, "b")), "new": own(cell(name, tag, "new"))}
+            v = {"input": main(c + "_frozen") if c else own(cell(name, tag, "input")), "b": (main(c + "_e1h") or main(c + "_e1s")) if c else own(cell(name, tag, "b")), "new": own(cell(name, tag, "new")), "new2": own(cell(name, tag, "new2"))}
             out[name][tag] = v
-            if not (v["new"] or tag in REAL):
+            if not (v["new"] or v["new2"] or tag in REAL):
                 continue
             for q, x in v.items():
                 if x:
@@ -146,4 +161,4 @@ def table(*dst):
 
 
 if __name__ == "__main__":
-    {"poses": poses, "pack": pack, "table": table}[sys.argv[2]](*sys.argv[3:])
+    {"poses": poses, "pack": pack, "poses2": poses2, "pack2": pack2, "table": table}[sys.argv[2]](*sys.argv[3:])
