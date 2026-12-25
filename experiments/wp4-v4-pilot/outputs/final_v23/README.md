@@ -11,7 +11,7 @@
 | `solve/<场景>/<输入>_e1h.json` | Method B 对每个输入的判断和解算记录：抖动和漂移的检查结果、修了什么、位姿图的边和残差 |
 | `logs/` | 训练队列、编排和命令的日志；`final_v23_log.tsv` 是每一步的开始时间、退出码和秒数 |
 
-场景 `fr1` 是 desk，`fr3` 是 office。配置名：`frozen` 不修正，`e1h` 是 Method B，`nf` 是 Method A（H），`nf_depth` 加深度损失，
+场景 `fr1` 是 desk，`fr3` 是 office。配置名：`frozen` 不修正，`e1h` 是 Method B（2026-12-25 以前的旧版；带漂移的格子以后由新 B 代替，没有漂移的两版相同），`nf` 是 Method A（H），`nf_depth` 加深度损失，
 `nf_e` 只加对极损失，`nf_depth_e` 两种都加，`frozen_depth` 是不修正、只加深度损失，`robust` 是第三轮的位姿图（报告里叫 simplified pose graph），`ext` 是 ORB-SLAM3，名字里有 `plain` 的不带曝光增益。`e1s` 是 Method B 换判断方式之前的版本（规则 23.25），
 只作比较。组合条件里 B 的 run 名字以 `e1h` 结尾；单独的退化没有这样的 run，B 原样返回输入的格子用 Frozen 的模型，其余格子的修正和 `e1s` 相同，用 `e1s` 的模型。
 每一条用的是哪个 run，看 `final_v23.json` 里的 `run`。

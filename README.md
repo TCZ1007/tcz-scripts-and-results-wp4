@@ -46,7 +46,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The method is fixed; the final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22, overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, 294 scored by 2026-12-24: Frozen and Method B at the strongest levels, ORB-SLAM3, Method A without and with the depth and epipolar losses, and fixed poses with the depth loss |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22; since 2026-12-25 the drift correction no longer knows the form of the drift, 71 runs are trained again; overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, 294 scored by 2026-12-24: Frozen and Method B at the strongest levels, ORB-SLAM3, Method A without and with the depth and epipolar losses, and fixed poses with the depth loss |
 
 ## Results at a glance
 
@@ -94,6 +94,12 @@ Mixed (+0.899 to +4.053 dB), but loses to `Frozen` on Clean (−3.142 / −2.588
 transform, `Robust` stays better only on Rotation L5. Locking a correct first frame is a coordinate fix only (e.g.
 Clean +0.409 / +0.526 dB). Test, scored once: all 52 comparisons that hold on validation keep their sign.
 
+**WP4 round 4, changes of 2026-12-25** (decided after the validation scores below, before any test score). The drift correction described below fits a constant drift rate, which is the form of the simulated
+yaw drift. The new Method B is not given this form: it reads from the recording how the error of the input poses grows along the path and weights the input accordingly in one pose graph with the image measurements.
+On 20 recordings that had no part in its development all four criteria fixed beforehand hold. It returns the same poses as before wherever there is no drift; the 71 runs with drift are trained again, and until then the
+drift numbers below are those of the old version. Estimated by rendering, the gain on translation drift rises to about +1.6 / +1.8 dB at L4 and +5.7 / +5.3 dB at L5, while the gain on yaw drift L4 falls to about +0.1 / +1.0 dB
+(L5 stays at about +8 dB). ORB-SLAM3 is now placed in the given coordinates by a neutral rule, every given pose weighted by its estimated reliability; the old rule held it down by up to 8 dB under drift.
+
 **WP4 round 4** (validation, interim: the part of the final experiment scored by 2026-12-23, seeds k4, k5 and the unseen k6,
 PSNR with the rendered exposure prediction, medians fr1 / fr3): the final method (Method B) computes a correction and keeps it only if loop
 closures that the correction did not use agree clearly better afterwards; otherwise the input poses are returned unchanged.
@@ -120,6 +126,8 @@ Method B against the other ways to obtain the poses, at the given test poses and
 | Method A with the depth loss | +5.58 / +6.39 | +1.85 / +4.14 | +3.12 / +3.39 | +2.23 / +2.77 |
 | Method A with the depth and the epipolar loss | +5.17 / +6.41 | +1.85 / +3.83 | +2.89 / +3.55 | +2.08 / +2.28 |
 | ORB-SLAM3 (external, uses all frames of the video except the evaluation views) | +9.33 / +4.34 | +3.28 / −0.14 | +5.36 / +0.69 | +2.83 / −1.13 |
+
+With the neutral placement the row of ORB-SLAM3 reads +7.0 / +4.2, +2.9 / −0.2, +3.0 / +0.7 and +0.9 / −1.0 dB.
 
 All comparisons with Method A hold in both scenes and all three seeds. ORB-SLAM3 is level with Method B on fr3 under jitter and
 worse on fr1, where it loses the camera in two of three runs. These scores ask whether the map lies at the right place. When the
