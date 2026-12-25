@@ -7,8 +7,9 @@ Here the training poses P_i of the run and the reference poses G_i of the same i
 in units of 5 cm, rotation error in units of 3 deg, Huber limit one unit, start: no change):
   world          A P_i   = G_i      six numbers, the usual alignment of trajectories
   world, camera  A P_i B = G_i      twelve numbers, B is the tilt of the camera
-The test cameras are placed at A^-1 G (B^-1); nothing is fitted to a test image.  Everything else is the strict score (configurations without the exposure gain only).
-Inside WSL with the bundle environment:  python scripts/align_score.py --pkg-root <pkg root> --ref-root <pkg root of the main experiment> --wp2-data <WP2 data> --out <dir> <run dir>..."""
+The test cameras are placed at A^-1 G (B^-1); nothing is fitted to a test image.  Everything else, also the predicted exposure P of the test image, is the strict score; "strict" is computed again as a check.
+Inside WSL with the bundle environment:
+    python scripts/align_score.py --pkg-root <pkg root> --ref-root <pkg root of the main experiment> --wp2-data <WP2 data> --expoP <dir of P files> --out <dir> <run dir>..."""
 import argparse
 import hashlib
 import json
@@ -68,11 +69,11 @@ def trained_poses(pkg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for q in ("--pkg-root", "--ref-root", "--wp2-data", "--out"):
+    for q in ("--pkg-root", "--ref-root", "--wp2-data", "--expoP", "--out"):
         ap.add_argument(q, type=Path, required=True)
     ap.add_argument("runs", nargs="+", type=Path)
     a = ap.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "P").mkdir(parents=True, exist_ok=True)
     from robust3dgs.v3 import score_v3 as SC
     TTO.STEPS, score_pkg = 0, SC.score_pkg                        # tto_v23.tto_run without a step is the strict score
     for rd in a.runs:
@@ -83,20 +84,29 @@ def main():
         z = np.load(a.ref_root / s / ("%s_clean" % s) / "train/X.npz", allow_pickle=False)
         assert [str(q) for q in z["names"]] == names
         G, out = np.asarray(z["X"], np.float64), {"run": rd.name, "scene": s}
-        for what, camera in (("strict", None), ("world", False), ("world, camera", True)):
-            A, B = (np.eye(4), np.eye(4)) if camera is None else fit(P, G, camera)
+        ways = {"strict": (np.eye(4), np.eye(4)), "world": fit(P, G, False), "world, camera": fit(P, G, True)}
 
-            def moved(*q, A=A, B=B):
-                doc, h = score_pkg(*q)
-                h = {k: h[k] for k in h.files}
-                h["G_val"] = np.linalg.inv(A) @ np.asarray(h["G_val"], np.float64) @ np.linalg.inv(B)
-                return doc, h
-            SC.score_pkg = moved
-            r = TTO.tto_run(rd, a.pkg_root, a.wp2_data, a.out / "none")
-            out[what] = {**r["before"], "poses_cm_deg": errors(A @ P @ B, G), "tilt_deg": float(np.degrees(Rotation.from_matrix(B[:3, :3]).magnitude())),
-                         "tilt": np.degrees(Rotation.from_matrix(B[:3, :3]).as_rotvec()).tolist(), "camera_shift_cm": 100 * float(np.linalg.norm(B[:3, 3])),
-                         "turn_deg": float(np.degrees(Rotation.from_matrix(A[:3, :3]).magnitude()))}
+        def moved(*q):
+            """every test image three times (./ in front of the name keeps the names apart), so that the map is loaded once"""
+            doc, h = score_pkg(*q)
+            h = {k: h[k] for k in h.files}
+            V = np.asarray(h["G_val"], np.float64)
+            h["names_val"] = np.array(["./" * i + str(n) for i in range(len(ways)) for n in h["names_val"]])
+            h["G_val"] = np.concatenate([np.linalg.inv(A) @ V @ np.linalg.inv(B) for A, B in ways.values()])
+            return doc, h
+        pv = json.loads((a.expoP / dst.name).read_text())
+        if "per_view" in pv:
+            pv["per_view"] = {"./" * i + n: v for i in range(len(ways)) for n, v in pv["per_view"].items()}
+        (a.out / "P" / dst.name).write_text(json.dumps(pv))
+        SC.score_pkg = moved
+        views = list(TTO.tto_run(rd, a.pkg_root, a.wp2_data, a.out / "P")["per_view"].values())
         SC.score_pkg = score_pkg
+        for i, (what, (A, B)) in enumerate(ways.items()):
+            v = views[i * len(views) // len(ways):(i + 1) * len(views) // len(ways)]
+            out[what] = {**{k: float(np.mean([q["before"][k] for q in v])) for k in ("psnr", "ssim", "lpips")}, "views": len(v), "poses_cm_deg": errors(A @ P @ B, G),
+                         "tilt_deg": float(np.degrees(Rotation.from_matrix(B[:3, :3]).magnitude())), "tilt": np.degrees(Rotation.from_matrix(B[:3, :3]).as_rotvec()).tolist(),
+                         "camera_shift_cm": 100 * float(np.linalg.norm(B[:3, 3])), "turn_deg": float(np.degrees(Rotation.from_matrix(A[:3, :3]).magnitude()))}
+        assert abs(out["strict"]["psnr"] - pv["val"]["P"]["psnr"]) < 0.01, (out["strict"]["psnr"], pv["val"]["P"]["psnr"])
         dst.write_text(json.dumps(out, indent=1))
         print("%-80s %s" % (rd.name, " | ".join("%s %.2f dB, poses %.1f cm %.2f deg%s" % (w, out[w]["psnr"], *out[w]["poses_cm_deg"], ", tilt %.2f deg" % out[w]["tilt_deg"] if w == "world, camera" else "") for w in ("strict", "world", "world, camera"))), flush=True)
 

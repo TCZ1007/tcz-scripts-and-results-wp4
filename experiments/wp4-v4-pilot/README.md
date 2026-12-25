@@ -59,11 +59,13 @@ fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/fin
     反过来，准确的位姿 Method B 在 20 段上全部原样返回，那种位姿图会把相机移动 2.3 / 4.1 cm（desk / office）。逐行 [`outputs/diagnostics/real_odometry.jsonl`](outputs/diagnostics/real_odometry.jsonl)，程序 [`scripts/real_odometry.py`](scripts/real_odometry.py)。
   - **用 Method B 的判断来管这种位姿图（规则 23.30）：部分能用。** 准确的位姿 51 / 51 原样返回，里程计没有一段变差；但按原办法定的门槛（80 %）只接受了约一半，17 段里 9 段改善，剩 16.7 cm、5.5°。
     逐行 [`outputs/diagnostics/graph_check.jsonl`](outputs/diagnostics/graph_check.jsonl)，程序 [`scripts/graph_check.py`](scripts/graph_check.py)。
-- **真实的漂移和抖动，接着做的（2026-12-25，规则 23.31 到 23.37；事后，只算轨迹，另有 GPU 小检查；报告里还没有写）**：Method B 本身不变，在它前后加三步，都只读输入位姿和图像。
+- **真实的漂移和抖动，接着做的（2026-12-25，规则 23.31 到 23.38；事后，主要算轨迹，另有 GPU 小检查；报告里还没有写）**：Method B 本身不变，在它前后加三步，都只读输入位姿和图像。
   - **加了什么**：(1) 先由图像决定能不能用：至少 10 条回环，至少 90 % 的图连成一片，测量不互相矛盾，没有哪一步被扯断；不满足就原样返回。(2) 离谱的单张位姿先认出来，用相邻帧的测量代替。
     (3) Method B 之后，如果回环仍然矛盾，就让每个相机自己动（带测量精度的位姿图），用没参与计算的回环决定用不用。程序 [`scripts/real_errors_v5.py`](scripts/real_errors_v5.py)（最后一版），[`scripts/real_errors_test.py`](scripts/real_errors_test.py)（检验）。
   - **检验了五次，每次换没用过的录像**（ETH3D、TUM、ICL-NUIM、Replica）：前四次都没有全部通过，每次改掉看清楚的原因；第四次（13 段）真实的 RGB-D 里程计 12 段改善、没有变坏，29.7 cm、7.8° 到 2.6 cm、0.7°（Method B 23.3、7.0），真实的定位误差 26 / 26 改善；
     第五次（Replica 6 段）五条全部通过。110 段录像里有 41 段满足第 (1) 条，其余原样返回。逐行 `outputs/diagnostics/real_errors_*.jsonl`，全文见规则文件。
+  - **GPU 小检查（desk / office，k4，验证集；规则 23.33、23.38）**：真实 RGB-D 里程计上，Method B 是 11.7 / 13.0 dB，加这三步 14.8 / 17.9，准确位姿 22.6 / 23.7。测试图先各自对准再打分，依次是 20.9 / 21.8、26.9 / 26.5、25.1 / 25.7：地图修好了，
+    严格分数低是因为图像得到的轨迹和动捕之间有固定的相机倾角（desk 约 1.9°，office 约 0.4°）和逐张约 0.7° 的差别。航向漂移 L5 不告诉 Method B 漂移的形状时，增益从 +8.7 / +8.6 dB 降到 +0.8 / +4.6 dB。数字在 `outputs/diagnostics/real_errors_gpu.json`、`real_errors_align.json`。
 - **P 的修正（规则 23.19，事后）**：探针原来给 B、外部对照、Method A 等配置的训练视角测光时，用的是输入位姿 X，而不是模型训练用的
   位姿。改正后 B 比 Frozen 的中位数变化 0.00 到 +0.21 dB（航向漂移 L5 最大），没有任何判定改变；修正前的数保留在完整表的一节里。
   Frozen 的 P 仍逐位复现 8 / 8。
