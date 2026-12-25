@@ -1228,6 +1228,7 @@ B3 对 Robust，在 Mixed 上：
 - **10 % 的来历（事后）**：用过的录像里满足前两条的有 30 段（k4）。28 段的矛盾比例不超过 5.7 %，只靠图像解出的轨迹对齐后和参考差 0.2 到 10.3 cm；另外两段是 motion_1 13.4 %（差 54 cm）和 fr2_flowerbouquet 15.7 %（差 41 cm）。10 % 取在中间。逐段列在 `outputs/diagnostics/real_errors_scope.jsonl`。
 - **试过而没有用的（事后）**：看回环在最后的解里是否互相矛盾；看匹配点被测出的运动解释了多少。两个量都分不开 motion_1 和静止的录像。
 - **第三批录像**：TUM RGB-D 里还没有用过的全部录像，去掉没有纹理的 4 段（nostructure_notexture 两段、structure_notexture 两段）和相机不动的 2 段（sitting_static、walking_static），剩 10 段：fr2_large_no_loop、fr2_360_kidnap、fr2_metallic_sphere、fr2_metallic_sphere2、fr2_flowerbouquet_brownbackground、fr3_nostructure_texture_far、fr3_sitting_rpy、fr3_walking_xyz、fr3_walking_halfsphere、fr3_walking_rpy。后 4 段里有人（TUM 列为有运动物体）。相机和开发用的一样，所以检验的是没见过的录像，不是没见过的相机；ETH3D 剩下的录像多半连不成一片。准备方法同 23.34（种子 k4）。写这一条时只看过每段有多少张视频图；测量、里程计、定位的输出写进文件，提交之前不看。
+  补充（10:12，在第三批上算任何修正之前写）：两张训练图之间隔着超过 300 帧视频（10 秒）的一步不补测，让它断着。fr2_large_no_loop 有一步隔 2650 帧（那一段没有参考位姿，所以没有训练图），补测要一个多小时；其余录像的断步最多隔 16 帧，不受影响。
 - **输入**：同 23.32 的 (1) 到 (5)。
 - **怎么看（事先定）**：
   - "改善"、"弄坏"的定义不变，误差不对齐，一个种子。计数的是在范围内的录像。抖动的输入（近、远）误差至少 2 cm 或 1° 才计数，同前。有漂移的输入（里程计、漂移加抖动、重放）至少 5 cm 或 3° 才计数：方法本来就不碰小于 1 σ 的漂移，那样的输入只要求不被弄坏。按旧的界限（2 cm 或 1°）数的结果也写出来。

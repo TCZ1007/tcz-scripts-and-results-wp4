@@ -35,6 +35,7 @@ import numpy as np  # noqa: E402
 
 RO, T, H, NR = DT.RO, DT.T, DT.RO.H, DT.NR
 SEEDS = tuple(int(q) for q in os.environ.get("RE_SEEDS", "4,5,6").split(","))      # the seed of the measurements hardly matters; the second batch uses k4 only
+LONG = 300                                                        # a step with more video frames in between (10 s) stays open
 MEMBER = re.compile(r"^[a-z0-9_]+/((rgb|depth)/\d+\.\d+\.png|(rgb|depth|associated|groundtruth|calibration)\.txt)$")
 SIZE = {}
 for _i, _z in enumerate(sorted((NR / "dl").glob("eth_*"))):
@@ -236,7 +237,11 @@ def bridge(procs, k, *names):
             continue
         fr = RO.frame_list(NR.parent / "odometry", n)[0]
         at = {f[1]: q for q, f in enumerate(fr)}
-        jobs += [(n, i, fr[at[tr[i]]:at[tr[i + 1]] + 1], k) for i in todo]
+        J = [(n, i, fr[at[tr[i]]:at[tr[i + 1]] + 1], k) for i in todo]
+        got[n] = [(j[1], None, 0, len(j[2]) - 2) for j in J if len(j[2]) > LONG]
+        jobs += [j for j in J if len(j[2]) <= LONG]
+        if len(got[n]) == len(J):
+            finish(n)
     left = {n: sum(j[0] == n for j in jobs) for n in names}
     with get_context("spawn").Pool(int(procs)) as pool:
         for r in pool.imap_unordered(_bridge, jobs, chunksize=1):
