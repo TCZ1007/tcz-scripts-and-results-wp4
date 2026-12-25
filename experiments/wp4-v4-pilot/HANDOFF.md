@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-25 凌晨（1a、1b 的 7 种配置和组合条件已打分；编排 v7 在训不带增益的 Frozen）
+# Handoff：WP4 第四轮，2026-12-25 04:40（1a、1b 的 7 种配置、组合条件和曝光的对照已打分；编排 v7 在训 L3、L4）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,7 +7,24 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-25 00:20 补充（最新）：组合条件打完分，正文 "Combined Degradations" 写好（标黄，等用户接受）；用户仍外出，由助手自主决定**
+**12-25 04:40 补充（最新）：曝光的对照打完分，报告里的曝光数换成三个种子的；补跑名单已定；用户仍外出，由助手自主决定**
+- **正在跑**：编排 v7 的 `levels`（L3、L4 的 Frozen 和 B，120 次，04:21 起）；补跑的准备同时在 CPU 上做（`prep_2xchk.log`、`chain_cpu6.log`）。按每次 7.2 分钟（Method A 的变体约 11 分钟）重新估的打完分时间：
+  `levels` 12-25 19:30；`followup`（72 格，B 原样返回输入的格子不另训，约 58 次）12-26 02:45；`a_levels`（36）08:00；TTO 和 `ablation`（84）22:00；`show`（18）12-27 00:30；`a_variants`（108）20:00；`schedules`（72）12-28 10:00；`robust_plain`（18）12:00。之后是测试集打分（约 5 小时）和耗时测量（约 2 小时）。
+- **曝光（验证集，Frozen 带增益减 plain，中位数 fr1 / fr3）**：L5 +1.15 / +1.87（6 对全正，成立，k6 同向；原来只有 k4、k5 时是 +0.97 / +2.28）；Clean +0.20 / +0.18（保持）。L3、L4 的 plain 已训完，等 `levels` 里的 Frozen。
+  plain 在 L3 上只比 Clean 低 0.15 / 0.04 dB，能补回来的很少，所以 L3 很可能达不到 0.3 dB 的界限；到时照实写"在强曝光变化下有效，弱的时候没有可测的作用"，不改规则。
+- **"不放大"的正式判定（规则 23.18）**：航向 + 模糊通过。没通过的三个：混合 + 模糊（fr1 修完的误差多 0.23 cm、0.19°）；混合 + 曝光（曝光修正的增益少 0.43 / 0.61 dB）；航向 + 曝光（位姿修正的增益少 1.03 / 1.10、曝光修正的增益少 0.97 / 1.55 dB）。三个各补 L3、L4。
+- **新的结论**：位姿有误差时曝光修正的作用变小（+0.60 / +0.91 和 +0.12 / +0.32 dB，12 对全部比位姿准确时小），位姿修正的精度却不受曝光影响（两个组合修完的误差最多差 0.05 cm、0.03°）。
+- **报告的改动**（备份 `old_versions/*.before_exposure_20261225`）：
+  - `overleaf/wp4.tex`：WP4-A 的 Results 换成三个种子的数（红色删除线加黄底），蓝句只剩 L3、L4；"Combined Degradations" 加一段曝光修正在位姿误差下的作用（标黄），指向 `tab:wp4-exposure`；
+  - `overleaf/appendix.tex`："Combined conditions" 里写上第 2 条的结果；"Training without the exposure gain" 改成黑的，只剩 L3、L4 一句是蓝的；`tab:wp4-combined` 加上 L3、L4 的行（`make_results.py` 的 `COMBINED`），`levels` 和 `followup` 打完分自动填；
+  - `drafts/` 的总结里曝光的数也换了，三段草稿都不再有蓝色；`check_numbers.py` 加 5 条说法。现在 147 个数一致、3 个待定（耗时），45 条说法全部成立，8 种摆放都能编译。
+- **`levels` 打完分后按顺序做**：
+  1. WSL 里 `bash scripts/after_scoring.sh <代码包>`；
+  2. 正文：WP4-A 的蓝句（曝光 L3、L4，按规则 23.7 第 4 条判）；Jitter 一段后面的蓝句（L3、L4 的抖动，最小能修的档位），指向 `tab:wp4-jitter`；漂移 L3；图 `wp4_results` 要组员用新数据重画；
+  3. 附录：`tab:wp4-exposure` 前的蓝句；"Combined conditions" 里抖动加漂移的 L3、L4；`tab:wp4-jitter`、`tab:wp4-drift`、`tab:wp4-combined` 自动填；
+  4. 更新各 README、`EXPERIMENTS.md`、本文件，提交推送；挂上 `followup` 的提醒。
+
+**12-25 00:20 补充：组合条件打完分，正文 "Combined Degradations" 写好（标黄，等用户接受）；用户仍外出，由助手自主决定**
 - **正在跑**：编排 v7 的 `exposure`（不带增益的 Frozen，38 次，12-24 23:53 起）。预计打完分的时间：`exposure` 12-25 04:30；`levels`（L3、L4 的 Frozen 和 B，120 次）20:15；`followup`（按现在的数约 39 次）12-26 01:30；
   `a_levels`（36）07:00；TTO 和 `ablation`（84）约 21:00；`show`（18）23:30；`a_variants`（108）和 `schedules`（72）12-28 夜里；`robust_plain`（18）12-29 凌晨。之后是唯一一次测试集打分（约 5 小时）和空闲机器上的耗时测量（约 2 小时）。
 - **组合条件（96 次，验证集，中位数 fr1 / fr3）**：B 比 Frozen 高：混合 + 曝光 +3.97 / +4.72，混合 + 模糊 +4.34 / +4.37，航向 + 曝光 +7.63 / +7.49，航向 + 模糊 +8.73 / +8.65，全部成立、k6 同向；24 个输入的判断和没有图像退化时一样。

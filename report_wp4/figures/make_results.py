@@ -509,8 +509,11 @@ def table_drift():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
-COMBINED = (("Mixed L5", (("alone", "mix5"), ("with exposure L5", "mix5+exp5"), ("with blur L6", "mix5+blur6"),
-                          ("with heading drift L5", "mix5+yaw5"), ("with translation drift L5", "mix5+dtr5"))),
+# the levels L3 and L4: pose with pose error always, pose with image degradation for the combinations that miss a limit at L5 (rule 23.18)
+COMBINED = tuple(("Mixed L" + q, (("alone", "mix" + q), ("with exposure L" + q, "mix%s+exp%s" % (q, q)), ("with blur L" + b, "mix%s+blur%s" % (q, b)),
+                                  ("with heading drift L" + q, "mix%s+yaw%s" % (q, q)), ("with translation drift L" + q, "mix%s+dtr%s" % (q, q))))
+                 for q, b in (("3", "3"), ("4", "4"), ("5", "6"))) + (
+            ("Heading drift L3", (("alone", "yaw3"), ("with exposure L3", "yaw3+exp3"))), ("Heading drift L4", (("alone", "yaw4"), ("with exposure L4", "yaw4+exp4"))),
             ("Heading drift L5", (("alone", "yaw5"), ("with exposure L5", "yaw5+exp5"), ("with blur L6", "yaw5+blur6"))),
             ("Jitter of two levels", (("Rotation L5, translation L3", "rot5+trans3"), ("Rotation L3, translation L5", "rot3+trans5"))))
 
