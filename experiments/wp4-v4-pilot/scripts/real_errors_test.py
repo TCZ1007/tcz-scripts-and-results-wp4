@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Test of rule 23.32: Method B and its three additions (real_errors.py) on recordings of another dataset, ETH3D SLAM (Schops et al., CVPR 2019; other camera, other
+rooms).  Trajectories only: CPU, no training, no rendering.  Frames, images, measurements and inputs by the code of rules 23.22, 23.24, 23.29 and 23.31; the images are
+undistorted already, their size and calibration come from the recording.
+
+  python -I real_errors_test.py <bundle> unpack <name> ...                         images, depth and lists out of the archives (<recording>_mono.zip, _rgbd.zip)
+  python -I real_errors_test.py <bundle> prep   <name> ...                         training frames, images, reference poses
+  python -I real_errors_test.py <bundle> edges  <processes> <name> ...             measurements between images, seeds k4 to k6
+  python -I real_errors_test.py <bundle> odo    <processes> <name> ...             RGB-D odometry over the whole video (Open3D 0.19.0)
+  python -I real_errors_test.py <bundle> loc    <processes> <near|far> <name> ...  every training image localised on its own
+  python -I real_errors_test.py <bundle> run    <processes> <jsonl> <inputs> <seeds> <name> ...
+  python -I real_errors_test.py <bundle> show   <jsonl>                            the counts of the rule
+Names: eth_<recording>, or any recording of drift_steps_test.py; inputs as there."""
+import json
+import math
+import re
+import shutil
+import statistics as st
+import sys
+import time
+import zipfile
+from multiprocessing import get_context
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import drift_steps_test as DT  # noqa: E402
+import numpy as np  # noqa: E402
+
+RO, T, H, NR, SEEDS = DT.RO, DT.T, DT.RO.H, DT.NR, (4, 5, 6)
+MEMBER = re.compile(r"^[a-z0-9_]+/((rgb|depth)/\d+\.\d+\.png|(rgb|depth|associated|groundtruth|calibration)\.txt)$")
+SIZE = {}
+for _i, _z in enumerate(sorted((NR / "dl").glob("eth_*"))):
+    _n = _z.name
+    RO.REC[_n] = (_n, NR / "seq" / _n, 100 + sum(map(ord, _n)))                    # the number seeds the random streams only
+    _c = _z / "raw" / _n[4:] / "calibration.txt"
+    if _c.exists():
+        RO.RAW[_n] = _c.parent
+        T.CAL[_n] = (tuple(float(q) for q in _c.read_text().split()[:4]), None)
+
+
+def unpack(*names):
+    for n in names:
+        d = NR / "dl" / n
+        shutil.rmtree(d / "raw", ignore_errors=True)
+        for a in ("mono.zip", "rgbd.zip"):                        # colour images, calibration, reference poses / depth images, list of pairs
+            with zipfile.ZipFile(d / a) as z:
+                ok = [q for q in z.namelist() if MEMBER.match(q) and q.split("/")[0] == n[4:]]
+                for q in ok:
+                    p = d / "raw" / q
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(z.read(q))
+                print("%s %s: %d of %d entries unpacked" % (n, a, len(ok), len(z.namelist())), flush=True)
+
+
+def prep(*names):
+    """as threshold_new_scenes.prep, for undistorted images of any size"""
+    import cv2
+    from robust3dgs.v3 import proto as PR
+    for n in names:
+        raw, out = RO.RAW[n], NR / "seq" / n
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
+        try:
+            T.cmd_list(raw, out)
+        except SystemExit as e:
+            print("%s: %s" % (n, e), flush=True)
+            shutil.rmtree(out)
+            continue
+        S = json.loads((out / "selection.json").read_text())
+        tr = [f for f in S["frames"] if f["train"]]
+        pool, pkg, rows, shape = out / "pool", out / "pkg", [], None
+        for d in (pool / "rgb", pool / "depth", pkg):
+            d.mkdir(parents=True)
+        for f in tr:
+            a, b = (cv2.imread(str(raw / f[q]), cv2.IMREAD_UNCHANGED) for q in ("rgb", "depth"))
+            shape = shape or a.shape
+            assert a.dtype == np.uint8 and a.shape == shape and len(shape) == 3 and b.dtype == np.uint16 and b.shape == shape[:2], f
+            for q in ("rgb", "depth"):
+                shutil.copyfile(raw / f[q], pool / f[q])
+            rows.append({"rgb": f["rgb"], "depth": f["depth"], "rgb_sha256": PR.sha256_file(pool / f["rgb"]), "depth_sha256": PR.sha256_file(pool / f["depth"])})
+        (pool / "POOL_MANIFEST.json").write_text(json.dumps({"n": len(rows), "frames": rows}))
+        np.savez(str(pkg / "X.npz"), X=np.array([f["c2w"] for f in tr], dtype=np.float64), names=np.array([f["rgb"] for f in tr]))
+        (fx, fy, cx, cy), _ = T.CAL[n]
+        (pkg / "transforms.json").write_text(json.dumps({"fl_x": fx, "fl_y": fy, "cx": cx, "cy": cy, "w": shape[1], "h": shape[0]}))
+
+
+def edges(procs, *names):
+    import cv2
+    from robust3dgs.v3 import match_v3 as MV
+    assert cv2.__version__.startswith("4.10")
+    procs = int(procs)
+    cv2.setNumThreads(procs)
+    for n in names:
+        d = NR / "seq" / n
+        if not (d / "pkg/X.npz").exists():
+            continue
+        X0, _, _, _, K, sid = T.package(d, n, RO.REC[n][2])
+        shutil.rmtree(d / "gap", ignore_errors=True)
+        (d / "gap").mkdir()
+        MV.build(d / "pkg", d / "pool", n, d / "gap")
+        with get_context("spawn").Pool(procs) as pool:
+            np.savez(str(d / "loop_matches.npz"), **H.loop_match(pool, d, n, sid, procs))
+            E = H.edges(pool, d, K, sid, len(X0), procs)
+        print("%s: %d frames, %.1f m, %s neighbour measurements, %s loops" % (n, len(X0), np.linalg.norm(np.diff(X0[:, :3, 3], axis=0), axis=1).sum(),
+              "/".join(str(len(E[k][0])) for k in SEEDS), "/".join(str(len(E[k][1])) for k in SEEDS)), flush=True)
+
+
+def _pairs(a):
+    """real_odometry._pairs for undistorted images of any size"""
+    root, name, F, lo, hi = a
+    if not name.startswith("eth_"):
+        return RO._pairs(a)
+    import cv2
+    import open3d as o3d
+    assert o3d.__version__ == "0.19.0"
+    cv2.setNumThreads(1)
+    raw, (fx, fy, cx, cy) = RO.RAW[name], T.CAL[name][0]
+    opt, jac = o3d.pipelines.odometry.OdometryOption(), o3d.pipelines.odometry.RGBDOdometryJacobianFromHybridTerm()
+
+    def frame(f):
+        a, b = cv2.imread(str(raw / f[1]), cv2.IMREAD_COLOR), cv2.imread(str(raw / f[2]), cv2.IMREAD_UNCHANGED)
+        a = np.ascontiguousarray(a[:, :, ::-1])
+        return b.shape, o3d.geometry.RGBDImage.create_from_tum_format(o3d.geometry.Image(a), o3d.geometry.Image(np.ascontiguousarray(b)), convert_rgb_to_intensity=True)
+    (h, w), prev = frame(F[0])
+    K, out = o3d.camera.PinholeCameraIntrinsic(w, h, fx, fy, cx, cy), []
+    for f in F[1:]:
+        cur = frame(f)[1]
+        ok, Z, _ = o3d.pipelines.odometry.compute_rgbd_odometry(cur, prev, K, np.eye(4), jac, opt)
+        Z = np.asarray(Z, dtype=np.float64)
+        out.append(Z.copy() if ok and np.isfinite(Z).all() else np.full((4, 4), np.nan))
+        prev = cur
+    return name, lo, np.array(out)
+
+
+def _localise(a):
+    return DT._localise(a)                                        # in this module, so that the processes know the recordings
+
+
+# ------------------------------------------------------------------------------------------------ the test
+def shares(name, k, loops):
+    """real_errors.explained for every loop, from the stored matches"""
+    import real_errors as RE
+    if not loops:
+        return []
+    d = RO.folder(NR.parent / "odometry", name)
+    z, tr = np.load(str(d / "loop_matches.npz"), allow_pickle=False), json.loads((d / "pkg/transforms.json").read_text())
+    K = [tr[q] for q in ("fl_x", "fl_y", "cx", "cy")]
+    return [RE.explained(i, j, Z, *(z["%s_%d_%d" % (q, i, j)] for q in ("uvi", "uvj", "di", "dj")), K) for i, j, Z in loops]
+
+
+def _one(a):
+    """the method sees input poses and measurements only; the reference makes the input (start, replay) and the errors"""
+    import real_errors as RE
+    from robust3dgs.v4p import heldout_decide as HD
+    F, _ = RO.half_turns()
+    name, kind, k = a
+    d = RO.folder(NR.parent / "odometry", name)
+    G, _ = RO.load(d)
+    e = np.load(str(d / ("edges_k%d.npz" % k)), allow_pickle=False)
+    gap, loops = ([(int(i), int(j), Z) for (i, j), Z in zip(e[q + "_pairs"], e[q + "_Z"])] for q in ("gap", "loop"))
+    X = G
+    for part in kind.split("+"):
+        if part == "rgbd":
+            X = np.load(NR.parent / "odometry/odo" / (name + ".npz"), allow_pickle=False)["X"]
+        elif part == "wheel":
+            X = np.load(d / "wheel.npz")["X"]
+        elif part in DT.ROBOT:
+            X = DT.replay(G, part)
+        elif part in DT.NEAR:
+            X = X @ F.inv(G) @ np.load(NR / "loc" / ("%s_%s.npz" % (name, part)))["X"]
+        else:
+            assert part == "accurate", part
+    dec, Y, _ = HD.decide(X.copy(), gap, loops)
+    t = time.time()
+    new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
+    return {"name": name, "input": kind, "k": k, "frames": len(G), "gap": len(gap), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision_B": dec, "decision": new, **r,
+            "unchanged_B": bool(np.array_equal(Y, X)), "unchanged": bool(np.array_equal(W, X)), "e_input": DT._errors(X, G), "e_B": DT._errors(Y, G), "e_before_step": DT._errors(V, G), "e_new": DT._errors(W, G), "seconds": round(time.time() - t, 1)}
+
+
+def run(procs, dst, kinds, seeds, *names):
+    jobs = [(n, q, int(k)) for q in kinds.split(",") for n in names for k in seeds.split(",")]
+    with get_context("spawn").Pool(int(procs)) as pool, open(dst, "a") as fh:
+        for r in pool.imap_unordered(_one, jobs, chunksize=1):
+            fh.write(json.dumps(r) + "\n")
+            fh.flush()
+
+
+def show(src):
+    rows = {(r["name"], r["input"], r["k"]): r for r in map(json.loads, open(src))}
+    kinds, names = [], []
+    for n, q, _ in rows:
+        kinds += [q] if q not in kinds else []
+        names += [n] if n not in names else []
+    f = lambda v: "%6.1f %5.2f (%5.1f %5.2f)" % tuple(v)
+    med = lambda R, key: [st.median(r[key][i] for r in R) for i in range(4)]
+    sign = {"returns the input": "-", "corrects jitter": "J", "corrects drift": "D"}
+    for q in sorted(kinds, key=("accurate rgbd wheel w1 w2 w3 w4 near far rgbd+near rgbd+far").split().index):
+        print("\n%s: centre cm, rotation deg (aligned), median of the seeds; decision of Method B / decision with the additions (G = gross errors replaced first, + = own steps used), per seed" % q)
+        S = []
+        for n in sorted(names):
+            R = [rows[x] for x in sorted(rows) if x[:2] == (n, q)]
+            if not R:
+                continue
+            counts = min(r["loops"] for r in R) >= 10 and (R[0]["e_input"][0] >= 2 or R[0]["e_input"][1] >= 1)
+            low = {m: all(r[m][h] < r["e_input"][h] for r in R for h in (0, 1)) for m in ("e_B", "e_new")}
+            hurt = {m: any(r[m][h] > r["e_input"][h] + 0.5 for r in R for h in (0, 1)) for m in ("e_B", "e_new")}
+            S.append((counts, low, hurt, R))
+            print("%-30s %5d loops | %s | B %s | new %s | %s / %s | %s%s" % (n[:30], R[0]["loops"], f(med(R, "e_input")), f(med(R, "e_B")), f(med(R, "e_new")), "".join(sign[r["decision_B"]] for r in R),
+                  " ".join(("G" if r["gross_used"] else "") + sign[r["decision"]] + ("+" if r["used"] else "") for r in R), "" if counts or q == "accurate" else "not counted ",
+                  ("" if all(r["unchanged"] for r in R) else "CHANGED") if q == "accurate" else "B %s%s, new %s%s" % ("better" if low["e_B"] else "-", " WORSE" if hurt["e_B"] else "", "better" if low["e_new"] else "-", " WORSE" if hurt["e_new"] else "")))
+        if q == "accurate":
+            print("returned unchanged: B %d, new %d of %d inputs; largest disagreement %.2f sigma" % (*(sum(r[m] for *_, R in S for r in R) for m in ("unchanged_B", "unchanged")), sum(len(R) for *_, R in S), max(r.get("before") or 0 for *_, R in S for r in R)))
+            continue
+        C = [s for s in S if s[0]]
+        if C:
+            A = [r for *_, R in C for r in R]
+            print("counted %d | better: B %d, new %d | worse: B %d, new %d | medians: input %s, B %s, new %s" % (len(C), *(sum(s[1][m] for s in C) for m in ("e_B", "e_new")), *(sum(s[2][m] for s in C) for m in ("e_B", "e_new")),
+                  f(med(A, "e_input")), f(med(A, "e_B")), f(med(A, "e_new"))))
+
+
+if __name__ == "__main__":
+    cmd, a = sys.argv[2], sys.argv[3:]
+    if cmd == "odo":
+        RO._pairs = _pairs
+        RO.odo(NR.parent / "odometry", *a)
+    elif cmd == "loc":
+        DT._localise = _localise
+        DT.loc(*a)
+    else:
+        {"unpack": unpack, "prep": prep, "edges": edges, "run": run, "show": show}[cmd](*a)
