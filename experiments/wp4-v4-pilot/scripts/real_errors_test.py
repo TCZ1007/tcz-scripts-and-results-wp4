@@ -425,11 +425,12 @@ def _one(a):
             assert part == "accurate", part
     dec, Y, _ = HD.decide(X.copy(), gap, loops)
     t = time.time()
-    if version:                                                   # rules 23.34 (2), 23.35 (3) and 23.36 (4)
+    if version:                                                   # rules 23.34 (2), 23.35 (3), 23.36 (4) and 23.37 (5)
         import real_errors_v2 as R2
         import real_errors_v3 as R3
+        import real_errors_v5 as R5
         gap, _ = measured(name, k, True)
-        new, V, W, r = (R2.decide if version[0] == 2 else R3.decide)(X, gap, loops, shares(name, k, loops), *([R3.TORN] if version[0] == 4 else []))
+        new, V, W, r = {2: R2, 3: R3, 4: R3, 5: R5}[version[0]].decide(X, gap, loops, shares(name, k, loops), *([R3.TORN] if version[0] == 4 else []))
     else:
         new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
     return {"name": name, "input": kind, "k": k, "frames": len(G), "gap": len(gap), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision_B": dec, "decision": new, **r,
@@ -446,6 +447,10 @@ def run3(procs, dst, kinds, seeds, *names):
 
 def run4(procs, dst, kinds, seeds, *names):
     run(procs, dst, kinds, seeds, *names, version=(4,))
+
+
+def run5(procs, dst, kinds, seeds, *names):
+    run(procs, dst, kinds, seeds, *names, version=(5,))
 
 
 def run(procs, dst, kinds, seeds, *names, version=()):
@@ -498,4 +503,4 @@ if __name__ == "__main__":
         DT._localise = _localise
         DT.loc(*a)
     else:
-        {"unpack": unpack, "icl": icl, "rep": rep, "nui": nui, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "run4": run4, "scope": scope, "show": show}[cmd](*a)
+        {"unpack": unpack, "icl": icl, "rep": rep, "nui": nui, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "run4": run4, "run5": run5, "scope": scope, "show": show}[cmd](*a)
