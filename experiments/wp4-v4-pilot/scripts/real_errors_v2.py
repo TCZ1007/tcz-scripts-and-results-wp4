@@ -102,20 +102,26 @@ def spread(E):
     return np.median(np.linalg.norm(E[:, :3], axis=1)) / MEDIAN3, np.median(np.linalg.norm(E[:, 3:], axis=1)) / MEDIAN3
 
 
-def noises(Y, gap, L):
-    """noise per axis (m, rad) of the input's steps, of a neighbour measurement and of a loop"""
+def measured_noise(n, gap, L):
+    """noise per axis (m, rad) of a neighbour measurement and of a loop"""
     Z, ZL = {(i, j): z for i, j, z in gap}, {(i, j): z for i, j, z in L}
-    one = [i for i in range(len(Y) - 1) if (i, i + 1) in Z]
-    c = [i for i in range(len(Y) - 3) if all(q in Z for q in ((i, i + 1), (i + 1, i + 2), (i + 2, i + 3), (i, i + 3)))]
+    c = [i for i in range(n - 3) if all(q in Z for q in ((i, i + 1), (i + 1, i + 2), (i + 2, i + 3), (i, i + 3)))]
     near = FEW                                                    # 0-1-2-3 against 0-3: four measurements
     if len(c) >= MIN_TRIANGLES:
         near = tuple(q / 2 for q in spread(F.se3_log(np.array([F.inv(Z[i, i + 3]) @ Z[i + 2, i + 3] @ Z[i + 1, i + 2] @ Z[i, i + 1] for i in c]))))
-    d = spread(F.se3_log(np.array([F.inv(Z[i, i + 1]) @ F.inv(Y[i + 1]) @ Y[i] for i in one])))
-    step = tuple(max(math.sqrt(max(a * a - b * b, 0)), 0.1 * b) for a, b in zip(d, near))
     t = [(i, j) for i, j in ZL if (i + 1, j) in ZL and (i, i + 1) in Z]
     loop = tuple(2 * b for b in near)                             # two loops of neighbouring images and the measurement between these
     if len(t) >= MIN_TRIANGLES:
         loop = tuple(max(math.sqrt(max(a * a - b * b, 0) / 2), b) for a, b in zip(spread(F.se3_log(np.array([F.inv(ZL[i, j]) @ ZL[i + 1, j] @ Z[i, i + 1] for i, j in t]))), near))
+    return near, loop
+
+
+def noises(Y, gap, L):
+    """noise per axis (m, rad) of the input's steps, of a neighbour measurement and of a loop"""
+    near, loop = measured_noise(len(Y), gap, L)
+    Z = {(i, j): z for i, j, z in gap}
+    d = spread(F.se3_log(np.array([F.inv(Z[i, i + 1]) @ F.inv(Y[i + 1]) @ Y[i] for i in range(len(Y) - 1) if (i, i + 1) in Z])))
+    step = tuple(max(math.sqrt(max(a * a - b * b, 0)), 0.1 * b) for a, b in zip(d, near))
     return step, near, loop
 
 
@@ -159,11 +165,15 @@ def own_steps(Y, gap, loops):
 def decide(X, gap, loops, share):
     """(decision of Method B, poses before the own steps, final poses, numbers); share = real_errors.explained() of every loop; gap with the bridges"""
     held = 1 - len(open_steps(len(X), gap + loops)) / (len(X) - 1)
-    g = {"held": held, "gross": 0, "gross_used": False, "used": False}
     if len(loops) < HD.MIN_LOOPS or held < SPAN or not any(j - i == 1 for i, j, _ in gap):
-        return "returns the input", X.copy(), X.copy(), g
-    P, r = replace_gross(X, gap, loops)
-    g.update(r)
+        return "returns the input", X.copy(), X.copy(), {"held": held, "gross": 0, "gross_used": False, "used": False}
+    dec, Y, W, g = correct(X, gap, loops, share)
+    return dec, Y, W, {"held": held, **g}
+
+
+def correct(X, gap, loops, share):
+    """the same for a recording in scope"""
+    P, g = replace_gross(X, gap, loops)
     good = [q for q, s in zip(loops, share) if s > RE.MAJORITY]
     dec, Y, _ = HD.decide(P.copy(), gap, loops)
     W, used, b, a = own_steps(Y, gap, good)

@@ -13,6 +13,9 @@ undistorted already, their size and calibration come from the recording.
 Rule 23.34 (second version, real_errors_v2.py, second batch of recordings, measurements with seed k4 only: RE_SEEDS=4):
   python -I real_errors_test.py <bundle> bridge <processes> <seed> <name> ...      steps without a measurement, measured over the video frames in between
   python -I real_errors_test.py <bundle> run2   <processes> <jsonl> <inputs> <seeds> <name> ...
+Rule 23.35 (third version, real_errors_v3.py: the same corrections, another scope):
+  python -I real_errors_test.py <bundle> scope  <processes> <jsonl> <seed> <name> ...
+  python -I real_errors_test.py <bundle> run3   <processes> <jsonl> <inputs> <seeds> <name> ...
 Names: eth_<recording>, or any recording of drift_steps_test.py; inputs as there."""
 import json
 import math
@@ -255,6 +258,24 @@ def shares(name, k, loops):
     return [RE.explained(i, j, Z, *(z["%s_%d_%d" % (q, i, j)] for q in ("uvi", "uvj", "di", "dj")), K) for i, j, Z in loops]
 
 
+def _scope(a):
+    import real_errors as RE
+    import real_errors_v3 as R3
+    name, k = a
+    n, (gap, loops) = len(RO.load(RO.folder(NR.parent / "odometry", name))[1]), measured(name, k, True)
+    ok, g = R3.scope(n, gap, [q for q, s in zip(loops, shares(name, k, loops)) if s > RE.MAJORITY])
+    return {"name": name, "k": k, "images": n, "neighbours": len(gap), "loops": len(loops), "scope": bool(ok), **g}
+
+
+def scope(procs, dst, k, *names):
+    """may the third version be used on these recordings?  Images only"""
+    with get_context("spawn").Pool(int(procs)) as pool, open(dst, "a") as fh:
+        for r in pool.imap_unordered(_scope, [(n, int(k)) for n in names], chunksize=1):
+            fh.write(json.dumps(r) + "\n")
+            fh.flush()
+            print("%-36s %4d images, %5d loops with a majority, largest piece %5.1f %%, conflict %s -> %s" % (r["name"], r["images"], r["majority"], 100 * r["piece"], "%4.1f %%" % (100 * r["conflict"]) if r["conflict"] is not None else "   -", "in scope" if r["scope"] else "returned"), flush=True)
+
+
 def _one(a):
     """the method sees input poses and measurements only; the reference makes the input (start, replay) and the errors"""
     import real_errors as RE
@@ -278,10 +299,11 @@ def _one(a):
             assert part == "accurate", part
     dec, Y, _ = HD.decide(X.copy(), gap, loops)
     t = time.time()
-    if version:                                                   # rule 23.34
+    if version:                                                   # rules 23.34 (2) and 23.35 (3)
         import real_errors_v2 as R2
+        import real_errors_v3 as R3
         gap, _ = measured(name, k, True)
-        new, V, W, r = R2.decide(X, gap, loops, shares(name, k, loops))
+        new, V, W, r = {2: R2, 3: R3}[version[0]].decide(X, gap, loops, shares(name, k, loops))
     else:
         new, V, W, r = RE.decide(X, gap, loops, shares(name, k, loops))
     return {"name": name, "input": kind, "k": k, "frames": len(G), "gap": len(gap), "loops": len(loops), "path_m": float(np.linalg.norm(np.diff(G[:, :3, 3], axis=0), axis=1).sum()), "decision_B": dec, "decision": new, **r,
@@ -290,6 +312,10 @@ def _one(a):
 
 def run2(procs, dst, kinds, seeds, *names):
     run(procs, dst, kinds, seeds, *names, version=(2,))
+
+
+def run3(procs, dst, kinds, seeds, *names):
+    run(procs, dst, kinds, seeds, *names, version=(3,))
 
 
 def run(procs, dst, kinds, seeds, *names, version=()):
@@ -342,4 +368,4 @@ if __name__ == "__main__":
         DT._localise = _localise
         DT.loc(*a)
     else:
-        {"unpack": unpack, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "show": show}[cmd](*a)
+        {"unpack": unpack, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "scope": scope, "show": show}[cmd](*a)

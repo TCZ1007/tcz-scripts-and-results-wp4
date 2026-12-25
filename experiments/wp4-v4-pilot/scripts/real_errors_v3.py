@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Rule 23.35 (post hoc): the second version (real_errors_v2.py) with another scope.  The corrections are the same; what changed is when the method may be used at all.  This is
+now decided by the image measurements alone, before the input poses are looked at, so it is a property of the recording and not of the input:
+
+  loops          at least ten loops that a majority of their matched points supports (as before)
+  one piece      the measurements (neighbours, bridges, these loops) connect at least SPAN (90 %) of the images with one another.  Rule 23.34 asked for 90 % of the steps; a
+                 recording in two halves passed
+  no conflict    a trajectory is solved from the measurements alone, without any input pose.  At most CONFLICT (10 %) of the neighbour measurements may be further from it than one
+                 sigma of a measurement (5 cm, 3 deg).  Measurements on things that move, or wrong ones, cannot be satisfied by one trajectory
+Otherwise the input is returned."""
+import heapq
+
+import numpy as np
+
+import drift_steps as DS
+import real_errors as RE
+import real_errors_v2 as R2
+from robust3dgs.v4p import fastpg as F, heldout_decide as HD
+
+CONFLICT, FAR, ITERS = 0.10, 50, 80                               # FAR: links a loop counts for when the start values are chained
+
+
+def largest_piece(n, terms):
+    """images of the largest connected piece"""
+    p = list(range(n))
+
+    def root(i):
+        while p[i] != i:
+            p[i] = p[p[i]]
+            i = p[i]
+        return i
+    for i, j, _ in terms:
+        p[root(i)] = root(j)
+    r = np.array([root(i) for i in range(n)])
+    v, c = np.unique(r, return_counts=True)
+    return np.nonzero(r == v[c.argmax()])[0]
+
+
+def chain(n, gap, loops):
+    """start poses of n connected images from the measurements, seen from the middle image"""
+    link = [[] for _ in range(n)]
+    for w, T in ((1, gap), (FAR, loops)):
+        for i, j, Z in T:                                         # Z = X_j^-1 X_i
+            link[i].append((j, F.inv(Z), w))
+            link[j].append((i, Z, w))
+    P, todo, c = [None] * n, [(0, 0, n // 2, np.eye(4))], 0
+    while todo:
+        d, _, i, X = heapq.heappop(todo)
+        if P[i] is None:
+            P[i] = X
+            for j, Z, w in link[i]:
+                if P[j] is None:
+                    c += 1
+                    heapq.heappush(todo, (d + w, c, j, X @ Z))
+    return np.array(P)
+
+
+def alone(n, gap, loops):
+    """(images of the largest piece, their trajectory from the measurements alone, neighbour measurements in the numbering of the piece)"""
+    I = largest_piece(n, gap + loops)
+    at = {int(q): i for i, q in enumerate(I)}
+    gap, loops = ([(at[i], at[j], Z) for i, j, Z in T if i in at and j in at] for T in (gap, loops))
+    loops = DS.some_loops(loops)
+    v = [np.array([R2.C_HUBER * q[0]] * 3 + [R2.C_HUBER * q[1]] * 3) for q in R2.measured_noise(len(I), gap, loops)]
+    T = [(i, j, Z, v[0]) for i, j, Z in gap] + [(i, j, Z, v[1]) for i, j, Z in loops]
+    return I, F.solve(chain(len(I), gap, loops), T, priors=(), fixed=(len(I) // 2,), max_iters=ITERS)[0], gap
+
+
+def scope(n, gap, loops):
+    """(may the method be used, numbers); loops = those with a majority"""
+    g = {"majority": len(loops), "piece": len(largest_piece(n, gap + loops)) / n, "conflict": None}
+    if len(loops) < HD.MIN_LOOPS or g["piece"] < R2.SPAN or not any(j - i == 1 for i, j, _ in gap):
+        return False, g
+    _, W, near = alone(n, gap, loops)
+    e = F.se3_log(F.inv(np.array([q[2] for q in near])) @ F.inv(W[[q[1] for q in near]]) @ W[[q[0] for q in near]]) / F.EDGE_SIGMA
+    g["conflict"] = float((np.linalg.norm(e, axis=1) > 1).mean())
+    return g["conflict"] <= CONFLICT, g
+
+
+def decide(X, gap, loops, share):
+    """(decision of Method B, poses before the own steps, final poses, numbers); share = real_errors.explained() of every loop; gap with the bridges"""
+    ok, g = scope(len(X), gap, [q for q, s in zip(loops, share) if s > RE.MAJORITY])
+    if not ok:
+        return "returns the input", X.copy(), X.copy(), {"scope": False, **g, "gross": 0, "gross_used": False, "used": False}
+    dec, Y, W, r = R2.correct(X, gap, loops, share)
+    return dec, Y, W, {"scope": True, **g, **r}

@@ -28,7 +28,9 @@ import numpy as np  # noqa: E402
 T, NR = RO.T, Path.home() / "wp4v4p/realdrift"
 ROBOT = {"w1": "fr2_pioneer_360", "w2": "fr2_pioneer_slam", "w3": "fr2_pioneer_slam2", "w4": "fr2_pioneer_slam3"}
 NEW = {"fr2_pioneer_360": 41, "fr2_pioneer_slam": 42, "fr2_pioneer_slam2": 43, "fr2_pioneer_slam3": 44, "fr1_xyz": 45, "fr1_rpy": 46, "fr3_sitting_halfsphere": 47,
-       "fr3_sitting_xyz": 48, "fr2_360_hemisphere": 49, "fr2_desk_with_person": 50, "fr2_large_with_loop": 51}             # numbers: random streams only
+       "fr3_sitting_xyz": 48, "fr2_360_hemisphere": 49, "fr2_desk_with_person": 50, "fr2_large_with_loop": 51,
+       "fr3_nostructure_texture_far": 52, "fr3_sitting_rpy": 53, "fr3_walking_xyz": 54, "fr3_walking_halfsphere": 55, "fr2_metallic_sphere": 56, "fr2_metallic_sphere2": 57,
+       "fr2_flowerbouquet_brownbackground": 58, "fr2_large_no_loop": 59, "fr2_360_kidnap": 60, "fr3_walking_rpy": 61}             # numbers: random streams only
 RO.REC.update({n: (n[:3], NR / "seq" / n, i) for n, i in NEW.items()})
 for _n in RO.REC:
     _d = sorted((NR / "dl" / _n / "raw").glob("rgbd_dataset_*"))
