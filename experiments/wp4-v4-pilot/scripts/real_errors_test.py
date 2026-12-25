@@ -113,7 +113,8 @@ def _rep(a):
         for i in ids:
             im, d = (cv2.imdecode(np.frombuffer(z.read("Replica/%s/results/%s%06d.%s" % (r, q, i, e)), np.uint8), cv2.IMREAD_UNCHANGED) for q, e in (("frame", "jpg"), ("depth", "png")))
             assert im.shape == (680, 1200, 3) and im.dtype == np.uint8 and d.shape == (680, 1200) and d.dtype == np.uint16, (r, i, im.shape, d.shape)
-            d = np.rint(d / 6553.5 * 5000)
+            d = np.rint(d[::2, ::2] / 6553.5 * 5000)
+            im = cv2.resize(im, (600, 340), interpolation=cv2.INTER_AREA)
             assert d.max() <= 65535, (r, i, d.max())
             for q, v in (("rgb", im), ("depth", d.astype(np.uint16))):
                 cv2.imwrite("%s/%s/%.6f.png" % (out, q, 1e9 + i / 30), v, [cv2.IMWRITE_PNG_COMPRESSION, 1])
@@ -139,7 +140,7 @@ def _fresh(n):
 
 
 def rep(procs, *names):
-    """camera-to-world matrices, depth in 1/6553.5 m, no noise, no missing depth"""
+    """camera-to-world matrices, depth in 1/6553.5 m, no noise, no missing depth; images at half their size (600 x 340), the matching takes far too long on 1200 x 680"""
     src = NR / "dl4/Replica.zip"
     with zipfile.ZipFile(src) as z:
         cam = json.loads(z.read("Replica/cam_params.json"))["camera"]
@@ -150,7 +151,7 @@ def rep(procs, *names):
             assert np.abs(X[:, :3, :3] @ X[:, :3, :3].transpose(0, 2, 1) - np.eye(3)).max() < 1e-4 and len(X) == 2000, X.shape
             with get_context("spawn").Pool(int(procs)) as pool:
                 pool.map(_rep, [(str(src), n[4:], str(raw), list(range(len(X)))[p::int(procs)]) for p in range(int(procs))])
-            _write(n, raw, X, range(len(X)), "600.0 600.0 599.5 339.5")
+            _write(n, raw, X, range(len(X)), "300.0 300.0 299.5 169.5")
 
 
 TURN = np.diag([1.0, -1.0, 1.0, 1.0])
