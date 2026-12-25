@@ -1,4 +1,4 @@
-# Handoff：WP4 第四轮，2026-12-25 04:40（1a、1b 的 7 种配置、组合条件和曝光的对照已打分；编排 v7 在训 L3、L4）
+# Handoff：WP4 第四轮，2026-12-25 06:10（1a、1b 的 7 种配置、组合条件和曝光的对照已打分；编排 v7 在训 L3、L4）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
@@ -7,7 +7,19 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-25 04:40 补充（最新）：曝光的对照打完分，报告里的曝光数换成三个种子的；补跑名单已定；用户仍外出，由助手自主决定**
+**12-25 06:10 补充（最新）：补跑的准备做完；报告通读一遍，给后面每个阶段的结果都留好了位置**
+- **补跑（`followup`）的准备** 05:41 全部通过（301 步，输入与单独条件逐位相同）。72 格里 B 原样返回 15 格，实际要训 57 次，`levels` 之后自动开始。
+- **附录的新位置**（`make_results.py`、`build_report.py` 的 `TABLES`，打完分后 `mkrep.sh` 自动填；用随机数在内存里试填过，全部表都能填满）：
+  - `tab:wp4-exposure`：去掉"seeds"一列（原意是已打分的种子数，会被读成"三个种子都提升"），换成"better runs"（六次里几次更好）；加三种 L5 抖动、B 修正后的位姿（`e1s_plain`，`ablation` 阶段）、简化位姿图（`robust_plain`）；
+  - `tab:wp4-ablation`：加"Pose correction alone, without the exposure gain"（`e1s_plain` − `plain`）；`tab:wp4-combined`：加展示格子（`show4`）；`tab:wp4-opt`：H+Depth+E 有 TTO 后自动出现；
+  - 新表 `tab:wp4-a-levels`（Method A 的四种配置和 B 在 L3 到 L5 上，规则 23.17，`a_levels` 和 `a_variants`）、`tab:wp4-schedules`（四种步长，规则 23.16，`schedules`）。
+- **已有数据里补写进附录的三条**（都是规则要求报告的）：
+  - 不加曝光变化时，增益在 L5 抖动、位姿不修的情况下作用不一致（单次 −0.67 到 +0.37 dB）；预测的增益与最合适的增益差 0.16 到 0.51 档（RMS），Clean 上 0.05 到 0.09，B 修完后 0.07 到 0.13（`expoP.json` 的 `gain_minus_oracle_ev`，第 13 节的诊断量，不参与任何判定）；
+  - 模糊 L6：Frozen 的 PSNR 比 Clean 高 0.13 / 0.15 dB（规则 23.7 第 5 条，不需要修正），但 LPIPS 每次都升，中位数 +0.04 / +0.03；
+  - 错开的 3 × 3（只算轨迹）：每个分量在 L4、L5 上全部判为要修（各 18 / 18），在 L3 上全部不修（0 / 18），与另一个分量的档位无关。
+- 现在 156 个数一致、3 个待定（耗时），49 条说法全部成立，8 种摆放都能编译。备份 `old_versions/*.before_gainparts_20261225`、`*.before_slots_20261225`。
+
+**12-25 04:40 补充：曝光的对照打完分，报告里的曝光数换成三个种子的；补跑名单已定；用户仍外出，由助手自主决定**
 - **正在跑**：编排 v7 的 `levels`（L3、L4 的 Frozen 和 B，120 次，04:21 起）；补跑的准备同时在 CPU 上做（`prep_2xchk.log`、`chain_cpu6.log`）。按每次 7.2 分钟（Method A 的变体约 11 分钟）重新估的打完分时间：
   `levels` 12-25 19:30；`followup`（72 格，B 原样返回输入的格子不另训，约 58 次）12-26 02:45；`a_levels`（36）08:00；TTO 和 `ablation`（84）22:00；`show`（18）12-27 00:30；`a_variants`（108）20:00；`schedules`（72）12-28 10:00；`robust_plain`（18）12:00。之后是测试集打分（约 5 小时）和耗时测量（约 2 小时）。
 - **曝光（验证集，Frozen 带增益减 plain，中位数 fr1 / fr3）**：L5 +1.15 / +1.87（6 对全正，成立，k6 同向；原来只有 k4、k5 时是 +0.97 / +2.28）；Clean +0.20 / +0.18（保持）。L3、L4 的 plain 已训完，等 `levels` 里的 Frozen。

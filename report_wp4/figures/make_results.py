@@ -449,7 +449,7 @@ def table_opt():
          "<tr><th>Configuration</th>%s</tr>" % ("<th>Reference</th><th>Optimised</th>" * 2), "</thead>", "<tbody>"]
     for cid in ("clean", "rot5", "trans5", "mix5", "yaw4", "dtr4"):
         H.append('<tr class="grp"><th colspan="5">%s</th></tr>' % COND[cid])
-        cfgs = [q for q in ("frozen", "nf", "ext", "e1h") if omed(cid, q, "fr1") is not None]
+        cfgs = [q for q in ("frozen", "nf", "nf_depth_e", "ext", "e1h") if all(omed(cid, q, s) is not None for s in SCENES)]
         cols = [[(med if which == "ref" else omed)(cid, q, s) for q in cfgs] for s in SCENES for which in ("ref", "opt")]
         for i, q in enumerate(cfgs):
             H.append("<tr><td>%s</td>%s</tr>" % (CFG_NAME[q], "".join(cell(c[i], lambda x: num(x, 2), num(c[i], 2) == num(max(c), 2)) for c in cols)))
@@ -492,6 +492,44 @@ def table_jitter():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
+def table_a_levels():
+    """appendix: gain over Frozen at every level of the jitter, Method A with and without the additional losses and Method B (rule 23.17)"""
+    cfgs = (("nf", "H"), ("nf_e", "H+E"), ("nf_depth", "H+Depth"), ("nf_depth_e", "H+Depth+E"), ("e1h", "Method&nbsp;B"))
+    H = ['<table class="booktabs">', "<thead>", '<tr><th></th><th colspan="5" class="span">desk scene</th><th colspan="5" class="span">office scene</th></tr>',
+         "<tr><th>Level</th>%s</tr>" % ("".join("<th>%s</th>" % n for _, n in cfgs) * 2), "</thead>", "<tbody>"]
+    f = lambda x: sgn(x, 2)
+    for title, kind in (("Rotation", "rot"), ("Translation", "trans"), ("Mixed", "mix")):
+        H.append('<tr class="grp"><th colspan="11">%s</th></tr>' % title)
+        for level in "345":
+            tds = []
+            for s in SCENES:
+                v = [mdiff(kind + level, q, "frozen", s) for q, _ in cfgs]
+                full = None not in v
+                tds += [cell(x, f, full and f(x) == f(max(v))) for x in v]
+            H.append("<tr><td>L%s</td>%s</tr>" % (level, "".join(tds)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
+def table_schedules():
+    """appendix: the four learning rate schedules of Method A, all with both additional losses (rule 23.16)"""
+    rows = (("nf_depth_e", "H"), ("nfL_depth_e", "L"), ("nfS_depth_e", "S"), ("nfD_depth_e", "D"))
+    cols = (("PSNR ↑", "psnr", 2, max), ("Centre ↓", "centre_rmse_cm", 1, min), ("Rotation ↓", "rot_rms_deg", 2, min))
+    cids = (("clean", "Clean"), ("rot5", "Rot."), ("trans5", "Trans."), ("mix5", "Mixed"))
+    H = ['<table class="booktabs">', "<thead>", "<tr><th></th>%s</tr>" % "".join('<th colspan="4" class="span">%s</th>' % c[0] for c in cols),
+         "<tr><th>Schedule</th>%s</tr>" % ("".join("<th>%s</th>" % n for _, n in cids) * 3), "</thead>", "<tbody>"]
+    for s in SCENES:
+        H.append('<tr class="grp"><th colspan="13">%s scene</th></tr>' % NAME[s])
+        V = {(q, key, c): med(c, q, s, key) for q, _ in rows for _, key, _, _ in cols for c, _ in cids}
+        for q, name in rows:
+            tds = []
+            for _, key, nd, top in cols:
+                for c, _ in cids:
+                    x, all4 = V[q, key, c], [V[r, key, c] for r, _ in rows]
+                    tds.append(cell(x, lambda y: num(y, nd), None not in all4 and num(x, nd) == num(top(all4), nd)))
+            H.append("<tr><td>%s</td>%s</tr>" % (name, "".join(tds)))
+    return "\n".join(H + ["</tbody>", "</table>"])
+
+
 def table_drift():
     head = ["Level", "Scene", "Frozen", "Gain ↑", "Gap", "Centre [cm]", "Rotation [°]"]
     H = ['<table class="booktabs">', "<thead>", "<tr>%s</tr>" % "".join("<th>%s</th>" % c for c in head), "</thead>", "<tbody>"]
@@ -515,6 +553,7 @@ COMBINED = tuple(("Mixed L" + q, (("alone", "mix" + q), ("with exposure L" + q, 
                  for q, b in (("3", "3"), ("4", "4"), ("5", "6"))) + (
             ("Heading drift L3", (("alone", "yaw3"), ("with exposure L3", "yaw3+exp3"))), ("Heading drift L4", (("alone", "yaw4"), ("with exposure L4", "yaw4+exp4"))),
             ("Heading drift L5", (("alone", "yaw5"), ("with exposure L5", "yaw5+exp5"), ("with blur L6", "yaw5+blur6"))),
+            ("Four degradations at L4", (("Mixed, translation drift, exposure, blur", "show4"),)),
             ("Jitter of two levels", (("Rotation L5, translation L3", "rot5+trans3"), ("Rotation L3, translation L5", "rot3+trans5"))))
 
 
@@ -556,6 +595,7 @@ def table_test():
 
 def table_ablation():
     rows = [("Method&nbsp;B above the simplified pose graph", [(c, "e1h", "robust") for c in ("clean", "rot5", "trans5", "mix5")]),
+            ("Pose correction alone, without the exposure gain", [(c, "e1s_plain", "plain") for c in ("rot5", "trans5", "mix5")]),
             ("Separate priors above one prior on the whole pose", [(c, "e1h", "b3") for c in ("rot3", "rot4", "rot5")]),
             ("Drift fit added after the jitter correction", [(c, "e1hqs", "e1h") for c in ("rot5", "trans5", "mix5", "mix5+yaw5", "mix5+dtr5")])]
     nm = dict(COND, **{"mix5+yaw5": "Mixed L5 with heading drift L5", "mix5+dtr5": "Mixed L5 with translation drift L5"})
@@ -647,17 +687,22 @@ def table_decision():
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
+EXPO_ROWS = (("Uncorrected input poses (Frozen)", "frozen", "plain", ("clean", "exp3", "exp4", "exp5", "rot5", "trans5", "mix5", "mix5+exp5", "yaw5+exp5")),
+             ("Poses corrected by Method&nbsp;B", "e1h", "e1s_plain", ("rot5", "trans5", "mix5")),
+             ("Poses of the simplified pose graph", "robust", "robust_plain", ("clean", "rot5", "trans5", "mix5")))
+
+
 def table_exposure():
-    """Frozen with the gain (P) minus Frozen without it (neutral rendering); seeds that exist are shown, incomplete ones in blue"""
-    H = ['<table class="booktabs">', "<thead>", "<tr><th>Condition</th><th>desk [dB]</th><th>office [dB]</th><th>seeds</th></tr>", "</thead>", "<tbody>"]
-    for cid, nm in (("clean", "Clean"), ("exp3", "Exposure L3"), ("exp4", "Exposure L4"), ("exp5", "Exposure L5"),
-                    ("mix5+exp5", "Mixed L5 with exposure L5"), ("yaw5+exp5", "Heading drift L5 with exposure L5")):
-        tds, ns = [], []
-        for s in SCENES:
-            v = [val(cid, "frozen", s, k) - val(cid, "plain", s, k) for k in SEEDS if val(cid, "frozen", s, k) is not None and val(cid, "plain", s, k) is not None]
-            ns.append(len(v))
-            tds.append(PEND if not v else '<td%s>%s</td>' % ("" if len(v) == 3 else ' class="pend"', sgn(st.median(v), 2)))
-        H.append("<tr><td>%s</td>%s<td%s>%s</td></tr>" % (nm, "".join(tds), "" if min(ns) == 3 else ' class="pend"', "%d of 3" % min(ns)))
+    """appendix: training with the exposure gain (P) minus training without it (neutral rendering), and how many of the six runs are better with it"""
+    nm = dict(COND, **{"exp3": "Exposure L3", "exp4": "Exposure L4", "exp5": "Exposure L5", "mix5+exp5": "Mixed L5 with exposure L5",
+                       "yaw5+exp5": "Heading drift L5 with exposure L5"})
+    H = ['<table class="booktabs">', "<thead>", "<tr><th>Condition</th><th>desk [dB]</th><th>office [dB]</th><th>better runs</th></tr>", "</thead>", "<tbody>"]
+    for title, a, b, cids in EXPO_ROWS:
+        H.append('<tr class="grp"><th colspan="4">%s</th></tr>' % title)
+        for cid in cids:
+            d = [diffs(cid, a, b, s) for s in SCENES]
+            H.append("<tr><td>%s</td>%s%s</tr>" % (nm[cid], "".join(cell(None if x is None else st.median(x), lambda x: sgn(x, 2)) for x in d),
+                                                   PEND if None in d else "<td>%d of 6</td>" % sum(x > 0 for y in d for x in y)))
     return "\n".join(H + ["</tbody>", "</table>"])
 
 
