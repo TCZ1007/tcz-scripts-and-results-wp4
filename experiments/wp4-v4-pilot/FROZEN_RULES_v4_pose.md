@@ -1229,6 +1229,8 @@ B3 对 Robust，在 Mixed 上：
 - **试过而没有用的（事后）**：看回环在最后的解里是否互相矛盾；看匹配点被测出的运动解释了多少。两个量都分不开 motion_1 和静止的录像。
 - **第三批录像**：TUM RGB-D 里还没有用过的全部录像，去掉没有纹理的 4 段（nostructure_notexture 两段、structure_notexture 两段）和相机不动的 2 段（sitting_static、walking_static），剩 10 段：fr2_large_no_loop、fr2_360_kidnap、fr2_metallic_sphere、fr2_metallic_sphere2、fr2_flowerbouquet_brownbackground、fr3_nostructure_texture_far、fr3_sitting_rpy、fr3_walking_xyz、fr3_walking_halfsphere、fr3_walking_rpy。后 4 段里有人（TUM 列为有运动物体）。相机和开发用的一样，所以检验的是没见过的录像，不是没见过的相机；ETH3D 剩下的录像多半连不成一片。准备方法同 23.34（种子 k4）。写这一条时只看过每段有多少张视频图；测量、里程计、定位的输出写进文件，提交之前不看。
   补充（10:12，在第三批上算任何修正之前写）：两张训练图之间隔着超过 300 帧视频（10 秒）的一步不补测，让它断着。fr2_large_no_loop 有一步隔 2650 帧（那一段没有参考位姿，所以没有训练图），补测要一个多小时；其余录像的断步最多隔 16 帧，不受影响。
+  补充（10:15，只改程序错误，写时没有看过任何修正的结果）：回环多于 1500 条时会随机抽 1500 条，可能抽掉把几张图连起来的那一条，第 3 条的起始轨迹就算不出来（fr3_walking_rpy 报错）。改为：抽样后如果断开，就把起连接作用的回环补回来；没有断开的录像结果不变。
+  补充（10:18，在下面这些录像上算任何修正之前写）：第三批 10 段里只有 fr3_sitting_rpy 在范围内（准确的位姿 10 / 10 原样返回；里程计、抖动、重放的结果写这一条时还没有看），第 2 到 4 条的数据不够。所以再加两处静止的场景，和 sitting_rpy 合在一起，按同样的标准数：(a) Augmented ICL-NUIM（[Choi、Zhou、Koltun，CVPR 2015](http://redwood-data.org/indoor/dataset.html)）的全部 4 段：livingroom1、livingroom2、office1、office2。图像是渲染的，深度加了按真实传感器标定的噪声，相机路径仿手持扫描，参考位姿没有误差。(b) ETH3D 的 einstein_global_light_changes_2：23.34 更难的一组里唯一连得起来的；它的范围和只靠图像的轨迹误差（0.7 cm）已经看过，修正没有算过。
 - **输入**：同 23.32 的 (1) 到 (5)。
 - **怎么看（事先定）**：
   - "改善"、"弄坏"的定义不变，误差不对齐，一个种子。计数的是在范围内的录像。抖动的输入（近、远）误差至少 2 cm 或 1° 才计数，同前。有漂移的输入（里程计、漂移加抖动、重放）至少 5 cm 或 3° 才计数：方法本来就不碰小于 1 σ 的漂移，那样的输入只要求不被弄坏。按旧的界限（2 cm 或 1°）数的结果也写出来。

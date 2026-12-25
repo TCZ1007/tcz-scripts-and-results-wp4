@@ -37,22 +37,24 @@ def largest_piece(n, terms):
 
 
 def chain(n, gap, loops):
-    """start poses of n connected images from the measurements, seen from the middle image"""
+    """(start poses of n connected images from the measurements, seen from the middle image; loops used for that)"""
     link = [[] for _ in range(n)]
     for w, T in ((1, gap), (FAR, loops)):
-        for i, j, Z in T:                                         # Z = X_j^-1 X_i
-            link[i].append((j, F.inv(Z), w))
-            link[j].append((i, Z, w))
-    P, todo, c = [None] * n, [(0, 0, n // 2, np.eye(4))], 0
+        for q, (i, j, Z) in enumerate(T):                         # Z = X_j^-1 X_i
+            link[i].append((j, F.inv(Z), w, q))
+            link[j].append((i, Z, w, q))
+    P, todo, c, used = [None] * n, [(0, 0, n // 2, np.eye(4), -1)], 0, []
     while todo:
-        d, _, i, X = heapq.heappop(todo)
+        d, _, i, X, q = heapq.heappop(todo)
         if P[i] is None:
             P[i] = X
-            for j, Z, w in link[i]:
+            if q >= 0:
+                used.append(loops[q])
+            for j, Z, w, q in link[i]:
                 if P[j] is None:
                     c += 1
-                    heapq.heappush(todo, (d + w, c, j, X @ Z))
-    return np.array(P)
+                    heapq.heappush(todo, (d + w, c, j, X @ Z, q if w == FAR else -1))
+    return np.array(P), used
 
 
 def alone(n, gap, loops):
@@ -60,10 +62,14 @@ def alone(n, gap, loops):
     I = largest_piece(n, gap + loops)
     at = {int(q): i for i, q in enumerate(I)}
     gap, loops = ([(at[i], at[j], Z) for i, j, Z in T if i in at and j in at] for T in (gap, loops))
+    X, used = chain(len(I), gap, loops)
     loops = DS.some_loops(loops)
+    if len(largest_piece(len(I), gap + loops)) < len(I):          # the choice has dropped a loop that holds the piece together
+        have = {q[:2] for q in loops}
+        loops = loops + [q for q in used if q[:2] not in have]
     v = [np.array([R2.C_HUBER * q[0]] * 3 + [R2.C_HUBER * q[1]] * 3) for q in R2.measured_noise(len(I), gap, loops)]
     T = [(i, j, Z, v[0]) for i, j, Z in gap] + [(i, j, Z, v[1]) for i, j, Z in loops]
-    return I, F.solve(chain(len(I), gap, loops), T, priors=(), fixed=(len(I) // 2,), max_iters=ITERS)[0], gap
+    return I, F.solve(X, T, priors=(), fixed=(len(I) // 2,), max_iters=ITERS)[0], gap
 
 
 def scope(n, gap, loops):

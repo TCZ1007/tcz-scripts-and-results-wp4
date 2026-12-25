@@ -16,7 +16,8 @@ Rule 23.34 (second version, real_errors_v2.py, second batch of recordings, measu
 Rule 23.35 (third version, real_errors_v3.py: the same corrections, another scope):
   python -I real_errors_test.py <bundle> scope  <processes> <jsonl> <seed> <name> ...
   python -I real_errors_test.py <bundle> run3   <processes> <jsonl> <inputs> <seeds> <name> ...
-Names: eth_<recording>, or any recording of drift_steps_test.py; inputs as there."""
+  python -I real_errors_test.py <bundle> icl    <processes> <name> ...             Augmented ICL-NUIM (Choi et al., CVPR 2015) out of its archives, in the same format
+Names: eth_<recording>, icl_<recording>, or any recording of drift_steps_test.py; inputs as there."""
 import json
 import math
 import os
@@ -38,7 +39,7 @@ SEEDS = tuple(int(q) for q in os.environ.get("RE_SEEDS", "4,5,6").split(","))   
 LONG = 300                                                        # a step with more video frames in between (10 s) stays open
 MEMBER = re.compile(r"^[a-z0-9_]+/((rgb|depth)/\d+\.\d+\.png|(rgb|depth|associated|groundtruth|calibration)\.txt)$")
 SIZE = {}
-for _i, _z in enumerate(sorted((NR / "dl").glob("eth_*"))):
+for _z in sorted([*(NR / "dl").glob("eth_*"), *(NR / "dl").glob("icl_*")]):
     _n = _z.name
     RO.REC[_n] = (_n, NR / "seq" / _n, 100 + sum(map(ord, _n)))                    # the number seeds the random streams only
     _c = _z / "raw" / _n[4:] / "calibration.txt"
@@ -59,6 +60,45 @@ def unpack(*names):
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(z.read(q))
                 print("%s %s: %d of %d entries unpacked" % (n, a, len(ok), len(z.namelist())), flush=True)
+
+
+def _icl(a):
+    import cv2
+    zc, zd, out, part, parts = a
+    C, D, bad = zipfile.ZipFile(zc), zipfile.ZipFile(zd), 0
+    c, d = ({int(re.search(r"(\d+)\.(jpg|png)$", q).group(1)): q for q in z.namelist() if re.search(r"(^|/)\d+\.(jpg|png)$", q)} for z in (C, D))
+    for i in sorted(set(c) & set(d))[part::parts]:
+        im, z = cv2.imdecode(np.frombuffer(C.read(c[i]), np.uint8), cv2.IMREAD_COLOR), cv2.imdecode(np.frombuffer(D.read(d[i]), np.uint8), cv2.IMREAD_UNCHANGED)
+        assert im.shape == (480, 640, 3) and z.shape == (480, 640) and z.dtype == np.uint16
+        bad += int((z > 13000).sum())
+        z = np.where(z > 13000, 0, z).astype(np.uint16) * 5       # mm -> 1/5000 m
+        for q, v in (("rgb", im), ("depth", z)):
+            cv2.imwrite("%s/%s/%.6f.png" % (out, q, 1e9 + i / 30), v, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    return sorted(set(c) & set(d)), bad
+
+
+def icl(procs, *names):
+    """30 images per second, noisy depth in 1/5000 m, reference = the path the images were rendered from (blocks of five lines: numbers, camera-to-world matrix)"""
+    from scipy.spatial.transform import Rotation
+    for n in names:
+        d, r = NR / "dl" / n, n[4:]
+        raw = d / "raw" / r
+        shutil.rmtree(d / "raw", ignore_errors=True)
+        for q in ("rgb", "depth"):
+            (raw / q).mkdir(parents=True)
+        with get_context("spawn").Pool(int(procs)) as pool:
+            got = pool.map(_icl, [(str(d / "color.zip"), str(d / "depth-simulated.zip"), str(raw), p, int(procs)) for p in range(int(procs))])
+        ids = got[0][0]
+        L = (d / "traj.txt").read_text().split("\n")
+        X = np.array([[[float(v) for v in L[5 * i + 1 + h].split()] for h in range(4)] for i in range(len(L) // 5)])
+        assert X.shape[1:] == (4, 4) and np.abs(X[:, :3, :3] @ X[:, :3, :3].transpose(0, 2, 1) - np.eye(3)).max() < 1e-4 and abs(len(X) - len(ids)) <= 1, (X.shape, len(ids))
+        ids = [i for i in ids if i - ids[0] < len(X)]
+        t = {i: "%.6f" % (1e9 + i / 30) for i in ids}
+        for q in ("rgb", "depth"):
+            (raw / (q + ".txt")).write_text("".join("%s %s/%s.png\n" % (t[i], q, t[i]) for i in ids))
+        (raw / "groundtruth.txt").write_text("".join("%s %s\n" % (t[i], " ".join("%.9f" % v for v in (*X[i - ids[0], :3, 3], *Rotation.from_matrix(X[i - ids[0], :3, :3]).as_quat()))) for i in ids))
+        (raw / "calibration.txt").write_text("525.0 525.0 319.5 239.5\n")
+        print("%s: %d images, %d poses, first image %d, path %.1f m, %d depth values beyond 13 m dropped" % (n, len(ids), len(X), ids[0], np.linalg.norm(np.diff(X[:, :3, 3], axis=0), axis=1).sum(), sum(g[1] for g in got)), flush=True)
 
 
 def prep(*names):
@@ -118,7 +158,7 @@ def edges(procs, *names):
 def _pairs(a):
     """real_odometry._pairs for undistorted images of any size"""
     root, name, F, lo, hi = a
-    if not name.startswith("eth_"):
+    if not name.startswith(("eth_", "icl_")):
         return RO._pairs(a)
     import cv2
     import open3d as o3d
@@ -373,4 +413,4 @@ if __name__ == "__main__":
         DT._localise = _localise
         DT.loc(*a)
     else:
-        {"unpack": unpack, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "scope": scope, "show": show}[cmd](*a)
+        {"unpack": unpack, "icl": icl, "prep": prep, "edges": edges, "bridge": bridge, "run": run, "run2": run2, "run3": run3, "scope": scope, "show": show}[cmd](*a)
