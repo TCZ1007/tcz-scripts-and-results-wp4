@@ -12,6 +12,7 @@
 设计一览见 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)。接手先读 [`HANDOFF.md`](HANDOFF.md) 第 0 节；
 方法的实现说明见 [`README_METHODS.md`](README_METHODS.md)；规则和每一步的结果见
 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md)。
+旧版 Method B 的问题、新版怎么解决、动捕标定的讨论见 [`METHOD_B_OLD_VS_NEW.md`](METHOD_B_OLD_VS_NEW.md)。
 
 **最终方法（Method B，2026-12-25 23:56 起是第六版，规则 23.40）**：
 - 先算出修正，再用它没用过的回环检查：抖动的修正要让回环的中位偏差小 25 % 以上（平移、旋转分开判断），漂移的修正每次留出十分之一的时间段，要小 15 % 以上；
