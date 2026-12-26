@@ -28,13 +28,13 @@ def jitter_only(X, gap, loops):
     return (dec, Y) if dec == "corrects jitter" else ("returns the input", X.copy())
 
 
-def drift_step(X, Y, gap, loops, points, law):
-    """(poses, used, numbers); X = input, Y = the same after the correction of its jitter"""
+def drift_step(X, Y, gap, loops, points, law, D=DL):
+    """(poses, used, numbers); X = input, Y = the same after the correction of its jitter; D = drift_law, or drift_mean (rule 23.43)"""
     if len(loops) < HD.MIN_LOOPS:
         return Y, False, {}
     L, B = DS.some_loops(loops), HD.BLOCKS
     single = not np.array_equal(X, Y)
-    W, z = DL.correct(Y, gap, L, points, law, R2.graph(Y, gap, L, DS.graph(Y, gap + L)), X if single else None)
+    W, z = D.correct(Y, gap, L, points, law, R2.graph(Y, gap, L, DS.graph(Y, gap + L)), X if single else None)
     if np.array_equal(W, Y):
         return Y, False, z
     block = np.minimum((np.arange(len(Y)) * B) // len(Y), B - 1)
@@ -43,7 +43,7 @@ def drift_step(X, Y, gap, loops, points, law):
         out = np.array([b in (block[q[0]], block[q[1]]) for q in L])
         if out.any():
             keep = [q for q, o in zip(L, out) if not o]
-            V = R2.graph(Y, gap, keep, W, R2.FOLD_ITERS) if z["again"] else DL.again(Y, z, keep, W, FOLD_ITERS)
+            V = R2.graph(Y, gap, keep, W, R2.FOLD_ITERS) if z["again"] else D.again(Y, z, keep, W, FOLD_ITERS)
             which += list(np.nonzero(out)[0])
             x.append(R5.off(Y, [q for q, o in zip(L, out) if o]))
             y.append(R5.off(V, [q for q, o in zip(L, out) if o]))
@@ -55,7 +55,7 @@ def drift_step(X, Y, gap, loops, points, law):
     return W if drift or jump else Y, drift or jump, {**z, "before": float(np.median(a[half])), "after": float(np.median(b[half])), "jump": jump and not drift}
 
 
-def decide(X, gap, loops, share, points, law):
+def decide(X, gap, loops, share, points, law, D=DL):
     """(decision of Method B on jitter, poses before the drift step, final poses, numbers); share = real_errors.explained() of every loop; gap with the bridges; points = the middles of the
     matched points (drift_law.middles) of neighbours and loops"""
     good = [q for q, s in zip(loops, share) if s > RE.MAJORITY]
@@ -64,9 +64,9 @@ def decide(X, gap, loops, share, points, law):
         return "returns the input", X.copy(), X.copy(), {"scope": False, **g, "gross": 0, "gross_used": False, "used": False}
     P, r = R2.replace_gross(X, gap, loops)
     dec, Y = jitter_only(P, gap, loops)
-    W, used, n = drift_step(P, Y, gap, good, points, law)
+    W, used, n = drift_step(P, Y, gap, good, points, law, D)
     if used and r["gross_used"]:                                  # the errors add up along the path, they are not errors of single poses
         r["gross_used"] = False
         dec, Y = jitter_only(X, gap, loops)
-        W, used, n = drift_step(X, Y, gap, good, points, law)
+        W, used, n = drift_step(X, Y, gap, good, points, law, D)
     return dec, Y, W, {"scope": True, **g, **r, "used": used, **n}

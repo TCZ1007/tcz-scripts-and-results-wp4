@@ -333,11 +333,12 @@ def growth(W, h, im, law, M=(None, None), still=(0.0, 0.0), rotation=None):
         out.append((V[1:, k].min() + pay + 3 * pay * (k > 0), p @ sizes[1:] ** 2 / p.sum(), p @ r2[1:, k] / p.sum()))
     value, walk, rate = np.array(out).T
     p = np.exp((value.min() - value) / 2)
+    each = [{"p": float(q), "walk": math.sqrt(w), "rate": math.sqrt(r), "room": k not in (2, 5)} for k, (q, w, r) in enumerate(zip(p / p.sum(), walk, rate))]            # for drift_mean.py
     room = bool(p[1] + p[4] >= p[2] + p[5])
     p[[2, 5] if room else [1, 4]] = 0
     p /= p.sum()
     return {"evidence": float(value[0] - value[1:].min()), "walk": float(math.sqrt(p @ walk)), "rate": float(math.sqrt(p @ rate)), "room": room, "worse": float(size[i[np.unravel_index(V.argmin(), V.shape)]]),
-            "share": np.round(p, 3).tolist(), "all": np.round(value - value[0], 1)[[0, 3, 1, 2, 4, 5]].tolist()}
+            "share": np.round(p, 3).tolist(), "all": np.round(value - value[0], 1)[[0, 3, 1, 2, 4, 5]].tolist(), "each": each}
 
 
 def apart(y, known, rest, P, im, M):
@@ -511,9 +512,10 @@ def short(squares, known, im):
     return [float(np.mean([y[k].mean() / v[k].mean() for k in at])) for y, v in zip(squares, known)]
 
 
-def correct(X, gap, loops, points, camera, start, raw=None):
+def correct(X, gap, loops, points, camera, start, raw=None, graph=True):
     """(poses, numbers); camera = law of the images' error, start = everything measured again from the images (the graph of the fifth version), which is the result if the steps of the
-    input are worse than the images.  raw: the input before the errors of its single poses were corrected; the growth is read there, because that correction has used the loops"""
+    input are worse than the images.  raw: the input before the errors of its single poses were corrected; the growth is read there, because that correction has used the loops.
+    graph=False: only the reading, without the graph (for drift_mean.py, which solves its own)"""
     im = Images(X, gap, loops, points)
     usual, given = expected(im, camera)[0], X if raw is None else raw
     kappa = lambda k=slice(None): np.array([math.sqrt(np.median((q / v)[k])) for q, v in zip(usual, im.seen)])
@@ -535,8 +537,11 @@ def correct(X, gap, loops, points, camera, start, raw=None):
         n["again"] = True
         return start, n
     n["law"], n["kappa"] = [q if g else NONE for g, q in zip(grows, z)], kappa()
+    n.update(im=im, raw=raw)
+    if not graph:
+        return X, n
     V, c = solve(X, im, n["law"], n["kappa"], start, raw, still)
-    n.update(c, im=im, raw=raw)
+    n.update(c)
     return V, n
 
 
