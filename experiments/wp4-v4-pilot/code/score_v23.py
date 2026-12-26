@@ -8,8 +8,11 @@ never rendered here.  Run through code/score_v23.sh (bundle environment; pauses 
     python score_v23.py table [--subs ...]         comparisons of 23.7 on the cells that have all three seeds; partial
                                                    cells are listed with their deltas and "pending"
                                                    -> outputs/final_v23/tables/final_v23.{json,md}
-    python score_v23.py test --final [--dry-run]   23.2 / 23.8: the test split, once, at the very end: refuses while a
-                                                   queue or a prep runs or any row is still trainable; official test
+    python score_v23.py test --final [--part main] [--dry-run]   23.2 / 23.8 / 23.44: the test split, every run once.  --part main:
+                                                   the runs of the main text (the queue of the appendix is paused);
+                                                   without it: the rest, at the very end.  Refuses while a prep, another
+                                                   scoring or (at the end) a queue runs, or a row of the part is still
+                                                   trainable or has no validation score; official test
                                                    scoring (sealed_v3/) and P on the test views of every trained run that
                                                    has no test score yet, then -> tables/final_v23_test.{json,md}
 
@@ -48,6 +51,7 @@ EXPOP_TEST = FV.FINAL / "expoP_test"         # 23.2: test views, written once at
 EXPOP_V1 = FV.FINAL / "expoP_v1_input_poses"  # 23.19: P metered at the input poses X (before the fix), kept for the record
 TABLES = FV.FINAL / "tables"
 ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
+MAIN_STAGES = ["robust", "combined", "exposure", "levels", "b6_strong", "b6_levels", "followup", "a_levels"]   # 23.44: main text
 
 
 # ------------------------------------------------------------------------------------------------ run inventory
@@ -187,14 +191,19 @@ def cmd_p_check(ref: Path) -> None:
         raise SystemExit("STOP: the probe no longer reproduces %d of the reference P records" % bad)
 
 
-def cmd_test(final: bool, dry_run: bool) -> None:
-    """23.2 / 23.8: the test split, once, after every training and every verdict (validation tables final)"""
-    busy = [p for p in ("final_v23.py train", "final_v23.py prep", "run_final_prep.sh")
+def cmd_test(final: bool, dry_run: bool, part: str = "all") -> None:
+    """23.2 / 23.8 / 23.44: the test split, every run once.  part "main": the runs of the main text, after their trainings and
+    verdicts, the queue of the appendix is paused; part "all": the rest, after every training"""
+    main_part = part == "main"
+    busy = [p for p in ("final_v23.py prep", "run_final_prep.sh") + (() if main_part else ("final_v23.py train",))
             if subprocess.run(["pgrep", "-f", p], stdout=subprocess.DEVNULL).returncode == 0]
-    if busy:
-        raise SystemExit("STOP: %s still running; the test split is scored after every training" % busy)
-    states, waiting = {}, []
-    for sub, k, s, cid, m in FV.all_rows(ALL_SUBS, SP.SEEDS):
+    others = [q for q in subprocess.run(["pgrep", "-f", "score_v23.py"], capture_output=True, text=True).stdout.split()
+              if int(q) != os.getpid()]
+    if others:
+        busy.append("another score_v23.py")
+    rows = FV.stage_rows(MAIN_STAGES, SP.SEEDS) if main_part else FV.all_rows(ALL_SUBS, SP.SEEDS)
+    states, waiting, unscored = {}, [], []
+    for sub, k, s, cid, m in rows:
         try:
             st = FV.row_state(s, cid, k, m)[0].split(":")[0]
         except Exception:                                      # noqa: BLE001  (package not built)
@@ -202,15 +211,27 @@ def cmd_test(final: bool, dry_run: bool) -> None:
         states[st] = states.get(st, 0) + 1
         if st == "wait":
             waiting.append("%s k%d %s %s %s" % (sub, k, s, cid, m))
+        rd = resolve(k, s, cid, m)
+        if rd is not None and not (official_ok(rd) and (m not in GAIN or (EXPOP / ("%s.json" % rd.name)).exists())):
+            unscored.append(rd.name)
     print("rows:", states, flush=True)
     for w in waiting:
         print("  never trained (input not ready):", w)
+    problems = ["%s still running" % busy] if busy else []
     if states.get("ready"):
-        raise SystemExit("STOP: %d rows are still trainable; the test split is scored after every training" % states["ready"])
+        problems.append("%d rows are still trainable" % states["ready"])
+    if main_part and waiting:                                  # the main text has to be complete
+        problems.append("%d rows wait for their input" % len(waiting))
+    if unscored:                                               # the verdicts come from the validation split, before the test split
+        problems.append("%d runs have no validation score" % len(set(unscored)))
     if not final:
-        raise SystemExit("STOP: pass --final to confirm that every training and every verdict is final (23.8)")
+        problems.append("pass --final to confirm that these trainings and verdicts are final (23.8, 23.44)")
+    for q in problems:
+        print("STOP:", q, flush=True)
+    if problems and not dry_run:
+        raise SystemExit(1)
     todo_off, todo_p = [], []
-    for cid, m in cells(ALL_SUBS):
+    for cid, m in dict.fromkeys((r[3], r[4]) for r in rows):
         for k in SP.SEEDS:
             for s in SP.SCENES:
                 rd = resolve(k, s, cid, m)
@@ -739,6 +760,8 @@ def main(argv) -> int:
     ap.add_argument("--ref", default=None, help="p_check only: the reference folder (outputs/expo_probe)")
     ap.add_argument("--subs", default=",".join(ALL_SUBS))
     ap.add_argument("--final", action="store_true", help="test only: confirms that every training and verdict is final")
+    ap.add_argument("--part", choices=["main", "all"], default="all",
+                    help="test only: main = the runs of the main text, all = everything that has no test score yet (23.44)")
     ap.add_argument("--dry-run", action="store_true", help="test only: list what would be scored, render nothing")
     a = ap.parse_args(argv)
     subs = a.subs.split(",")
@@ -747,7 +770,7 @@ def main(argv) -> int:
     elif a.cmd == "tto":
         cmd_tto()
     elif a.cmd == "test":
-        cmd_test(a.final, a.dry_run)
+        cmd_test(a.final, a.dry_run, a.part)
     elif a.cmd == "migrate_p":
         cmd_migrate_p()
     elif a.cmd == "p_check":
