@@ -7,7 +7,9 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-26 07:30 补充（最新）**：`b6_strong`（新 B，L5 带漂移的 36 次训练）训完并打完分，没有失败。和渲染估计的核对（规则 23.42）通过，带漂移的训练继续，编排 v8 在训 `b6_levels`。验证集严格分数，k4 到 k6 的中位数，desk / office：
+**12-26 10:15 补充（最新）**：约 10:04:40 整机死机，10:05 开机，10:07 用 `resume_after_crash.sh orch_20261226T022549_v8 wp4v4p_bundle_20261226t --go` 恢复。没有 0 字节的结果，00 点以后的模型和记录都能读；只有 desk k6 混合抖动 L4 加平移漂移 L4 训到约 9000 步，从头重训，`b6_levels` 还剩 3 次。系统日志：10:03:44 电源断开，10:04:26 接回，10:04:29 显卡驱动报错（nvlddmkm 14），随后死机。原因没有证实：12-20 以来另外 6 次断开再接回没有死机，12-23 死机前没有这样的记录。
+
+**12-26 07:30 补充**：`b6_strong`（新 B，L5 带漂移的 36 次训练）训完并打完分，没有失败。和渲染估计的核对（规则 23.42）通过，带漂移的训练继续，编排 v8 在训 `b6_levels`。验证集严格分数，k4 到 k6 的中位数，desk / office：
 
 | 条件（L5） | 估计 | 训练出来 | B − Frozen | 新 B − 旧 B |
 |---|---|---|---|---|
@@ -139,7 +141,7 @@ B − Frozen 六行都"成立"。"不放大"的判定和旧 B 相同：朝向漂
 
 **7. 注意**
 - **旁边的计算会拖慢训练**：12-25 因为 GPU 小检查暂停 3.5 小时，又因为 CPU 和渲染慢了约 4.3 小时。正常一次 7 到 8 分钟，有 11 个 CPU 进程时 11 到 13，渲染时 17 到 20。做检查以前先告诉用户会慢多少。
-- **看队列**：`wsl.exe -e bash "/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot/code/queue_state.sh"`（只读：最近的训练、失败数、每个阶段还剩几次）。死机后用 `code/resume_after_crash.sh orch_20261224T094633_v7 wp4v4p_bundle_20261223s`（先不带 `--go` 看一遍）。
+- **看队列**：`wsl.exe -e bash "/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot/code/queue_state.sh"`（只读：最近的训练、失败数、每个阶段还剩几次）。死机后用 `code/resume_after_crash.sh orch_20261226T022549_v8 wp4v4p_bundle_20261226t`（先不带 `--go` 看一遍）。
 - **`scripts/after_scoring.sh` 先不要整个跑**：它的第 3 步会重写报告的表、图和页面。用户说可以改报告以前，只跑第 1、2 步（重新出表，把新 run 的记录拷进仓库）。
 - **WSL 要一直有一个窗口连着**，否则它会自己关掉，训练就断了：`wsl.exe -e sleep infinity` 从 12-23 21:20 开着（进程 22304，关掉旧会话不影响它）。新会话先确认还在；没有的话先开一个独立的，再看队列。电源设置是插电时不睡眠。
 - 上一次换编排（v6 到 v7）的脚本可以照抄：`F:\Temp\claude\s\068991146999\scratchpad\make_v7.sh`（准备文件夹，核对新旧两种排法的格子相同）和 `start_v7.sh`（等正在训的那次结束再换）。第六版和摆放的临时脚本在同一个文件夹的 `real\` 里。
@@ -313,7 +315,7 @@ B − Frozen 六行都"成立"。"不放大"的判定和旧 B 相同：朝向漂
 - **顺序（规则 23.27，只改顺序，1104 行不变）**：报告正文要用的先训，只进附录的后训：`robust`（剩 6 次）→ `combined`（组合条件，95）→ `exposure`（不带增益的 Frozen，k6 和曝光 L3、L4，38）→ `levels`（L3、L4 的 Frozen 和 B，120）→ `followup`（23.18 的补跑）→ `a_levels`（Method A（H）在 L3、L4 的抖动上，36）→ 只进附录的：剩下的 TTO、`ablation`（84）、`show`（18）、`a_variants`（108）、`schedules`（72）、`robust_plain`（18，报告里没有用到）。
 - **预计打完分的时间**：robust 12-24 10:45，combined 24 日午夜前后，exposure 25 日 04:30，levels 25 日 21:00，a_levels 26 日 02:30，全部约 12 月 28 日上午。
 - **编排 v7**（`orch_20261224T094633_v7/`，09:55 起）：队列由它自己逐阶段启动，不再有单独的队列进程；日志 `orchestrator.log`、`queue_<阶段>.log`、`score_<阶段>.log`，每个阶段训完就打分、出表、拷进仓库（`tables copied (<阶段>)`）。"不放大"的判定在 `exposure` 之后，TTO 在 `ablation` 之前。
-  **再死机时**：`code/resume_after_crash.sh orch_20261224T094633_v7 wp4v4p_bundle_20261223s`（先列出坏文件，加 `--go` 才清理并重启）。
+  **再死机时**：`code/resume_after_crash.sh orch_20261226T022549_v8 wp4v4p_bundle_20261226t`（先列出坏文件，加 `--go` 才清理并重启）。
 - **报告的新流程：Overleaf 上的两个 .tex 是主文件**（用户 12-24 上午贴来组员大改过的 `wp4.tex`，要求先统一到这一版）：
   1. 用户贴来的原文放 `report_wp4/overleaf_base/`；要贴回去的版本是 `report_wp4/overleaf/{wp4,appendix}.tex`，**直接改这两个文件**；
   2. `report_wp4/build_report.py`（WSL，`r3dgs-sfw`）把表从分数填进 .tex，拷图，并生成阅读版 `wp4.html`（**不要手改 html**）；
