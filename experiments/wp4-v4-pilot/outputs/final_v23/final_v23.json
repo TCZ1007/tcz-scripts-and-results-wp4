@@ -4198,8 +4198,8 @@
    "n": 24
   },
   "training (nfL_depth_e)": {
-   "median_s": 738.3,
-   "n": 27
+   "median_s": 739.8,
+   "n": 29
   },
   "training (nfS_depth_e)": {
    "median_s": 696.15,
@@ -4231,7 +4231,7 @@
   }
  },
  "rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
- "written": "2026-12-30T20:03:35",
+ "written": "2026-12-30T20:33:26",
  "metrics": {
   "clean|frozen|fr1|4": {
    "run": "fr1_clean_k4_frozen",
@@ -25023,21 +25023,6 @@
    "rot_rms_deg": 0.7696931287299469,
    "ate_se3_cm": 1.829216813855166
   },
-  "yaw3|nfL_depth_e|fr1|4": {
-   "run": "fr1_drift_yaw_0p0398degpm_k4_nfL_depth_e",
-   "N_psnr": 18.498611370722454,
-   "N_ssim": 0.6798147037625313,
-   "N_lpips": 0.18062478345301416,
-   "depth_mae_m": 0.04025221945012044,
-   "psnr": 19.631886826621162,
-   "ssim": 0.6857238850659795,
-   "lpips": 0.17312554973695013,
-   "score": "P",
-   "psnr_v1": 19.631886826621162,
-   "centre_rmse_cm": 0.8795529839573003,
-   "rot_rms_deg": 0.6037734082813012,
-   "ate_se3_cm": 0.8250242859472267
-  },
   "yaw3|nf_depth_e|fr1|4": {
    "run": "fr1_drift_yaw_0p0398degpm_k4_nf_depth_e",
    "N_psnr": 16.238770061069065,
@@ -25218,21 +25203,6 @@
    "rot_rms_deg": 1.2844768538500466,
    "ate_se3_cm": 2.85800640986642
   },
-  "yaw5|nfL_depth_e|fr1|4": {
-   "run": "fr1_drift_yaw_0p683degpm_k4_nfL_depth_e",
-   "N_psnr": 12.359270334243774,
-   "N_ssim": 0.4861564147803519,
-   "N_lpips": 0.4368549096915457,
-   "depth_mae_m": 0.09035817532315293,
-   "psnr": 12.6224524974823,
-   "ssim": 0.49037543849812615,
-   "lpips": 0.4321572722660171,
-   "score": "P",
-   "psnr_v1": 12.6224524974823,
-   "centre_rmse_cm": 5.595256188266221,
-   "rot_rms_deg": 3.7826209746293618,
-   "ate_se3_cm": 2.9401830677468705
-  },
   "yaw5|nf_depth_e|fr1|4": {
    "run": "fr1_drift_yaw_0p683degpm_k4_nf_depth_e",
    "N_psnr": 12.334177123175728,
@@ -25322,21 +25292,6 @@
    "centre_rmse_cm": 19.70045560438906,
    "rot_rms_deg": 5.050916349941472,
    "ate_se3_cm": 8.57044325910628
-  },
-  "dtr3|nfL_depth_e|fr1|4": {
-   "run": "fr1_drift_trans_0p461cm_k4_nfL_depth_e",
-   "N_psnr": 18.70792966418796,
-   "N_ssim": 0.6881436076429155,
-   "N_lpips": 0.17889873486840063,
-   "depth_mae_m": 0.04078035625115424,
-   "psnr": 19.83264133665297,
-   "ssim": 0.6941468086507585,
-   "lpips": 0.17151208014951813,
-   "score": "P",
-   "psnr_v1": 19.83264133665297,
-   "centre_rmse_cm": 0.9468833848837565,
-   "rot_rms_deg": 0.5613202984868286,
-   "ate_se3_cm": 0.8257566787200339
   },
   "dtr3|nf_depth_e|fr1|4": {
    "run": "fr1_drift_trans_0p461cm_k4_nf_depth_e",
@@ -31669,50 +31624,6 @@
   },
   {
    "group": "9 Method A under drift (23.46)",
-   "name": "yaw3: B - L+Depth+E",
-   "a": [
-    "yaw3",
-    "b6"
-   ],
-   "b": [
-    "yaw3",
-    "nfL_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": 2.0796611838870582
-    }
-   },
-   "median": {
-    "fr1": 2.0796611838870582
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "yaw3: L+Depth+E - Frozen",
-   "a": [
-    "yaw3",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "yaw3",
-    "frozen"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": -2.0796611838870582
-    }
-   },
-   "median": {
-    "fr1": -2.0796611838870582
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
    "name": "yaw3: B - H+Depth+E",
    "a": [
     "yaw3",
@@ -31772,27 +31683,6 @@
    "complete": true,
    "k6_confirms": true,
    "verdict": "holds in reverse"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "yaw3: L+Depth+E - H+Depth+E",
-   "a": [
-    "yaw3",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "yaw3",
-    "nf_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": 2.7068897353278274
-    }
-   },
-   "verdict": "report only",
-   "median": {
-    "fr1": 2.7068897353278274
-   }
   },
   {
    "group": "9 Method A under drift (23.46)",
@@ -31858,50 +31748,6 @@
   },
   {
    "group": "9 Method A under drift (23.46)",
-   "name": "yaw5: B - L+Depth+E",
-   "a": [
-    "yaw5",
-    "b6"
-   ],
-   "b": [
-    "yaw5",
-    "nfL_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": 9.154527849621243
-    }
-   },
-   "median": {
-    "fr1": 9.154527849621243
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "yaw5: L+Depth+E - Frozen",
-   "a": [
-    "yaw5",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "yaw5",
-    "frozen"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": -1.0159461763170032
-    }
-   },
-   "median": {
-    "fr1": -1.0159461763170032
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
    "name": "yaw5: B - H+Depth+E",
    "a": [
     "yaw5",
@@ -31964,71 +31810,6 @@
   },
   {
    "group": "9 Method A under drift (23.46)",
-   "name": "yaw5: L+Depth+E - H+Depth+E",
-   "a": [
-    "yaw5",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "yaw5",
-    "nf_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": -0.0020479096306686984
-    }
-   },
-   "verdict": "report only",
-   "median": {
-    "fr1": -0.0020479096306686984
-   }
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "dtr3: B - L+Depth+E",
-   "a": [
-    "dtr3",
-    "b6"
-   ],
-   "b": [
-    "dtr3",
-    "nfL_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": 1.3483183119032098
-    }
-   },
-   "median": {
-    "fr1": 1.3483183119032098
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "dtr3: L+Depth+E - Frozen",
-   "a": [
-    "dtr3",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "dtr3",
-    "frozen"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": -1.3483183119032098
-    }
-   },
-   "median": {
-    "fr1": -1.3483183119032098
-   },
-   "complete": false,
-   "verdict": "pending"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
    "name": "dtr3: B - H+Depth+E",
    "a": [
     "dtr3",
@@ -32088,27 +31869,6 @@
    "complete": true,
    "k6_confirms": true,
    "verdict": "holds in reverse"
-  },
-  {
-   "group": "9 Method A under drift (23.46)",
-   "name": "dtr3: L+Depth+E - H+Depth+E",
-   "a": [
-    "dtr3",
-    "nfL_depth_e"
-   ],
-   "b": [
-    "dtr3",
-    "nf_depth_e"
-   ],
-   "deltas": {
-    "fr1": {
-     "4": 2.5982619921366386
-    }
-   },
-   "verdict": "report only",
-   "median": {
-    "fr1": 2.5982619921366386
-   }
   },
   {
    "group": "9 Method A under drift (23.46)",

@@ -1,8 +1,8 @@
 #!/bin/bash
 # Rule 23.46 (Method A under drift), inside WSL, run from a copy of the code folder:
 #   bash run_a_drift.sh <bundle name>
-# Match caches of the drift conditions (CPU, seconds), then H + Depth + E and after it L + Depth + E, seed by seed; every
-# seed is scored on validation as soon as it is trained.  The test split is not scored here (once, by hand, at the end).
+# Match caches of the drift conditions (CPU, seconds), then H + Depth + E, seed by seed (L + Depth + E was cancelled by the user
+# on 2026-12-30); every seed is scored on validation as soon as it is trained.  The test split is not scored here (once, by hand, at the end).
 set -uo pipefail
 B=${1:?usage: run_a_drift.sh <bundle name>}
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,7 +11,7 @@ REPO="/mnt/f/ETH/Vision Algorithm/scripts-and-results/experiments/wp4-v4-pilot"
 log() { echo "$(date -Is) $*"; }
 pgrep -f "run_final_prep.sh|final_v23.py (prep|train)|score_v23.py" > /dev/null && { log "STOP: another driver of WP4 is running"; exit 1; }
 bash "$HERE/final_v23.sh" "$B" prep --sub 6 --steps conds,pkgs,caches > "$F/prep_a_drift.log" 2>&1 || { log "STOP: the preparation failed (prep_a_drift.log)"; exit 1; }
-for st in a_drift_H a_drift_L; do
+for st in a_drift_H; do
   for k in 4 5 6; do
     free=$(df -BG --output=avail /mnt/f | tail -1 | tr -dc 0-9)
     [ "$free" -ge 40 ] || { log "STOP: F: has only $free GB free"; exit 1; }

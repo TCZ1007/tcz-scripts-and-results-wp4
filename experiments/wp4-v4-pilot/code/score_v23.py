@@ -557,10 +557,8 @@ def cmd_table(subs, split: str = "val") -> None:
                 rule=False)
     for cid in SP.A_DRIFT:                                     # 23.46: added after every test scoring, reported separately
         rep = "9 Method A under drift (23.46)"
-        for v, nm in (("nfL_depth_e", "L+Depth+E"), ("nf_depth_e", "H+Depth+E")):
-            add(rep, "%s: B - %s" % (cid, nm), (cid, B), (cid, v))
-            add(rep, "%s: %s - Frozen" % (cid, nm), (cid, v), (cid, "frozen"))
-        add(rep, "%s: L+Depth+E - H+Depth+E" % cid, (cid, "nfL_depth_e"), (cid, "nf_depth_e"), rule=False)
+        add(rep, "%s: B - H+Depth+E" % cid, (cid, B), (cid, "nf_depth_e"))
+        add(rep, "%s: H+Depth+E - Frozen" % cid, (cid, "nf_depth_e"), (cid, "frozen"))
     for cid in ("exp3", "exp4", "exp5", "clean"):
         add("4 exposure", "%s: Frozen (gain, P) - plain (N)" % cid, (cid, "frozen"), (cid, "plain"))
     for cid in SP.PLAIN_SET:

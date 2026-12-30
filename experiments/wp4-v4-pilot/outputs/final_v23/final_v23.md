@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-30T20:03:35
+# Final experiment (rules section 23), validation, 2026-12-30T20:33:26
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = b6 (not told the form of the drift, rule 23.42); e1h = Method B before that, with a constant-rate model of the drift (rule 23.25), the same without drift; e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -247,23 +247,14 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 
 | comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
 |---|---|---|---|---|
-| yaw3: B - L+Depth+E | +2.08 / – / – | – / – / – | +2.08 / – | pending |
-| yaw3: L+Depth+E - Frozen | -2.08 / – / – | – / – / – | -2.08 / – | pending |
 | yaw3: B - H+Depth+E | +4.79 / +4.52 / +4.63 | +5.31 / +4.96 / +4.83 | +4.63 / +4.96 | holds, k6 ok |
 | yaw3: H+Depth+E - Frozen | -4.79 / -4.52 / -4.63 | -5.31 / -4.96 / -4.83 | -4.63 / -4.96 | holds in reverse, k6 ok |
-| yaw3: L+Depth+E - H+Depth+E | +2.71 / – / – | – / – / – | +2.71 / – | report only |
 | yaw4: B - H+Depth+E | +3.41 / +2.69 / +2.73 | +2.96 / +2.77 / +2.86 | +2.73 / +2.86 | holds, k6 ok |
 | yaw4: H+Depth+E - Frozen | -3.17 / -2.79 / -2.57 | -1.84 / -1.55 / -1.75 | -2.79 / -1.75 | holds in reverse, k6 ok |
-| yaw5: B - L+Depth+E | +9.15 / – / – | – / – / – | +9.15 / – | pending |
-| yaw5: L+Depth+E - Frozen | -1.02 / – / – | – / – / – | -1.02 / – | pending |
 | yaw5: B - H+Depth+E | +9.15 / +9.08 / +9.13 | +8.17 / +8.13 / +8.10 | +9.13 / +8.13 | holds, k6 ok |
 | yaw5: H+Depth+E - Frozen | -1.01 / -1.00 / -1.00 | -0.32 / -0.29 / -0.33 | -1.00 / -0.32 | holds in reverse, k6 ok |
-| yaw5: L+Depth+E - H+Depth+E | -0.00 / – / – | – / – / – | -0.00 / – | report only |
-| dtr3: B - L+Depth+E | +1.35 / – / – | – / – / – | +1.35 / – | pending |
-| dtr3: L+Depth+E - Frozen | -1.35 / – / – | – / – / – | -1.35 / – | pending |
 | dtr3: B - H+Depth+E | +3.95 / +3.53 / +5.07 | +3.92 / +4.98 / +3.27 | +3.95 / +3.92 | holds, k6 ok |
 | dtr3: H+Depth+E - Frozen | -3.95 / -3.53 / -5.07 | -3.92 / -4.98 / -3.27 | -3.95 / -3.92 | holds in reverse, k6 ok |
-| dtr3: L+Depth+E - H+Depth+E | +2.60 / – / – | – / – / – | +2.60 / – | report only |
 | dtr4: B - H+Depth+E | -0.09 / +2.14 / +5.29 | +0.67 / +4.78 / +0.24 | +2.14 / +0.67 | maintained, k6 ok |
 | dtr4: H+Depth+E - Frozen | +0.09 / -0.52 / -3.28 | +1.33 / -1.67 / +1.35 | -0.52 / +1.33 | undecided, k6 NOT ok |
 | dtr5: B - H+Depth+E | +6.07 / +6.72 / +6.22 | +4.92 / +7.10 / +4.84 | +6.22 / +4.92 | holds, k6 ok |
@@ -891,7 +882,6 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | yaw5 | frozen | fr3 | 4 | 13.73 | P | 13.43 | 0.522 | 0.484 | 302.7 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 5 | 13.75 | P | 13.45 | 0.523 | 0.483 | 302.5 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 6 | 13.78 | P | 13.48 | 0.525 | 0.482 | 286.8 | 20.19 | 5.25 | 10.15 |
-| yaw5 | nfL_depth_e | fr1 | 4 | 12.62 | P | 12.36 | 0.490 | 0.432 | 90.4 | 5.60 | 3.78 | 2.94 |
 | yaw5 | nf_depth_e | fr1 | 4 | 12.62 | P | 12.33 | 0.494 | 0.437 | 94.9 | 5.14 | 3.61 | 2.13 |
 | yaw5 | nf_depth_e | fr1 | 5 | 12.68 | P | 12.38 | 0.497 | 0.436 | 95.5 | 5.13 | 3.60 | 2.12 |
 | yaw5 | nf_depth_e | fr1 | 6 | 12.61 | P | 12.33 | 0.493 | 0.437 | 93.7 | 5.03 | 3.59 | 2.10 |
@@ -1570,7 +1560,6 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | yaw3 | frozen | fr3 | 4 | 22.36 | P | 20.80 | 0.768 | 0.191 | 166.8 | 1.16 | 0.31 | 0.59 |
 | yaw3 | frozen | fr3 | 5 | 22.50 | P | 20.96 | 0.769 | 0.190 | 176.8 | 1.16 | 0.31 | 0.59 |
 | yaw3 | frozen | fr3 | 6 | 22.47 | P | 20.97 | 0.770 | 0.190 | 164.6 | 1.16 | 0.31 | 0.59 |
-| yaw3 | nfL_depth_e | fr1 | 4 | 19.63 | P | 18.50 | 0.686 | 0.173 | 40.3 | 0.88 | 0.60 | 0.83 |
 | yaw3 | nf_depth_e | fr1 | 4 | 16.92 | P | 16.24 | 0.616 | 0.229 | 56.0 | 2.25 | 0.84 | 1.16 |
 | yaw3 | nf_depth_e | fr1 | 5 | 17.22 | P | 16.50 | 0.628 | 0.223 | 55.8 | 2.32 | 0.83 | 1.20 |
 | yaw3 | nf_depth_e | fr1 | 6 | 17.04 | P | 16.33 | 0.620 | 0.225 | 55.4 | 2.27 | 0.84 | 1.17 |
@@ -1589,7 +1578,6 @@ Before the fix the training views of Y-package runs (B, analysis arm, B3, Robust
 | dtr3 | frozen | fr3 | 4 | 21.80 | P | 20.62 | 0.750 | 0.199 | 176.6 | 0.76 | 0.01 | 0.49 |
 | dtr3 | frozen | fr3 | 5 | 21.61 | P | 20.23 | 0.739 | 0.204 | 184.5 | 0.76 | 0.01 | 0.38 |
 | dtr3 | frozen | fr3 | 6 | 21.86 | P | 20.51 | 0.750 | 0.196 | 159.0 | 0.76 | 0.01 | 0.41 |
-| dtr3 | nfL_depth_e | fr1 | 4 | 19.83 | P | 18.71 | 0.694 | 0.172 | 40.8 | 0.95 | 0.56 | 0.83 |
 | dtr3 | nf_depth_e | fr1 | 4 | 17.23 | P | 16.52 | 0.629 | 0.223 | 54.9 | 2.22 | 0.84 | 1.10 |
 | dtr3 | nf_depth_e | fr1 | 5 | 17.33 | P | 16.58 | 0.634 | 0.223 | 56.3 | 2.45 | 0.81 | 1.17 |
 | dtr3 | nf_depth_e | fr1 | 6 | 16.85 | P | 16.16 | 0.618 | 0.232 | 59.0 | 2.65 | 0.79 | 1.17 |
@@ -2206,7 +2194,7 @@ Runs with a depth MAE above 1.5 m: none
 | training (frozen_depth) | 499.4 | 24 |
 | training (nf) | 588.4 | 60 |
 | training (nfD_depth_e) | 687.0 | 24 |
-| training (nfL_depth_e) | 738.3 | 27 |
+| training (nfL_depth_e) | 739.8 | 29 |
 | training (nfS_depth_e) | 696.1 | 24 |
 | training (nf_depth) | 619.5 | 60 |
 | training (nf_depth_e) | 754.0 | 96 |
