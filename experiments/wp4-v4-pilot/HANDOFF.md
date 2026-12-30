@@ -7,7 +7,7 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-30 20:40 补充（最新）**：Method A 在漂移上的训练结束。H+Depth+E 的 36 次训完，在验证集打完分，没有失败，原有的分数和判定都没有变；36 个 run 里 31 个低于 Frozen，35 个低于 B。判定在 `outputs/final_v23/final_v23.md` 第 9 节和 `EXPERIMENTS.md`。L+Depth+E 按用户要求取消（规则 23.46 的补充）：训完的 5 次不用，1 次停在半路，文件都还在 WSL 里。接着只给 H 的 36 个 run 打一次测试集，工作副本 WSL `~/wp4v4p/outputs/final_v23/a_drift_test_20261230c/`，日志 `~/wp4v4p/outputs/final_v23/test_a_drift.log`；打完把 `tables/final_v23_test.*` 拷进仓库，更新 `wp4_final_results`。
+**12-30 20:55 补充（最新）**：Method A 在漂移上全部做完（规则 23.46），电脑上没有 WP4 的程序在跑。H+Depth+E 的 36 次训完，验证集、测试集都打完分，没有失败，原有的分数和判定都没有变；测试集上 36 个 run 全部低于 B，33 个低于 Frozen。数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md) 第 8 节，逐项见 `EXPERIMENTS.md` 最后两行。L+Depth+E 按用户要求取消：训完的 5 次和停在半路的 1 次不用，文件还在 WSL 里。以后不再给任何 run 打测试集，除非用户另外要求加实验。
 
 **12-30 12:20 补充**：用户要求换顺序，先训 H+Depth+E 36 次，再训 L+Depth+E 剩下的 33 次。工作副本换成 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230b/`，日志在里面的 `chain.log`；断了就用 `bash ~/wp4v4p/outputs/final_v23/a_drift_20261230b/code/run_a_drift.sh wp4v4p_bundle_20261228u` 重新启动，做过的会跳过。训练期间 WSL 里别的程序合计不要超过约 12 GB 内存：11:57 有一次 L 的训练因为另一个会话开了 15 个打分进程、内存用光而被系统结束，已排队重训。其余见下一条。
 

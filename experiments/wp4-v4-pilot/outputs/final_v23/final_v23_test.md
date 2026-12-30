@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), TEST split (scored once; the verdicts are those of the validation split), 2026-12-29T15:23:08
+# Final experiment (rules section 23), TEST split (scored once; the verdicts are those of the validation split), 2026-12-30T20:46:25
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = b6 (not told the form of the drift, rule 23.42); e1h = Method B before that, with a constant-rate model of the drift (rule 23.25), the same without drift; e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -242,6 +242,23 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | mix5: L+Depth+E - H+Depth+E | +0.81 / +0.35 / +1.66 | +1.66 / +1.36 / -0.10 | +0.81 / +1.36 | report only |
 | mix5: S+Depth+E - H+Depth+E | +2.51 / +2.27 / +3.25 | +1.48 / +1.46 / +1.26 | +2.51 / +1.46 | report only |
 | mix5: D+Depth+E - H+Depth+E | -0.10 / +0.01 / +0.05 | +0.06 / -0.27 / -0.04 | +0.01 / -0.04 | report only |
+
+## 9 Method A under drift (23.46)
+
+| comparison | fr1 k4 / k5 / k6 | fr3 k4 / k5 / k6 | median fr1 / fr3 | verdict |
+|---|---|---|---|---|
+| yaw3: B - H+Depth+E | +4.25 / +4.13 / +4.23 | +4.40 / +3.62 / +3.83 | +4.23 / +3.83 | holds, k6 ok |
+| yaw3: H+Depth+E - Frozen | -4.25 / -4.13 / -4.23 | -4.40 / -3.62 / -3.83 | -4.23 / -3.83 | holds in reverse, k6 ok |
+| yaw4: B - H+Depth+E | +2.83 / +2.50 / +2.24 | +3.17 / +2.96 / +3.09 | +2.50 / +3.09 | holds, k6 ok |
+| yaw4: H+Depth+E - Frozen | -2.63 / -2.34 / -2.11 | -1.55 / -1.25 / -1.50 | -2.34 / -1.50 | holds in reverse, k6 ok |
+| yaw5: B - H+Depth+E | +8.64 / +8.63 / +8.61 | +8.28 / +8.21 / +8.02 | +8.63 / +8.21 | holds, k6 ok |
+| yaw5: H+Depth+E - Frozen | -0.85 / -0.85 / -0.86 | -0.37 / -0.29 / -0.35 | -0.85 / -0.35 | holds in reverse, k6 ok |
+| dtr3: B - H+Depth+E | +3.52 / +3.18 / +4.56 | +2.77 / +4.47 / +2.45 | +3.52 / +2.77 | holds, k6 ok |
+| dtr3: H+Depth+E - Frozen | -3.52 / -3.18 / -4.56 | -2.77 / -4.47 / -2.45 | -3.52 / -2.77 | holds in reverse, k6 ok |
+| dtr4: B - H+Depth+E | +0.08 / +2.06 / +4.58 | +0.91 / +5.06 / +0.09 | +2.06 / +0.91 | holds, k6 ok |
+| dtr4: H+Depth+E - Frozen | -0.08 / -0.33 / -2.83 | +1.96 / -1.42 / +1.86 | -0.33 / +1.86 | undecided, k6 ok |
+| dtr5: B - H+Depth+E | +6.10 / +6.84 / +5.83 | +5.55 / +7.55 / +5.53 | +6.10 / +5.55 | holds, k6 ok |
+| dtr5: H+Depth+E - Frozen | -0.46 / -0.34 / -1.46 | +0.33 / -0.63 / -0.07 | -0.46 / -0.07 | undecided, k6 ok |
 
 ## 4 exposure
 
@@ -781,6 +798,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | yaw4 | frozen | fr3 | 4 | 18.12 | P | 17.53 | 0.647 | 0.270 | 201.9 | 4.82 | 1.27 | 2.44 |
 | yaw4 | frozen | fr3 | 5 | 18.09 | P | 17.49 | 0.646 | 0.271 | 195.4 | 4.82 | 1.27 | 2.44 |
 | yaw4 | frozen | fr3 | 6 | 18.17 | P | 17.56 | 0.649 | 0.269 | 213.6 | 4.82 | 1.27 | 2.44 |
+| yaw4 | nf_depth_e | fr1 | 4 | 15.67 | P | 15.10 | 0.568 | 0.271 | 64.6 | 2.36 | 1.20 | 1.23 |
+| yaw4 | nf_depth_e | fr1 | 5 | 16.06 | P | 15.46 | 0.581 | 0.257 | 61.6 | 2.27 | 1.17 | 1.25 |
+| yaw4 | nf_depth_e | fr1 | 6 | 16.17 | P | 15.55 | 0.582 | 0.251 | 60.5 | 2.23 | 1.16 | 1.24 |
+| yaw4 | nf_depth_e | fr3 | 4 | 16.58 | P | 16.07 | 0.593 | 0.288 | 105.5 | 5.25 | 1.30 | 2.95 |
+| yaw4 | nf_depth_e | fr3 | 5 | 16.85 | P | 16.28 | 0.603 | 0.282 | 104.8 | 5.23 | 1.29 | 2.88 |
+| yaw4 | nf_depth_e | fr3 | 6 | 16.68 | P | 16.15 | 0.599 | 0.286 | 104.6 | 5.21 | 1.28 | 2.86 |
 | yaw5 | b6 | fr1 | 4 | 21.27 | P | 19.81 | 0.748 | 0.196 | 77.5 | 0.22 | 0.10 | 0.12 |
 | yaw5 | b6 | fr1 | 5 | 21.32 | P | 19.85 | 0.750 | 0.197 | 75.7 | 0.22 | 0.10 | 0.12 |
 | yaw5 | b6 | fr1 | 6 | 21.23 | P | 19.80 | 0.748 | 0.197 | 76.8 | 0.23 | 0.10 | 0.12 |
@@ -805,6 +828,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | yaw5 | frozen | fr3 | 4 | 13.82 | P | 13.51 | 0.523 | 0.479 | 309.9 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 5 | 13.84 | P | 13.48 | 0.524 | 0.481 | 314.0 | 20.19 | 5.25 | 10.15 |
 | yaw5 | frozen | fr3 | 6 | 13.86 | P | 13.56 | 0.525 | 0.480 | 302.5 | 20.19 | 5.25 | 10.15 |
+| yaw5 | nf_depth_e | fr1 | 4 | 12.63 | P | 12.34 | 0.491 | 0.438 | 99.9 | 5.14 | 3.61 | 2.13 |
+| yaw5 | nf_depth_e | fr1 | 5 | 12.69 | P | 12.39 | 0.495 | 0.438 | 100.4 | 5.13 | 3.60 | 2.12 |
+| yaw5 | nf_depth_e | fr1 | 6 | 12.61 | P | 12.33 | 0.490 | 0.439 | 98.6 | 5.03 | 3.59 | 2.10 |
+| yaw5 | nf_depth_e | fr3 | 4 | 13.46 | P | 13.18 | 0.513 | 0.480 | 214.6 | 19.70 | 5.06 | 8.56 |
+| yaw5 | nf_depth_e | fr3 | 5 | 13.55 | P | 13.25 | 0.515 | 0.475 | 209.5 | 19.65 | 5.05 | 8.60 |
+| yaw5 | nf_depth_e | fr3 | 6 | 13.51 | P | 13.21 | 0.514 | 0.477 | 211.8 | 19.70 | 5.05 | 8.57 |
 | dtr4 | b6 | fr1 | 4 | 16.56 | P | 15.89 | 0.598 | 0.291 | 82.3 | 1.98 | 0.01 | 1.12 |
 | dtr4 | b6 | fr1 | 5 | 18.08 | P | 17.25 | 0.646 | 0.253 | 85.2 | 1.26 | 0.01 | 0.58 |
 | dtr4 | b6 | fr1 | 6 | 19.93 | P | 18.75 | 0.706 | 0.214 | 83.0 | 0.74 | 0.01 | 0.48 |
@@ -835,6 +864,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | dtr4 | frozen | fr3 | 4 | 16.98 | P | 16.51 | 0.614 | 0.311 | 198.1 | 3.25 | 0.01 | 2.08 |
 | dtr4 | frozen | fr3 | 5 | 16.70 | P | 16.23 | 0.602 | 0.319 | 241.2 | 3.25 | 0.01 | 1.63 |
 | dtr4 | frozen | fr3 | 6 | 17.46 | P | 16.88 | 0.615 | 0.300 | 215.1 | 3.25 | 0.01 | 1.74 |
+| dtr4 | nf_depth_e | fr1 | 4 | 16.48 | P | 15.84 | 0.604 | 0.244 | 54.4 | 2.49 | 0.80 | 1.12 |
+| dtr4 | nf_depth_e | fr1 | 5 | 16.02 | P | 15.41 | 0.592 | 0.262 | 66.1 | 3.27 | 0.85 | 1.12 |
+| dtr4 | nf_depth_e | fr1 | 6 | 15.36 | P | 14.80 | 0.571 | 0.286 | 78.7 | 4.02 | 0.81 | 1.22 |
+| dtr4 | nf_depth_e | fr3 | 4 | 18.94 | P | 18.26 | 0.665 | 0.221 | 68.5 | 2.94 | 0.53 | 2.17 |
+| dtr4 | nf_depth_e | fr3 | 5 | 15.28 | P | 14.90 | 0.554 | 0.342 | 130.3 | 4.44 | 0.53 | 2.01 |
+| dtr4 | nf_depth_e | fr3 | 6 | 19.32 | P | 18.60 | 0.673 | 0.212 | 64.0 | 2.26 | 0.51 | 1.39 |
 | dtr5 | b6 | fr1 | 4 | 17.68 | P | 16.85 | 0.635 | 0.256 | 80.4 | 1.63 | 0.01 | 0.98 |
 | dtr5 | b6 | fr1 | 5 | 18.60 | P | 17.58 | 0.662 | 0.234 | 76.5 | 1.27 | 0.01 | 0.92 |
 | dtr5 | b6 | fr1 | 6 | 17.88 | P | 16.99 | 0.646 | 0.241 | 73.0 | 1.38 | 0.01 | 1.02 |
@@ -859,6 +894,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | dtr5 | frozen | fr3 | 4 | 12.89 | P | 12.62 | 0.495 | 0.574 | 468.3 | 13.60 | 0.01 | 8.70 |
 | dtr5 | frozen | fr3 | 5 | 12.91 | P | 12.78 | 0.503 | 0.563 | 400.4 | 13.60 | 0.01 | 6.81 |
 | dtr5 | frozen | fr3 | 6 | 13.44 | P | 13.18 | 0.504 | 0.553 | 334.2 | 13.60 | 0.01 | 7.27 |
+| dtr5 | nf_depth_e | fr1 | 4 | 11.58 | P | 11.35 | 0.465 | 0.490 | 93.3 | 7.27 | 0.94 | 2.65 |
+| dtr5 | nf_depth_e | fr1 | 5 | 11.75 | P | 11.42 | 0.484 | 0.471 | 113.8 | 8.55 | 1.17 | 1.67 |
+| dtr5 | nf_depth_e | fr1 | 6 | 12.05 | P | 11.65 | 0.485 | 0.462 | 163.7 | 10.35 | 0.86 | 1.68 |
+| dtr5 | nf_depth_e | fr3 | 4 | 13.22 | P | 12.86 | 0.507 | 0.489 | 217.7 | 10.40 | 0.82 | 5.56 |
+| dtr5 | nf_depth_e | fr3 | 5 | 12.28 | P | 12.13 | 0.479 | 0.566 | 304.2 | 13.68 | 0.84 | 4.41 |
+| dtr5 | nf_depth_e | fr3 | 6 | 13.37 | P | 13.05 | 0.508 | 0.477 | 219.4 | 9.97 | 0.83 | 3.10 |
 | exp5 | b6 | fr1 | 4 | 20.61 | P | 20.34 | 0.766 | 0.201 | 80.2 | 0.00 | 0.01 | 0.00 |
 | exp5 | b6 | fr1 | 5 | 21.21 | P | 20.52 | 0.770 | 0.199 | 81.1 | 0.00 | 0.01 | 0.00 |
 | exp5 | b6 | fr1 | 6 | 19.99 | P | 19.99 | 0.760 | 0.209 | 78.6 | 0.00 | 0.01 | 0.00 |
@@ -1465,6 +1506,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | yaw3 | frozen | fr3 | 4 | 21.75 | P | 20.51 | 0.751 | 0.198 | 181.6 | 1.16 | 0.31 | 0.59 |
 | yaw3 | frozen | fr3 | 5 | 21.54 | P | 20.19 | 0.748 | 0.205 | 217.9 | 1.16 | 0.31 | 0.59 |
 | yaw3 | frozen | fr3 | 6 | 21.88 | P | 20.66 | 0.754 | 0.195 | 172.1 | 1.16 | 0.31 | 0.59 |
+| yaw3 | nf_depth_e | fr1 | 4 | 17.00 | P | 16.27 | 0.615 | 0.227 | 58.4 | 2.25 | 0.84 | 1.16 |
+| yaw3 | nf_depth_e | fr1 | 5 | 17.23 | P | 16.47 | 0.624 | 0.222 | 58.3 | 2.32 | 0.83 | 1.20 |
+| yaw3 | nf_depth_e | fr1 | 6 | 17.00 | P | 16.26 | 0.615 | 0.226 | 58.1 | 2.27 | 0.84 | 1.17 |
+| yaw3 | nf_depth_e | fr3 | 4 | 17.35 | P | 16.78 | 0.611 | 0.249 | 90.5 | 2.79 | 0.60 | 1.95 |
+| yaw3 | nf_depth_e | fr3 | 5 | 17.92 | P | 17.25 | 0.624 | 0.236 | 83.0 | 2.74 | 0.58 | 2.01 |
+| yaw3 | nf_depth_e | fr3 | 6 | 18.05 | P | 17.37 | 0.629 | 0.234 | 85.5 | 2.72 | 0.58 | 2.01 |
 | dtr3 | b6 | fr1 | 4 | 20.82 | P | 19.46 | 0.734 | 0.203 | 79.9 | 0.46 | 0.01 | 0.26 |
 | dtr3 | b6 | fr1 | 5 | 20.49 | P | 19.18 | 0.722 | 0.208 | 80.3 | 0.46 | 0.01 | 0.25 |
 | dtr3 | b6 | fr1 | 6 | 21.47 | P | 19.95 | 0.756 | 0.199 | 83.1 | 0.46 | 0.01 | 0.19 |
@@ -1477,6 +1524,12 @@ PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only wh
 | dtr3 | frozen | fr3 | 4 | 21.16 | P | 20.29 | 0.729 | 0.204 | 181.5 | 0.76 | 0.01 | 0.49 |
 | dtr3 | frozen | fr3 | 5 | 21.42 | P | 20.17 | 0.737 | 0.205 | 183.6 | 0.76 | 0.01 | 0.38 |
 | dtr3 | frozen | fr3 | 6 | 21.62 | P | 20.56 | 0.741 | 0.198 | 168.3 | 0.76 | 0.01 | 0.41 |
+| dtr3 | nf_depth_e | fr1 | 4 | 17.30 | P | 16.54 | 0.627 | 0.221 | 57.1 | 2.22 | 0.84 | 1.10 |
+| dtr3 | nf_depth_e | fr1 | 5 | 17.31 | P | 16.54 | 0.628 | 0.223 | 58.5 | 2.45 | 0.81 | 1.17 |
+| dtr3 | nf_depth_e | fr1 | 6 | 16.91 | P | 16.19 | 0.616 | 0.231 | 61.3 | 2.65 | 0.79 | 1.17 |
+| dtr3 | nf_depth_e | fr3 | 4 | 18.38 | P | 17.64 | 0.638 | 0.225 | 79.0 | 2.31 | 0.52 | 1.79 |
+| dtr3 | nf_depth_e | fr3 | 5 | 16.95 | P | 16.41 | 0.600 | 0.263 | 94.9 | 2.83 | 0.51 | 1.81 |
+| dtr3 | nf_depth_e | fr3 | 6 | 19.17 | P | 18.31 | 0.661 | 0.209 | 71.5 | 2.21 | 0.47 | 1.82 |
 | mix3+yaw3 | b6 | fr1 | 4 | 20.91 | P | 19.47 | 0.732 | 0.260 | 85.7 | 0.52 | 0.46 | 0.43 |
 | mix3+yaw3 | b6 | fr1 | 5 | 20.60 | P | 19.25 | 0.721 | 0.266 | 89.1 | 0.52 | 0.50 | 0.44 |
 | mix3+yaw3 | b6 | fr1 | 6 | 20.56 | P | 19.28 | 0.720 | 0.264 | 85.5 | 0.53 | 0.48 | 0.44 |
@@ -1814,7 +1867,7 @@ Runs with a depth MAE above 1.5 m: none
 
 | stage | median s | n |
 |---|---|---|
-| P (metering + GP, val render) | 4.7 | 919 |
+| P (metering + GP, val render) | 4.7 | 958 |
 | TTO (all val views, 300 steps) | 161.7 | 185 |
 | back end (b3) | 0.0 | 56 |
 | back end (b3s) | 0.0 | 32 |
@@ -1859,10 +1912,10 @@ Runs with a depth MAE above 1.5 m: none
 | training (frozen_depth) | 499.4 | 24 |
 | training (nf) | 588.4 | 60 |
 | training (nfD_depth_e) | 687.0 | 24 |
-| training (nfL_depth_e) | 729.5 | 24 |
+| training (nfL_depth_e) | 739.8 | 29 |
 | training (nfS_depth_e) | 696.1 | 24 |
 | training (nf_depth) | 619.5 | 60 |
-| training (nf_depth_e) | 761.8 | 60 |
+| training (nf_depth_e) | 754.0 | 96 |
 | training (nf_e) | 635.5 | 60 |
 | training (plain) | 407.1 | 78 |
 | training (robust) | 459.5 | 24 |
