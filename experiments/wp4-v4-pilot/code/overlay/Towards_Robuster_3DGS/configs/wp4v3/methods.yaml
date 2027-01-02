@@ -62,3 +62,5 @@ methods:
   # External RGB-D pipeline (final experiment, section 23.5): ORB-SLAM3 RGB-D on the non-evaluation raw frames, placed onto
   # X by one SE(3) fit (P-solve mode ext); mapping as Frozen (per-frame exposure gain, poses fixed).
   ext:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: ext, cloud: Y}
+  # 23.47: the same poses, map trained with the depth loss of frozen_depth
+  ext_depth:     {flags: {exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [Y], solve: ext, cloud: Y}

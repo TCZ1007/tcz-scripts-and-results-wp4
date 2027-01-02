@@ -41,7 +41,7 @@ import v23_spec as SP  # noqa: E402
 B, OLD, BQ = "b6", "e1h", "e1hqs"            # 23.42: Method B (not told the form of the drift); OLD = Method B before it, which
 #                                              knew the form (23.25; the same poses without drift); BQ = its analysis arm; e1s = the
 #                                              fixed limits, trained on 1a before 23.25 and kept as the comparison
-GAIN = {"frozen", B, OLD, BQ, "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext"} | set(SP.A_VARIANTS)  # 23.16
+GAIN = {"frozen", B, OLD, BQ, "e1s", "e1qs", "b3", "nf", "nf_depth", "frozen_depth", "robust", "ext", "ext_depth"} | set(SP.A_VARIANTS)  # 23.16, 23.47
 PLAIN = {"plain", "e1s_plain", "robust_plain"}
 PROBE = Path(os.environ.get("V23_PROBE", HERE.parent / "scripts" / "expo_metering_probe.py"))
 TTO_SCRIPT = Path(os.environ.get("V23_TTO", HERE.parent / "scripts" / "tto_v23.py"))

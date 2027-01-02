@@ -64,6 +64,7 @@ CONFIG = {
     "e1h": ("Y", "e1h"), "e1hqs": ("Y", "e1hqs"),            # 23.25: the earlier Method B and its analysis arm
     "b6": ("Y", "b6"),                                       # 23.42: Method B
     "robust": ("Y", "robust"), "robust_plain": ("Y", "robust"), "ext": ("Y", "ext"),
+    "ext_depth": ("Y", "ext"),                                 # 23.47: the poses of ext, map with the depth loss
 }
 CONFIG.update({m: ("N", None) for m in SP.A_VARIANTS})       # 23.16
 EPI_CACHE = OUT / "epi_cache_v23"
@@ -127,6 +128,8 @@ def plan_rows(sub: str):
         return [(c, m) for c in SP.SCALE for m in ("frozen", "b6")]
     if sub == "6":                              # 23.46: Method A (L and H, both with Depth + E) under drift
         return [(c, m) for c in SP.A_DRIFT for m in SP.A_DRIFT_CONFIGS]
+    if sub == "7":                              # 23.47: ORB-SLAM3 with the depth loss, on Clean only
+        return [(c, "ext_depth") for c in SP.EXT_DEPTH]
     if sub == "traj":                           # 23.3: CPU-only part of the staggered 3 x 3; prep only, never queued
         return [(c, m) for c in SP.TRAJ_ONLY for m in ("e1h", "b6")]
     raise SystemExit("unknown sub-phase %r" % sub)
@@ -725,7 +728,7 @@ def cmd_train(rows) -> None:
 
 
 def cmd_status() -> None:
-    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5", "6"]
+    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5", "6", "7"]
     for sub in subs:
         n = {}
         for _, k, s, cid, m in all_rows([sub], SP.SEEDS):

@@ -49,6 +49,9 @@ SCALE = ["dsc3", "dsc4", "dsc5", "mix3+dsc3", "mix4+dsc4", "mix5+dsc5"]
 # 23.46 (2026-12-30, user): Method A under drift, added after every test scoring; reported separately as well
 A_DRIFT = ["yaw3", "yaw4", "yaw5", "dtr3", "dtr4", "dtr5"]
 A_DRIFT_CONFIGS = ["nf_depth_e"]                                # L + Depth + E: cancelled on 2026-12-30 (user), 5 of 36 runs trained, not used
+# 23.47 (2026-12-31): ORB-SLAM3 with the depth loss.  Its map is the same in every condition (23.41), so only Clean is trained; the
+# other conditions are rendered from it (scripts/explore/orb_depth_levels.py).  Validation only, reported separately
+EXT_DEPTH = ["clean"]
 # 23.4 configuration sets (condition ids)
 L5_JITTER = ["rot5", "trans5", "mix5"]
 A_SET = ["clean"] + L5_JITTER                                   # A, A+D, Frozen+D, Robust
@@ -87,6 +90,7 @@ STAGES = {
     "schedules": [("1b", ["nfL_depth_e", "nfS_depth_e", "nfD_depth_e"])],
     "scale": [("5", ["frozen", "b6"])],                             # 23.45, scale drift
     "a_drift_H": [("6", ["nf_depth_e"])],                           # 23.46, Method A under drift
+    "ext_depth": [("7", ["ext_depth"])],                            # 23.47, ORB-SLAM3 with the depth loss
     "robust_plain": [("1c", ["robust_plain"])],                     # not used in the report
 }
 # 23.7 item 6: the four L5 combinations of the no-amplification test (combination, pose-only, photometric-only);
