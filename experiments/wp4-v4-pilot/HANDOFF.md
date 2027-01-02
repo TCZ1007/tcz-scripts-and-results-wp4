@@ -1,13 +1,170 @@
-# Handoff：WP4 第四轮，2026-12-26 00:18（用户定了：新 Method B = 第六版，ORB-SLAM3 换成中立的摆放；新会话在准备重训；编排 v7 在训不受影响的格子）
+# Handoff：WP4 第四轮，2027-01-02 14:00（实验全部做完；正文已在 Overleaf；附录的消融和图注已写好，等用户贴）
 
 仓库 `F:\ETH\Vision Algorithm\scripts-and-results`，分支 **`wp4-v4-pilot`**，推送到用户自己的公开仓库
 `TCZ1007/tcz-scripts-and-results-wp4`（远端名 `personal`；用户确认公开）。组织仓库 `origin` 没有写权限（403），不推。
-每次提交后推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
-`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。上一版交接在提交 `79728734`。
+提交和推送都等用户说；说了以后，提交完再推送：`GIT_TERMINAL_PROMPT=0 timeout 120 git push -q personal wp4-v4-pilot`。提交信息末尾加
+`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。上一版交接（到 12-30 20:55）在提交 `fd922501`，再早的在 `79728734`。
 
-## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
+目录：**0** 现状、下一步和这几天的工作（先看）；0a 12-22 到 12-30 的运行记录；1 目标和工作方式；2 最终方法；3 完整实验的设计；
+4 12-21/22 的会话；5 环境；6 报告的写法；7 坑；8 关键文件。
 
-**12-30 20:55 补充（最新）**：Method A 在漂移上全部做完（规则 23.46），电脑上没有 WP4 的程序在跑。H+Depth+E 的 36 次训完，验证集、测试集都打完分，没有失败，原有的分数和判定都没有变；测试集上 36 个 run 全部低于 B，33 个低于 Frozen。数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md) 第 8 节，逐项见 `EXPERIMENTS.md` 最后两行。L+Depth+E 按用户要求取消：训完的 5 次和停在半路的 1 次不用，文件还在 WSL 里。以后不再给任何 run 打测试集，除非用户另外要求加实验。
+## 00. 2027-01-02 14:00 更新（先看；和第 0 节不一致时以这里为准）
+
+- **正文**：组员已经把 WP4-B 的新文放进 Overleaf，正文正好 8 页，图 5a 已改画 L+Depth+E。用户 01-02 贴来了全部章节，底稿在 `report_wp4/overleaf_base/20270102_sections/`。第 0.2 节的第 1 到 3 步因此都已解决。正文不能再加行。
+- **附录**：用户定的原则是只写怎样走到最终方法（消融、设计选择），不收没讨论过的实验。按批准的清单写好，连同图注和正文里不增加行数的措辞，在 `report_wp4/overleaf/`（`appendix.tex`、`wp4.tex`、`wp23.tex`、`wp23_appendix.tex`、`setup.tex`、`figure1_caption.txt`）。**只改 `report_wp4/drafts/make_ablation_appendix.py`，再重新生成，不要手改输出。** 对照页 `report_wp4/appendix_changes.html`。编译无错，正文 8 页，全文 17 页。步长 S 在 desk 上超过 B 的结果已写进附录 E。
+- **待用户定**：附录 G 的像素差异定义要补一句（只留 4 px 以内的匹配，中位数依次按图对、全部图对、种子取），还没有写进去。
+- **组员要的六项材料**：`report_wp4/for_teammate_20270102/`（约 126 MB，不进 git），有自己的 README。两项核对见 `EXPERIMENTS.md` 的 `diag-calib-subsets` 和 `scripts/explore/camera_agreement/README.md`。
+- **git**：第 0.6 节列的改动已在 01-02 全部提交并推送到 `personal`。
+
+## 0. 交接，2027-01-02 01:00
+
+**一句话**：训练和打分全部结束，电脑上没有 WP4 的程序在跑。报告里 WP4-B 的 Results and Discussion 已经写完定稿，做成了可以直接贴到 Overleaf 的 `report_wp4/overleaf/wp4.tex`。没做完的是附录（等用户贴当前的 `appendix.tex`）、图 5a 和正文 8 页的限制。截止 **2027-01-04 23:59（苏黎世时间）**。
+
+这个文件在 git 里，推送以后是公开的。报告全文、组员训出来的逐项分数不写在这里，只写它们在本地的位置。`report_wp4/` 除了 README、`figures/`、`data/`，都不进 git。下面成对的数都是 desk / office（fr1 / fr3）。
+
+### 0.1 现状
+
+| 事项 | 现在 |
+|---|---|
+| 训练、打分 | 全部结束，没有失败。最后一批是规则 23.47 的 6 次（ORB-SLAM3 的地图加深度损失，12-31）。测试集每个 run 只评过一次，以后不再评，除非用户另外要求加实验 |
+| 在跑的程序 | 只有 WSL 里的 `trim_run_caches.py --loop 30`，以前的会话留下的，每 30 分钟删一次训练留下的缓存，几乎不占资源，不用管 |
+| 显卡、内存 | 空闲。WSL 有 24 GB 内存加 8 GB 交换 |
+| 磁盘 | **F: 只剩 51 GB（用了 97 %）**，WSL 的盘剩 423 GB。训练脚本在 F: 低于 40 GB 时停下，低于 30 GB 时暂停。要再训练先腾地方；不是自己建的文件，先看内容、问过用户再删 |
+| 代码 | HEAD `fd922501`，和 `personal/wp4-v4-pilot` 相同，两个远端都没有更新的提交。工作区有没提交的改动（0.6） |
+| 最新代码包 | WSL `~/wp4v4p/code/wp4v4p_bundle_20261231v`，和 `20261228u` 只差配置 `ext_depth` |
+| 报告 | 母本在 Overleaf，用户和组员都在那里改。本地要交付的文件见 0.4 |
+
+### 0.2 接下来做什么（按顺序）
+
+1. **附录：等用户贴 Overleaf 上当前的 `appendix.tex`**（已经问过，还没有答复）。拿到以后：
+   - 存成 `report_wp4/overleaf_base/appendix_<日期>.tex`，以它为准来改。先看组员是不是已经写了同样的内容。
+   - 把 `report_wp4/drafts/appendix_blocks_20270102.tex` 的各块放进去，每块前面的注释写了位置。Method A（`sec:app-method-a`）：一个相机最多能移多远；位姿里准确的那一半。Method B（`sec:app-decision`）：L3 的检查，抖动剩多少，漂移剩多少。Protocol（`sec:app-wp4-protocol`）：0.3 dB 规则和 "Effect of the added losses on PSNR"（都是组员的原文，从正文挪来），ORB-SLAM3，office 的 L4 漂移，丢失和移位的细节，要加说明的格子，两张表。
+   - 改掉四处过时的话，原文和改法在 `report_wp4/drafts/viii_d_plan/text/companion_final.md`：ORB-SLAM3 的摆放写的是旧办法；7.0 / 4.2 / 1.4 dB 是验证集的数，要写明；"六次里四次原样返回"是旧 B，现在是六次里一次；耗时 562 / 635 s 是不带深度和对极损失的 H，带上是 686 / 678 s。
+   - 编译检查，再输出完整的 `report_wp4/overleaf/appendix.tex`，并给一个把改动标成紫色的网页。
+   - **现在的 `report_wp4/overleaf/appendix.tex` 是 12-25 的旧版，不能给用户贴。** `drafts/appendix_overleaf_1229.tex` 是 12-29 贴来的，也已经过时。
+   - 新正文已经指向这些附录内容（每个相机最多约 3°、两种像素距离的定义），所以附录补上以前，这几处引用找不到对应的内容。
+2. **页数：等用户编译。** 正文要在 8 页以内。新的一节比贴来的长约 49 行（设置 28.5 → 36.1，结果 106.4 → 148.1，含表 IV）。12-31 的 PDF 正文结束在第 9 页第 46 行，当时第 V、VI 节还是旧的。可以省的地方：
+   - 第 V、VI 节换成合并版第 6 版，约 50 行（`drafts/wp23_merged_v6.tex`；12-30 的 PDF 里有它，12-31 的 PDF 里又是旧的两节，**向用户确认 Overleaf 上现在是哪个**；两个旧标签 `sec:wp2`、`sec:wp3` 都在里面，引用不会断）；
+   - 表 IV 挪到附录，约 10 行（第 7 段改成引用 `tab:wp4-rq1`）；图 1 矮四分之一，约 7 行；Future work 的第一句，约 3.5 行（已经做了，本来就该删）。
+   - 粗算（假设别的部分没变）：46 + 49 − 50 − 10 − 7 − 3.5，仍然超出约 25 行。还不够就按 0.5 的排序从后往前删讨论点，删哪些由用户定。
+   - 版面在临界点上，多一行可能让一个标题换页，所以只数行不够，要以编译结果为准。
+3. **图 5a 和正文对不上。** 报告里现在的图 5 是组员画的 `wp4_results_v2.pdf`，脚本和数据不在这台电脑上，也不在两个远端里。它的 a 画的是只有光度损失的 L，正文说的是 L+Depth+E。差别只在 L5 抖动：按图里的 L，B 在六格里全部领先（0.1 到 3.7 dB），A 比不修正只高 0.7 到 3.3 dB；正文按 L+Depth+E 写的是六格里五格、3.0 到 4.0 dB。建议请组员把 a 换成 L+Depth+E，换完以后删掉设置一节里解释这件事的那句（"In … Method A always means L+Depth+E, while … draws L"）。
+4. **结论一节（不在 `wp4.tex` 里）要改两句**，原文和改法在 `companion_final.md`：深度误差那句补上 B+Depth，Future work 的第一句删掉。
+5. **让组员知道**：他们的 "Effect of the added losses on PSNR" 和 0.3 dB 规则挪出了正文，逐字放进了附录的草稿。
+6. **可选**（`companion_final.md` 最后一节）：结论里加一句怎样选方法；附录里加真实里程计的结果；没有修正的位姿加深度损失的深度误差；换一台相机的标定。
+7. **提交**：等用户说（0.6）。
+
+### 0.3 12-30 20:55 以后做了什么
+
+- **12-30 晚，第 V、VI 节（WP2、WP3）合并压缩**，和 Gemini 来回几轮，停在第 6 版：145.4 行变成 95.7 行，内容基本不变。对照页 `report_wp4/wp23_changes_v6.html`、`.pdf`，每个旧句子去了哪里在 `drafts/wp23_changes_data.py`。
+- **12-31，用户要求把结果一节从"只有结果"改成"以讨论为主"。** 先和 Gemini 定下讨论什么，再写。中间换过基准：先是 B+Depth 对 L+Depth+E，后来用户改回 **A = L+Depth+E，B = 不带深度损失的 B**，B+Depth 只作一句延伸。
+- **12-31 下午，规则 23.47**：给 ORB-SLAM3 的地图加上同样的深度损失，只训 Clean，6 次，没有失败，三项核对都通过。验证集深度误差在 Clean 上 9.0 → 6.1 / 17.8 → 6.8 cm，PSNR 每个种子变 +0.00 到 +0.24 dB。没有打测试集。用户改回不带深度损失的 B 以后，正文没有用到它。
+- **01-01，三组事后诊断**，只读存档的位姿，没有训练（`EXPERIMENTS.md` 最后三行）：两个场景的结果为什么不同，B 平均多少帧，L3 为什么不修，A 够不到多少相机（`diag-discussion-reasons`）；三种方法修出来的相机彼此是否一致（`diag-camera-agreement`）；固定倾角偏向谁（`diag-tilt-removed`，用户决定不写进报告）。
+- **01-01，正文第 8 到 16 版**：把值得讨论的 33 点排了序，量出 10 到 20 点各要多少行，用户选了"前 13 点，再加第 17 点"。
+- **01-02 凌晨**：用户在浏览器里让 Gemini 润色了两轮，定稿。用户贴来当前的 `wp4.tex`，新的一节和它需要的设置改动已经合进去并交付。之后用户只改了一个词：第 9 段首句的 "then" 改成 "can"（"Whether ORB-SLAM3 can overtake Method B depends on the scene."）。如果之前已经把文件贴上 Overleaf，那里也要改这一句。
+
+### 0.4 报告怎么改、怎么交付
+
+- **母本是 Overleaf。** 每次先向用户要当前的文件，存进 `report_wp4/overleaf_base/`，在它上面改，再给出完整的文件。用户贴回去的只有两个：`report_wp4/overleaf/wp4.tex` 和 `report_wp4/overleaf/appendix.tex`。
+- **最新的底稿**是 `overleaf_base/wp4_20270102.tex`（409 行），交付的是 `overleaf/wp4.tex`（462 行）。两者的差别只有下面几处，其余逐字节相同：
+  - Results and Discussion 整节换掉，标签 `sec:wp4-discussion` 和表 IV 保留；
+  - Experimental Setup：两个研究问题那句；深度误差在哪个集合上；传感器偏差那句从结果里原样挪来；中位数、成对差、"一格"、TTO、两种像素距离的定义；B+Depth 是什么；讨论里的 A 指 L+Depth+E，而图 5a 画的是 L；0.3 dB 规则挪去附录；
+  - Method A 里多出来的一个冒号。
+- **改定稿时只改一个文件**：`report_wp4/drafts/viii_d_plan/text/p13plus17/text.tex`。然后依次：
+  1. `make_wp4_tex.py`：重新生成 `overleaf/wp4.tex`，加 `-d` 打印和底稿的差别；
+  2. `make_message.py`：纯文字版；
+  3. `build_compare_page.py`：新旧对照页 `report_wp4/wp4b_discussion_final.html`，脚本里的 `ROWS` 要和 `text.tex` 一致；
+  4. `../check_13plus17.py`：逐个核对数字，现在 31 条，0 个问题；
+  5. 把 `text.tex` 拷成 `text/viii_d_final.tex`。
+- **有新底稿以后，`make_wp4_tex.py` 里的 `BASE` 要换成新文件**，不然会盖掉组员的改动。
+- **编译、量行数**：`python report_wp4/drafts/compile_test/compile_test.py wp4`（新旧两版的错误、引用和行数）或 `blocks`（附录各块和新正文一起）。用 WSL 里的 pdflatex，几秒钟。别的章节、图和表用空的代替，所以它给的页数不是整篇报告的页数。
+- **看网页**：`report_wp4/drafts/compile_test/shot_page.ps1 -page <网页> -out <文件夹> -width 1300`，再用 760 看一次窄屏。
+- 新写的字在 `\dnew{}` 里，是紫色，命令在 Overleaf 的主文件里定义；提交前把定义改成 `#1` 就全部变黑。
+- `build_report.py`、`check_numbers.py`、`report_numbers.json`、`wp4.html` 属于 12-25 的版本，没有在新文件上跑过，不要用来检查新正文。
+
+### 0.5 定稿的 Results and Discussion：说了什么，按什么删
+
+Method A = L+Depth+E，Method B = 不带深度损失的 `b6`，再加 ORB-SLAM3（23.41 的加权摆放）。一共 12 段，每段第一句是斜体的结论。"点"是讨论点在排序里的名次，要删就从名次最后的开始。
+
+| 段 | 说什么 | 理由 | 点 |
+|---|---|---|---|
+| 1 | 哪种方法最好，取决于它怎样用输入位姿。剩下的位姿误差有两种坏处：细节丢失，细节移位 | 相机互相矛盾时，同一条边画在不同位置；互相一致但不在机器人期望的位置时，只是移位。PSNR 两种都怕，LPIPS 主要怕第一种 | 1 |
+| 2 | B 在输入误差和自己的测量误差之间取舍，所以 L3 原样返回，L4 留下一半抖动，L5 只留五分之一 | 测量误差在每一级一样大。抖动越弱，越早变成多平均一帧就多添误差，所以 L4 只平均 4 到 7 个位姿，L5 平均 14 到 29 个 | 2、13 |
+| 3 | B 剩下多少还取决于误差的形式，弱漂移最难修 | 抖动没有共同的原因；朝向漂移每米转得一样多，整条路都看得出；平移漂移随机走，主要在回环处看得出；L4 的漂移小四倍，不容易从测量误差里分出来，连朝向漂移也可能被当成随机的 | 7、17 |
+| 4 | 在 Clean 上，A 会把准确的相机移开 | 地图里还有小误差，移动相机能掩盖一部分，所以准确的位姿并不是图像误差最小的位姿 | 3 |
+| 5 | 漂移下 A 没有用 | 相邻相机一致，只有两次经过同一处才矛盾。B 知道误差沿路变大，所以信先经过的那次；A 两边各移一点，漂移还在 | 4 |
+| 6 | 抖动下 A 有用：到 L4 都稳定，到 L5 步长不够 | 相邻相机互相矛盾，让图像一致也就减小了位姿误差；但每个相机最多转约 3°，L5 的旋转和混合抖动下 92 / 70 % 的相机需要更多 | 8、9 |
+| 7 | 位姿准不等于深度准（B+Depth 只在这里出现，不写数字） | 只有 A 有深度监督；给 B 加上同样的监督，六格里有五格反过来 | 11 |
+| 8 | ORB-SLAM3 几乎不受输入影响，在 Clean 上这是缺点 | 它自己算位姿，输入只用来摆放整条轨迹 | 10 |
+| 9 | ORB-SLAM3 能不能超过 B，看场景 | desk 的相机转得快一倍多，难跟踪，B 每个种子都领先；office 从 L4 的漂移开始互有胜负 | 5 |
+| 10 | ORB-SLAM3 还要多得多的图像 | 它逐帧跟踪，用的图是建图的 2.3 / 13 倍；只给训练图时，office 只找得到 26 到 66 % 的位姿 | 12 |
+| 11 | ORB-SLAM3 的地图清晰，但是移位 | 所有图都对着同一张地图跟踪，彼此一致；B 只在相邻帧之间平均。先把每张图对到地图上再打分（TTO），ORB-SLAM3 就领先 | 6 |
+| 12 | 怎样选 | 机器人用自己的位姿、又不知道准不准，选 B；在地图里重新定位、图像又够多，选 ORB-SLAM3；中等抖动（L4）想省事，选 A | 1 |
+
+- **没有放进正文的点**：第 14 点（位置和朝向分开判断）、15（图像好不等于位姿对）、16（ORB-SLAM3 超过 A 和不修正的情况），以及 18 到 33。全部 33 点在 `text/series/points.json`，每删一点的成文在 `text/series/p10.tex` 到 `p20.tex`。
+- **对我们不利、正文没有写的一件事**：旋转步长大十倍的 Method A（步长 S，也带深度和对极损失）在 desk 的 L5 旋转和混合抖动上分别比 B 高 1.64 和 0.93 dB（测试集），代价是 Clean 上比 B 低 3.34 / 3.39 dB。用户决定正文只讨论 L+Depth+E。数在 `wp4_final_results/APPENDIX.md` 第 2 节。拿到当前的附录以后，看里面有没有写，没有就提醒用户。
+- **当时量的行数**（不含表 IV，润色之前）：20 点 150 行，13 点 121，12 点 115，11 点 107，10 点 99。定稿（13 点加第 17 点，润色以后）137.4 行。
+- **用户对这一节的要求**：重点是哪种方法在什么情况下更好、为什么；每个结果都要有理由，而且看得出理由怎样导致结论；ORB-SLAM3 多用了图像、B 的取舍，都要明说（"写的时候不能藏"）；正文不写"事后"，那是附录的事；相关的放在一起，一件事只说一次；清楚比行数重要，100 行不是硬条件；不再加实验。不讨论 H、S、D 的 Method A，不讨论只有光度损失的 L，不提固定倾角。
+
+### 0.6 2027-01-02 提交的改动
+
+用户 01-02 下午要求完整推送，下面的文件已经提交。
+
+| 文件 | 内容 |
+|---|---|
+| `FROZEN_RULES_v4_pose.md` | 规则 23.47 和它的结果 |
+| `code/v23_spec.py`、`code/final_v23.py`、`code/score_v23.py`、`code/overlay/Towards_Robuster_3DGS/configs/wp4v3/methods.yaml`、`code/run_ext_depth.sh` | 配置 `ext_depth`（子阶段 7）和它的驱动 |
+| `scripts/explore/orb_depth_levels.py`、`outputs/diagnostics/orb_depth_levels.json` | 23.47 的渲染和分数。正式总表 `final_v23.json` 停在 12-30，里面没有 `ext_depth` |
+| `EXPERIMENTS.md` | 最后四行：`orb-depth` 和三组事后诊断 |
+| `scripts/explore/` 的 `camera_motion.py`、`orb_lost_when.py`、`averaging_window.py`、`drift_returned_at_l3.py`、`reach_at_weak_jitter.py` | 事后诊断 `diag-discussion-reasons` |
+| `scripts/explore/camera_agreement/` | 另外两组事后诊断，有自己的 README |
+| `HANDOFF.md` | 这次的更新 |
+
+- 规则 23.47 写在训练之前，但是**没有在训练之前提交**，这和以前的做法不同，提交说明里写明了。开训时的规则副本在 WSL `~/wp4v4p/outputs/final_v23/ext_depth_20261231/RULES_AS_OF_START.md`。
+- **不是这几次会话写的**，单独一个提交：仓库根目录的 `reports/3DGS 位姿修正可用基线.md` 和 `research_notes/3DGS 位姿修正可用基线/`（12-30，另一个会话的调研）。
+
+### 0.7 数字从哪里来
+
+正文的 PSNR 和 LPIPS 是**测试集**，k4 到 k6 的中位数，两种方法的差是同种子相减的中位数。表 IV 的深度误差和 TTO 是**验证集**，图 5b 是测试集。一格 = 一种误差的一个等级（或 Clean）在一个场景里，每个场景 16 格；"到 L3 为止"= Clean 和 L3，共 12 格。像素距离在训练图上量。
+
+| 数 | 在哪里 |
+|---|---|
+| 我们自己训的全部配置 | `outputs/final_v23/final_v23.json`（验证集）、`final_v23_test.json`（测试集）；整理好的表在仓库根目录 `wp4_final_results/` |
+| L+Depth+E，Clean 和三种 L5 抖动 | 我们自己训的 24 次，报告直接用了它们：总表里步长 L 加 Depth + E，`wp4_final_results/appendix_scores_per_seed.csv` |
+| L+Depth+E 的其余格子（L3、L4 抖动，全部漂移），全部的 L，B+Depth | 组员在另一台电脑（RTX 4090）上训的，文件不在这里。测试集中位数从报告 PDF 的矢量图读出来：`data/figure5_test_medians_all_conditions.csv`；表 IV 抄自报告。组员在那台电脑上重训过我们的 24 次，中位数只差 0.01 dB |
+| ORB-SLAM3（加权摆放） | `outputs/diagnostics/orb_levels_test.json`（测试集）；验证集在 `orb_levels.json` 和 `orb_placement.json` 的 weighted 行。总表里的 `ext` 是 23.5 的旧摆放，不要用错 |
+| 两种像素距离 | `data/cameras_agree_with_images.txt`（两张图差多少）、`data/displacement_px_and_test_psnr.txt`（画面移位多少），脚本在 `scripts/explore/camera_agreement/` |
+| B 平均多少帧，L3 为什么不修，相机转多快 | `data/reasons_desk_office_and_levels.txt` |
+| A 最多移多远 | `data/reach_of_the_optimiser_steps.txt`、`data/reach_at_L3_L4.txt` |
+| 每条事实和出处 | `FACTS.md`（F1 到 F57） |
+
+表里的 `data/` 和 `FACTS.md` 都在 `report_wp4/drafts/viii_d_plan/` 下。`PLAN.md` 是 12-31 以 B+Depth 为准的计划，已经过时。
+
+### 0.8 查过是错的理由，不要再写
+
+- "ORB-SLAM3 在 desk 上 PSNR 低，是因为跟丢"：不对。从来没有跟丢的那个种子（k5）反而落后最多。
+- "ORB-SLAM3 准是因为多用了图"：不能笼统地说。desk 只给训练图，找到的位姿一样多，也一样准；office 只给训练图时跟不上，只找到 26 到 66 % 的位姿，对齐后的误差从约 1 cm 变成 3 到 5.5 cm。
+- "漂移下 A 没有用，是因为图像之间没有矛盾"：两次经过同一处差 15 到 28 px。真正的原因是 A 两边各移一点就满足了。
+- "B 取平均抹掉了真实的运动"：不对。相邻位姿之间的真实运动是从图像测出来的，平均掉的只是误差。
+- "两次经过同一处不一致，是因为 B 只平均相邻帧"：只对抖动成立，不能用在漂移上。
+- "office 的 L4 朝向漂移上 ORB-SLAM3 更准"：不对。它的 PSNR 高 0.5 dB，但 B 的两项位姿误差都更小（2.01 cm、0.48° 对 2.29 cm、0.73°），只是 B 的画面移位更多（4.3 对 3.0 px）。
+- office 的 L4 平移漂移上两者一样（中位数差 0.07 dB，三个种子 −0.23、0.07、0.72），不要写谁赢。
+- 两个场景之间比误差要用像素，不要用厘米。
+
+### 0.9 和用户合作（补充第 1 节）
+
+- **报告只在用户说改的时候改；提交、推送也等用户说。** 用户只是提问时，先回答，不动文件（"先回答问题 不改"）。
+- 比较方法之前，先列出两边各拿到了什么（图像数、标定、调参）。ORB-SLAM3 用的图更多这件事，用户提醒过两次。
+- 压缩不能以丢掉结果、局限或理由为代价，尤其是对我们的方法不利的结果。
+- 给用户看的版本做成网页；定稿以前只给新文，改动标紫色，定稿以后才做新旧对照。
+- 每次有新的实验要求，仍然先写规则再看数据（第 1 节的原话照旧有效）。
+- **Gemini（Antigravity）**：这一轮讨论已经结束，来往的全文在 `report_wp4/drafts/viii_d_plan/exchange/`。要再用：`%USERPROFILE%\.gemini\bin\agy.exe`，在项目外的单独文件夹里运行，同一件事用同一个会话，一轮约 10 分钟，放后台跑。用户 12-31 同意给它报告、图、数据和项目背景；**不能给姓名、邮箱和本机路径**，发之前先搜一遍。它说的每个数都要自己核对。
+
+## 0a. 12-22 到 12-30 的运行记录（历史，新的在上；只在查旧事时看）
+
+每条写的是当时的情况：里面的"正在跑""待用户定""最新"都已经过去，现在的状态以第 0 节为准。
+
+**12-30 20:55 补充**：Method A 在漂移上全部做完（规则 23.46），电脑上没有 WP4 的程序在跑。H+Depth+E 的 36 次训完，验证集、测试集都打完分，没有失败，原有的分数和判定都没有变；测试集上 36 个 run 全部低于 B，33 个低于 Frozen。数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md) 第 8 节，逐项见 `EXPERIMENTS.md` 最后两行。L+Depth+E 按用户要求取消：训完的 5 次和停在半路的 1 次不用，文件还在 WSL 里。以后不再给任何 run 打测试集，除非用户另外要求加实验。
 
 **12-30 12:20 补充**：用户要求换顺序，先训 H+Depth+E 36 次，再训 L+Depth+E 剩下的 33 次。工作副本换成 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230b/`，日志在里面的 `chain.log`；断了就用 `bash ~/wp4v4p/outputs/final_v23/a_drift_20261230b/code/run_a_drift.sh wp4v4p_bundle_20261228u` 重新启动，做过的会跳过。训练期间 WSL 里别的程序合计不要超过约 12 GB 内存：11:57 有一次 L 的训练因为另一个会话开了 15 个打分进程、内存用光而被系统结束，已排队重训。其余见下一条。
 
@@ -666,7 +823,19 @@ B − Frozen 六行都"成立"。"不放大"的判定和旧 B 相同：朝向漂
 - **用户定的规矩**："判定规则必须在看数据之前写进 FROZEN_RULES_v4_pose.md；方法内部的任何条件都不能读参考位姿；事后的探索要标明'事后'。"
 - 报告草稿的写法见 §6；**报告里结果用 dB，不用百分比**（PSNR 是对数刻度）。
 
-## 2. 现状：最终方法已定
+## 2. 最终方法
+
+**现在的 Method B 是第六版，配置 `b6`**（方法见规则 23.40，重训见 23.42，用户 2026-12-26 21:20 定稿，不能再改）。实现说明在 `README_METHODS.md`，报告里的写法在 `report_wp4/overleaf/wp4.tex` 的 Method B 一节。要点：
+- **测量**：训练图之间的 RGB-D 相对位姿（隔 1、3、10 帧）和回环。测量误差多大，在同一台相机的其他录像上标定一次。方法里没有任何地方读参考位姿。
+- **抖动**：位姿图，加上拉向输入位姿的先验，强度用 SURE 从数据里选；位置和朝向分开判断。只有当没参与拟合的回环上，残差的中位数减小 25 % 以上时才修。
+- **漂移**：输入误差沿路变大的协方差（随机部分、每米固定的部分、抖动）从录像里读，和测量放进一张位姿图解一次。先用 BIC 判断不一致是不是随路程变大，再要求没参与拟合的回环上减小 15 % 以上。
+- **抖动和漂移同时出现**：从原始输入一次解出，不再是只修抖动。
+- 回环少于 10 条，或者两种都没有确认：原样返回输入。L3 上都是这样。
+- 没有漂移的输入上，`b6` 和旧 B（`e1h`，23.25）逐位相同。旧 B 带漂移的格子只作附录里"事先知道漂移形式时的上限"。
+- **对照**：报告的讨论里 Method A 是 L+Depth+E，来源见第 0.7 节；我们另外训过 H、S、D 和它们的变体（`wp4_final_results/APPENDIX.md`）。ORB-SLAM3 用中立的加权摆放（23.41）。
+- 第七版（23.43）检验过，没有采用。曝光、模糊、尺度漂移的处理和下面写的一样；尺度漂移后来按 23.45 单独做过一次实验，在附录里。
+
+**以下是 2026-12-22 的状态，已经过时，只作历史**（当时的 Method B 是 B3s 加 C1g）：
 
 **最终方法**（规则第 18.5、20.1、21.2 节；方法部分的写法见报告草稿 4.2.2、4.2.3）：
 - **Method B**：先做抖动判断（输入与"只用图像的解"在相邻帧残差中位数之比，平移、旋转分开，> 4 判为有抖动）。
@@ -695,7 +864,10 @@ B − Frozen 六行都"成立"。"不放大"的判定和旧 B 相同：朝向漂
   fr1 Clean 上只用 RGB-D 的轨迹有 1.9 cm 误差，约 85 % 找不到原因（`research_notes/误差地板诊断/`）。
 - 抖动 + 漂移只修抖动时多出的误差、只修漂移的结果：`outputs/drift_only_diag/`（事后诊断，只作分析）。
 
-## 3. 下一步：完整实验（设计已由用户全部确认，2026-12-21/22）
+## 3. 完整实验的设计（2026-12-21/22 由用户确认；已经全部做完）
+
+这一节留作设计的记录。后来的改动都在规则里：23.25 和 23.42（Method B 换了两次）、23.28 以后的补充、23.44（测试集分两次打分）、23.45（尺度漂移）、23.46（Method A 在漂移上）、23.47（ORB-SLAM3 加深度损失）。
+结果和判定：`MAIN_TEXT_VERDICTS.md`、`MAIN_TEXT_TEST_SCORES.md`、仓库根目录的 `wp4_final_results/`。
 
 先把下面的设计和判定写成规则 **第 23 节** 并提交（"冻结"），之后才生成新条件、看新分数。用户说冻结与否"无所谓"，
 但按规矩仍要先写后跑。
@@ -782,7 +954,7 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
    `setsid nohup` 脱离会话运行，GPU 队列运行时用 `code/keep_awake.ps1` 防睡眠；新会话收不到旧会话的后台通知，只能看日志文件。
 9. **打分脚本**：仿照 `code/score_k45.py`，覆盖 3.4 的全部比较、"不放大"测试和 k6 方向检查，结果拷回仓库 `outputs/`。
 
-## 4. 这次会话（2026-12-21 下午到 12-22 凌晨）做过的事
+## 4. 2026-12-21 下午到 12-22 凌晨的会话做过的事（历史）
 - 第 16–22 节：B3s 上 GPU；B3h；`drift_trans`（定义、定标、C0–C3 初筛、C1g）；两步版初筛（第 19 节不通过）；
   `e1q` 在 GPU 上测纯抖动的代价（20.1 不采用）；21 / 21.1 / 21.2（最终：所有抖动都用 B3s）；回环交叉验证（22.1 不通过）。
 - 事后诊断：`drift_only_diag`（只修抖动 / 只修漂移 / 都修）。
@@ -794,8 +966,8 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 ## 5. 环境
 - WSL Ubuntu，用户 `devcontainers`；conda 环境 `r3dgs-sfw`；GPU RTX 5070 Ti Laptop 12 GB；训练每次 7.5–8.5 分钟。
 - 代码：`code/overlay`（对第三轮 bundle d 的改动）由 `code/build_bundle.sh <名字>` 组装到 `~/wp4v4p/code/<名字>`；
-  最新的是 **`wp4v4p_bundle_20261222j`**（在 i 的基础上加了 `e1s`、`e1qs`；i 含 `e1q`、`drift_trans`、B3s、B3h、`e1t`）。
-  `methods.yaml` 里后加的 `nf_depth`、`frozen_depth` 等不在 j 里，生成器改完后打下一个代码包。
+  最新的是 **`wp4v4p_bundle_20261231v`**。正式实验用过的几个：`20261226t`（新 Method B）、`20261228u`（尺度漂移、Method A 在漂移上）、`20261231v`（`ext_depth`），
+  旧包都留着，不要改。以前的 `20261222j` 在 i 的基础上加了 `e1s`、`e1qs`；i 含 `e1q`、`drift_trans`、B3s、B3h、`e1t`。
 - 数据和输出：`~/wp4v4p/`（`data/pkg`、`outputs/`、只读缓存）；WP2 条件在 `~/wp2_local/data/<scene>/`；
   带 `drift_trans` 的生成器在 `~/wp2_local/scripts_v4p`（旧副本 `scripts_v4p_bundle_e`）。
 - WSL 从 PowerShell 调：把命令写进脚本文件，再 `wsl.exe -e bash <脚本>`（复杂引号会被改写）。
@@ -803,16 +975,18 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
   `code/score_k45.sh <bundle> score table`（打分，结果在 `~/wp4v4p/outputs/formal/interim_k45.md`，拷到仓库
   `outputs/formal_interim/`）；CPU 初筛脚本在 `scripts/`。
 - 电源：插电 60 分钟空闲会睡眠，跑 GPU 时用 `code/keep_awake.ps1`。
+- LaTeX 只装在 WSL 里（pdflatex），Windows 这边没有；编译检查用 `report_wp4/drafts/compile_test/compile_test.py`（第 0.4 节）。
 
-## 6. 报告草稿（`report_wp4/`；正文只在本地，图、脚本和数据进 git）
-- **主文件是 `overleaf/` 下的两个 .tex**（12-24 上午起，流程见第 0 节最上面一条）；`wp4.html` 是由它们生成的阅读版（目录、引用、TODO 计数、注释开关；公式用 MathJax，需要联网），不要手改。
-  组员也在 Overleaf 上改，所以每次先向用户要当前的 .tex，放进 `overleaf_base/`，再在它上面改。改组员的句子用 `\mbcut`（红字删除线）和 `\mbnew`（黄底），整段替换的（Method B）不加批注，蓝字只标等结果的。
-- 写法（也在自动记忆里）：**按论文写，不按实验日志写**：直接介绍最终的机制，不提先试过什么、早先的版本是什么，替代方案只在消融里比较；红字 = 理由不明显、有篇幅就留；蓝字 = 按最终结果改；绿字 = 写给组员的括注、提交前删；
-  第三人称；正文不用冒号和破折号，尽量不用连字符；只写我们相对标准做法的改动和原因；方法部分只写最终方法；结果用 dB。
-- 已写：4.1（改成第三人称）、4.2 开头、4.2.1 Method A、4.2.2 Method B（公式 1–3）、4.2.3 曝光和模糊（公式 4–5）、
-  4.3 实验设置（只写和 WP2 不同的地方）。字数等最后再压（用户 2026-12-22）。
-- 待改（2026-12-24）：开头的动机、Robust 的三个旧消融（附录 F）、图像噪声和减帧（附录 G）还是 `[TODO]`；
-  L3、L4、组合条件、消融的训练出齐后补蓝色和占位的部分；H+Depth、H+Depth+E 的 TTO 出来后补进附录 D。结构和写法见第 0 节最上面一条。
+## 6. 报告的写法（`report_wp4/`；正文只在本地，图、脚本和数据进 git）
+
+流程、文件和现在改到哪里，都在第 0.4、0.5 节。这里只写文字的约定（2027-01-02 重写；12-24 的旧流程和红、黄标记在提交 `fd922501` 的这一节里）。
+
+- **按论文写，不按实验日志写**：直接介绍最终的机制，不提先试过什么、早先的版本是什么。方法部分只写最终方法，只写相对标准做法的改动和原因。Method B 是一个独立的方法，不要写成 "Robust 加扩展"。
+- 正文只放主实验；其余实验、判定规则和"事后"的说明放附录。
+- 第三人称，英式拼写，用简单的词。正文不用冒号、分号和破折号。结果用 dB，不用百分比。
+- 每段开头一句斜体的结论。每个结果后面都有理由，理由要能看出怎样导致结论。
+- 组员写的句子要挪动时，逐字挪。要改他们的意思，先问用户。
+- 颜色：新写的字用 `\dnew{}`（紫色）；蓝色只标还没有定的；写给组员的括注用绿色，提交前删掉。
 
 ## 7. 坑
 - 规则写完先拿已知格子检查能不能满足；方法内部不能读参考位姿；事后的东西标"事后"。
@@ -829,11 +1003,21 @@ Method A 的变体（S、L、D、+E）不重跑，用第二轮的结果并注明
 - （2026-12-22）strace 会把多线程里的一次调用拆成 `<unfinished ...>` 和 `<... resumed>` 两行；bundle l 的访问检查已把续行的返回值写回前半行，
   所以编译器探测构建时路径（ENOENT）不再误报。
 - （2026-12-22）组合条件里位姿分量先加漂移、再叠加抖动（`GEOM_APPLY_ORDER`），否则漂移按抖动后的路程累积，强几倍（规则 23.3）。
+- （2026-12-30）**WSL 的内存比 CPU 先用完**：训练在跑的时候，别的程序合计不超过 6 个 CPU 打分进程（每个约 1.6 GB），并留出约 7 GB。12-30 开了 15 个，另一个会话的一次训练被系统结束。
+- （2026-12-31）从 Git Bash 里直接写 `wsl.exe -e bash /mnt/f/...` 会失败，路径会被改成 `D:/Git/mnt/...`。从 PowerShell 调，或者先设 `MSYS_NO_PATHCONV=1`。
+- （2027-01-01）Python 在 Windows 控制台打印 "−"、"→" 会报 gbk 错，先设 `PYTHONIOENCODING=utf-8`。
+- （2027-01-02）编译 LaTeX 时，屏幕输出不要写进 `<名字>.out`，hyperref 自己要用这个文件；旧的 `.aux` 先删掉。
+- （2027-01-02）找文件不要从 `/` 开始搜，会超时，先限定文件夹。
+- 两个会话会同时用这个工作区：只提交自己改的文件，不用 `git add -A`、`commit -a`、`stash`、`checkout`、`reset`；只停自己启动的程序。
 
 ## 8. 关键文件
-- `FROZEN_RULES_v4_pose.md`：规则和结果（1–22.1 节；下一节是 23）。
+- `FROZEN_RULES_v4_pose.md`：规则和结果，到 **23.47**，下一条是 23.48。
 - `EXPERIMENTS.md`：每一步的记录（只追加）。
-- `README_METHODS.md`：给组员的方法实现说明。
+- `README_METHODS.md`：给组员的方法实现说明（到 12-26，含最终的 Method B）。
+- `FINAL_EXPERIMENT_OVERVIEW.md`：完整实验的设计一览。`MAIN_TEXT_VERDICTS.md`、`MAIN_TEXT_TEST_SCORES.md`：正文的判定和测试集对照。`METHOD_B_OLD_VS_NEW.md`：旧 B 和新 B。
+- `outputs/final_v23/`：正式总表，`final_v23.json`（验证集）、`final_v23_test.json`（测试集）、`final_times.json`（耗时）。给组员的整理版在仓库根目录的 `wp4_final_results/`。
+- `outputs/diagnostics/`、`scripts/explore/`：事后诊断的结果和脚本，每一项在 `EXPERIMENTS.md` 里有一行。
+- `report_wp4/`（仓库根目录，正文不进 git）：`overleaf/` 交付的文件，`overleaf_base/` 用户贴来的底稿，`drafts/viii_d_plan/` 讨论一节的事实、数据、各版正文和与 Gemini 的来往，`drafts/compile_test/` 编译和截图工具。
 - `outputs/formal_interim/`：k4、k5 的中期打分表；`outputs/drift_trans/`、`combo_screen/`、`cv_drift_screen/`、
   `e1q_k45/`、`drift_only_diag/`、`expo_probe/`、`b3_prior_screen/`：各次初筛和诊断。
 - `reports/`、`research_notes/`（仓库根目录）：调研报告和笔记。
